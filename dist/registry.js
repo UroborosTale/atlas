@@ -1,0 +1,311 @@
+'use strict';
+
+(function buildAtlas() {
+  const catalog = window.PROCESS_CATALOG;
+  const originals = new Map(catalog.models.map(model => [model.id, model]));
+  const source = id => originals.get(id).source;
+  const unique = values => [...new Set(values.filter(Boolean))];
+  const meaningful = node => ['action', 'call', 'decision', 'state'].includes(node[1]);
+  const documentedRoles = {
+    tracking: ['Оператор', 'Оркестратор фермы', 'Рабочий парсера', 'Фоновый сканер'],
+    telegram: ['Пользователь Telegram', 'Telegram-бот фермы'],
+    legacy: ['Оператор', 'Сборщик стеков'],
+    'parser-tools': ['Оператор', 'Служебные команды парсера']
+  };
+  const sectionSummaries = {
+    overview: 'От входных данных до результатов системы',
+    collection: 'Парсер, ферма и турнирные данные',
+    analytics: 'Рейтинг, вероятности и котировки',
+    exchange: 'Заявки, расчёты и ручное ведение',
+    simulation: 'Приоритетное слежение и тестирование',
+    poly: 'Обмен, торги и расчёты с Poly'
+  };
+  const requiresClarification = model => model.id === '19.2';
+
+  // Numbered modules from the source become processes where they share one purpose.
+  // The local exchange is split by domain; overview and state diagrams are shared.
+  const inventory = [
+    ['desktop', 'Управление настольным приложением', 'Запуск и остановка сценариев, открытие локальных сервисов.', ['01.1', '01.2']],
+    ['farm', 'Запуск и управление фермой', 'Подготовка клиентов, контроль состояния и распределение назначений.', ['02.1', '02.2', '02.3']],
+    ['tracking', 'Наблюдение за игроками и турнирами', 'Поиск турниров, чтение состояния и сохранение результатов.', ['03.1', '03.2', '03.3', '03.4'], ['00.1', '00.2']],
+    ['telegram', 'Управление и мониторинг через Telegram', 'Обработка команд, отчёты и оповещения о состоянии фермы.', ['04.1', '04.2']],
+    ['lite', 'Облегчённый сбор и выгрузка данных', 'Сбор в режиме lite и подготовка ежедневной копии для рейтинга.', ['05'], ['00.1']],
+    ['pokercraft', 'Импорт страниц PokerCraft', 'Перенос сохранённых страниц турниров в базу PokerCraft.', ['06']],
+    ['legacy', 'Сбор стеков устаревшим сборщиком', 'Получение и выгрузка данных стеков при ручном запуске сборщика.', ['07']],
+    ['parser-tools', 'Служебное обслуживание парсера', 'Запуск диагностики и операций с настройками, отчётами и базой.', ['08']],
+    ['rating', 'Расчёт и просмотр рейтинга', 'Пересчёт рейтинга и предоставление результатов через локальный сайт.', ['09.1', '09.2'], ['00.1']],
+    ['market-server', 'Эксплуатация сервера маркетов', 'Запуск сервера и предоставление защищённого административного доступа.', ['10.1', '10.2']],
+    ['live-markets', 'Подготовка и синхронизация живых рынков', 'Открытие рынков живых турниров и обновление состояния по снимкам.', ['11.1', '11.2'], ['00.1', '00.2', '00.3']],
+    ['probability', 'Расчёт вероятностей исходов', 'Расчёт модельных вероятностей и оценок надёжности для маркет-мейкера.', ['12.1'], ['00.2']],
+    ['quoting', 'Котирование и контроль риска', 'Обновление котировок, проверка цен и управление режимом мейкера.', ['13.1', '13.2'], ['00.2', '00.3']],
+    ['market-management', 'Управление жизненным циклом рынка', 'Создание, открытие, приостановка и отмена рынка локальной биржи.', ['14.1', '14.3'], ['14.S1']],
+    ['orders', 'Обработка заявок участников', 'Постановка, исполнение и отмена заявок с учётом резервов.', ['14.2'], ['14.3', '14.S2']],
+    ['settlement', 'Расчёт рынка и выплаты', 'Подготовка расчёта, возврат или выплата, обработка окна спора и отката.', ['14.4', '14.5'], ['00.2', '00.3', '14.S1']],
+    ['accounts', 'Управление счетами участников', 'Пополнение, блокировка и разблокировка счетов.', ['14.6']],
+    ['manual-tournament', 'Ручное ведение турнира', 'Ввод, обновление и подтверждение данных, возврат к снимкам парсера.', ['15.1', '15.2', '15.3'], ['00.3']],
+    ['demo', 'Запуск и откат демо-турнира', 'Выполнение демонстрационных шагов и восстановление выбранного снимка.', ['16.1', '16.2']],
+    ['participant-api', 'Доступ к операциям через API', 'Предоставление участнику данных и операций по выданному ключу.', ['17.1']],
+    ['priority-tracking', 'Приоритетное слежение за рынками', 'Обновление списка приоритетного наблюдения по состоянию рынков.', ['18.1']],
+    ['simulation', 'Симуляция и подбор параметров мейкера', 'Проверка поведения мейкера в симуляторе и подбор коэффициентов.', ['19.1', '19.2']],
+    ['stress', 'Стресс-тестирование платформы', 'Запуск нагрузочных прогонов и выпуск отчёта.', ['20.1']],
+    ['poly-dispatch', 'Передача турнирных данных между ПК', 'Передача данных парсера на основной ПК и распределение работы при сбое.', ['21.1']],
+    ['poly-opening', 'Получение и открытие рынка Poly', 'Передача рынка на ПК 8 и открытие торгов при выполнении условий.', ['21.2']],
+    ['poly-trading', 'Обмен данными, ценами и сделками с Poly', 'Передача сводок и котировок на Poly и приём фактов сделок на ПК 8.', ['21.3']],
+    ['poly-fallback', 'Аварийная пауза и переход на резерв', 'Остановка торгов на Poly и переход на ручной ввод при сбое.', ['21.4']],
+    ['poly-evidence', 'Передача результатов и подтверждений Poly', 'Сохранение и передача результата рынка и скриншотов вылета.', ['21.5']],
+    ['poly-settlement', 'Расчёт и оспаривание на Poly', 'Ведение окна оспаривания, зачисление выплат или возврат ставок.', ['21.6']]
+  ];
+
+  function endingActions(model) {
+    const nodes = new Map(model.nodes.map(node => [node[0], node]));
+    const incoming = id => model.edges.filter(edge => edge[1] === id).map(edge => edge[0]);
+    const visited = new Set();
+    const nearest = id => {
+      if (visited.has(id)) return [];
+      visited.add(id);
+      const node = nodes.get(id);
+      return meaningful(node) && node[1] !== 'decision' ? [node[2]] : incoming(id).flatMap(nearest);
+    };
+    return model.nodes.filter(node => node[1] === 'end').flatMap(node => nearest(node[0]));
+  }
+
+  function processFrom([id, title, goal, primaryModelIds, shared = []]) {
+    const main = originals.get(primaryModelIds[0]);
+    const evidence = primaryModelIds.map(modelId => originals.get(modelId));
+    const nodes = evidence.flatMap(model => model.nodes.filter(meaningful));
+    const scope = main.sectionId === 'poly' ? 'poly' : 'current';
+    return {
+      id, title, goal, sectionId: main.sectionId, scope,
+      source: main.source,
+      primaryModelIds, modelIds: unique([...primaryModelIds, ...shared]),
+      trigger: main.trigger, inputs: main.inputs, outputs: main.outputs,
+      participants: unique(nodes.map(node => node[3]).concat(documentedRoles[id] || [])),
+      actions: unique(evidence[0].nodes.filter(meaningful).map(node => node[2])),
+      outcomes: unique(evidence.flatMap(endingActions)),
+      ...(evidence.some(requiresClarification) ? {documentationStatus: 'needs-clarification'} : {})
+    };
+  }
+
+  const processes = inventory.map(processFrom);
+  const sections = catalog.sections.map(section => ({
+    ...section,
+    summary: sectionSummaries[section.id],
+    processIds: processes.filter(process => process.sectionId === section.id).map(process => process.id)
+  }));
+  const models = catalog.models.map(model => ({
+    ...model,
+    scope: model.sectionId === 'poly' ? 'poly' : 'current',
+    source: model.source,
+    ...(requiresClarification(model) ? {documentationStatus: 'needs-clarification'} : {}),
+    coverage: model.sectionId === 'overview' ? 'overview' : model.kind === 'state' ? 'shared' : 'process',
+    processIds: processes.filter(process => process.modelIds.includes(model.id)).map(process => process.id)
+  }));
+
+  // The model in the last column explicitly describes this call, transfer or dependency.
+  const relationships = [
+    ['desktop', 'farm', 'call', 'Запустить ферму из настольного приложения', '01.1'],
+    ['desktop', 'tracking', 'call', 'Запустить сценарий слежения', '01.1'],
+    ['desktop', 'rating', 'call', 'Открыть локальный сайт рейтинга', '01.2'],
+    ['desktop', 'market-server', 'call', 'Открыть сайт маркетов', '01.2'],
+    ['farm', 'tracking', 'data', 'Передать рабочим назначенные ники', '02.1'],
+    ['tracking', 'farm', 'data', 'Передать отчёт рабочего ферме', '03.1'],
+    ['farm', 'telegram', 'call', 'Запустить бота с настройками фермы', '02.1'],
+    ['telegram', 'farm', 'call', 'Выполнить команду управления клиентами', '04.1'],
+    ['lite', 'farm', 'call', 'Собрать данные доступных клиентов', '05'],
+    ['lite', 'parser-tools', 'call', 'Создать сжатую копию базы', '05'],
+    ['lite', 'rating', 'data', 'Подготовить ежедневный архив для рейтинга', '05'],
+    ['tracking', 'rating', 'data', 'Предоставить итоги турниров для пересчёта рейтинга', '00.1'],
+    ['tracking', 'live-markets', 'data', 'Предоставить снимки и состояние игроков', '11.2'],
+    ['rating', 'live-markets', 'data', 'Использовать рейтинг игроков для расчёта модели рынков', '00.1'],
+    ['live-markets', 'market-management', 'call', 'Создать рынок по правилам биржи', '11.1'],
+    ['live-markets', 'probability', 'call', 'Обновить модель при синхронизации', '11.2'],
+    ['live-markets', 'quoting', 'call', 'Обновить котировки при синхронизации', '11.2'],
+    ['live-markets', 'settlement', 'call', 'Закрыть торги и подготовить расчёт', '11.2'],
+    ['live-markets', 'demo', 'call', 'Выполнить ход ботов в демо-режиме', '11.2'],
+    ['probability', 'quoting', 'data', 'Передать вероятности маркет-мейкеру', '12.1'],
+    ['quoting', 'settlement', 'call', 'Предложить расчёт для определившегося исхода', '13.1'],
+    ['quoting', 'orders', 'call', 'Проверить и обработать заявку по актуальной книге', '13.2'],
+    ['market-management', 'probability', 'call', 'Пересчитать модель после открытия рынка', '14.1'],
+    ['market-management', 'quoting', 'call', 'Обновить котировки рынка', '14.1'],
+    ['orders', 'quoting', 'call', 'При необходимости обновить книгу с задержкой', '14.2'],
+    ['accounts', 'orders', 'sequence', 'При блокировке снять открытые заявки и вернуть резервы', '14.6'],
+    ['manual-tournament', 'probability', 'call', 'Пересчитать модель после ручного ввода', '15.1'],
+    ['manual-tournament', 'quoting', 'call', 'Пересчитать котировки по ручному снимку', '15.1'],
+    ['manual-tournament', 'settlement', 'call', 'Подготовить расчёт завершённого турнира', '15.1'],
+    ['manual-tournament', 'live-markets', 'data', 'После переключения применить снимок парсера', '15.2'],
+    ['manual-tournament', 'market-management', 'call', 'Создать и открыть стандартные рынки', '15.3'],
+    ['demo', 'probability', 'call', 'Рассчитать модель на шаге демо-турнира', '16.1'],
+    ['demo', 'settlement', 'call', 'Передать рынки на расчёт при окончании', '16.1'],
+    ['participant-api', 'orders', 'call', 'Поставить либо отменить заявку участника', '17.1'],
+    ['priority-tracking', 'tracking', 'data', 'Передать приоритетные назначения совместимым рабочим', '18.1'],
+    ['poly-dispatch', 'poly-trading', 'call', 'Передать сводку при наличии связанного рынка Poly', '21.1'],
+    ['poly-dispatch', 'poly-fallback', 'call', 'Приостановить торги при сбое парсера или ПК 8', '21.1'],
+    ['poly-opening', 'poly-trading', 'dependency', 'Открытый рынок разрешает отправку соответствующих котировок', '21.3'],
+    ['poly-evidence', 'poly-settlement', 'data', 'Передать результат рынка и скриншоты на Poly', '21.5']
+  ];
+  const relations = relationships.map(([from, to, type, label, modelId]) => ({
+    id: from + '/' + to + '/' + modelId, from, to, type, label, modelId, source: source(modelId)
+  }));
+  const sectionRelations = [
+    ['collection', 'Сбор и использование турнирных данных', '00.1'],
+    ['analytics', 'Связь сбора, рейтинга и рынков', '00.1'],
+    ['exchange', 'Вылет, расчёт и восстановление работы', '00.2']
+  ].map(([to, label, modelId]) => ({
+    id: 'overview/' + to, from: 'overview', to, type: 'dependency', label, modelId, source: source(modelId)
+  }));
+
+  const options = (stepId, label = '', type = 'sequence') => ({stepId, label, type});
+  const referenceStep = (id, title, processId, modelId, description, condition, result, next) => ({
+    id, title, processId, modelId, description, condition, result,
+    next, isFinal: next.length === 0, source: source(modelId)
+  });
+  const step = (id, title, processId, modelId, next = [], facts = {}) => {
+    const model = originals.get(modelId);
+    return referenceStep(id, title, processId, modelId, facts.description || model.title,
+      facts.condition || model.trigger, facts.result || model.outputs, next);
+  };
+  function route(id, goal, start, outcome, steps, referenceModelIds, context = '') {
+    const original = catalog.routes.find(item => item.id === id);
+    return {
+      id, title: original.title, scope: original.scope, goal, start, outcome,
+      initialStepId: steps[0].id, steps, referenceModelIds, mode: 'guided', context
+    };
+  }
+
+  const routes = [
+    route('data',
+      'Проследить, как наблюдение за турниром даёт данные рейтингу и рынкам.',
+      'Оператор запускает наблюдение или службу lite.',
+      'История сохраняется в базе парсера. Рейтинг и рынки обновляются по собственным запросам.',
+      [
+        step('data-launch', 'Запустить сбор данных', 'tracking', '00.1', [options('data-track')], {
+          description: 'Ферма или отдельный рабочий процесс начинает наблюдение.',
+          result: 'Рабочий процесс получает назначение и ищет турнир.'
+        }),
+        step('data-track', 'Сохранить данные наблюдения', 'tracking', '03.1', [
+          options('data-rating', 'Запрошен пересчёт рейтинга', 'alternative'),
+          options('data-markets', 'Цикл синхронизации рынков', 'alternative'),
+          options('data-lite', 'Сработал таймер выгрузки lite', 'alternative')
+        ], {description: 'Рабочий получает снимки, записи о входах и результаты. Данные сохраняются в SQLite парсера.'}),
+        step('data-rating', 'Пересчитать рейтинг', 'rating', '09.1'),
+        step('data-markets', 'Синхронизировать рынки', 'live-markets', '11.2'),
+        step('data-lite', 'Подготовить ежедневную выгрузку', 'lite', '05')
+      ], ['00.1'], 'Рейтинг, рынки и выгрузка работают по независимым триггерам. Ветви показывают разные способы использования сохранённых данных.'),
+    route('payout',
+      'Проследить путь подтверждённого вылета до расчёта по рынку.',
+      'Рабочий фермы подтверждает отсутствие игрока.',
+      'Выплата становится доступна или рынок отменяется с возвратом ставок. Откат возвращает расчёт на подтверждение.',
+      [
+        step('payout-bust', 'Подтвердить вылет игрока', 'tracking', '00.2', [options('payout-market')], {
+          description: 'Рабочий закрывает вход игрока с местом и сохраняет скриншот.',
+          result: 'Сервер маркетов получает закрытие первого входа из базы парсера.'
+        }),
+        step('payout-market', 'Обновить данные рынка', 'live-markets', '11.2', [
+          options('payout-market', 'Ожидать новые данные, если места пока неизвестны', 'alternative'),
+          options('payout-confirm', 'Известны места и определены исходы либо турнир завершился', 'alternative')
+        ], {description: 'Сервер маркетов читает снимок, а модель и мейкер обновляют вероятности и котировки. Определившийся рынок может закрыться до окончания турнира.'}),
+        step('payout-confirm', 'Подготовить и подтвердить расчёт', 'settlement', '14.4', [
+          options('payout-dispute', 'Подтверждены выплаты', 'alternative'),
+          options('payout-return', 'Подтверждён возврат ставок', 'alternative')
+        ]),
+        step('payout-dispute', 'Провести окно спора', 'settlement', '14.5', [
+          options('payout-dispute', 'Продлить окно с указанной причиной', 'alternative'),
+          options('payout-final', 'Срок истёк либо окно завершено досрочно', 'alternative'),
+          options('payout-confirm', 'Выполнен откат с указанной причиной', 'alternative')
+        ], {result: 'Ожидающие выплаты зачисляются после закрытия окна. При откате позиции восстанавливаются.'}),
+        step('payout-final', 'Сделать выплаты доступными', 'settlement', '14.5', [], {
+          condition: 'Срок окна спора истёк, окно нулевое или завершено досрочно.',
+          result: 'Рынок получает статус final. Возвращается бюджет мейкера.'
+        }),
+        step('payout-return', 'Вернуть ставки', 'settlement', '14.4', [], {
+          condition: 'Подтверждён возврат либо авторасчёт применил предложение возврата.',
+          result: 'Рынок получает статус void. Сделки отменены, ставки и комиссия тейкеру возвращены.'
+        })
+      ], ['00.2', '14.S1']),
+    route('parser-outage',
+      'Разобрать восстановление работы рынков после остановки парсера.',
+      'Сервер маркетов перестаёт получать свежие данные о живом турнире.',
+      'Свежий снимок или ручные данные возвращают котирование либо позволяют рассчитать завершённый турнир.',
+      [
+        step('outage-check', 'Проверить свежесть снимка', 'live-markets', '00.3', [
+          options('outage-resume', 'Свежий снимок поступил', 'alternative'),
+          options('outage-pause', 'Истёк порог свежести', 'alternative')
+        ], {description: 'Сервер сопоставляет время последнего снимка с порогом свежести. До истечения порога опрос продолжается.'}),
+        step('outage-pause', 'Снять заявки мейкера', 'quoting', '00.3', [
+          options('outage-resume', 'Парсер восстановился', 'alternative'),
+          options('outage-manual', 'Администратор вводит данные', 'alternative'),
+          options('outage-pause', 'Ожидание свежих данных', 'alternative')
+        ], {condition: 'Истёк порог свежести mm_stale_s, по умолчанию 900 секунд.',
+          result: 'Мейкер переходит в HALTED и снимает свои заявки. Торги участников локальной биржи остаются доступными.'}),
+        step('outage-manual', 'Ввести состояние турнира вручную', 'manual-tournament', '15.1', [
+          options('outage-settlement', 'Турнир окончен по ручным данным', 'alternative'),
+          options('outage-return', 'Парсер восстановлен и выбран возврат', 'alternative'),
+          options('outage-manual', 'Продолжается ручной ввод', 'alternative')
+        ]),
+        step('outage-return', 'Вернуть турнир под управление парсера', 'manual-tournament', '15.2', [options('outage-resume')]),
+        step('outage-resume', 'Применить свежий снимок', 'live-markets', '11.2'),
+        step('outage-settlement', 'Подготовить расчёт рынка', 'settlement', '14.4')
+      ], ['00.3']),
+    route('poly',
+      'Показать распределение работы, запуск рынка, торговый обмен и расчёт на Poly.',
+      'ПК 7 передаёт данные турнира на ПК 8. Рынок создаёт администратор Poly.',
+      'Poly зачисляет выплаты, обрабатывает отмену или приостанавливает торги при сбое.',
+      [
+        step('poly-roles', 'Распределить работу между ПК', 'poly-dispatch', '21.1', [
+          options('poly-open', 'Перейти к открытию рынка', 'review'),
+          options('poly-emergency', 'Сбой парсера или ПК 8', 'alternative')
+        ]),
+        step('poly-open', 'Получить и открыть рынок', 'poly-opening', '21.2', [
+          options('poly-exchange', 'Открыты торги', 'sequence')
+        ]),
+        step('poly-exchange', 'Обменяться котировками и сделками', 'poly-trading', '21.3', [
+          options('poly-result', 'Перейти к передаче результата', 'review'),
+          options('poly-emergency', 'Сбой или аварийная команда', 'alternative')
+        ]),
+        step('poly-result', 'Передать результат и скриншоты', 'poly-evidence', '21.5', [
+          options('poly-close', 'Poly получил результат рынка', 'sequence')
+        ]),
+        step('poly-close', 'Рассчитать рынок на Poly', 'poly-settlement', '21.6'),
+        step('poly-emergency', 'Приостановить торги и перейти на резерв', 'poly-fallback', '21.4')
+      ], [], 'Открытие рынка, торговый обмен и передача результата показаны в порядке просмотра. События запуска каждого процесса приведены отдельно.')
+  ];
+
+  const processSection = new Map(processes.map(({id, sectionId}) => [id, sectionId]));
+  const routeTransitions = routes.flatMap(route => {
+    const steps = new Map(route.steps.map(step => [step.id, step]));
+    return route.steps.flatMap(step => step.next.flatMap(edge => {
+      const target = steps.get(edge.stepId);
+      if (edge.type === 'review' || !target || target.processId === step.processId) return [];
+      return [{
+        id: route.id + '/' + step.id + '/' + target.id,
+        routeId: route.id, from: step.processId, to: target.processId,
+        fromSection: processSection.get(step.processId), toSection: processSection.get(target.processId),
+        fromStep: step.id, toStep: target.id, transition: edge.type, type: 'scenario',
+        label: edge.label || 'Переход к шагу «' + target.title + '»',
+        modelId: step.modelId, source: step.source
+      }];
+    }));
+  });
+
+  const sectionRoutes = Object.fromEntries(sections.map(section => {
+    const localRoutes = routes.flatMap(route => {
+      const steps = route.steps.filter(step => processSection.get(step.processId) === section.id);
+      if (!steps.length) return [];
+      const related = [...new Set(steps.map(step => step.processId))].map(processId => {
+        const members = steps.filter(step => step.processId === processId);
+        return {
+          id: route.id + '/' + processId, from: route.id, to: processId, type: 'membership',
+          label: 'Участие в сценарии', modelId: members[0].modelId, source: members[0].source,
+          routeId: route.id, stepIds: members.map(step => step.id)
+        };
+      });
+      return [{ id: route.id, title: route.title, summary: route.goal, scope: route.scope, steps, related }];
+    });
+    return [section.id, localRoutes];
+  }));
+
+  window.ATLAS_DATA = {
+    sections, processes, models, routes, relations, sectionRelations, routeTransitions, sectionRoutes,
+    version: {id: '2.4', date: '2026-12-02', description: 'Реестр процессов по исходным UML-моделям и каталогу Notion'}
+  };
+}());

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Атлас процессов покерных турниров, локальной биржи и интеграции с Poly.">
+  <meta name="color-scheme" content="light">
+  <title>Атлас процессов</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="map.css">
+  <link rel="stylesheet" href="page-blocks.css">
+  <link rel="stylesheet" href="scenario-blocks.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="registry.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="pages.js"></script>
+  <script defer src="scenario.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#screen">К содержимому</a>
+  <header class="topbar">
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">Меню</button>
+    <a class="brand" href="./" data-view="atlas"><span class="brand-icon" aria-hidden="true">♠</span> Атлас процессов</a>
+    <div class="breadcrumb" id="breadcrumb" aria-label="Текущее расположение"></div>
+    <form class="top-search" id="top-search" role="search">
+      <label class="sr-only" for="top-query">Поиск по всем материалам</label>
+      <input type="search" id="top-query" placeholder="По всем материалам" autocomplete="off">
+      <button type="submit">Найти</button>
+    </form>
+    <details class="user-menu">
+      <summary aria-label="О сайте и версии">О сайте</summary>
+      <div class="user-popover">
+        <p id="publication"></p>
+      </div>
+    </details>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Навигация по атласу">
+      <nav class="main-nav" aria-label="Основное меню">
+        <a class="nav-link" href="./" data-view="atlas"><span aria-hidden="true">⌘</span> Карта атласа</a>
+        <a class="nav-link" href="?view=processes" data-view="processes"><span aria-hidden="true">▤</span> Процессы</a>
+        <a class="nav-link" href="?view=models" data-view="models"><span aria-hidden="true">◇</span> Модели</a>
+        <a class="nav-link" href="?view=scenarios" data-view="scenarios"><span aria-hidden="true">⇥</span> Сквозные сценарии</a>
+        <a class="nav-link" href="?view=search" data-view="search"><span aria-hidden="true">⌕</span> Поиск</a>
+      </nav>
+      <div class="side-label">Разделы</div>
+      <nav id="section-nav" aria-label="Разделы атласа"></nav>
+    </aside>
+    <div class="workspace">
+      <div class="status update-notice" id="update-notice" hidden>
+        <span>Доступна новая версия материалов.</span>
+        <button id="refresh-site" type="button">Открыть новую версию</button>
+      </div>
+      <main id="screen" tabindex="-1">
+        <p id="boot-state" role="status">Загружается атлас процессов…</p>
+        <noscript>Для просмотра карты, процессов и моделей нужен JavaScript.</noscript>
+      </main>
+    </div>
+  </div>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+</body>
+</html>
