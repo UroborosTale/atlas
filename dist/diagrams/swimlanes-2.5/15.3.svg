@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1096" height="1712" viewBox="0 0 1096 1712" role="img" aria-labelledby="title">
+<title id="title">15.3 Создание турнира без парсера и запуск рынков · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Администратор"><rect x="32" y="72" width="368" height="1608" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="216" y="104" dominant-baseline="central">Администратор</text></g>
+<g data-lane="Сервер маркетов"><rect x="400" y="72" width="664" height="1608" fill="#f5faf7" stroke="#a9bfd0"/><rect x="400" y="72" width="664" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="732" y="104" dominant-baseline="central">Сервер маркетов</text></g>
+<path data-edge="0" data-from="s" data-to="entry" class="flow" d="M216 216L216 272"><title>s → entry</title></path>
+<path data-edge="1" data-from="entry" data-to="form" class="flow" d="M216 352L216 432"><title>новый ручной турнир</title></path>
+<path data-edge="2" data-from="entry" data-to="m" class="flow" d="M283.2 328L456 328L456 904L888 904L888 1096"><title>запуск для существующего турнира</title></path>
+<path data-edge="3" data-from="form" data-to="valid" class="flow" d="M272 512L272 624L616 624"><title>form → valid</title></path>
+<path data-edge="4" data-from="valid" data-to="create" class="flow" d="M744 672L744 792L768 792"><title>да</title></path>
+<path data-edge="5" data-from="valid" data-to="err" class="flow" d="M728 680L728 776L696 776"><title>нет</title></path>
+<path data-edge="6" data-from="err" data-to="ee" class="flow" d="M472 792L440 792L440 936L712 936"><title>err → ee</title></path>
+<path data-edge="7" data-from="create" data-to="launch" class="flow" d="M824 824L824 856L216 856L216 880"><title>create → launch</title></path>
+<path data-edge="8" data-from="launch" data-to="m" class="flow" d="M296 952L696 952L696 1056L880 1056L880 1088"><title>да</title></path>
+<path data-edge="9" data-from="launch" data-to="only" class="flow" d="M232 984L232 1104L472 1104"><title>нет</title></path>
+<path data-edge="10" data-from="only" data-to="eo" class="flow" d="M584 1136L584 1216"><title>only → eo</title></path>
+<path data-edge="11" data-from="m" data-to="choose" class="flow" d="M880 1120L880 1192"><title>m → choose</title></path>
+<path data-edge="12" data-from="choose" data-to="open" class="flow" d="M824 1272L824 1304L784 1304L784 1328"><title>choose → open</title></path>
+<path data-edge="13" data-from="open" data-to="show" class="flow" d="M728 1392L728 1448"><title>open → show</title></path>
+<path data-edge="14" data-from="show" data-to="e" class="flow" d="M728 1512L728 1568"><title>show → e</title></path>
+<g class="edge-guard"><rect x="223" y="377" width="161" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="303.5" y="388" dominant-baseline="central">[новый ручной турнир]</text></g>
+<g class="edge-guard"><rect x="561.4" y="860" width="178" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="650.4" y="872" dominant-baseline="central">[запуск для</text><text class="guard" x="650.4" y="885" dominant-baseline="central">существующего турнира]</text></g>
+<g class="edge-guard"><rect x="751" y="715" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="771.5" y="726" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="673" y="712.2" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="697" y="723.2" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="455.5" y="959" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="476" y="970" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="239" y="1027" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="263" y="1038" dominant-baseline="central">[нет]</text></g>
+<g data-node="s" data-responsibility="Администратор"><title>Начало · Администратор</title><circle cx="216" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="entry" data-responsibility="Администратор"><title>Какое действие запрошено? · Администратор</title><polygon class="decision" points="216,272 328,312 216,352 104,312"/><text class="node-label question" x="216" y="304.75" dominant-baseline="central">Какое действие</text><text class="node-label question" x="216" y="319.25" dominant-baseline="central">запрошено?</text></g>
+<g data-node="form" data-responsibility="Администратор"><title>Ввести название турнира и список игроков · Администратор</title><rect class="action" x="104" y="432" width="224" height="80" rx="8"/><text class="node-label" x="216" y="456" dominant-baseline="central">Ввести название</text><text class="node-label" x="216" y="472" dominant-baseline="central">турнира и список</text><text class="node-label" x="216" y="488" dominant-baseline="central">игроков</text></g>
+<g data-node="valid" data-responsibility="Сервер маркетов"><title>Название и список заданы, ники уникальны? · Сервер маркетов</title><polygon class="decision" points="728,568 840,624 728,680 616,624"/><text class="node-label question" x="728" y="609.5" dominant-baseline="central">Название и</text><text class="node-label question" x="728" y="624" dominant-baseline="central">список заданы,</text><text class="node-label question" x="728" y="638.5" dominant-baseline="central">ники уникальны?</text></g>
+<g data-node="err" data-responsibility="Сервер маркетов"><title>Отклонить создание турнира · Сервер маркетов</title><rect class="action" x="472" y="760" width="224" height="64" rx="8"/><text class="node-label" x="584" y="784" dominant-baseline="central">Отклонить создание</text><text class="node-label" x="584" y="800" dominant-baseline="central">турнира</text></g>
+<g data-node="ee" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="728" cy="936" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="728" cy="936" r="10.8" fill="#17344c"/></g>
+<g data-node="create" data-responsibility="Сервер маркетов"><title>Создать турнир без парсера · Сервер маркетов</title><rect class="action" x="768" y="760" width="224" height="64" rx="8"/><text class="node-label" x="880" y="784" dominant-baseline="central">Создать турнир без</text><text class="node-label" x="880" y="800" dominant-baseline="central">парсера</text></g>
+<g data-node="launch" data-responsibility="Администратор"><title>Запрошен запуск стандартных рынков? · Администратор</title><polygon class="decision" points="216,880 328,936 216,992 104,936"/><text class="node-label question" x="216" y="921.5" dominant-baseline="central">Запрошен запуск</text><text class="node-label question" x="216" y="936" dominant-baseline="central">стандартных</text><text class="node-label question" x="216" y="950.5" dominant-baseline="central">рынков?</text></g>
+<g data-node="only" data-responsibility="Сервер маркетов"><title>Вернуть созданный турнир · Сервер маркетов</title><rect class="action" x="472" y="1072" width="224" height="64" rx="8"/><text class="node-label" x="584" y="1096" dominant-baseline="central">Вернуть созданный</text><text class="node-label" x="584" y="1112" dominant-baseline="central">турнир</text></g>
+<g data-node="eo" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="584" cy="1232" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="584" cy="1232" r="10.8" fill="#17344c"/></g>
+<g data-node="m" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="880,1088 896,1104 880,1120 864,1104"/></g>
+<g data-node="choose" data-responsibility="Сервер маркетов"><title>Сформировать стандартный набор рынков турнира · Сервер маркетов</title><rect class="action" x="768" y="1192" width="224" height="80" rx="8"/><text class="node-label" x="880" y="1216" dominant-baseline="central">Сформировать</text><text class="node-label" x="880" y="1232" dominant-baseline="central">стандартный набор</text><text class="node-label" x="880" y="1248" dominant-baseline="central">рынков турнира</text></g>
+<g data-node="open" data-responsibility="Сервер маркетов"><title>14.1 · Создать и открыть рынки · Сервер маркетов</title><rect class="call" x="616" y="1328" width="224" height="64" rx="8"/><path d="M823 1382h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="728" y="1352" dominant-baseline="central">14.1 · Создать и</text><text class="node-label" x="728" y="1368" dominant-baseline="central">открыть рынки</text></g>
+<g data-node="show" data-responsibility="Сервер маркетов"><title>Вернуть результат запуска рынков · Сервер маркетов</title><rect class="action" x="616" y="1448" width="224" height="64" rx="8"/><text class="node-label" x="728" y="1472" dominant-baseline="central">Вернуть результат</text><text class="node-label" x="728" y="1488" dominant-baseline="central">запуска рынков</text></g>
+<g data-node="e" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="728" cy="1584" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="728" cy="1584" r="10.8" fill="#17344c"/></g>
+</svg>

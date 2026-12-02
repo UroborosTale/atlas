@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1096" height="2080" viewBox="0 0 1096 2080" role="img" aria-labelledby="title">
+<title id="title">14.5 Окно спора, выплата и откат расчёта · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Биржа"><rect x="32" y="72" width="664" height="1976" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="664" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="364" y="104" dominant-baseline="central">Биржа</text></g>
+<g data-lane="Фоновый цикл"><rect x="696" y="72" width="368" height="1976" fill="#f5faf7" stroke="#a9bfd0"/><rect x="696" y="72" width="368" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="880" y="104" dominant-baseline="central">Фоновый цикл</text></g>
+<path data-edge="0" data-from="s" data-to="stage" class="flow" d="M360 216L360 272"><title>s → stage</title></path>
+<path data-edge="1" data-from="stage" data-to="zero" class="flow" d="M360 352L360 432"><title>resolved</title></path>
+<path data-edge="2" data-from="stage" data-to="roll" class="flow" d="M427.2 328L544 328L544 1104L376 1104"><title>final и получен откат с причиной</title></path>
+<path data-edge="3" data-from="zero" data-to="f" class="flow" d="M427.2 488L528 488L528 976L520 976L520 1000"><title>да</title></path>
+<path data-edge="4" data-from="zero" data-to="waitm" class="flow" d="M360 512L360 592"><title>нет</title></path>
+<path data-edge="5" data-from="waitm" data-to="wait" class="flow" d="M360 624L360 680"><title>waitm → wait</title></path>
+<path data-edge="6" data-from="wait" data-to="what" class="flow" d="M360 760L360 816"><title>wait → what</title></path>
+<path data-edge="7" data-from="what" data-to="f" class="flow" d="M427.2 872L512 872L512 992"><title>срок истёк или завершение досрочно</title></path>
+<path data-edge="8" data-from="what" data-to="extend" class="flow" d="M344 890.29L344 992L328 992"><title>продление с причиной</title></path>
+<path data-edge="9" data-from="extend" data-to="waitm" class="flow back" d="M216 976L216 608L344 608"><title>extend → waitm</title></path>
+<path data-edge="10" data-from="what" data-to="roll" class="flow" d="M360 896L360 1088"><title>откат с причиной</title></path>
+<path data-edge="11" data-from="f" data-to="pay" class="flow" d="M512 1024L512 1072L272 1072L272 1176"><title>f → pay</title></path>
+<path data-edge="12" data-from="pay" data-to="budget" class="flow" d="M272 1256L272 1296L824 1296L824 1320"><title>pay → budget</title></path>
+<path data-edge="13" data-from="budget" data-to="ef" class="flow" d="M880 1384L880 1488"><title>budget → ef</title></path>
+<path data-edge="14" data-from="roll" data-to="restore" class="flow" d="M360 1120L360 1216L400 1216"><title>roll → restore</title></path>
+<path data-edge="15" data-from="restore" data-to="spent" class="flow" d="M496 1256L496 1336L427.2 1336"><title>restore → spent</title></path>
+<path data-edge="16" data-from="spent" data-to="debt" class="flow" d="M360 1392L360 1472"><title>да</title></path>
+<path data-edge="17" data-from="spent" data-to="rm" class="flow" d="M248 1352L232 1352L232 1568L360 1568L360 1592"><title>нет</title></path>
+<path data-edge="18" data-from="debt" data-to="rm" class="flow" d="M360 1536L360 1560L368 1560L368 1600"><title>debt → rm</title></path>
+<path data-edge="19" data-from="rm" data-to="reopen" class="flow" d="M360 1624L360 1680"><title>rm → reopen</title></path>
+<path data-edge="20" data-from="reopen" data-to="retry" class="flow" d="M360 1744L360 1800"><title>reopen → retry</title></path>
+<path data-edge="21" data-from="retry" data-to="er" class="flow" d="M360 1880L360 1936"><title>retry → er</title></path>
+<g class="edge-guard"><rect x="367" y="377" width="81" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="407.5" y="388" dominant-baseline="central">[resolved]</text></g>
+<g class="edge-guard"><rect x="551" y="658.7" width="166" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="634" y="670.7" dominant-baseline="central">[final и получен откат с</text><text class="guard" x="634" y="683.7" dominant-baseline="central">причиной]</text></g>
+<g class="edge-guard"><rect x="485.32" y="459" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="505.82" y="470" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="367" y="537" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="391" y="548" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="556" y="907.5" width="157" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="634.5" y="919.5" dominant-baseline="central">[срок истёк или</text><text class="guard" x="634.5" y="932.5" dominant-baseline="central">завершение досрочно]</text></g>
+<g class="edge-guard"><rect x="241" y="917.56" width="96" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="289" y="929.56" dominant-baseline="central">[продление с</text><text class="guard" x="289" y="942.56" dominant-baseline="central">причиной]</text></g>
+<g class="edge-guard"><rect x="367" y="946.44" width="136" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="435" y="957.44" dominant-baseline="central">[откат с причиной]</text></g>
+<g class="edge-guard"><rect x="367" y="1417" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="387.5" y="1428" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="239" y="1438.2" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="263" y="1449.2" dominant-baseline="central">[нет]</text></g>
+<g data-node="s" data-responsibility="Биржа"><title>Начало · Биржа</title><circle cx="360" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="stage" data-responsibility="Биржа"><title>В каком статусе рынок? · Биржа</title><polygon class="decision" points="360,272 472,312 360,352 248,312"/><text class="node-label question" x="360" y="304.75" dominant-baseline="central">В каком статусе</text><text class="node-label question" x="360" y="319.25" dominant-baseline="central">рынок?</text></g>
+<g data-node="zero" data-responsibility="Биржа"><title>Окно спора нулевое? · Биржа</title><polygon class="decision" points="360,432 472,472 360,512 248,472"/><text class="node-label question" x="360" y="464.75" dominant-baseline="central">Окно спора</text><text class="node-label question" x="360" y="479.25" dominant-baseline="central">нулевое?</text></g>
+<g data-node="waitm" data-responsibility="Биржа"><title>Слияние · Биржа</title><polygon class="merge" points="360,592 376,608 360,624 344,608"/></g>
+<g data-node="wait" data-responsibility="Биржа"><title>Ожидать таймер или команду администратора · Биржа</title><rect class="action" x="248" y="680" width="224" height="80" rx="8"/><text class="node-label" x="360" y="704" dominant-baseline="central">Ожидать таймер или</text><text class="node-label" x="360" y="720" dominant-baseline="central">команду</text><text class="node-label" x="360" y="736" dominant-baseline="central">администратора</text></g>
+<g data-node="what" data-responsibility="Биржа"><title>Какое событие наступило? · Биржа</title><polygon class="decision" points="360,816 472,856 360,896 248,856"/><text class="node-label question" x="360" y="848.75" dominant-baseline="central">Какое событие</text><text class="node-label question" x="360" y="863.25" dominant-baseline="central">наступило?</text></g>
+<g data-node="extend" data-responsibility="Биржа"><title>Сдвинуть срок окна спора · Биржа</title><rect class="action" x="104" y="976" width="224" height="64" rx="8"/><text class="node-label" x="216" y="1000" dominant-baseline="central">Сдвинуть срок окна</text><text class="node-label" x="216" y="1016" dominant-baseline="central">спора</text></g>
+<g data-node="f" data-responsibility="Биржа"><title>Слияние · Биржа</title><polygon class="merge" points="512,992 528,1008 512,1024 496,1008"/></g>
+<g data-node="pay" data-responsibility="Биржа"><title>Перевести ожидающие выплаты в доступные, присвоить final · Биржа</title><rect class="action" x="104" y="1176" width="224" height="80" rx="8"/><text class="node-label" x="216" y="1200" dominant-baseline="central">Перевести ожидающие</text><text class="node-label" x="216" y="1216" dominant-baseline="central">выплаты в доступные,</text><text class="node-label" x="216" y="1232" dominant-baseline="central">присвоить final</text></g>
+<g data-node="budget" data-responsibility="Фоновый цикл"><title>Вернуть бюджет мейкера в казначейство · Фоновый цикл</title><rect class="action" x="768" y="1320" width="224" height="64" rx="8"/><text class="node-label" x="880" y="1344" dominant-baseline="central">Вернуть бюджет</text><text class="node-label" x="880" y="1360" dominant-baseline="central">мейкера в казначейство</text></g>
+<g data-node="ef" data-responsibility="Фоновый цикл"><title>Конец · Фоновый цикл</title><circle cx="880" cy="1504" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="880" cy="1504" r="10.8" fill="#17344c"/></g>
+<g data-node="roll" data-responsibility="Биржа"><title>Слияние · Биржа</title><polygon class="merge" points="360,1088 376,1104 360,1120 344,1104"/></g>
+<g data-node="restore" data-responsibility="Биржа"><title>Отменить проводки выплат и восстановить позиции · Биржа</title><rect class="action" x="400" y="1176" width="224" height="80" rx="8"/><text class="node-label" x="512" y="1200" dominant-baseline="central">Отменить проводки</text><text class="node-label" x="512" y="1216" dominant-baseline="central">выплат и восстановить</text><text class="node-label" x="512" y="1232" dominant-baseline="central">позиции</text></g>
+<g data-node="spent" data-responsibility="Биржа"><title>Выплата была потрачена? · Биржа</title><polygon class="decision" points="360,1312 472,1352 360,1392 248,1352"/><text class="node-label question" x="360" y="1344.75" dominant-baseline="central">Выплата была</text><text class="node-label question" x="360" y="1359.25" dominant-baseline="central">потрачена?</text></g>
+<g data-node="debt" data-responsibility="Биржа"><title>Зафиксировать долг участника · Биржа</title><rect class="action" x="248" y="1472" width="224" height="64" rx="8"/><text class="node-label" x="360" y="1496" dominant-baseline="central">Зафиксировать долг</text><text class="node-label" x="360" y="1512" dominant-baseline="central">участника</text></g>
+<g data-node="rm" data-responsibility="Биржа"><title>Слияние · Биржа</title><polygon class="merge" points="360,1592 376,1608 360,1624 344,1608"/></g>
+<g data-node="reopen" data-responsibility="Биржа"><title>Вернуть статус closed с прежним предложением · Биржа</title><rect class="action" x="248" y="1680" width="224" height="64" rx="8"/><text class="node-label" x="360" y="1704" dominant-baseline="central">Вернуть статус closed с</text><text class="node-label" x="360" y="1720" dominant-baseline="central">прежним предложением</text></g>
+<g data-node="retry" data-responsibility="Биржа"><title>14.4 · Передать на повторное подтверждение · Биржа</title><rect class="call" x="248" y="1800" width="224" height="80" rx="8"/><path d="M455 1870h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="360" y="1824" dominant-baseline="central">14.4 · Передать на</text><text class="node-label" x="360" y="1840" dominant-baseline="central">повторное</text><text class="node-label" x="360" y="1856" dominant-baseline="central">подтверждение</text></g>
+<g data-node="er" data-responsibility="Биржа"><title>Конец · Биржа</title><circle cx="360" cy="1952" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="360" cy="1952" r="10.8" fill="#17344c"/></g>
+</svg>

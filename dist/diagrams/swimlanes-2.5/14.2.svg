@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1096" height="1997" viewBox="0 0 1096 1997" role="img" aria-labelledby="title">
+<title id="title">14.2 Постановка и исполнение заявки · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Инициатор"><rect x="32" y="72" width="368" height="1848" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="216" y="104" dominant-baseline="central">Инициатор</text></g>
+<g data-lane="Биржа"><rect x="400" y="72" width="664" height="1848" fill="#f5faf7" stroke="#a9bfd0"/><rect x="400" y="72" width="664" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="732" y="104" dominant-baseline="central">Биржа</text></g>
+<path data-edge="0" data-from="s" data-to="req" class="flow" d="M216 216L216 272"><title>s → req</title></path>
+<path data-edge="1" data-from="req" data-to="delay" class="flow" d="M272 336L272 432L616 432"><title>req → delay</title></path>
+<path data-edge="2" data-from="delay" data-to="lock" class="flow" d="M728 472L728 528"><title>delay → lock</title></path>
+<path data-edge="3" data-from="lock" data-to="ok" class="flow" d="M728 608L728 664"><title>lock → ok</title></path>
+<path data-edge="4" data-from="ok" data-to="reserve" class="flow" d="M744 738.29L744 856L768 856"><title>да</title></path>
+<path data-edge="5" data-from="ok" data-to="err" class="flow" d="M728 744L728 840L696 840"><title>нет</title></path>
+<path data-edge="6" data-from="err" data-to="eb" class="flow" d="M584 888L584 968"><title>err → eb</title></path>
+<path data-edge="7" data-from="reserve" data-to="match" class="flow" d="M880 888L880 944"><title>reserve → match</title></path>
+<path data-edge="8" data-from="match" data-to="remain" class="flow" d="M864 1024L864 1104L795.2 1104"><title>match → remain</title></path>
+<path data-edge="9" data-from="remain" data-to="book" class="flow" d="M712 1154.29L712 1256L696 1256"><title>остаток GTC</title></path>
+<path data-edge="10" data-from="remain" data-to="drop" class="flow" d="M744 1154.29L744 1272L768 1272"><title>остаток IOC</title></path>
+<path data-edge="11" data-from="remain" data-to="m" class="flow" d="M728 1160L728 1360"><title>исполнена полностью</title></path>
+<path data-edge="12" data-from="book" data-to="m" class="flow" d="M640 1304L640 1376L712 1376"><title>book → m</title></path>
+<path data-edge="13" data-from="drop" data-to="m" class="flow" d="M824 1304L824 1376L744 1376"><title>drop → m</title></path>
+<path data-edge="14" data-from="m" data-to="refund" class="flow" d="M728 1392L728 1448"><title>m → refund</title></path>
+<path data-edge="15" data-from="refund" data-to="signal" class="flow" d="M728 1512L728 1568"><title>refund → signal</title></path>
+<path data-edge="16" data-from="signal" data-to="result" class="flow" d="M728 1632L728 1688"><title>signal → result</title></path>
+<path data-edge="17" data-from="result" data-to="e" class="flow" d="M728 1752L728 1808"><title>result → e</title></path>
+<g class="edge-guard"><rect x="751" y="780.26" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="771.5" y="791.26" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="673" y="776.2" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="697" y="787.2" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="599" y="1189.06" width="106" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="652" y="1200.06" dominant-baseline="central">[остаток GTC]</text></g>
+<g class="edge-guard"><rect x="751" y="1196.26" width="102" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="802" y="1207.26" dominant-baseline="central">[остаток IOC]</text></g>
+<g class="edge-guard"><rect x="735" y="1329" width="31" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="750.5" y="1340" dominant-baseline="central">[1]</text></g>
+<g data-node="s" data-responsibility="Инициатор"><title>Начало · Инициатор</title><circle cx="216" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="req" data-responsibility="Инициатор"><title>Передать параметры заявки · Инициатор</title><rect class="action" x="104" y="272" width="224" height="64" rx="8"/><text class="node-label" x="216" y="296" dominant-baseline="central">Передать параметры</text><text class="node-label" x="216" y="312" dominant-baseline="central">заявки</text></g>
+<g data-node="delay" data-responsibility="Биржа"><title>13 · При необходимости обновить книгу с задержкой · Биржа</title><rect class="call" x="616" y="392" width="224" height="80" rx="8"/><path d="M823 462h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="728" y="416" dominant-baseline="central">13 · При необходимости</text><text class="node-label" x="728" y="432" dominant-baseline="central">обновить книгу с</text><text class="node-label" x="728" y="448" dominant-baseline="central">задержкой</text></g>
+<g data-node="lock" data-responsibility="Биржа"><title>Заблокировать книгу исхода и проверить заявку · Биржа</title><rect class="action" x="616" y="528" width="224" height="80" rx="8"/><text class="node-label" x="728" y="552" dominant-baseline="central">Заблокировать книгу</text><text class="node-label" x="728" y="568" dominant-baseline="central">исхода и проверить</text><text class="node-label" x="728" y="584" dominant-baseline="central">заявку</text></g>
+<g data-node="ok" data-responsibility="Биржа"><title>Заявка допустима? · Биржа</title><polygon class="decision" points="728,664 840,704 728,744 616,704"/><text class="node-label question" x="728" y="696.75" dominant-baseline="central">Заявка</text><text class="node-label question" x="728" y="711.25" dominant-baseline="central">допустима?</text></g>
+<g data-node="err" data-responsibility="Биржа"><title>Отклонить заявку с причиной · Биржа</title><rect class="action" x="472" y="824" width="224" height="64" rx="8"/><text class="node-label" x="584" y="848" dominant-baseline="central">Отклонить заявку с</text><text class="node-label" x="584" y="864" dominant-baseline="central">причиной</text></g>
+<g data-node="eb" data-responsibility="Биржа"><title>Конец · Биржа</title><circle cx="584" cy="984" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="584" cy="984" r="10.8" fill="#17344c"/></g>
+<g data-node="reserve" data-responsibility="Биржа"><title>Зарезервировать деньги или контракты · Биржа</title><rect class="action" x="768" y="824" width="224" height="64" rx="8"/><text class="node-label" x="880" y="848" dominant-baseline="central">Зарезервировать</text><text class="node-label" x="880" y="864" dominant-baseline="central">деньги или контракты</text></g>
+<g data-node="match" data-responsibility="Биржа"><title>Свести заявки по цене и времени, провести сделки и комиссию · Биржа</title><rect class="action" x="768" y="944" width="224" height="80" rx="8"/><text class="node-label" x="880" y="968" dominant-baseline="central">Свести заявки по цене и</text><text class="node-label" x="880" y="984" dominant-baseline="central">времени, провести</text><text class="node-label" x="880" y="1000" dominant-baseline="central">сделки и комиссию</text></g>
+<g data-node="remain" data-responsibility="Биржа"><title>Что делать с остатком? · Биржа</title><polygon class="decision" points="728,1080 840,1120 728,1160 616,1120"/><text class="node-label question" x="728" y="1112.75" dominant-baseline="central">Что делать с</text><text class="node-label question" x="728" y="1127.25" dominant-baseline="central">остатком?</text></g>
+<g data-node="book" data-responsibility="Биржа"><title>Добавить остаток в книгу · Биржа</title><rect class="action" x="472" y="1240" width="224" height="64" rx="8"/><text class="node-label" x="584" y="1264" dominant-baseline="central">Добавить остаток в</text><text class="node-label" x="584" y="1280" dominant-baseline="central">книгу</text></g>
+<g data-node="drop" data-responsibility="Биржа"><title>Снять остаток заявки · Биржа</title><rect class="action" x="768" y="1240" width="224" height="64" rx="8"/><text class="node-label" x="880" y="1272" dominant-baseline="central">Снять остаток заявки</text></g>
+<g data-node="m" data-responsibility="Биржа"><title>Слияние · Биржа</title><polygon class="merge" points="728,1360 744,1376 728,1392 712,1376"/></g>
+<g data-node="refund" data-responsibility="Биржа"><title>Вернуть излишек резерва · Биржа</title><rect class="action" x="616" y="1448" width="224" height="64" rx="8"/><text class="node-label" x="728" y="1472" dominant-baseline="central">Вернуть излишек</text><text class="node-label" x="728" y="1488" dominant-baseline="central">резерва</text></g>
+<g data-node="signal" data-responsibility="Биржа"><title>Пометить рынок для обновления мейкером · Биржа</title><rect class="action" x="616" y="1568" width="224" height="64" rx="8"/><text class="node-label" x="728" y="1592" dominant-baseline="central">Пометить рынок для</text><text class="node-label" x="728" y="1608" dominant-baseline="central">обновления мейкером</text></g>
+<g data-node="result" data-responsibility="Биржа"><title>Вернуть номер, статус, исполнение и сделки · Биржа</title><rect class="action" x="616" y="1688" width="224" height="64" rx="8"/><text class="node-label" x="728" y="1712" dominant-baseline="central">Вернуть номер, статус,</text><text class="node-label" x="728" y="1728" dominant-baseline="central">исполнение и сделки</text></g>
+<g data-node="e" data-responsibility="Биржа"><title>Конец · Биржа</title><circle cx="728" cy="1824" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="728" cy="1824" r="10.8" fill="#17344c"/></g>
+<g class="edge-guard"><rect x="44" y="1944" width="1008" height="25" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="548" y="1956.5" dominant-baseline="central">[1] [исполнена полностью]</text></g>
+</svg>

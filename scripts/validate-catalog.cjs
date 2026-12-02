@@ -2,7 +2,8 @@
 
 const assert = require('node:assert/strict');
 const { readdirSync, readFileSync } = require('node:fs');
-const { resolve, basename } = require('node:path');
+const { resolve, sep } = require('node:path');
+const responsibilities = require('./uml-responsibilities.cjs');
 
 global.window = {};
 require('../dist/catalog.js');
@@ -44,13 +45,19 @@ for (const process of atlas.processes) {
 }
 
 assert.deepEqual(atlas.models.map(item => item.id), canonical.models.map(item => item.id), 'Инвентаризация UML-моделей');
-const diagrams = new Set(readdirSync(resolve(__dirname, '../dist/diagrams')).filter(file => file.endsWith('.svg')));
-assert.equal(diagrams.size, atlas.models.length, 'Комплект SVG');
+const diagramDirectory = resolve(__dirname, '../dist/diagrams');
+const diagrams = new Set(readdirSync(diagramDirectory, {recursive: true}).filter(file => file.endsWith('.svg'))
+  .map(file => 'diagrams/' + file.split(sep).join('/')));
+for (const original of canonical.models) assert.ok(diagrams.has(original.diagram), original.id + ': доступность исходной версии SVG');
+const renderedDiagrams = new Set([...diagrams].filter(path => path.startsWith('diagrams/swimlanes-2.5/')));
+assert.equal(renderedDiagrams.size, atlas.models.filter(model => model.kind !== 'state').length, 'Комплект диаграмм с дорожками');
+const xmlEscapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' };
+const escapeXml = text => String(text).replace(/[&<>"']/g, char => xmlEscapes[char]);
 for (const [index, model] of atlas.models.entries()) {
   const original = canonical.models[index];
-  const filename = basename(model.diagram);
-  assert.equal(model.diagram, 'diagrams/' + filename, model.id + ': локальный путь модели');
-  assert.ok(diagrams.delete(filename), model.id + ': отсутствующая или повторная диаграмма');
+  const expectedPath = model.kind === 'state' ? original.diagram : 'diagrams/swimlanes-2.5/' + model.id + '.svg';
+  assert.equal(model.diagram, expectedPath, model.id + ': локальный путь модели');
+  assert.ok(diagrams.has(model.diagram), model.id + ': отсутствующая диаграмма');
   const xml = readFileSync(resolve(__dirname, '../dist', model.diagram), 'utf8');
   assert.match(xml, /<svg [^>]+viewBox=/, model.id + ': масштабируемая схема');
   assert.ok(!/<script|<iframe|<foreignObject/i.test(xml), model.id + ': только ресурсы схемы');
@@ -61,6 +68,24 @@ for (const [index, model] of atlas.models.entries()) {
   }
   assert.deepEqual(model.edges, original.edges, model.id + ': исходные переходы');
   assert.deepEqual(model.nodes, original.nodes, model.id + ': исходные действия');
+  if (model.kind !== 'state') {
+    const assigned = responsibilities(model);
+    const swimlanes = [...xml.matchAll(/data-lane="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(new Set(swimlanes), new Set([...assigned.values()].map(escapeXml)), model.id + ': дорожки ответственности');
+    assert.equal(swimlanes.length, new Set(swimlanes).size, model.id + ': повторяющиеся дорожки');
+    const rendered = [...xml.matchAll(/data-node="([^"]+)" data-responsibility="([^"]+)"/g)];
+    assert.equal(rendered.length, model.nodes.length, model.id + ': количество элементов на дорожках');
+    assert.deepEqual(new Map(rendered.map(match => [match[1], match[2]])),
+      new Map(model.nodes.map(([id]) => [escapeXml(id), escapeXml(assigned.get(id))])),
+      model.id + ': распределение элементов по дорожкам');
+    const transitions = [...xml.matchAll(/data-edge="(\d+)" data-from="([^"]+)" data-to="([^"]+)"[^>]*><title>([^<]*)<\/title>/g)];
+    assert.deepEqual(transitions.map(match => match.slice(1)),
+      model.edges.map(([from, to, guard], ordinal) =>
+        [String(ordinal), escapeXml(from), escapeXml(to), escapeXml(guard || (from + ' → ' + to))]),
+      model.id + ': переходы и условия на SVG-схеме');
+  } else {
+    assert.ok(!xml.includes('data-lane='), model.id + ': диаграмма состояний');
+  }
   const owners = atlas.processes.filter(process => process.modelIds.includes(model.id));
   assert.deepEqual(model.processIds, owners.map(process => process.id), model.id + ': реестр процессов');
 }

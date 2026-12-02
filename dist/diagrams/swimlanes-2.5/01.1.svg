@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1096" height="2032" viewBox="0 0 1096 2032" role="img" aria-labelledby="title">
+<title id="title">01.1 Выполнение сценария настольного приложения · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Приложение"><rect x="32" y="72" width="664" height="1928" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="664" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="364" y="104" dominant-baseline="central">Приложение</text></g>
+<g data-lane="Оператор"><rect x="696" y="72" width="368" height="1928" fill="#f5faf7" stroke="#a9bfd0"/><rect x="696" y="72" width="368" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="880" y="104" dominant-baseline="central">Оператор</text></g>
+<path data-edge="0" data-from="s" data-to="open" class="flow" d="M360 216L360 272"><title>s → open</title></path>
+<path data-edge="1" data-from="open" data-to="select" class="flow" d="M416 336L416 424L768 424"><title>open → select</title></path>
+<path data-edge="2" data-from="select" data-to="exists" class="flow" d="M824 456L824 536L427.2 536"><title>select → exists</title></path>
+<path data-edge="3" data-from="exists" data-to="unknown" class="flow" d="M360 592L360 696L328 696"><title>нет</title></path>
+<path data-edge="4" data-from="unknown" data-to="end" class="flow" d="M272 744L272 792L512 792L512 832"><title>unknown → end</title></path>
+<path data-edge="5" data-from="exists" data-to="previous" class="flow" d="M376 586.29L376 712L400 712"><title>да</title></path>
+<path data-edge="6" data-from="previous" data-to="nick" class="flow" d="M544 752L544 880L472 880L472 848L328 848"><title>previous → nick</title></path>
+<path data-edge="7" data-from="nick" data-to="message" class="flow" d="M216 888L216 976"><title>да</title></path>
+<path data-edge="8" data-from="message" data-to="activity-final-end-1" class="flow" d="M272 1040L272 1080L512 1080L512 1104"><title>message → activity-final-end-1</title></path>
+<path data-edge="9" data-from="nick" data-to="run" class="flow" d="M283.2 864L456 864L456 968"><title>нет</title></path>
+<path data-edge="10" data-from="run" data-to="wait" class="flow" d="M544 1048L544 1152L256 1152L256 1120L232 1120"><title>run → wait</title></path>
+<path data-edge="11" data-from="wait" data-to="event" class="flow" d="M216 1136L216 1232L248 1232"><title>wait → event</title></path>
+<path data-edge="12" data-from="event" data-to="finish" class="flow" d="M427.2 1248L640 1248L640 1632L520 1632L520 1656"><title>выход процесса</title></path>
+<path data-edge="13" data-from="event" data-to="hard" class="flow" d="M360 1272L360 1368L328 1368"><title>«Остановить сразу»</title></path>
+<path data-edge="14" data-from="event" data-to="soft" class="flow" d="M376 1266.29L376 1384L400 1384"><title>«Стоп»</title></path>
+<path data-edge="15" data-from="hard" data-to="finish" class="flow" d="M232 1416L232 1616L504 1616L504 1656"><title>hard → finish</title></path>
+<path data-edge="16" data-from="soft" data-to="done" class="flow" d="M496 1416L496 1496L427.2 1496"><title>soft → done</title></path>
+<path data-edge="17" data-from="done" data-to="finish" class="flow" d="M427.2 1528L512 1528L512 1648"><title>да</title></path>
+<path data-edge="18" data-from="done" data-to="timeout" class="flow" d="M360 1552L360 1648L328 1648"><title>истекло ожидание файла</title></path>
+<path data-edge="19" data-from="timeout" data-to="wait" class="flow back" d="M104 1664L88 1664L88 1120L200 1120"><title>timeout → wait</title></path>
+<path data-edge="20" data-from="finish" data-to="log" class="flow" d="M512 1680L512 1760L472 1760"><title>finish → log</title></path>
+<path data-edge="21" data-from="log" data-to="activity-final-end-2" class="flow" d="M360 1832L360 1888"><title>log → activity-final-end-2</title></path>
+<g class="edge-guard"><rect x="305" y="627.8" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="329" y="638.8" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="383" y="631.86" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="403.5" y="642.86" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="223" y="916.6" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="243.5" y="927.6" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="336.96" y="871" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="360.96" y="882" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="490.88" y="1255" width="128" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="554.88" y="1266" dominant-baseline="central">[выход процесса]</text></g>
+<g class="edge-guard"><rect x="199" y="1304.2" width="154" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="276" y="1315.2" dominant-baseline="central">[«Остановить сразу»]</text></g>
+<g class="edge-guard"><rect x="383" y="1308.26" width="71" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="418.5" y="1319.26" dominant-baseline="central">[«Стоп»]</text></g>
+<g class="edge-guard"><rect x="483.02" y="1499" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="503.52" y="1510" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="367" y="1564.22" width="135" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="434.5" y="1576.22" dominant-baseline="central">[истекло ожидание</text><text class="guard" x="434.5" y="1589.22" dominant-baseline="central">файла]</text></g>
+<g data-node="s" data-responsibility="Приложение"><title>Начало · Приложение</title><circle cx="360" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="open" data-responsibility="Приложение"><title>Открыть окно и запустить просмотр БД · Приложение</title><rect class="action" x="248" y="272" width="224" height="64" rx="8"/><text class="node-label" x="360" y="296" dominant-baseline="central">Открыть окно и</text><text class="node-label" x="360" y="312" dominant-baseline="central">запустить просмотр БД</text></g>
+<g data-node="select" data-responsibility="Оператор"><title>Выбрать сценарий и нажать «Запустить» · Оператор</title><rect class="action" x="768" y="392" width="224" height="64" rx="8"/><text class="node-label" x="880" y="416" dominant-baseline="central">Выбрать сценарий и</text><text class="node-label" x="880" y="432" dominant-baseline="central">нажать «Запустить»</text></g>
+<g data-node="exists" data-responsibility="Приложение"><title>Сценарий найден? · Приложение</title><polygon class="decision" points="360,512 472,552 360,592 248,552"/><text class="node-label question" x="360" y="552" dominant-baseline="central">Сценарий найден?</text></g>
+<g data-node="unknown" data-responsibility="Приложение"><title>Сообщить о неизвестном сценарии · Приложение</title><rect class="action" x="104" y="680" width="224" height="64" rx="8"/><text class="node-label" x="216" y="704" dominant-baseline="central">Сообщить о</text><text class="node-label" x="216" y="720" dominant-baseline="central">неизвестном сценарии</text></g>
+<g data-node="previous" data-responsibility="Приложение"><title>При необходимости остановить прежний процесс · Приложение</title><rect class="action" x="400" y="672" width="224" height="80" rx="8"/><text class="node-label" x="512" y="696" dominant-baseline="central">При необходимости</text><text class="node-label" x="512" y="712" dominant-baseline="central">остановить прежний</text><text class="node-label" x="512" y="728" dominant-baseline="central">процесс</text></g>
+<g data-node="nick" data-responsibility="Приложение"><title>Обязательный ник пуст? · Приложение</title><polygon class="decision" points="216,808 328,848 216,888 104,848"/><text class="node-label question" x="216" y="840.75" dominant-baseline="central">Обязательный</text><text class="node-label question" x="216" y="855.25" dominant-baseline="central">ник пуст?</text></g>
+<g data-node="message" data-responsibility="Приложение"><title>Запросить ввод ника · Приложение</title><rect class="action" x="104" y="976" width="224" height="64" rx="8"/><text class="node-label" x="216" y="1008" dominant-baseline="central">Запросить ввод ника</text></g>
+<g data-node="run" data-responsibility="Приложение"><title>Собрать команду, запустить процесс и вести журнал · Приложение</title><rect class="action" x="400" y="968" width="224" height="80" rx="8"/><text class="node-label" x="512" y="992" dominant-baseline="central">Собрать команду,</text><text class="node-label" x="512" y="1008" dominant-baseline="central">запустить процесс и</text><text class="node-label" x="512" y="1024" dominant-baseline="central">вести журнал</text></g>
+<g data-node="wait" data-responsibility="Приложение"><title>Слияние · Приложение</title><polygon class="merge" points="216,1104 232,1120 216,1136 200,1120"/></g>
+<g data-node="event" data-responsibility="Приложение"><title>Событие сценария · Приложение</title><polygon class="decision" points="360,1192 472,1232 360,1272 248,1232"/><text class="node-label question" x="360" y="1224.75" dominant-baseline="central">Событие</text><text class="node-label question" x="360" y="1239.25" dominant-baseline="central">сценария</text></g>
+<g data-node="hard" data-responsibility="Приложение"><title>Принудительно завершить процесс · Приложение</title><rect class="action" x="104" y="1352" width="224" height="64" rx="8"/><text class="node-label" x="216" y="1376" dominant-baseline="central">Принудительно</text><text class="node-label" x="216" y="1392" dominant-baseline="central">завершить процесс</text></g>
+<g data-node="soft" data-responsibility="Приложение"><title>Подать сигнал или создать файл остановки · Приложение</title><rect class="action" x="400" y="1352" width="224" height="64" rx="8"/><text class="node-label" x="512" y="1376" dominant-baseline="central">Подать сигнал или</text><text class="node-label" x="512" y="1392" dominant-baseline="central">создать файл остановки</text></g>
+<g data-node="done" data-responsibility="Приложение"><title>Процесс завершился? · Приложение</title><polygon class="decision" points="360,1472 472,1512 360,1552 248,1512"/><text class="node-label question" x="360" y="1504.75" dominant-baseline="central">Процесс</text><text class="node-label question" x="360" y="1519.25" dominant-baseline="central">завершился?</text></g>
+<g data-node="timeout" data-responsibility="Приложение"><title>Через 90 с сообщить о тайм-ауте · Приложение</title><rect class="action" x="104" y="1632" width="224" height="64" rx="8"/><text class="node-label" x="216" y="1656" dominant-baseline="central">Через 90 с сообщить о</text><text class="node-label" x="216" y="1672" dominant-baseline="central">тайм-ауте</text></g>
+<g data-node="finish" data-responsibility="Приложение"><title>Слияние · Приложение</title><polygon class="merge" points="512,1648 528,1664 512,1680 496,1664"/></g>
+<g data-node="log" data-responsibility="Приложение"><title>Записать код, удалить файл остановки, установить idle · Приложение</title><rect class="action" x="248" y="1752" width="224" height="80" rx="8"/><text class="node-label" x="360" y="1776" dominant-baseline="central">Записать код, удалить</text><text class="node-label" x="360" y="1792" dominant-baseline="central">файл остановки,</text><text class="node-label" x="360" y="1808" dominant-baseline="central">установить idle</text></g>
+<g data-node="end" data-responsibility="Приложение"><title>Конец · Приложение</title><circle cx="512" cy="848" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="512" cy="848" r="10.8" fill="#17344c"/></g>
+<g data-node="activity-final-end-1" data-responsibility="Приложение"><title>Конец · Приложение</title><circle cx="512" cy="1120" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="512" cy="1120" r="10.8" fill="#17344c"/></g>
+<g data-node="activity-final-end-2" data-responsibility="Приложение"><title>Конец · Приложение</title><circle cx="360" cy="1904" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="360" cy="1904" r="10.8" fill="#17344c"/></g>
+</svg>

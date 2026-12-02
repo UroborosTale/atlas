@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1464" height="1152" viewBox="0 0 1464 1152" role="img" aria-labelledby="title">
+<title id="title">21.3 Обмен котировками, сводками и сделками с Poly · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Управление потоком"><rect x="32" y="72" width="368" height="1048" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="216" y="104" dominant-baseline="central">Управление потоком</text></g>
+<g data-lane="ПК 8"><rect x="400" y="72" width="664" height="1048" fill="#f5faf7" stroke="#a9bfd0"/><rect x="400" y="72" width="664" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="732" y="104" dominant-baseline="central">ПК 8</text></g>
+<g data-lane="Poly"><rect x="1064" y="72" width="368" height="1048" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="1064" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="1248" y="104" dominant-baseline="central">Poly</text></g>
+<path data-edge="0" data-from="s" data-to="event" class="flow" d="M216 216L216 272"><title>s → event</title></path>
+<path data-edge="1" data-from="event" data-to="summary" class="flow" d="M283.2 328L528 328L528 440"><title>готова сводка турнира</title></path>
+<path data-edge="2" data-from="event" data-to="quote" class="flow" d="M328 312L824 312L824 432"><title>готовы котировки</title></path>
+<path data-edge="3" data-from="event" data-to="trade" class="flow" d="M283.2 296L1192 296L1192 440"><title>совершена сделка</title></path>
+<path data-edge="4" data-from="summary" data-to="show" class="flow" d="M640 504L640 528L1248 528L1248 616"><title>summary → show</title></path>
+<path data-edge="5" data-from="show" data-to="e" class="flow" d="M1248 680L1248 824"><title>show → e</title></path>
+<path data-edge="6" data-from="quote" data-to="check" class="flow" d="M824 512L824 544L584 544L584 568"><title>quote → check</title></path>
+<path data-edge="7" data-from="check" data-to="submit" class="flow" d="M584 728L584 808"><title>да</title></path>
+<path data-edge="8" data-from="check" data-to="block" class="flow" d="M600 716.57L600 784L824 784L824 808"><title>нет</title></path>
+<path data-edge="9" data-from="submit" data-to="activity-final-e-1" class="flow" d="M584 872L584 1008"><title>submit → activity-final-e-1</title></path>
+<path data-edge="10" data-from="block" data-to="activity-final-e-2" class="flow" d="M880 872L880 1008"><title>block → activity-final-e-2</title></path>
+<path data-edge="11" data-from="trade" data-to="account" class="flow" d="M1192 504L1192 592L936 592L936 616"><title>trade → account</title></path>
+<path data-edge="12" data-from="account" data-to="activity-final-e-3" class="flow" d="M768 648L728 648L728 920"><title>account → activity-final-e-3</title></path>
+<g class="edge-guard"><rect x="344.08" y="335" width="172" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="430.08" y="346" dominant-baseline="central">[готова сводка турнира]</text></g>
+<g class="edge-guard"><rect x="554.6" y="319" width="142" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="625.6" y="330" dominant-baseline="central">[готовы котировки]</text></g>
+<g class="edge-guard"><rect x="621.16" y="267" width="142" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="692.16" y="278" dominant-baseline="central">[совершена сделка]</text></g>
+<g class="edge-guard"><rect x="536" y="753" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="556.5" y="764" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="607" y="735.91" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="631" y="746.91" dominant-baseline="central">[нет]</text></g>
+<g data-node="s" data-responsibility="Управление потоком"><title>Начало · Управление потоком</title><circle cx="216" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="event" data-responsibility="Управление потоком"><title>Какое событие поступило? · Управление потоком</title><polygon class="decision" points="216,272 328,312 216,352 104,312"/><text class="node-label question" x="216" y="304.75" dominant-baseline="central">Какое событие</text><text class="node-label question" x="216" y="319.25" dominant-baseline="central">поступило?</text></g>
+<g data-node="summary" data-responsibility="ПК 8"><title>Передать сводку турнира в Poly · ПК 8</title><rect class="action" x="472" y="440" width="224" height="64" rx="8"/><text class="node-label" x="584" y="464" dominant-baseline="central">Передать сводку</text><text class="node-label" x="584" y="480" dominant-baseline="central">турнира в Poly</text></g>
+<g data-node="show" data-responsibility="Poly"><title>Показать турнирные данные участникам · Poly</title><rect class="action" x="1136" y="616" width="224" height="64" rx="8"/><text class="node-label" x="1248" y="640" dominant-baseline="central">Показать турнирные</text><text class="node-label" x="1248" y="656" dominant-baseline="central">данные участникам</text></g>
+<g data-node="quote" data-responsibility="ПК 8"><title>Подготовить цены по шагу 1¢ и объём с учётом минимума $1 · ПК 8</title><rect class="action" x="768" y="432" width="224" height="80" rx="8"/><text class="node-label" x="880" y="456" dominant-baseline="central">Подготовить цены по</text><text class="node-label" x="880" y="472" dominant-baseline="central">шагу 1¢ и объём с</text><text class="node-label" x="880" y="488" dominant-baseline="central">учётом минимума $1</text></g>
+<g data-node="check" data-responsibility="ПК 8"><title>Торги открыты и котировка соответствует параметрам? · ПК 8</title><polygon class="decision" points="584,568 696,648 584,728 472,648"/><text class="node-label question" x="584" y="626.25" dominant-baseline="central">Торги открыты и</text><text class="node-label question" x="584" y="640.75" dominant-baseline="central">котировка</text><text class="node-label question" x="584" y="655.25" dominant-baseline="central">соответствует</text><text class="node-label question" x="584" y="669.75" dominant-baseline="central">параметрам?</text></g>
+<g data-node="submit" data-responsibility="ПК 8"><title>Передать цены робота в Poly · ПК 8</title><rect class="action" x="472" y="808" width="224" height="64" rx="8"/><text class="node-label" x="584" y="832" dominant-baseline="central">Передать цены робота в</text><text class="node-label" x="584" y="848" dominant-baseline="central">Poly</text></g>
+<g data-node="block" data-responsibility="ПК 8"><title>Оставить котировки без публикации · ПК 8</title><rect class="action" x="768" y="808" width="224" height="64" rx="8"/><text class="node-label" x="880" y="832" dominant-baseline="central">Оставить котировки без</text><text class="node-label" x="880" y="848" dominant-baseline="central">публикации</text></g>
+<g data-node="trade" data-responsibility="Poly"><title>Передать данные совершённой сделки · Poly</title><rect class="action" x="1136" y="440" width="224" height="64" rx="8"/><text class="node-label" x="1248" y="464" dominant-baseline="central">Передать данные</text><text class="node-label" x="1248" y="480" dominant-baseline="central">совершённой сделки</text></g>
+<g data-node="account" data-responsibility="ПК 8"><title>Принять сделку для учёта · ПК 8</title><rect class="action" x="768" y="616" width="224" height="64" rx="8"/><text class="node-label" x="880" y="640" dominant-baseline="central">Принять сделку для</text><text class="node-label" x="880" y="656" dominant-baseline="central">учёта</text></g>
+<g data-node="e" data-responsibility="Poly"><title>Конец · Poly</title><circle cx="1248" cy="840" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="1248" cy="840" r="10.8" fill="#17344c"/></g>
+<g data-node="activity-final-e-1" data-responsibility="ПК 8"><title>Конец · ПК 8</title><circle cx="584" cy="1024" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="584" cy="1024" r="10.8" fill="#17344c"/></g>
+<g data-node="activity-final-e-2" data-responsibility="ПК 8"><title>Конец · ПК 8</title><circle cx="880" cy="1024" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="880" cy="1024" r="10.8" fill="#17344c"/></g>
+<g data-node="activity-final-e-3" data-responsibility="ПК 8"><title>Конец · ПК 8</title><circle cx="728" cy="936" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="728" cy="936" r="10.8" fill="#17344c"/></g>
+</svg>

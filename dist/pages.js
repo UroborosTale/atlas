@@ -567,7 +567,9 @@
       const height = picture.naturalHeight || availableHeight;
       const widthZoom = Math.min(1, availableWidth / width);
       fittedZoom = Math.min(widthZoom, availableHeight / height);
-      readableZoom = Math.min(widthZoom, Math.max(fittedZoom, .75));
+      const minimum = availableWidth < 600 ? .6 : .78;
+      readableZoom = model.kind === 'state' ? Math.min(widthZoom, Math.max(fittedZoom, .75)) :
+        Math.max(fittedZoom, minimum);
       picture.style.width = width * scale() + 'px';
       value.textContent = Math.round(scale() * 100) + '%';
     }
@@ -636,7 +638,8 @@
       heading(item.title, '', action('Вернуться', () => api.back()),
         action('Показать на карте', () => api.showOnMap('model', item.id)),
         action('Копировать ссылку', () => api.copy('model', item.id))),
-      group('meta', tag(item.id), tag(labels[item.kind]), tag(sectionName(item.sectionId)), tag(labels[item.scope]))),
+      group('meta', tag(item.id), tag(labels[item.kind]), tag(sectionName(item.sectionId)), tag(labels[item.scope]),
+        item.kind !== 'state' ? tag('Дорожки ответственности') : null)),
       viewer(item).frame);
     const raw = el('details', 'atlas-raw-transitions');
     raw.append(el('summary', '', 'Таблица переходов'), transitions(item));

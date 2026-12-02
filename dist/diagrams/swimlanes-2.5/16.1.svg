@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="776" height="2008" viewBox="0 0 776 2008" role="img" aria-labelledby="title">
+<title id="title">16.1 Запуск демо-турнира и выполнение шагов · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Сервер маркетов"><rect x="32" y="72" width="712" height="1904" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="712" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="388" y="104" dominant-baseline="central">Сервер маркетов</text></g>
+<path data-edge="0" data-from="s" data-to="cmd" class="flow" d="M384 216L384 272"><title>s → cmd</title></path>
+<path data-edge="1" data-from="cmd" data-to="new" class="flow" d="M368 346.29L368 456L352 456"><title>новый демо-турнир</title></path>
+<path data-edge="2" data-from="new" data-to="model" class="flow" d="M240 504L240 736"><title>new → model</title></path>
+<path data-edge="3" data-from="model" data-to="en" class="flow" d="M208 800L208 912L240 912L240 936"><title>model → en</title></path>
+<path data-edge="4" data-from="cmd" data-to="has" class="flow" d="M400 346.29L400 472L424 472"><title>шаг</title></path>
+<path data-edge="5" data-from="has" data-to="loop" class="flow" d="M520 506.29L520 720L368 720L368 824L240 824L240 848"><title>да</title></path>
+<path data-edge="6" data-from="has" data-to="err" class="flow" d="M536 512L536 736"><title>нет</title></path>
+<path data-edge="7" data-from="err" data-to="ee" class="flow" d="M568 800L568 912L536 912L536 936"><title>err → ee</title></path>
+<path data-edge="8" data-from="loop" data-to="save" class="flow" d="M240 880L240 904L328 904L328 1016"><title>loop → save</title></path>
+<path data-edge="9" data-from="save" data-to="reprice" class="flow" d="M384 1096L384 1152"><title>save → reprice</title></path>
+<path data-edge="10" data-from="reprice" data-to="bots" class="flow" d="M384 1232L384 1288"><title>reprice → bots</title></path>
+<path data-edge="11" data-from="bots" data-to="done" class="flow" d="M384 1352L384 1408"><title>bots → done</title></path>
+<path data-edge="12" data-from="done" data-to="settle" class="flow" d="M384 1488L384 1592L352 1592"><title>да</title></path>
+<path data-edge="13" data-from="done" data-to="more" class="flow" d="M400 1482.29L400 1608L424 1608"><title>нет</title></path>
+<path data-edge="14" data-from="settle" data-to="es" class="flow" d="M240 1640L240 1752"><title>settle → es</title></path>
+<path data-edge="15" data-from="more" data-to="loop" class="flow back" d="M536 1568L536 984L344 984L344 864L256 864"><title>да</title></path>
+<path data-edge="16" data-from="more" data-to="notify" class="flow" d="M536 1648L536 1728"><title>нет</title></path>
+<path data-edge="17" data-from="notify" data-to="eo" class="flow" d="M424 1768L384 1768L384 1864"><title>notify → eo</title></path>
+<path data-edge="18" data-from="cmd" data-to="act" class="flow" d="M384 352L384 560"><title>проход ботов</title></path>
+<path data-edge="19" data-from="act" data-to="eb" class="flow" d="M400 656L400 824L536 824L536 848"><title>act → eb</title></path>
+<g class="edge-guard"><rect x="211" y="384.66" width="150" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="286" y="395.66" dominant-baseline="central">[новый демо-турнир]</text></g>
+<g class="edge-guard"><rect x="407" y="391.86" width="52" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="433" y="402.86" dominant-baseline="central">[шаг]</text></g>
+<g class="edge-guard"><rect x="431.1" y="691" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="451.6" y="702" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="543" y="601.8" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="567" y="612.8" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="336" y="1523.8" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="356.5" y="1534.8" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="407" y="1527.86" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="431" y="1538.86" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="543" y="1294.2" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="563.5" y="1305.2" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="543" y="1673" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="567" y="1684" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="391" y="528.2" width="110" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="446" y="539.2" dominant-baseline="central">[проход ботов]</text></g>
+<g data-node="s" data-responsibility="Сервер маркетов"><title>Начало · Сервер маркетов</title><circle cx="384" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="cmd" data-responsibility="Сервер маркетов"><title>Какое действие запрошено? · Сервер маркетов</title><polygon class="decision" points="384,272 496,312 384,352 272,312"/><text class="node-label question" x="384" y="304.75" dominant-baseline="central">Какое действие</text><text class="node-label question" x="384" y="319.25" dominant-baseline="central">запрошено?</text></g>
+<g data-node="new" data-responsibility="Сервер маркетов"><title>Создать демо-турнир, счета и рынки · Сервер маркетов</title><rect class="action" x="128" y="440" width="224" height="64" rx="8"/><text class="node-label" x="240" y="464" dominant-baseline="central">Создать демо-турнир,</text><text class="node-label" x="240" y="480" dominant-baseline="central">счета и рынки</text></g>
+<g data-node="model" data-responsibility="Сервер маркетов"><title>12 · Рассчитать модель · Сервер маркетов</title><rect class="call" x="128" y="736" width="224" height="64" rx="8"/><path d="M335 790h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="240" y="768" dominant-baseline="central">12 · Рассчитать модель</text></g>
+<g data-node="en" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="240" cy="952" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="240" cy="952" r="10.8" fill="#17344c"/></g>
+<g data-node="has" data-responsibility="Сервер маркетов"><title>Есть демо-турнир? · Сервер маркетов</title><polygon class="decision" points="536,432 648,472 536,512 424,472"/><text class="node-label question" x="536" y="464.75" dominant-baseline="central">Есть</text><text class="node-label question" x="536" y="479.25" dominant-baseline="central">демо-турнир?</text></g>
+<g data-node="err" data-responsibility="Сервер маркетов"><title>Вернуть ошибку отсутствия демо · Сервер маркетов</title><rect class="action" x="424" y="736" width="224" height="64" rx="8"/><text class="node-label" x="536" y="760" dominant-baseline="central">Вернуть ошибку</text><text class="node-label" x="536" y="776" dominant-baseline="central">отсутствия демо</text></g>
+<g data-node="ee" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="536" cy="952" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="536" cy="952" r="10.8" fill="#17344c"/></g>
+<g data-node="loop" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="240,848 256,864 240,880 224,864"/></g>
+<g data-node="save" data-responsibility="Сервер маркетов"><title>Сохранить снимок ставок и выполнить события шага · Сервер маркетов</title><rect class="action" x="272" y="1016" width="224" height="80" rx="8"/><text class="node-label" x="384" y="1040" dominant-baseline="central">Сохранить снимок</text><text class="node-label" x="384" y="1056" dominant-baseline="central">ставок и выполнить</text><text class="node-label" x="384" y="1072" dominant-baseline="central">события шага</text></g>
+<g data-node="reprice" data-responsibility="Сервер маркетов"><title>Сохранить состояние, пересчитать модель и котировки · Сервер маркетов</title><rect class="action" x="272" y="1152" width="224" height="80" rx="8"/><text class="node-label" x="384" y="1176" dominant-baseline="central">Сохранить состояние,</text><text class="node-label" x="384" y="1192" dominant-baseline="central">пересчитать модель и</text><text class="node-label" x="384" y="1208" dominant-baseline="central">котировки</text></g>
+<g data-node="bots" data-responsibility="Сервер маркетов"><title>При необходимости выполнить ход ботов · Сервер маркетов</title><rect class="action" x="272" y="1288" width="224" height="64" rx="8"/><text class="node-label" x="384" y="1312" dominant-baseline="central">При необходимости</text><text class="node-label" x="384" y="1328" dominant-baseline="central">выполнить ход ботов</text></g>
+<g data-node="done" data-responsibility="Сервер маркетов"><title>Турнир окончен? · Сервер маркетов</title><polygon class="decision" points="384,1408 496,1448 384,1488 272,1448"/><text class="node-label question" x="384" y="1448" dominant-baseline="central">Турнир окончен?</text></g>
+<g data-node="settle" data-responsibility="Сервер маркетов"><title>14.4 · Передать рынки на расчёт · Сервер маркетов</title><rect class="call" x="128" y="1576" width="224" height="64" rx="8"/><path d="M335 1630h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="240" y="1600" dominant-baseline="central">14.4 · Передать рынки</text><text class="node-label" x="240" y="1616" dominant-baseline="central">на расчёт</text></g>
+<g data-node="es" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="240" cy="1768" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="240" cy="1768" r="10.8" fill="#17344c"/></g>
+<g data-node="more" data-responsibility="Сервер маркетов"><title>Остались запрошенные шаги? · Сервер маркетов</title><polygon class="decision" points="536,1568 648,1608 536,1648 424,1608"/><text class="node-label question" x="536" y="1593.5" dominant-baseline="central">Остались</text><text class="node-label question" x="536" y="1608" dominant-baseline="central">запрошенные</text><text class="node-label question" x="536" y="1622.5" dominant-baseline="central">шаги?</text></g>
+<g data-node="notify" data-responsibility="Сервер маркетов"><title>Вернуть состояние и ждать следующую команду · Сервер маркетов</title><rect class="action" x="424" y="1728" width="224" height="80" rx="8"/><text class="node-label" x="536" y="1752" dominant-baseline="central">Вернуть состояние и</text><text class="node-label" x="536" y="1768" dominant-baseline="central">ждать следующую</text><text class="node-label" x="536" y="1784" dominant-baseline="central">команду</text></g>
+<g data-node="eo" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="384" cy="1880" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="384" cy="1880" r="10.8" fill="#17344c"/></g>
+<g data-node="act" data-responsibility="Сервер маркетов"><title>Снять устаревшие заявки ботов и направить новые на биржу · Сервер маркетов</title><rect class="action" x="272" y="560" width="224" height="96" rx="8"/><text class="node-label" x="384" y="584" dominant-baseline="central">Снять устаревшие</text><text class="node-label" x="384" y="600" dominant-baseline="central">заявки ботов и</text><text class="node-label" x="384" y="616" dominant-baseline="central">направить новые на</text><text class="node-label" x="384" y="632" dominant-baseline="central">биржу</text></g>
+<g data-node="eb" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="536" cy="864" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="536" cy="864" r="10.8" fill="#17344c"/></g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="856" height="2677" viewBox="0 0 856 2677" role="img" aria-labelledby="title">
+<title id="title">03.4 Сохранение входа, повторного входа и итогов · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Рабочий парсера"><rect x="32" y="72" width="792" height="2528" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="792" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="428" y="104" dominant-baseline="central">Рабочий парсера</text></g>
+<path data-edge="0" data-from="s" data-to="entry" class="flow" d="M424 232L424 336"><title>s → entry</title></path>
+<path data-edge="1" data-from="entry" data-to="same" class="flow" d="M408 410.29L408 536L376 536"><title>действующий вход или прежний стек</title></path>
+<path data-edge="2" data-from="entry" data-to="new" class="flow" d="M440 410.29L440 552L480 552"><title>открытого входа нет</title></path>
+<path data-edge="3" data-from="entry" data-to="re" class="flow" d="M424 416L424 648"><title>late_bust и изменившийся стек</title></path>
+<path data-edge="4" data-from="same" data-to="m" class="flow" d="M296 584L296 848L408 848"><title>same → m</title></path>
+<path data-edge="5" data-from="new" data-to="m" class="flow" d="M560 584L560 848L440 848"><title>new → m</title></path>
+<path data-edge="6" data-from="re" data-to="m" class="flow" d="M424 728L424 832"><title>re → m</title></path>
+<path data-edge="7" data-from="m" data-to="table" class="flow" d="M424 864L424 968"><title>m → table</title></path>
+<path data-edge="8" data-from="table" data-to="bounty" class="flow" d="M424 1048L424 1152"><title>table → bounty</title></path>
+<path data-edge="9" data-from="bounty" data-to="store" class="flow" d="M424 1232L424 1336"><title>bounty → store</title></path>
+<path data-edge="10" data-from="store" data-to="snap" class="flow" d="M408 1410.29L408 1536L376 1536"><title>обычный профиль, есть изменение или истёк интервал</title></path>
+<path data-edge="11" data-from="store" data-to="lite" class="flow" d="M440 1410.29L440 1568L480 1568"><title>профиль lite</title></path>
+<path data-edge="12" data-from="store" data-to="keep" class="flow" d="M424 1416L424 1720"><title>снимок пока не нужен</title></path>
+<path data-edge="13" data-from="snap" data-to="keep" class="flow" d="M320 1616L320 1736L408 1736"><title>snap → keep</title></path>
+<path data-edge="14" data-from="lite" data-to="keep" class="flow" d="M536 1600L536 1736L440 1736"><title>lite → keep</title></path>
+<path data-edge="15" data-from="keep" data-to="done" class="flow" d="M424 1752L424 1856"><title>keep → done</title></path>
+<path data-edge="16" data-from="done" data-to="e" class="flow" d="M312 1912L296 1912L296 2416L424 2416L424 2440"><title>нет</title></path>
+<path data-edge="17" data-from="done" data-to="close" class="flow" d="M424 1968L424 2072"><title>да</title></path>
+<path data-edge="18" data-from="close" data-to="score" class="flow" d="M424 2152L424 2256"><title>close → score</title></path>
+<path data-edge="19" data-from="score" data-to="e" class="flow" d="M456 2336L456 2456L440 2456"><title>score → e</title></path>
+<g class="edge-guard"><rect x="370" y="439.51" width="31" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="385.5" y="450.51" dominant-baseline="central">[1]</text></g>
+<g class="edge-guard"><rect x="447" y="463.06" width="161" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="527.5" y="474.06" dominant-baseline="central">[открытого входа нет]</text></g>
+<g class="edge-guard"><rect x="210" y="471.74" width="186" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="303" y="483.74" dominant-baseline="central">[late_bust и изменившийся</text><text class="guard" x="303" y="496.74" dominant-baseline="central">стек]</text></g>
+<g class="edge-guard"><rect x="233" y="1440.86" width="168" height="52" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="317" y="1453.86" dominant-baseline="central">[обычный профиль, есть</text><text class="guard" x="317" y="1466.86" dominant-baseline="central">изменение или истёк</text><text class="guard" x="317" y="1479.86" dominant-baseline="central">интервал]</text></g>
+<g class="edge-guard"><rect x="447" y="1470.26" width="104" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="499" y="1481.26" dominant-baseline="central">[профиль lite]</text></g>
+<g class="edge-guard"><rect x="452" y="1502.28" width="165" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="534.5" y="1513.28" dominant-baseline="central">[снимок пока не нужен]</text></g>
+<g class="edge-guard"><rect x="241" y="2127.8" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="265" y="2138.8" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="431" y="2003.8" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="451.5" y="2014.8" dominant-baseline="central">[да]</text></g>
+<g data-node="s" data-responsibility="Рабочий парсера"><title>Начало · Рабочий парсера</title><circle cx="424" cy="216" r="14" fill="#17344c"/></g>
+<g data-node="entry" data-responsibility="Рабочий парсера"><title>Что сделать с текущим входом? · Рабочий парсера</title><polygon class="decision" points="424,336 536,376 424,416 312,376"/><text class="node-label question" x="424" y="368.75" dominant-baseline="central">Что сделать с</text><text class="node-label question" x="424" y="383.25" dominant-baseline="central">текущим входом?</text></g>
+<g data-node="same" data-responsibility="Рабочий парсера"><title>Сохранить прежний вход · Рабочий парсера</title><rect class="action" x="152" y="520" width="224" height="64" rx="8"/><text class="node-label" x="264" y="544" dominant-baseline="central">Сохранить прежний</text><text class="node-label" x="264" y="560" dominant-baseline="central">вход</text></g>
+<g data-node="new" data-responsibility="Рабочий парсера"><title>Зафиксировать первый вход · Рабочий парсера</title><rect class="action" x="480" y="520" width="224" height="64" rx="8"/><text class="node-label" x="592" y="544" dominant-baseline="central">Зафиксировать первый</text><text class="node-label" x="592" y="560" dominant-baseline="central">вход</text></g>
+<g data-node="re" data-responsibility="Рабочий парсера"><title>Закрыть прежний и открыть повторный вход · Рабочий парсера</title><rect class="action" x="312" y="648" width="224" height="80" rx="8"/><text class="node-label" x="424" y="672" dominant-baseline="central">Закрыть прежний и</text><text class="node-label" x="424" y="688" dominant-baseline="central">открыть повторный</text><text class="node-label" x="424" y="704" dominant-baseline="central">вход</text></g>
+<g data-node="m" data-responsibility="Рабочий парсера"><title>Слияние · Рабочий парсера</title><polygon class="merge" points="424,832 440,848 424,864 408,848"/></g>
+<g data-node="table" data-responsibility="Рабочий парсера"><title>При необходимости открыть или переоткрыть стол · Рабочий парсера</title><rect class="action" x="312" y="968" width="224" height="80" rx="8"/><text class="node-label" x="424" y="992" dominant-baseline="central">При необходимости</text><text class="node-label" x="424" y="1008" dominant-baseline="central">открыть или</text><text class="node-label" x="424" y="1024" dominant-baseline="central">переоткрыть стол</text></g>
+<g data-node="bounty" data-responsibility="Рабочий парсера"><title>Проверить баунти и подтвердить рост двумя чтениями · Рабочий парсера</title><rect class="action" x="312" y="1152" width="224" height="80" rx="8"/><text class="node-label" x="424" y="1176" dominant-baseline="central">Проверить баунти и</text><text class="node-label" x="424" y="1192" dominant-baseline="central">подтвердить рост двумя</text><text class="node-label" x="424" y="1208" dominant-baseline="central">чтениями</text></g>
+<g data-node="store" data-responsibility="Рабочий парсера"><title>Способ сохранения снимка · Рабочий парсера</title><polygon class="decision" points="424,1336 536,1376 424,1416 312,1376"/><text class="node-label question" x="424" y="1361.5" dominant-baseline="central">Способ</text><text class="node-label question" x="424" y="1376" dominant-baseline="central">сохранения</text><text class="node-label question" x="424" y="1390.5" dominant-baseline="central">снимка</text></g>
+<g data-node="snap" data-responsibility="Рабочий парсера"><title>Записать снимки, данные кадра и доказательство при входе · Рабочий парсера</title><rect class="action" x="152" y="1520" width="224" height="96" rx="8"/><text class="node-label" x="264" y="1544" dominant-baseline="central">Записать снимки,</text><text class="node-label" x="264" y="1560" dominant-baseline="central">данные кадра и</text><text class="node-label" x="264" y="1576" dominant-baseline="central">доказательство при</text><text class="node-label" x="264" y="1592" dominant-baseline="central">входе</text></g>
+<g data-node="lite" data-responsibility="Рабочий парсера"><title>Обновить последнее место входа · Рабочий парсера</title><rect class="action" x="480" y="1536" width="224" height="64" rx="8"/><text class="node-label" x="592" y="1560" dominant-baseline="central">Обновить последнее</text><text class="node-label" x="592" y="1576" dominant-baseline="central">место входа</text></g>
+<g data-node="keep" data-responsibility="Рабочий парсера"><title>Слияние · Рабочий парсера</title><polygon class="merge" points="424,1720 440,1736 424,1752 408,1736"/></g>
+<g data-node="done" data-responsibility="Рабочий парсера"><title>Турнир завершён 3 цикла и есть открытый вход? · Рабочий парсера</title><polygon class="decision" points="424,1856 536,1912 424,1968 312,1912"/><text class="node-label question" x="424" y="1897.5" dominant-baseline="central">Турнир завершён</text><text class="node-label question" x="424" y="1912" dominant-baseline="central">3 цикла и есть</text><text class="node-label question" x="424" y="1926.5" dominant-baseline="central">открытый вход?</text></g>
+<g data-node="close" data-responsibility="Рабочий парсера"><title>Закрыть вход с местом и призом, сохранить кадр finish · Рабочий парсера</title><rect class="action" x="312" y="2072" width="224" height="80" rx="8"/><text class="node-label" x="424" y="2096" dominant-baseline="central">Закрыть вход с местом</text><text class="node-label" x="424" y="2112" dominant-baseline="central">и призом, сохранить</text><text class="node-label" x="424" y="2128" dominant-baseline="central">кадр finish</text></g>
+<g data-node="score" data-responsibility="Рабочий парсера"><title>Пересчитать итог игрока и закрыть наблюдение · Рабочий парсера</title><rect class="action" x="312" y="2256" width="224" height="80" rx="8"/><text class="node-label" x="424" y="2280" dominant-baseline="central">Пересчитать итог</text><text class="node-label" x="424" y="2296" dominant-baseline="central">игрока и закрыть</text><text class="node-label" x="424" y="2312" dominant-baseline="central">наблюдение</text></g>
+<g data-node="e" data-responsibility="Рабочий парсера"><title>Конец · Рабочий парсера</title><circle cx="424" cy="2456" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="424" cy="2456" r="10.8" fill="#17344c"/></g>
+<g class="edge-guard"><rect x="44" y="2624" width="768" height="25" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="428" y="2636.5" dominant-baseline="central">[1] [действующий вход или прежний стек]</text></g>
+</svg>

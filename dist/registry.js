@@ -94,6 +94,7 @@
   }));
   const models = catalog.models.map(model => ({
     ...model,
+    diagram: model.kind === 'state' ? model.diagram : 'diagrams/swimlanes-2.5/' + model.id + '.svg',
     scope: model.sectionId === 'poly' ? 'poly' : 'current',
     source: model.source,
     ...(requiresClarification(model) ? {documentationStatus: 'needs-clarification'} : {}),
@@ -306,6 +307,6 @@
 
   window.ATLAS_DATA = {
     sections, processes, models, routes, relations, sectionRelations, routeTransitions, sectionRoutes,
-    version: {id: '2.4', date: '2026-12-02', description: 'Реестр процессов по исходным UML-моделям и каталогу Notion'}
+    version: {id: '2.5', date: '2026-12-02', description: 'Дорожки ответственности в UML-диаграммах деятельности'}
   };
 }());

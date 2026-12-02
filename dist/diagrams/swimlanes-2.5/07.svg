@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="776" height="1928" viewBox="0 0 776 1928" role="img" aria-labelledby="title">
+<title id="title">07 Сбор стеков устаревшим сборщиком · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Сборщик стеков"><rect x="32" y="72" width="712" height="1824" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="712" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="388" y="104" dominant-baseline="central">Сборщик стеков</text></g>
+<path data-edge="0" data-from="s" data-to="config" class="flow" d="M384 216L384 272"><title>s → config</title></path>
+<path data-edge="1" data-from="config" data-to="gate" class="flow" d="M384 336L384 392"><title>config → gate</title></path>
+<path data-edge="2" data-from="gate" data-to="no" class="flow" d="M384 472L384 560L352 560"><title>нет модуля или лицензия недействительна</title></path>
+<path data-edge="3" data-from="no" data-to="e" class="flow" d="M352 624L408 624L408 824L536 824L536 848"><title>no → e</title></path>
+<path data-edge="4" data-from="gate" data-to="mode" class="flow" d="M400 466.29L400 592L424 592"><title>лицензия либо режим разработчика</title></path>
+<path data-edge="5" data-from="mode" data-to="show" class="flow" d="M520 626.29L520 688L296 688L296 712"><title>--stats</title></path>
+<path data-edge="6" data-from="mode" data-to="export" class="flow" d="M536 632L536 712"><title>--export</title></path>
+<path data-edge="7" data-from="show" data-to="activity-final-e-1" class="flow" d="M128 744L112 744L112 1072L240 1072L240 1096"><title>show → activity-final-e-1</title></path>
+<path data-edge="8" data-from="export" data-to="activity-final-e-2" class="flow" d="M648 760L680 760L680 1072L536 1072L536 1096"><title>export → activity-final-e-2</title></path>
+<path data-edge="9" data-from="mode" data-to="ocr" class="flow" d="M552 626.29L552 696L664 696L664 800L240 800L240 824"><title>сбор стеков</title></path>
+<path data-edge="10" data-from="ocr" data-to="fail" class="flow" d="M240 904L240 984"><title>нет</title></path>
+<path data-edge="11" data-from="fail" data-to="activity-final-e-3" class="flow" d="M296 1048L296 1160L536 1160L536 1184"><title>fail → activity-final-e-3</title></path>
+<path data-edge="12" data-from="ocr" data-to="workers" class="flow" d="M307.2 880L480 880L480 984"><title>да</title></path>
+<path data-edge="13" data-from="workers" data-to="cycle" class="flow" d="M504 1048L504 1144L568 1144L568 1232L280 1232L280 1200L256 1200"><title>workers → cycle</title></path>
+<path data-edge="14" data-from="cycle" data-to="collect" class="flow" d="M240 1216L240 1312L272 1312"><title>cycle → collect</title></path>
+<path data-edge="15" data-from="collect" data-to="stop" class="flow" d="M384 1352L384 1408"><title>collect → stop</title></path>
+<path data-edge="16" data-from="stop" data-to="delay" class="flow" d="M384 1568L384 1672L352 1672"><title>нет</title></path>
+<path data-edge="17" data-from="delay" data-to="cycle" class="flow back" d="M208 1656L208 1200L224 1200"><title>delay → cycle</title></path>
+<path data-edge="18" data-from="stop" data-to="finish" class="flow" d="M400 1556.57L400 1688L424 1688"><title>да</title></path>
+<path data-edge="19" data-from="finish" data-to="activity-final-e-4" class="flow" d="M480 1728L480 1760L384 1760L384 1784"><title>finish → activity-final-e-4</title></path>
+<g class="edge-guard"><rect x="201" y="493.1" width="176" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="289" y="505.1" dominant-baseline="central">[нет модуля или лицензия</text><text class="guard" x="289" y="518.1" dominant-baseline="central">недействительна]</text></g>
+<g class="edge-guard"><rect x="407" y="504.36" width="154" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="484" y="516.36" dominant-baseline="central">[лицензия либо режим</text><text class="guard" x="484" y="529.36" dominant-baseline="central">разработчика]</text></g>
+<g class="edge-guard"><rect x="436" y="643.06" width="77" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="474.5" y="654.06" dominant-baseline="central">[--stats]</text></g>
+<g class="edge-guard"><rect x="564" y="657" width="84" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="606" y="668" dominant-baseline="central">[--export]</text></g>
+<g class="edge-guard"><rect x="544.66" y="807" width="103" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="596.16" y="818" dominant-baseline="central">[сбор стеков]</text></g>
+<g class="edge-guard"><rect x="247" y="929" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="271" y="940" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="364.46" y="887" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="384.96" y="898" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="329" y="1603.8" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="353" y="1614.8" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="407" y="1604.71" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="427.5" y="1615.71" dominant-baseline="central">[да]</text></g>
+<g data-node="s" data-responsibility="Сборщик стеков"><title>Начало · Сборщик стеков</title><circle cx="384" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="config" data-responsibility="Сборщик стеков"><title>Прочитать настройки и проверить лицензию · Сборщик стеков</title><rect class="action" x="272" y="272" width="224" height="64" rx="8"/><text class="node-label" x="384" y="296" dominant-baseline="central">Прочитать настройки и</text><text class="node-label" x="384" y="312" dominant-baseline="central">проверить лицензию</text></g>
+<g data-node="gate" data-responsibility="Сборщик стеков"><title>Результат проверки лицензии · Сборщик стеков</title><polygon class="decision" points="384,392 496,432 384,472 272,432"/><text class="node-label question" x="384" y="417.5" dominant-baseline="central">Результат</text><text class="node-label question" x="384" y="432" dominant-baseline="central">проверки</text><text class="node-label question" x="384" y="446.5" dominant-baseline="central">лицензии</text></g>
+<g data-node="no" data-responsibility="Сборщик стеков"><title>Сообщить причину отказа, вернуть код 2 или 3 · Сборщик стеков</title><rect class="action" x="128" y="552" width="224" height="80" rx="8"/><text class="node-label" x="240" y="576" dominant-baseline="central">Сообщить причину</text><text class="node-label" x="240" y="592" dominant-baseline="central">отказа, вернуть код 2</text><text class="node-label" x="240" y="608" dominant-baseline="central">или 3</text></g>
+<g data-node="mode" data-responsibility="Сборщик стеков"><title>Режим запуска · Сборщик стеков</title><polygon class="decision" points="536,552 648,592 536,632 424,592"/><text class="node-label question" x="536" y="592" dominant-baseline="central">Режим запуска</text></g>
+<g data-node="show" data-responsibility="Сборщик стеков"><title>Вывести сводку по базе · Сборщик стеков</title><rect class="action" x="128" y="712" width="224" height="64" rx="8"/><text class="node-label" x="240" y="744" dominant-baseline="central">Вывести сводку по базе</text></g>
+<g data-node="export" data-responsibility="Сборщик стеков"><title>Выгрузить Excel · Сборщик стеков</title><rect class="action" x="424" y="712" width="224" height="64" rx="8"/><text class="node-label" x="536" y="744" dominant-baseline="central">Выгрузить Excel</text></g>
+<g data-node="ocr" data-responsibility="Сборщик стеков"><title>OCR готов? · Сборщик стеков</title><polygon class="decision" points="240,824 352,864 240,904 128,864"/><text class="node-label question" x="240" y="864" dominant-baseline="central">OCR готов?</text></g>
+<g data-node="fail" data-responsibility="Сборщик стеков"><title>Сообщить об ошибке OCR, вернуть код 1 · Сборщик стеков</title><rect class="action" x="128" y="984" width="224" height="64" rx="8"/><text class="node-label" x="240" y="1008" dominant-baseline="central">Сообщить об ошибке</text><text class="node-label" x="240" y="1024" dominant-baseline="central">OCR, вернуть код 1</text></g>
+<g data-node="workers" data-responsibility="Сборщик стеков"><title>Запустить процессы распознавания и запись · Сборщик стеков</title><rect class="action" x="424" y="984" width="224" height="64" rx="8"/><text class="node-label" x="536" y="1008" dominant-baseline="central">Запустить процессы</text><text class="node-label" x="536" y="1024" dominant-baseline="central">распознавания и запись</text></g>
+<g data-node="cycle" data-responsibility="Сборщик стеков"><title>Слияние · Сборщик стеков</title><polygon class="merge" points="240,1184 256,1200 240,1216 224,1200"/></g>
+<g data-node="collect" data-responsibility="Сборщик стеков"><title>Обойти лобби, распознать и записать стеки · Сборщик стеков</title><rect class="action" x="272" y="1272" width="224" height="80" rx="8"/><text class="node-label" x="384" y="1296" dominant-baseline="central">Обойти лобби,</text><text class="node-label" x="384" y="1312" dominant-baseline="central">распознать и записать</text><text class="node-label" x="384" y="1328" dominant-baseline="central">стеки</text></g>
+<g data-node="stop" data-responsibility="Сборщик стеков"><title>Запрошена остановка или выполнен разовый проход? · Сборщик стеков</title><polygon class="decision" points="384,1408 496,1488 384,1568 272,1488"/><text class="node-label question" x="384" y="1466.25" dominant-baseline="central">Запрошена</text><text class="node-label question" x="384" y="1480.75" dominant-baseline="central">остановка или</text><text class="node-label question" x="384" y="1495.25" dominant-baseline="central">выполнен</text><text class="node-label question" x="384" y="1509.75" dominant-baseline="central">разовый проход?</text></g>
+<g data-node="delay" data-responsibility="Сборщик стеков"><title>Выдержать интервал до следующего прохода · Сборщик стеков</title><rect class="action" x="128" y="1656" width="224" height="64" rx="8"/><text class="node-label" x="240" y="1680" dominant-baseline="central">Выдержать интервал до</text><text class="node-label" x="240" y="1696" dominant-baseline="central">следующего прохода</text></g>
+<g data-node="finish" data-responsibility="Сборщик стеков"><title>Доработать очередь, закрыть базу и записать Excel · Сборщик стеков</title><rect class="action" x="424" y="1648" width="224" height="80" rx="8"/><text class="node-label" x="536" y="1672" dominant-baseline="central">Доработать очередь,</text><text class="node-label" x="536" y="1688" dominant-baseline="central">закрыть базу и</text><text class="node-label" x="536" y="1704" dominant-baseline="central">записать Excel</text></g>
+<g data-node="e" data-responsibility="Сборщик стеков"><title>Конец · Сборщик стеков</title><circle cx="536" cy="864" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="536" cy="864" r="10.8" fill="#17344c"/></g>
+<g data-node="activity-final-e-1" data-responsibility="Сборщик стеков"><title>Конец · Сборщик стеков</title><circle cx="240" cy="1112" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="240" cy="1112" r="10.8" fill="#17344c"/></g>
+<g data-node="activity-final-e-2" data-responsibility="Сборщик стеков"><title>Конец · Сборщик стеков</title><circle cx="536" cy="1112" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="536" cy="1112" r="10.8" fill="#17344c"/></g>
+<g data-node="activity-final-e-3" data-responsibility="Сборщик стеков"><title>Конец · Сборщик стеков</title><circle cx="536" cy="1200" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="536" cy="1200" r="10.8" fill="#17344c"/></g>
+<g data-node="activity-final-e-4" data-responsibility="Сборщик стеков"><title>Конец · Сборщик стеков</title><circle cx="384" cy="1800" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="384" cy="1800" r="10.8" fill="#17344c"/></g>
+</svg>

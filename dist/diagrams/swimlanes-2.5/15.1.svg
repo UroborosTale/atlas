@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1096" height="2112" viewBox="0 0 1096 2112" role="img" aria-labelledby="title">
+<title id="title">15.1 Сохранение состояния турнира вручную · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Администратор"><rect x="32" y="72" width="368" height="2008" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="216" y="104" dominant-baseline="central">Администратор</text></g>
+<g data-lane="Сервер маркетов"><rect x="400" y="72" width="664" height="2008" fill="#f5faf7" stroke="#a9bfd0"/><rect x="400" y="72" width="664" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="732" y="104" dominant-baseline="central">Сервер маркетов</text></g>
+<path data-edge="0" data-from="s" data-to="enter" class="flow" d="M216 216L216 272"><title>s → enter</title></path>
+<path data-edge="1" data-from="enter" data-to="validate" class="flow" d="M272 336L272 424L616 424"><title>enter → validate</title></path>
+<path data-edge="2" data-from="validate" data-to="ok" class="flow" d="M728 456L728 512"><title>validate → ok</title></path>
+<path data-edge="3" data-from="ok" data-to="add" class="flow" d="M744 586.29L744 712L768 712"><title>да</title></path>
+<path data-edge="4" data-from="ok" data-to="error" class="flow" d="M728 592L728 696L696 696"><title>нет</title></path>
+<path data-edge="5" data-from="error" data-to="ee" class="flow" d="M584 744L584 824"><title>error → ee</title></path>
+<path data-edge="6" data-from="add" data-to="mode" class="flow" d="M880 752L880 808"><title>add → mode</title></path>
+<path data-edge="7" data-from="mode" data-to="save" class="flow" d="M864 872L864 936L840 936"><title>mode → save</title></path>
+<path data-edge="8" data-from="save" data-to="market" class="flow" d="M728 1008L728 1064"><title>save → market</title></path>
+<path data-edge="9" data-from="market" data-to="calc" class="flow" d="M728 1192L728 1272"><title>да</title></path>
+<path data-edge="10" data-from="market" data-to="m" class="flow" d="M616 1128L600 1128L600 1368L728 1368L728 1392"><title>нет</title></path>
+<path data-edge="11" data-from="calc" data-to="m" class="flow" d="M728 1336L728 1360L736 1360L736 1400"><title>calc → m</title></path>
+<path data-edge="12" data-from="m" data-to="finished" class="flow" d="M728 1424L728 1480"><title>m → finished</title></path>
+<path data-edge="13" data-from="finished" data-to="settle" class="flow" d="M728 1560L728 1640"><title>да</title></path>
+<path data-edge="14" data-from="finished" data-to="outm" class="flow" d="M616 1520L600 1520L600 1736L728 1736L728 1760"><title>нет</title></path>
+<path data-edge="15" data-from="settle" data-to="outm" class="flow" d="M728 1704L728 1728L736 1728L736 1768"><title>settle → outm</title></path>
+<path data-edge="16" data-from="outm" data-to="show" class="flow" d="M728 1792L728 1848"><title>outm → show</title></path>
+<path data-edge="17" data-from="show" data-to="e" class="flow" d="M728 1912L728 1968"><title>show → e</title></path>
+<g class="edge-guard"><rect x="751" y="631.86" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="771.5" y="642.86" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="673" y="627.8" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="697" y="638.8" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="735" y="1217" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="755.5" y="1228" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="607" y="1225" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="631" y="1236" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="735" y="1585" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="755.5" y="1596" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="607" y="1606.2" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="631" y="1617.2" dominant-baseline="central">[нет]</text></g>
+<g data-node="s" data-responsibility="Администратор"><title>Начало · Администратор</title><circle cx="216" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="enter" data-responsibility="Администратор"><title>Ввести состояние и нажать «Сохранить» · Администратор</title><rect class="action" x="104" y="272" width="224" height="64" rx="8"/><text class="node-label" x="216" y="296" dominant-baseline="central">Ввести состояние и</text><text class="node-label" x="216" y="312" dominant-baseline="central">нажать «Сохранить»</text></g>
+<g data-node="validate" data-responsibility="Сервер маркетов"><title>Проверить турнир, поля и список игроков · Сервер маркетов</title><rect class="action" x="616" y="392" width="224" height="64" rx="8"/><text class="node-label" x="728" y="416" dominant-baseline="central">Проверить турнир, поля</text><text class="node-label" x="728" y="432" dominant-baseline="central">и список игроков</text></g>
+<g data-node="ok" data-responsibility="Сервер маркетов"><title>Проверки пройдены? · Сервер маркетов</title><polygon class="decision" points="728,512 840,552 728,592 616,552"/><text class="node-label question" x="728" y="544.75" dominant-baseline="central">Проверки</text><text class="node-label question" x="728" y="559.25" dominant-baseline="central">пройдены?</text></g>
+<g data-node="error" data-responsibility="Сервер маркетов"><title>Вернуть ошибку с указанием причины · Сервер маркетов</title><rect class="action" x="472" y="680" width="224" height="64" rx="8"/><text class="node-label" x="584" y="704" dominant-baseline="central">Вернуть ошибку с</text><text class="node-label" x="584" y="720" dominant-baseline="central">указанием причины</text></g>
+<g data-node="ee" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="584" cy="840" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="584" cy="840" r="10.8" fill="#17344c"/></g>
+<g data-node="add" data-responsibility="Сервер маркетов"><title>При необходимости создать новых игроков и назначить им рейтинг · Сервер маркетов</title><rect class="action" x="768" y="672" width="224" height="80" rx="8"/><text class="node-label" x="880" y="696" dominant-baseline="central">При необходимости</text><text class="node-label" x="880" y="712" dominant-baseline="central">создать новых игроков</text><text class="node-label" x="880" y="728" dominant-baseline="central">и назначить им рейтинг</text></g>
+<g data-node="mode" data-responsibility="Сервер маркетов"><title>Включить ручной режим применения данных · Сервер маркетов</title><rect class="action" x="768" y="808" width="224" height="64" rx="8"/><text class="node-label" x="880" y="832" dominant-baseline="central">Включить ручной режим</text><text class="node-label" x="880" y="848" dominant-baseline="central">применения данных</text></g>
+<g data-node="save" data-responsibility="Сервер маркетов"><title>Сохранить снимок ставок, состояние и аудит изменений · Сервер маркетов</title><rect class="action" x="616" y="928" width="224" height="80" rx="8"/><text class="node-label" x="728" y="952" dominant-baseline="central">Сохранить снимок</text><text class="node-label" x="728" y="968" dominant-baseline="central">ставок, состояние и</text><text class="node-label" x="728" y="984" dominant-baseline="central">аудит изменений</text></g>
+<g data-node="market" data-responsibility="Сервер маркетов"><title>Есть рынки и известны места всех вылетевших? · Сервер маркетов</title><polygon class="decision" points="728,1064 840,1128 728,1192 616,1128"/><text class="node-label question" x="728" y="1106.25" dominant-baseline="central">Есть рынки и</text><text class="node-label question" x="728" y="1120.75" dominant-baseline="central">известны места</text><text class="node-label question" x="728" y="1135.25" dominant-baseline="central">всех</text><text class="node-label question" x="728" y="1149.75" dominant-baseline="central">вылетевших?</text></g>
+<g data-node="calc" data-responsibility="Сервер маркетов"><title>12–13 · Пересчитать модель и котировки · Сервер маркетов</title><rect class="call" x="616" y="1272" width="224" height="64" rx="8"/><path d="M823 1326h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="728" y="1296" dominant-baseline="central">12–13 · Пересчитать</text><text class="node-label" x="728" y="1312" dominant-baseline="central">модель и котировки</text></g>
+<g data-node="m" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="728,1392 744,1408 728,1424 712,1408"/></g>
+<g data-node="finished" data-responsibility="Сервер маркетов"><title>Турнир окончен? · Сервер маркетов</title><polygon class="decision" points="728,1480 840,1520 728,1560 616,1520"/><text class="node-label question" x="728" y="1520" dominant-baseline="central">Турнир окончен?</text></g>
+<g data-node="settle" data-responsibility="Сервер маркетов"><title>14.4 · Закрыть рынки и подготовить расчёт · Сервер маркетов</title><rect class="call" x="616" y="1640" width="224" height="64" rx="8"/><path d="M823 1694h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="728" y="1664" dominant-baseline="central">14.4 · Закрыть рынки и</text><text class="node-label" x="728" y="1680" dominant-baseline="central">подготовить расчёт</text></g>
+<g data-node="outm" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="728,1760 744,1776 728,1792 712,1776"/></g>
+<g data-node="show" data-responsibility="Сервер маркетов"><title>Показать номер шага и предупреждения · Сервер маркетов</title><rect class="action" x="616" y="1848" width="224" height="64" rx="8"/><text class="node-label" x="728" y="1872" dominant-baseline="central">Показать номер шага и</text><text class="node-label" x="728" y="1888" dominant-baseline="central">предупреждения</text></g>
+<g data-node="e" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="728" cy="1984" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="728" cy="1984" r="10.8" fill="#17344c"/></g>
+</svg>

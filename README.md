@@ -7,3 +7,7 @@
 В настройках репозитория откройте **Settings → Pages** и выберите **GitHub Actions** в поле **Source**. Публикация запускается при обновлении ветки `main` и вручную через **Actions → Deploy Atlas to GitHub Pages → Run workflow**.
 
 Workflow проверяет реестр и публикует содержимое `dist/`. Для проверки перед отправкой изменений выполните `node scripts/validate-catalog.cjs`. Сайт не требует установки зависимостей или сборки.
+
+## Обновление UML-диаграмм
+
+Действия и переходы хранятся в `dist/catalog.js`. Дорожки распределяются по ролям из модели и правилам в `scripts/uml-responsibilities.cjs`. После изменения моделей запустите `node scripts/render-uml-swimlanes.cjs`, затем `node scripts/validate-catalog.cjs`. Диаграммы состояний хранятся в исходном виде.

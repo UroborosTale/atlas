@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1248" viewBox="0 0 2200 1248" role="img" aria-labelledby="title">
+<title id="title">21.1 Распределить работу между ПК 7, ПК 8 и ПК 9 · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Управление потоком"><rect x="32" y="72" width="368" height="1144" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="216" y="104" dominant-baseline="central">Управление потоком</text></g>
+<g data-lane="ПК 7 · ферма и парсер"><rect x="400" y="72" width="368" height="1144" fill="#f5faf7" stroke="#a9bfd0"/><rect x="400" y="72" width="368" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="584" y="104" dominant-baseline="central">ПК 7 · ферма и парсер</text></g>
+<g data-lane="Владелец и Poly"><rect x="768" y="72" width="368" height="1144" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="768" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="952" y="104" dominant-baseline="central">Владелец и Poly</text></g>
+<g data-lane="Обмен ПК 7 → ПК 8"><rect x="1136" y="72" width="368" height="1144" fill="#f5faf7" stroke="#a9bfd0"/><rect x="1136" y="72" width="368" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="1320" y="104" dominant-baseline="central">Обмен ПК 7 → ПК 8</text></g>
+<g data-lane="ПК 8"><rect x="1504" y="72" width="664" height="1144" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="1504" y="72" width="664" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="1836" y="104" dominant-baseline="central">ПК 8</text></g>
+<path data-edge="0" data-from="s" data-to="event" class="flow" d="M216 216L216 272"><title>s → event</title></path>
+<path data-edge="1" data-from="event" data-to="collect" class="flow" d="M283.2 328L528 328L528 440"><title>обновление данных турнира</title></path>
+<path data-edge="2" data-from="event" data-to="fallback" class="flow" d="M328 312L896 312L896 432"><title>сбой парсера или ПК 8</title></path>
+<path data-edge="3" data-from="collect" data-to="transfer" class="flow" d="M640 504L640 632L1184 632L1184 616L1208 616"><title>collect → transfer</title></path>
+<path data-edge="4" data-from="transfer" data-to="consume" class="flow" d="M1376 632L1376 728L1720 728"><title>transfer → consume</title></path>
+<path data-edge="5" data-from="consume" data-to="market" class="flow" d="M1832 768L1832 824"><title>consume → market</title></path>
+<path data-edge="6" data-from="market" data-to="send" class="flow" d="M1832 904L1832 1000L1800 1000"><title>да</title></path>
+<path data-edge="7" data-from="market" data-to="no-market" class="flow" d="M1899.2 880L1984 880L1984 1000"><title>нет</title></path>
+<path data-edge="8" data-from="send" data-to="done" class="flow" d="M1800 1032L1832 1032L1832 1104"><title>send → done</title></path>
+<path data-edge="9" data-from="fallback" data-to="manual-end" class="flow" d="M952 512L952 584"><title>fallback → manual-end</title></path>
+<g class="edge-guard"><rect x="359.08" y="335" width="142" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="430.08" y="347" dominant-baseline="central">[обновление данных</text><text class="guard" x="430.08" y="360" dominant-baseline="central">турнира]</text></g>
+<g class="edge-guard"><rect x="500.1" y="283" width="167" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="583.6" y="294" dominant-baseline="central">[сбой парсера или ПК 8]</text></g>
+<g class="edge-guard"><rect x="1839" y="936.2" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="1859.5" y="947.2" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="1951.52" y="851" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="1975.52" y="862" dominant-baseline="central">[нет]</text></g>
+<g data-node="s" data-responsibility="Управление потоком"><title>Начало · Управление потоком</title><circle cx="216" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="event" data-responsibility="Управление потоком"><title>Какое событие произошло? · Управление потоком</title><polygon class="decision" points="216,272 328,312 216,352 104,312"/><text class="node-label question" x="216" y="304.75" dominant-baseline="central">Какое событие</text><text class="node-label question" x="216" y="319.25" dominant-baseline="central">произошло?</text></g>
+<g data-node="collect" data-responsibility="ПК 7 · ферма и парсер"><title>Записать данные турнира в базу парсера · ПК 7 · ферма и парсер</title><rect class="action" x="472" y="440" width="224" height="64" rx="8"/><text class="node-label" x="584" y="464" dominant-baseline="central">Записать данные</text><text class="node-label" x="584" y="480" dominant-baseline="central">турнира в базу парсера</text></g>
+<g data-node="transfer" data-responsibility="Обмен ПК 7 → ПК 8"><title>Передать базу парсера на ПК 8 · Обмен ПК 7 → ПК 8</title><rect class="action" x="1208" y="568" width="224" height="64" rx="8"/><text class="node-label" x="1320" y="592" dominant-baseline="central">Передать базу парсера</text><text class="node-label" x="1320" y="608" dominant-baseline="central">на ПК 8</text></g>
+<g data-node="consume" data-responsibility="ПК 8"><title>Использовать данные для рейтинга, рынков и коэффициентов · ПК 8</title><rect class="action" x="1720" y="688" width="224" height="80" rx="8"/><text class="node-label" x="1832" y="712" dominant-baseline="central">Использовать данные</text><text class="node-label" x="1832" y="728" dominant-baseline="central">для рейтинга, рынков и</text><text class="node-label" x="1832" y="744" dominant-baseline="central">коэффициентов</text></g>
+<g data-node="market" data-responsibility="ПК 8"><title>С турниром связан рынок Poly? · ПК 8</title><polygon class="decision" points="1832,824 1944,864 1832,904 1720,864"/><text class="node-label question" x="1832" y="849.5" dominant-baseline="central">С турниром</text><text class="node-label question" x="1832" y="864" dominant-baseline="central">связан рынок</text><text class="node-label question" x="1832" y="878.5" dominant-baseline="central">Poly?</text></g>
+<g data-node="send" data-responsibility="ПК 8"><title>21.3 · Передать Poly сводку турнира · ПК 8</title><rect class="call" x="1576" y="984" width="224" height="64" rx="8"/><path d="M1783 1038h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="1688" y="1008" dominant-baseline="central">21.3 · Передать Poly</text><text class="node-label" x="1688" y="1024" dominant-baseline="central">сводку турнира</text></g>
+<g data-node="done" data-responsibility="ПК 8"><title>Конец · ПК 8</title><circle cx="1832" cy="1120" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="1832" cy="1120" r="10.8" fill="#17344c"/></g>
+<g data-node="no-market" data-responsibility="ПК 8"><title>Конец · ПК 8</title><circle cx="1984" cy="1016" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="1984" cy="1016" r="10.8" fill="#17344c"/></g>
+<g data-node="fallback" data-responsibility="Владелец и Poly"><title>21.4 · Приостановить торги и перевести работу на ПК 9 · Владелец и Poly</title><rect class="call" x="840" y="432" width="224" height="80" rx="8"/><path d="M1047 502h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="952" y="456" dominant-baseline="central">21.4 · Приостановить</text><text class="node-label" x="952" y="472" dominant-baseline="central">торги и перевести</text><text class="node-label" x="952" y="488" dominant-baseline="central">работу на ПК 9</text></g>
+<g data-node="manual-end" data-responsibility="Владелец и Poly"><title>Конец · Владелец и Poly</title><circle cx="952" cy="600" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="952" cy="600" r="10.8" fill="#17344c"/></g>
+</svg>

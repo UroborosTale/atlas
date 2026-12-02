@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1536" viewBox="0 0 480 1536" role="img" aria-labelledby="title">
+<title id="title">04.2 Мониторинг фермы и уведомления Telegram · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Telegram-бот фермы"><rect x="32" y="72" width="416" height="1432" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="416" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="240" y="104" dominant-baseline="central">Telegram-бот фермы</text></g>
+<path data-edge="0" data-from="s" data-to="events" class="flow" d="M240 216L240 272"><title>s → events</title></path>
+<path data-edge="1" data-from="events" data-to="resources" class="flow" d="M240 352L240 408"><title>events → resources</title></path>
+<path data-edge="2" data-from="resources" data-to="restart" class="flow" d="M240 472L240 528"><title>resources → restart</title></path>
+<path data-edge="3" data-from="restart" data-to="alerts" class="flow" d="M240 608L240 664"><title>restart → alerts</title></path>
+<path data-edge="4" data-from="alerts" data-to="notify" class="flow" d="M240 744L240 824"><title>да, уведомления разрешены</title></path>
+<path data-edge="5" data-from="notify" data-to="m" class="flow" d="M240 904L240 928L248 928L248 968"><title>notify → m</title></path>
+<path data-edge="6" data-from="alerts" data-to="m" class="flow" d="M128 704L112 704L112 936L240 936L240 960"><title>нет или действует /mute</title></path>
+<path data-edge="7" data-from="m" data-to="report" class="flow" d="M240 992L240 1048"><title>m → report</title></path>
+<path data-edge="8" data-from="report" data-to="send" class="flow" d="M240 1176L240 1256"><title>да, отчёт включён</title></path>
+<path data-edge="9" data-from="send" data-to="e" class="flow" d="M208 1336L208 1408L224 1408"><title>send → e</title></path>
+<path data-edge="10" data-from="report" data-to="e" class="flow" d="M324 1128L368 1128L368 1368L240 1368L240 1392"><title>нет или отчёт выключен</title></path>
+<g class="edge-guard"><rect x="247" y="761.5" width="121" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="307.5" y="773.5" dominant-baseline="central">[да, уведомления</text><text class="guard" x="307.5" y="786.5" dominant-baseline="central">разрешены]</text></g>
+<g class="edge-guard"><rect x="255" y="932.68" width="186" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="348" y="943.68" dominant-baseline="central">[нет или действует /mute]</text></g>
+<g class="edge-guard"><rect x="90" y="1201" width="143" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="161.5" y="1212" dominant-baseline="central">[да, отчёт включён]</text></g>
+<g class="edge-guard"><rect x="254" y="1186.3" width="107" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="307.5" y="1198.3" dominant-baseline="central">[нет или отчёт</text><text class="guard" x="307.5" y="1211.3" dominant-baseline="central">выключен]</text></g>
+<g data-node="s" data-responsibility="Telegram-бот фермы"><title>Начало · Telegram-бот фермы</title><circle cx="240" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="events" data-responsibility="Telegram-бот фермы"><title>Обработать новые события клиентов и восстановления · Telegram-бот фермы</title><rect class="action" x="128" y="272" width="224" height="80" rx="8"/><text class="node-label" x="240" y="296" dominant-baseline="central">Обработать новые</text><text class="node-label" x="240" y="312" dominant-baseline="central">события клиентов и</text><text class="node-label" x="240" y="328" dominant-baseline="central">восстановления</text></g>
+<g data-node="resources" data-responsibility="Telegram-бот фермы"><title>Проверить пороги диска, памяти, CPU и БД · Telegram-бот фермы</title><rect class="action" x="128" y="408" width="224" height="64" rx="8"/><text class="node-label" x="240" y="432" dominant-baseline="central">Проверить пороги</text><text class="node-label" x="240" y="448" dominant-baseline="central">диска, памяти, CPU и БД</text></g>
+<g data-node="restart" data-responsibility="Telegram-бот фермы"><title>Сверить результат ожидаемых перезапусков · Telegram-бот фермы</title><rect class="action" x="128" y="528" width="224" height="80" rx="8"/><text class="node-label" x="240" y="552" dominant-baseline="central">Сверить результат</text><text class="node-label" x="240" y="568" dominant-baseline="central">ожидаемых</text><text class="node-label" x="240" y="584" dominant-baseline="central">перезапусков</text></g>
+<g data-node="alerts" data-responsibility="Telegram-бот фермы"><title>Есть предупреждения к отправке? · Telegram-бот фермы</title><polygon class="decision" points="240,664 352,704 240,744 128,704"/><text class="node-label question" x="240" y="689.5" dominant-baseline="central">Есть</text><text class="node-label question" x="240" y="704" dominant-baseline="central">предупреждения</text><text class="node-label question" x="240" y="718.5" dominant-baseline="central">к отправке?</text></g>
+<g data-node="notify" data-responsibility="Telegram-бот фермы"><title>Передать предупреждения в привязанные чаты · Telegram-бот фермы</title><rect class="action" x="128" y="824" width="224" height="80" rx="8"/><text class="node-label" x="240" y="848" dominant-baseline="central">Передать</text><text class="node-label" x="240" y="864" dominant-baseline="central">предупреждения в</text><text class="node-label" x="240" y="880" dominant-baseline="central">привязанные чаты</text></g>
+<g data-node="m" data-responsibility="Telegram-бот фермы"><title>Слияние · Telegram-бот фермы</title><polygon class="merge" points="240,960 256,976 240,992 224,976"/></g>
+<g data-node="report" data-responsibility="Telegram-бот фермы"><title>Наступил час ещё не отправленного отчёта? · Telegram-бот фермы</title><polygon class="decision" points="240,1048 352,1112 240,1176 128,1112"/><text class="node-label question" x="240" y="1097.5" dominant-baseline="central">Наступил час ещё</text><text class="node-label question" x="240" y="1112" dominant-baseline="central">не отправленного</text><text class="node-label question" x="240" y="1126.5" dominant-baseline="central">отчёта?</text></g>
+<g data-node="send" data-responsibility="Telegram-бот фермы"><title>Сформировать и отправить суточный отчёт · Telegram-бот фермы</title><rect class="action" x="128" y="1256" width="224" height="80" rx="8"/><text class="node-label" x="240" y="1280" dominant-baseline="central">Сформировать и</text><text class="node-label" x="240" y="1296" dominant-baseline="central">отправить суточный</text><text class="node-label" x="240" y="1312" dominant-baseline="central">отчёт</text></g>
+<g data-node="e" data-responsibility="Telegram-бот фермы"><title>Конец · Telegram-бот фермы</title><circle cx="240" cy="1408" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="240" cy="1408" r="10.8" fill="#17344c"/></g>
+</svg>

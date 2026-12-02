@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="2104" viewBox="0 0 1760 2104" role="img" aria-labelledby="title">
+<title id="title">18.1 Переключение слежения на открытые и приостановленные рынки · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Администратор"><rect x="32" y="72" width="368" height="2000" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="216" y="104" dominant-baseline="central">Администратор</text></g>
+<g data-lane="Сайт маркетов"><rect x="400" y="72" width="664" height="2000" fill="#f5faf7" stroke="#a9bfd0"/><rect x="400" y="72" width="664" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="732" y="104" dominant-baseline="central">Сайт маркетов</text></g>
+<g data-lane="Рабочий парсера"><rect x="1064" y="72" width="664" height="2000" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="1064" y="72" width="664" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="1396" y="104" dominant-baseline="central">Рабочий парсера</text></g>
+<path data-edge="0" data-from="s" data-to="a" class="flow" d="M216 216L216 272"><title>s → a</title></path>
+<path data-edge="1" data-from="a" data-to="b" class="flow" d="M272 336L272 424L616 424"><title>a → b</title></path>
+<path data-edge="2" data-from="b" data-to="d1" class="flow" d="M728 456L728 512"><title>b → d1</title></path>
+<path data-edge="3" data-from="d1" data-to="c" class="flow" d="M728 592L728 680L696 680"><title>да</title></path>
+<path data-edge="4" data-from="d1" data-to="d" class="flow" d="M744 586.29L744 712L768 712"><title>нет</title></path>
+<path data-edge="5" data-from="c" data-to="m1" class="flow" d="M696 744L728 744L728 808"><title>c → m1</title></path>
+<path data-edge="6" data-from="d" data-to="m1" class="flow" d="M824 744L824 824L744 824"><title>d → m1</title></path>
+<path data-edge="7" data-from="m1" data-to="e" class="flow" d="M728 840L728 896"><title>m1 → e</title></path>
+<path data-edge="8" data-from="e" data-to="d2" class="flow" d="M784 960L784 1056L1280 1056"><title>e → d2</title></path>
+<path data-edge="9" data-from="d2" data-to="g" class="flow" d="M1408 1090.29L1408 1208L1432 1208"><title>POKER_FOCUS_FILE задан, вне фермы</title></path>
+<path data-edge="10" data-from="d2" data-to="f" class="flow" d="M1392 1096L1392 1192L1360 1192"><title>нет</title></path>
+<path data-edge="11" data-from="g" data-to="d3" class="flow" d="M1528 1240L1528 1320L1459.2 1320"><title>g → d3</title></path>
+<path data-edge="12" data-from="d3" data-to="i" class="flow" d="M1408 1370.29L1408 1488L1432 1488"><title>да</title></path>
+<path data-edge="13" data-from="d3" data-to="h" class="flow" d="M1392 1376L1392 1472L1360 1472"><title>нет</title></path>
+<path data-edge="14" data-from="i" data-to="d4" class="flow" d="M1528 1520L1528 1600L1459.2 1600"><title>i → d4</title></path>
+<path data-edge="15" data-from="d4" data-to="j" class="flow" d="M1392 1656L1392 1760L1360 1760"><title>да</title></path>
+<path data-edge="16" data-from="d4" data-to="k" class="flow" d="M1408 1650.29L1408 1776L1432 1776"><title>несколько клиентов</title></path>
+<path data-edge="17" data-from="f" data-to="m2" class="flow" d="M1192 1240L1192 1440L1104 1440L1104 1904L1360 1904L1360 1896L1384 1896"><title>f → m2</title></path>
+<path data-edge="18" data-from="h" data-to="m2" class="flow" d="M1192 1520L1192 1728L1120 1728L1120 1888L1376 1888"><title>h → m2</title></path>
+<path data-edge="19" data-from="j" data-to="m2" class="flow" d="M1360 1792L1392 1792L1392 1872"><title>j → m2</title></path>
+<path data-edge="20" data-from="k" data-to="m2" class="flow" d="M1488 1816L1488 1888L1408 1888"><title>k → m2</title></path>
+<path data-edge="21" data-from="m2" data-to="z" class="flow" d="M1392 1904L1392 1960"><title>m2 → z</title></path>
+<g class="edge-guard"><rect x="680" y="620.6" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="700.5" y="631.6" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="751" y="631.86" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="775" y="642.86" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="1415" y="1124.76" width="188" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="1509" y="1136.76" dominant-baseline="central">[POKER_FOCUS_FILE задан,</text><text class="guard" x="1509" y="1149.76" dominant-baseline="central">вне фермы]</text></g>
+<g class="edge-guard"><rect x="1337" y="1128.2" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="1361" y="1139.2" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="1415" y="1412.26" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="1435.5" y="1423.26" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="1337" y="1408.2" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="1361" y="1419.2" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="1344" y="1691.8" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="1364.5" y="1702.8" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="1415" y="1695.86" width="153" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="1491.5" y="1706.86" dominant-baseline="central">[несколько клиентов]</text></g>
+<g data-node="s" data-responsibility="Администратор"><title>Начало · Администратор</title><circle cx="216" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="a" data-responsibility="Администратор"><title>Переключить настройку focus · Администратор</title><rect class="action" x="104" y="272" width="224" height="64" rx="8"/><text class="node-label" x="216" y="296" dominant-baseline="central">Переключить настройку</text><text class="node-label" x="216" y="312" dominant-baseline="central">focus</text></g>
+<g data-node="b" data-responsibility="Сайт маркетов"><title>Получить настройку и статусы рынков · Сайт маркетов</title><rect class="action" x="616" y="392" width="224" height="64" rx="8"/><text class="node-label" x="728" y="416" dominant-baseline="central">Получить настройку и</text><text class="node-label" x="728" y="432" dominant-baseline="central">статусы рынков</text></g>
+<g data-node="d1" data-responsibility="Сайт маркетов"><title>Режим включён
+и есть рынки? · Сайт маркетов</title><polygon class="decision" points="728,512 840,552 728,592 616,552"/><text class="node-label question" x="728" y="544.75" dominant-baseline="central">Режим включён и</text><text class="node-label question" x="728" y="559.25" dominant-baseline="central">есть рынки?</text></g>
+<g data-node="c" data-responsibility="Сайт маркетов"><title>Собрать пары «турнир — игрок», установить on: true · Сайт маркетов</title><rect class="action" x="472" y="672" width="224" height="80" rx="8"/><text class="node-label" x="584" y="696" dominant-baseline="central">Собрать пары «турнир —</text><text class="node-label" x="584" y="712" dominant-baseline="central">игрок», установить on:</text><text class="node-label" x="584" y="728" dominant-baseline="central">true</text></g>
+<g data-node="d" data-responsibility="Сайт маркетов"><title>Установить on: false · Сайт маркетов</title><rect class="action" x="768" y="680" width="224" height="64" rx="8"/><text class="node-label" x="880" y="712" dominant-baseline="central">Установить on: false</text></g>
+<g data-node="m1" data-responsibility="Сайт маркетов"><title>Слияние · Сайт маркетов</title><polygon class="merge" points="728,808 744,824 728,840 712,824"/></g>
+<g data-node="e" data-responsibility="Сайт маркетов"><title>Записать data/focus.json · Сайт маркетов</title><rect class="action" x="616" y="896" width="224" height="64" rx="8"/><text class="node-label" x="728" y="920" dominant-baseline="central">Записать</text><text class="node-label" x="728" y="936" dominant-baseline="central">data/focus.json</text></g>
+<g data-node="d2" data-responsibility="Рабочий парсера"><title>Чтение focus доступно? · Рабочий парсера</title><polygon class="decision" points="1392,1016 1504,1056 1392,1096 1280,1056"/><text class="node-label question" x="1392" y="1048.75" dominant-baseline="central">Чтение focus</text><text class="node-label question" x="1392" y="1063.25" dominant-baseline="central">доступно?</text></g>
+<g data-node="f" data-responsibility="Рабочий парсера"><title>Продолжить работу с текущими назначениями · Рабочий парсера</title><rect class="action" x="1136" y="1176" width="224" height="64" rx="8"/><text class="node-label" x="1248" y="1200" dominant-baseline="central">Продолжить работу с</text><text class="node-label" x="1248" y="1216" dominant-baseline="central">текущими назначениями</text></g>
+<g data-node="g" data-responsibility="Рабочий парсера"><title>Прочитать файл на проходе опроса · Рабочий парсера</title><rect class="action" x="1432" y="1176" width="224" height="64" rx="8"/><text class="node-label" x="1544" y="1200" dominant-baseline="central">Прочитать файл на</text><text class="node-label" x="1544" y="1216" dominant-baseline="central">проходе опроса</text></g>
+<g data-node="d3" data-responsibility="Рабочий парсера"><title>on: true? · Рабочий парсера</title><polygon class="decision" points="1392,1296 1504,1336 1392,1376 1280,1336"/><text class="node-label question" x="1392" y="1336" dominant-baseline="central">on: true?</text></g>
+<g data-node="h" data-responsibility="Рабочий парсера"><title>Продолжить обычное слежение · Рабочий парсера</title><rect class="action" x="1136" y="1456" width="224" height="64" rx="8"/><text class="node-label" x="1248" y="1480" dominant-baseline="central">Продолжить обычное</text><text class="node-label" x="1248" y="1496" dominant-baseline="central">слежение</text></g>
+<g data-node="i" data-responsibility="Рабочий парсера"><title>Отметить готовность и определить роли · Рабочий парсера</title><rect class="action" x="1432" y="1456" width="224" height="64" rx="8"/><text class="node-label" x="1544" y="1480" dominant-baseline="central">Отметить готовность и</text><text class="node-label" x="1544" y="1496" dominant-baseline="central">определить роли</text></g>
+<g data-node="d4" data-responsibility="Рабочий парсера"><title>Готов один клиент? · Рабочий парсера</title><polygon class="decision" points="1392,1576 1504,1616 1392,1656 1280,1616"/><text class="node-label question" x="1392" y="1608.75" dominant-baseline="central">Готов один</text><text class="node-label question" x="1392" y="1623.25" dominant-baseline="central">клиент?</text></g>
+<g data-node="j" data-responsibility="Рабочий парсера"><title>Искать турниры и вести все назначенные пары · Рабочий парсера</title><rect class="action" x="1136" y="1744" width="224" height="64" rx="8"/><text class="node-label" x="1248" y="1768" dominant-baseline="central">Искать турниры и вести</text><text class="node-label" x="1248" y="1784" dominant-baseline="central">все назначенные пары</text></g>
+<g data-node="k" data-responsibility="Рабочий парсера"><title>Разведчику искать турниры, трекерам вести свои пары · Рабочий парсера</title><rect class="action" x="1432" y="1736" width="224" height="80" rx="8"/><text class="node-label" x="1544" y="1760" dominant-baseline="central">Разведчику искать</text><text class="node-label" x="1544" y="1776" dominant-baseline="central">турниры, трекерам</text><text class="node-label" x="1544" y="1792" dominant-baseline="central">вести свои пары</text></g>
+<g data-node="m2" data-responsibility="Рабочий парсера"><title>Слияние · Рабочий парсера</title><polygon class="merge" points="1392,1872 1408,1888 1392,1904 1376,1888"/></g>
+<g data-node="z" data-responsibility="Рабочий парсера"><title>Конец · Рабочий парсера</title><circle cx="1392" cy="1976" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="1392" cy="1976" r="10.8" fill="#17344c"/></g>
+</svg>
