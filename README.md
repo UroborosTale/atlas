@@ -10,4 +10,4 @@ Workflow проверяет реестр и публикует содержим�
 
 ## Обновление UML-диаграмм
 
-Действия и переходы хранятся в `dist/catalog.js`. Дорожки распределяются по ролям из модели и правилам в `scripts/uml-responsibilities.cjs`. После изменения моделей запустите `node scripts/render-uml-swimlanes.cjs`, затем `node scripts/validate-catalog.cjs`. Диаграммы состояний хранятся в исходном виде.
+Действия и переходы хранятся в `dist/catalog.js`. Дорожки распределяются по ролям из модели и правилам в `scripts/uml-responsibilities.cjs`. После изменения диаграмм деятельности запустите `node scripts/render-uml-swimlanes.cjs`, затем `node scripts/validate-catalog.cjs`. `reviewedDiagram` указывает на SVG актуальной версии для изменённой схемы. Обновлённые SVG диаграмм состояний редактируются отдельно.

@@ -20,7 +20,7 @@
     simulation: 'Приоритетное слежение и тестирование',
     poly: 'Обмен, торги и расчёты с Poly'
   };
-  const requiresClarification = model => model.id === '19.2';
+  const requiresClarification = model => model.documentationStatus === 'needs-clarification';
 
   // Numbered modules from the source become processes where they share one purpose.
   // The local exchange is split by domain; overview and state diagrams are shared.
@@ -94,7 +94,7 @@
   }));
   const models = catalog.models.map(model => ({
     ...model,
-    diagram: model.kind === 'state' ? model.diagram : 'diagrams/swimlanes-2.5/' + model.id + '.svg',
+    diagram: model.reviewedDiagram || (model.kind === 'state' ? model.diagram : 'diagrams/swimlanes-2.5/' + model.id + '.svg'),
     scope: model.sectionId === 'poly' ? 'poly' : 'current',
     source: model.source,
     ...(requiresClarification(model) ? {documentationStatus: 'needs-clarification'} : {}),
@@ -122,7 +122,6 @@
     ['live-markets', 'probability', 'call', 'Обновить модель при синхронизации', '11.2'],
     ['live-markets', 'quoting', 'call', 'Обновить котировки при синхронизации', '11.2'],
     ['live-markets', 'settlement', 'call', 'Закрыть торги и подготовить расчёт', '11.2'],
-    ['live-markets', 'demo', 'call', 'Выполнить ход ботов в демо-режиме', '11.2'],
     ['probability', 'quoting', 'data', 'Передать вероятности маркет-мейкеру', '12.1'],
     ['quoting', 'settlement', 'call', 'Предложить расчёт для определившегося исхода', '13.1'],
     ['quoting', 'orders', 'call', 'Проверить и обработать заявку по актуальной книге', '13.2'],
@@ -194,17 +193,17 @@
       ], ['00.1'], 'Рейтинг, рынки и выгрузка работают по независимым триггерам. Ветви показывают разные способы использования сохранённых данных.'),
     route('payout',
       'Проследить путь подтверждённого вылета до расчёта по рынку.',
-      'Рабочий фермы подтверждает отсутствие игрока.',
+      'Парсер подтверждает пропажу игрока при чтении турнира.',
       'Выплата становится доступна или рынок отменяется с возвратом ставок. Откат возвращает расчёт на подтверждение.',
       [
         step('payout-bust', 'Подтвердить вылет игрока', 'tracking', '00.2', [options('payout-market')], {
-          description: 'Рабочий закрывает вход игрока с местом и сохраняет скриншот.',
-          result: 'Сервер маркетов получает закрытие первого входа из базы парсера.'
+          description: 'Парсер закрывает вход или фиксирует поздний вылет. Скриншот сохраняется при наличии кадра и включённой записи.',
+          result: 'Сервер маркетов читает состояние первого входа из базы парсера.'
         }),
         step('payout-market', 'Обновить данные рынка', 'live-markets', '11.2', [
-          options('payout-market', 'Ожидать новые данные, если места пока неизвестны', 'alternative'),
-          options('payout-confirm', 'Известны места и определены исходы либо турнир завершился', 'alternative')
-        ], {description: 'Сервер маркетов читает снимок, а модель и мейкер обновляют вероятности и котировки. Определившийся рынок может закрыться до окончания турнира.'}),
+          options('payout-market', 'Турнир продолжается, исходы рынка ещё определяются', 'alternative'),
+          options('payout-confirm', 'Исходы рынка определены или турнир завершился', 'alternative')
+        ], {description: 'По новому снимку модель и мейкер обновляют вероятности и котировки. При завершении турнира с выбывшими без места прогон модели пропускается, расчёт готовится по правилам рынка.'}),
         step('payout-confirm', 'Подготовить и подтвердить расчёт', 'settlement', '14.4', [
           options('payout-dispute', 'Подтверждены выплаты', 'alternative'),
           options('payout-return', 'Подтверждён возврат ставок', 'alternative')
@@ -268,7 +267,7 @@
         ]),
         step('poly-close', 'Рассчитать рынок на Poly', 'poly-settlement', '21.6'),
         step('poly-emergency', 'Приостановить торги и перейти на резерв', 'poly-fallback', '21.4')
-      ], [], 'Открытие рынка, торговый обмен и передача результата показаны в порядке просмотра. События запуска каждого процесса приведены отдельно.')
+      ], [], 'Целевой сценарий из ТЗ. Предоставленный код подтверждает работу локальной биржи. Взаимодействие с Poly описано как целевой процесс.')
   ];
 
   const processSection = new Map(processes.map(({id, sectionId}) => [id, sectionId]));
@@ -307,6 +306,6 @@
 
   window.ATLAS_DATA = {
     sections, processes, models, routes, relations, sectionRelations, routeTransitions, sectionRoutes,
-    version: {id: '2.5', date: '2026-12-02', description: 'Дорожки ответственности в UML-диаграммах деятельности'}
+    version: {id: '2.6', date: '2026-12-03', description: 'UML-модели сверены с кодом программы'}
   };
 }());

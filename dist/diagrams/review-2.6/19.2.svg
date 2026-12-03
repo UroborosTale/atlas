@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="2000" viewBox="0 0 2200 2000" role="img" aria-labelledby="title">
+<title id="title">19.2 Подбор параметров маркет-мейкера · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Пользователь"><rect x="32" y="72" width="368" height="1896" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="216" y="104" dominant-baseline="central">Пользователь</text></g>
+<g data-lane="Симулятор"><rect x="400" y="72" width="664" height="1896" fill="#f5faf7" stroke="#a9bfd0"/><rect x="400" y="72" width="664" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="732" y="104" dominant-baseline="central">Симулятор</text></g>
+<g data-lane="Администратор"><rect x="1064" y="72" width="368" height="1896" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="1064" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="1248" y="104" dominant-baseline="central">Администратор</text></g>
+<g data-lane="Сайт маркетов"><rect x="1432" y="72" width="368" height="1896" fill="#f5faf7" stroke="#a9bfd0"/><rect x="1432" y="72" width="368" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="1616" y="104" dominant-baseline="central">Сайт маркетов</text></g>
+<g data-lane="Управление потоком"><rect x="1800" y="72" width="368" height="1896" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="1800" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="1984" y="104" dominant-baseline="central">Управление потоком</text></g>
+<path data-edge="0" data-from="s" data-to="a" class="flow" d="M216 216L216 272"><title>s → a</title></path>
+<path data-edge="1" data-from="a" data-to="b" class="flow" d="M272 336L272 432L616 432"><title>a → b</title></path>
+<path data-edge="2" data-from="b" data-to="c" class="flow" d="M728 472L728 528"><title>b → c</title></path>
+<path data-edge="3" data-from="c" data-to="d" class="flow" d="M728 608L728 664"><title>c → d</title></path>
+<path data-edge="4" data-from="d" data-to="acceptable" class="flow" d="M728 760L728 816"><title>d → acceptable</title></path>
+<path data-edge="5" data-from="acceptable" data-to="e" class="flow" d="M728 928L728 1016L696 1016"><title>да</title></path>
+<path data-edge="6" data-from="acceptable" data-to="fallback" class="flow" d="M744 920L744 1048L768 1048"><title>нет</title></path>
+<path data-edge="7" data-from="e" data-to="selected" class="flow" d="M696 1080L728 1080L728 1144"><title>e → selected</title></path>
+<path data-edge="8" data-from="fallback" data-to="selected" class="flow" d="M824 1088L824 1160L744 1160"><title>fallback → selected</title></path>
+<path data-edge="9" data-from="selected" data-to="f" class="flow" d="M728 1176L728 1232"><title>selected → f</title></path>
+<path data-edge="10" data-from="f" data-to="d1" class="flow" d="M784 1312L784 1408L1136 1408"><title>f → d1</title></path>
+<path data-edge="11" data-from="d1" data-to="g" class="flow" d="M1248 1448L1248 1528"><title>да</title></path>
+<path data-edge="12" data-from="d1" data-to="m1" class="flow" d="M1315.2 1424L1984 1424L1984 1768"><title>оставить для анализа</title></path>
+<path data-edge="13" data-from="g" data-to="persist" class="flow" d="M1304 1592L1304 1680L1504 1680"><title>g → persist</title></path>
+<path data-edge="14" data-from="persist" data-to="m1" class="flow" d="M1672 1712L1672 1784L1968 1784"><title>persist → m1</title></path>
+<path data-edge="15" data-from="m1" data-to="z" class="flow" d="M1984 1800L1984 1856"><title>m1 → z</title></path>
+<g class="edge-guard"><rect x="680" y="956.6" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="700.5" y="967.6" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="751" y="966.6" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="775" y="977.6" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="1255" y="1473" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="1275.5" y="1484" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="1534.16" y="1431" width="164" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="1616.16" y="1442" dominant-baseline="central">[оставить для анализа]</text></g>
+<g data-node="s" data-responsibility="Пользователь"><title>Начало · Пользователь</title><circle cx="216" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="a" data-responsibility="Пользователь"><title>Запустить calibrate · Пользователь</title><rect class="action" x="104" y="272" width="224" height="64" rx="8"/><text class="node-label" x="216" y="304" dominant-baseline="central">Запустить calibrate</text></g>
+<g data-node="b" data-responsibility="Симулятор"><title>Загрузить сетку вариантов коэффициентов · Симулятор</title><rect class="action" x="616" y="392" width="224" height="80" rx="8"/><text class="node-label" x="728" y="416" dominant-baseline="central">Загрузить сетку</text><text class="node-label" x="728" y="432" dominant-baseline="central">вариантов</text><text class="node-label" x="728" y="448" dominant-baseline="central">коэффициентов</text></g>
+<g data-node="c" data-responsibility="Симулятор"><title>Прогнать варианты по пяти сценариям с заданным числом seed · Симулятор</title><rect class="action" x="616" y="528" width="224" height="80" rx="8"/><text class="node-label" x="728" y="552" dominant-baseline="central">Прогнать варианты по</text><text class="node-label" x="728" y="568" dominant-baseline="central">пяти сценариям с</text><text class="node-label" x="728" y="584" dominant-baseline="central">заданным числом seed</text></g>
+<g data-node="d" data-responsibility="Симулятор"><title>Рассчитать прибыль, средний спред и долю двустороннего котирования · Симулятор</title><rect class="action" x="616" y="664" width="224" height="96" rx="8"/><text class="node-label" x="728" y="688" dominant-baseline="central">Рассчитать прибыль,</text><text class="node-label" x="728" y="704" dominant-baseline="central">средний спред и долю</text><text class="node-label" x="728" y="720" dominant-baseline="central">двустороннего</text><text class="node-label" x="728" y="736" dominant-baseline="central">котирования</text></g>
+<g data-node="acceptable" data-responsibility="Симулятор"><title>Есть варианты в пределах ограничений? · Симулятор</title><polygon class="decision" points="728,816 840,872 728,928 616,872"/><text class="node-label question" x="728" y="857.5" dominant-baseline="central">Есть варианты в</text><text class="node-label question" x="728" y="872" dominant-baseline="central">пределах</text><text class="node-label question" x="728" y="886.5" dominant-baseline="central">ограничений?</text></g>
+<g data-node="e" data-responsibility="Симулятор"><title>Выбрать минимальный средний спред с учётом прибыли при равенстве · Симулятор</title><rect class="action" x="472" y="1008" width="224" height="80" rx="8"/><text class="node-label" x="584" y="1032" dominant-baseline="central">Выбрать минимальный</text><text class="node-label" x="584" y="1048" dominant-baseline="central">средний спред с учётом</text><text class="node-label" x="584" y="1064" dominant-baseline="central">прибыли при равенстве</text></g>
+<g data-node="fallback" data-responsibility="Симулятор"><title>Выбрать максимальную среднюю прибыль среди всех вариантов · Симулятор</title><rect class="action" x="768" y="1008" width="224" height="80" rx="8"/><text class="node-label" x="880" y="1032" dominant-baseline="central">Выбрать максимальную</text><text class="node-label" x="880" y="1048" dominant-baseline="central">среднюю прибыль</text><text class="node-label" x="880" y="1064" dominant-baseline="central">среди всех вариантов</text></g>
+<g data-node="selected" data-responsibility="Симулятор"><title>Слияние · Симулятор</title><polygon class="merge" points="728,1144 744,1160 728,1176 712,1160"/></g>
+<g data-node="f" data-responsibility="Симулятор"><title>Вывести подобранные коэффициенты и правило выбора · Симулятор</title><rect class="action" x="616" y="1232" width="224" height="80" rx="8"/><text class="node-label" x="728" y="1256" dominant-baseline="central">Вывести подобранные</text><text class="node-label" x="728" y="1272" dominant-baseline="central">коэффициенты и</text><text class="node-label" x="728" y="1288" dominant-baseline="central">правило выбора</text></g>
+<g data-node="d1" data-responsibility="Администратор"><title>Применить коэффициенты? · Администратор</title><polygon class="decision" points="1248,1368 1360,1408 1248,1448 1136,1408"/><text class="node-label question" x="1248" y="1400.75" dominant-baseline="central">Применить</text><text class="node-label question" x="1248" y="1415.25" dominant-baseline="central">коэффициенты?</text></g>
+<g data-node="g" data-responsibility="Администратор"><title>Внести коэффициенты и указать причину · Администратор</title><rect class="action" x="1136" y="1528" width="224" height="64" rx="8"/><text class="node-label" x="1248" y="1552" dominant-baseline="central">Внести коэффициенты и</text><text class="node-label" x="1248" y="1568" dominant-baseline="central">указать причину</text></g>
+<g data-node="persist" data-responsibility="Сайт маркетов"><title>Сохранить параметры и пересчитать котировки · Сайт маркетов</title><rect class="action" x="1504" y="1648" width="224" height="64" rx="8"/><text class="node-label" x="1616" y="1672" dominant-baseline="central">Сохранить параметры и</text><text class="node-label" x="1616" y="1688" dominant-baseline="central">пересчитать котировки</text></g>
+<g data-node="m1" data-responsibility="Управление потоком"><title>Слияние · Управление потоком</title><polygon class="merge" points="1984,1768 2000,1784 1984,1800 1968,1784"/></g>
+<g data-node="z" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="1984" cy="1872" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="1984" cy="1872" r="10.8" fill="#17344c"/></g>
+</svg>

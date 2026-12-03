@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="884" height="856" viewBox="0 0 884 856" role="img" aria-labelledby="title">
+<title id="title">14.S1 Состояния рынка и расчёт выплат</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(20.5 0)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 603.6)">
+<title>UML</title>
+<polygon fill="white" stroke="transparent" points="-21.6,21.6 -21.6,-603.6 820.6,-603.6 820.6,21.6 -21.6,21.6"/>
+<!-- i&#45;&gt;draft -->
+<g data-edge="0" data-from="i" data-to="draft"><title>i → draft</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M529,-567.78C529,-557.94 529,-538.27 529,-522.31"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="529,-515.29 532.11,-522.19 529.13,-518.74 529.13,-522.19 529,-522.19 528.88,-522.19 528.88,-518.74 525.9,-522.19 529,-515.29 529,-515.29"/>
+</g>
+<!-- draft&#45;&gt;open -->
+<g data-edge="2" data-from="draft" data-to="open"><title>Открыть / пересчитать котировки</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M484.51,-478.98C438.06,-461.21 365.28,-433.37 316.4,-414.67"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="309.67,-412.09 317.22,-411.65 312.93,-413.2 316.16,-414.44 316.11,-414.55 316.07,-414.67 312.85,-413.44 315,-417.45 309.67,-412.09 309.67,-412.09"/>
+<text text-anchor="middle" x="420" y="-445" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[2]</text>
+</g>
+<!-- draft&#45;&gt;paused -->
+<g data-edge="3" data-from="draft" data-to="paused"><title>Команда паузы</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M510.15,-478.76C497.08,-466.8 482,-453 482,-453 482,-453 482,-442 482,-442 482,-442 492.12,-431.88 502.97,-421.03"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="507.97,-416.03 505.29,-423.1 505.62,-418.55 503.18,-420.99 503.1,-420.9 503.01,-420.82 505.45,-418.38 500.9,-418.71 507.97,-416.03 507.97,-416.03"/>
+<text text-anchor="middle" x="489" y="-445" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[3]</text>
+</g>
+<!-- draft&#45;&gt;paused -->
+<!-- draft&#45;&gt;closed -->
+<g data-edge="4" data-from="draft" data-to="closed"><title>Команда закрытия</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M552.81,-478.84C585.43,-455.33 640,-416 640,-416 640,-416 640,-372 640,-372 640,-372 471,-335 471,-335 471,-335 409.34,-322.13 353.49,-310.47"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="346.71,-309.06 354.1,-307.43 350.12,-309.64 353.49,-310.34 353.47,-310.47 353.44,-310.59 350.06,-309.88 352.83,-313.51 346.71,-309.06 346.71,-309.06"/>
+<text text-anchor="middle" x="647" y="-391.5" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[4]</text>
+</g>
+<!-- draft&#45;&gt;void -->
+<g data-edge="14" data-from="draft" data-to="void"><title>Отмена [указана причина]</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M569.61,-478.88C598.05,-466.89 631,-453 631,-453 631,-453 665,-416 665,-416 665,-416 744,-309 744,-309 744,-309 750,-247 750,-247 750,-247 750,-236 750,-236 750,-236 503,-210 503,-210 503,-210 501.47,-209.76 498.79,-209.34"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="491.75,-208.24 499.04,-206.24 495.17,-208.65 498.58,-209.18 498.56,-209.31 498.54,-209.43 495.14,-208.9 498.08,-212.38 491.75,-208.24 491.75,-208.24"/>
+<text text-anchor="middle" x="734" y="-338" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[10]</text>
+</g>
+<!-- draft&#45;&gt;f -->
+<g data-edge="1" data-from="draft" data-to="f"><title>Удалить черновик</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M585.13,-478.88C624.45,-466.89 670,-453 670,-453 670,-453 716,-416 716,-416 716,-416 780,-309 780,-309 780,-309 785,-247 785,-247 785,-247 785,-236 785,-236 785,-236 302,-48 302,-48 302,-48 244.77,-28.19 215.22,-17.96"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="208.35,-15.58 215.89,-14.91 211.65,-16.59 214.91,-17.72 214.87,-17.84 214.83,-17.96 211.57,-16.83 213.86,-20.77 208.35,-15.58 208.35,-15.58"/>
+<text text-anchor="middle" x="792" y="-239" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[1]</text>
+</g>
+<!-- open&#45;&gt;paused -->
+<g data-edge="5" data-from="open" data-to="paused"><title>Пауза [команда или риск L3 при l3_pause]</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M349.62,-394C376.59,-394 406.61,-394 434.25,-394"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="441.23,-394 434.33,-397.11 437.78,-394.13 434.33,-394.13 434.33,-394 434.33,-393.88 437.78,-393.88 434.33,-390.9 441.23,-394 441.23,-394"/>
+<text text-anchor="middle" x="395.5" y="-400" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[5]</text>
+</g>
+<!-- open&#45;&gt;closed -->
+<g data-edge="7" data-from="open" data-to="closed"><title>Конец турнира, известный исход или команда</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M247.77,-375.77C234.35,-362.35 218,-346 218,-346 218,-346 218,-335 218,-335 218,-335 229.34,-324.63 240.88,-314.07"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="246.15,-309.24 243.16,-316.19 243.69,-311.66 241.15,-313.99 241.06,-313.9 240.98,-313.81 243.52,-311.48 238.97,-311.61 246.15,-309.24 246.15,-309.24"/>
+<text text-anchor="middle" x="225" y="-338" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[7]</text>
+</g>
+<!-- open&#45;&gt;closed -->
+<!-- open&#45;&gt;pending -->
+<g data-edge="11" data-from="open" data-to="pending"><title>Подтверждена выплата</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M287.73,-375.8C320.2,-351.22 376,-309 376,-309 376,-309 393,-247 393,-247 393,-247 393,-236 393,-236 393,-236 299.54,-222 219.28,-209.97"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="212.05,-208.89 219.34,-206.84 215.48,-209.28 218.9,-209.79 218.88,-209.91 218.86,-210.04 215.45,-209.52 218.42,-212.98 212.05,-208.89 212.05,-208.89"/>
+<text text-anchor="middle" x="393" y="-288.5" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[8]</text>
+</g>
+<!-- open&#45;&gt;void -->
+<g data-edge="15" data-from="open" data-to="void"><title>Отмена [причина] или подтверждён возврат</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M304.48,-375.91C344.01,-358.8 399,-335 399,-335 399,-335 484,-309 484,-309 484,-309 608,-247 608,-247 608,-247 608,-236 608,-236 608,-236 543.95,-223.13 485.93,-211.47"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="478.89,-210.06 486.26,-208.37 482.29,-210.61 485.68,-211.29 485.65,-211.42 485.63,-211.54 482.24,-210.86 485.04,-214.46 478.89,-210.06 478.89,-210.06"/>
+<text text-anchor="middle" x="564" y="-288.5" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[11]</text>
+</g>
+<!-- paused&#45;&gt;open -->
+<g data-edge="6" data-from="paused" data-to="open"><title>Возобновить [команда или снижение риска]</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M441.49,-384.31C419.74,-381.91 402.5,-380 402.5,-380 402.5,-380 388.5,-380 388.5,-380 388.5,-380 374.87,-381.55 356.66,-383.61"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="349.76,-384.39 356.27,-380.53 353.18,-383.88 356.6,-383.49 356.62,-383.61 356.63,-383.74 353.2,-384.13 356.97,-386.7 349.76,-384.39 349.76,-384.39"/>
+<text text-anchor="middle" x="395.5" y="-383" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[6]</text>
+</g>
+<!-- paused&#45;&gt;closed -->
+<g data-edge="9" data-from="paused" data-to="closed"><title>Команда закрытия</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M473.98,-371.95C427.46,-354.15 361.32,-328.85 315.99,-311.51"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="309.45,-309.01 317.01,-308.57 312.72,-310.12 315.94,-311.36 315.9,-311.47 315.85,-311.59 312.63,-310.36 314.79,-314.37 309.45,-309.01 309.45,-309.01"/>
+<text text-anchor="middle" x="412" y="-338" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[4]</text>
+</g>
+<!-- paused&#45;&gt;pending -->
+<g data-edge="12" data-from="paused" data-to="pending"><title>Подтверждение выплаты или авторасчёт по предложению</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M543.13,-371.8C559.72,-346.92 585,-309 585,-309 585,-309 585,-273 585,-273 585,-273 428,-236 428,-236 428,-236 312,-220.51 219.24,-208.12"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="212.33,-207.2 219.58,-205.03 215.76,-207.53 219.18,-207.99 219.17,-208.11 219.15,-208.24 215.73,-207.78 218.76,-211.19 212.33,-207.2 212.33,-207.2"/>
+<text text-anchor="middle" x="592" y="-288.5" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[9]</text>
+</g>
+<!-- paused&#45;&gt;void -->
+<g data-edge="16" data-from="paused" data-to="void"><title>Отмена с причиной, подтверждённый или автоматический возврат</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M567.57,-371.9C597.88,-355.31 635,-335 635,-335 635,-335 711,-309 711,-309 711,-309 715,-247 715,-247 715,-247 715,-236 715,-236 715,-236 503,-210 503,-210 503,-210 501.47,-209.76 498.79,-209.34"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="491.75,-208.24 499.04,-206.24 495.17,-208.65 498.58,-209.18 498.56,-209.31 498.54,-209.43 495.14,-208.9 498.08,-212.38 491.75,-208.24 491.75,-208.24"/>
+<text text-anchor="middle" x="723" y="-288.5" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[12]</text>
+</g>
+<!-- closed&#45;&gt;open -->
+<g data-edge="8" data-from="closed" data-to="open"><title>Открыть / пересчитать котировки</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M279.24,-309.49C288.93,-321.39 300,-335 300,-335 300,-335 300,-346 300,-346 300,-346 291.01,-358.08 282.14,-369.99"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="277.83,-375.77 279.46,-368.38 279.79,-372.92 281.85,-370.16 281.96,-370.23 282.06,-370.31 279.99,-373.07 284.45,-372.09 277.83,-375.77 277.83,-375.77"/>
+<text text-anchor="middle" x="307" y="-338" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[2]</text>
+</g>
+<!-- closed&#45;&gt;paused -->
+<g data-edge="10" data-from="closed" data-to="paused"><title>Команда паузы</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M330.69,-309.12C376.7,-321.11 430,-335 430,-335 430,-335 459.97,-352.56 486.93,-368.35"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="492.98,-371.9 485.46,-371.09 489.94,-370.26 486.96,-368.52 487.03,-368.41 487.09,-368.3 490.07,-370.04 488.59,-365.73 492.98,-371.9 492.98,-371.9"/>
+<text text-anchor="middle" x="453" y="-338" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[3]</text>
+</g>
+<!-- closed&#45;&gt;pending -->
+<g data-edge="13" data-from="closed" data-to="pending"><title>Подтверждение выплаты или авторасчёт по предложению</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M234.93,-272.76C214.06,-260.8 190,-247 190,-247 190,-247 162.11,-229.07 138.48,-213.88"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="132.58,-210.09 140.06,-211.21 135.55,-211.85 138.45,-213.71 138.38,-213.82 138.31,-213.92 135.41,-212.06 136.7,-216.43 132.58,-210.09 132.58,-210.09"/>
+<text text-anchor="middle" x="197" y="-239" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[9]</text>
+</g>
+<!-- closed&#45;&gt;pending -->
+<!-- closed&#45;&gt;void -->
+<g data-edge="17" data-from="closed" data-to="void"><title>Отмена с причиной, подтверждённый или автоматический возврат</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M285.88,-272.91C305.22,-257.09 331,-236 331,-236 331,-236 347.03,-225.06 362.92,-214.21"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="368.74,-210.24 364.79,-216.7 365.96,-212.29 363.11,-214.24 363.04,-214.13 362.97,-214.03 365.82,-212.08 361.29,-211.57 368.74,-210.24 368.74,-210.24"/>
+<text text-anchor="middle" x="341" y="-239" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[12]</text>
+</g>
+<!-- closed&#45;&gt;void -->
+<!-- pending&#45;&gt;closed -->
+<g data-edge="20" data-from="pending" data-to="closed"><title>Откатить [указана причина] / восстановить позиции</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M207.55,-210.06C279.02,-222.06 362,-236 362,-236 362,-236 362,-247 362,-247 362,-247 335.37,-258.8 310.02,-270.04"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="303.62,-272.88 308.67,-267.25 306.72,-271.37 309.87,-269.97 309.92,-270.09 309.97,-270.2 306.82,-271.6 311.18,-272.92 303.62,-272.88 303.62,-272.88"/>
+<text text-anchor="middle" x="372" y="-239" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[15]</text>
+</g>
+<!-- pending&#45;&gt;pending -->
+<g data-edge="18" data-from="pending" data-to="pending"><title>Продлить [указана причина] / сдвинуть срок</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M212.19,-200.87C238.43,-200.23 258,-197.27 258,-192 258,-187.2 241.79,-184.32 219.09,-183.36"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="212.19,-183.13 219.19,-180.26 215.64,-183.12 219.09,-183.24 219.09,-183.36 219.08,-183.49 215.64,-183.37 218.99,-186.46 212.19,-183.13 212.19,-183.13"/>
+<text text-anchor="middle" x="268" y="-189.5" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[13]</text>
+</g>
+<!-- pending&#45;&gt;paid -->
+<g data-edge="19" data-from="pending" data-to="paid"><title>Срок истёк, окно нулевое или завершено досрочно</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M122.45,-173.66C137.62,-157.66 160.24,-133.81 176.77,-116.38"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="181.69,-111.19 179.2,-118.33 179.41,-113.78 177.04,-116.28 176.95,-116.2 176.86,-116.11 179.23,-113.61 174.69,-114.06 181.69,-111.19 181.69,-111.19"/>
+<text text-anchor="middle" x="165" y="-140" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[14]</text>
+</g>
+<!-- paid&#45;&gt;closed -->
+<g data-edge="21" data-from="paid" data-to="closed"><title>Откатить [указана причина] / отменить выплаты</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M265.4,-111.06C358.21,-134.56 514,-174 514,-174 514,-174 514,-210 514,-210 514,-210 398.79,-247.01 325.11,-270.69"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="318.11,-272.94 323.73,-267.87 321.36,-271.76 324.64,-270.71 324.68,-270.83 324.72,-270.94 321.43,-272 325.63,-273.78 318.11,-272.94 318.11,-272.94"/>
+<text text-anchor="middle" x="524" y="-189.5" font-family="DejaVu Sans" font-size="10.00" fill="#235781">[16]</text>
+</g>
+<!-- paid&#45;&gt;f -->
+<!-- void&#45;&gt;f -->
+<g data-edge="22" data-from="void" data-to="f"><title>void → f</title>
+<path fill="none" stroke="#516a7c" stroke-width="1.25" d="M382.49,-173.88C360.79,-141.62 316,-75 316,-75 316,-75 245.47,-37.34 213.46,-20.26"/>
+<polygon fill="#516a7c" stroke="#516a7c" stroke-width="1.25" points="207.26,-16.94 214.81,-17.45 210.36,-18.46 213.4,-20.08 213.35,-20.19 213.29,-20.3 210.24,-18.68 211.88,-22.93 207.26,-16.94 207.26,-16.94"/>
+</g>
+<!-- i -->
+<g data-node="i"><title>start</title>
+<ellipse fill="#17344c" stroke="#537c9e" stroke-width="1.3" cx="529" cy="-575" rx="7" ry="7"/>
+</g>
+<!-- draft -->
+<g data-node="draft"><title>Черновик (draft)</title>
+<path fill="#e9f1f8" stroke="#537c9e" stroke-width="1.3" d="M583,-515C583,-515 475,-515 475,-515 469,-515 463,-509 463,-503 463,-503 463,-491 463,-491 463,-485 469,-479 475,-479 475,-479 583,-479 583,-479 589,-479 595,-485 595,-491 595,-491 595,-503 595,-503 595,-509 589,-515 583,-515"/>
+<text text-anchor="middle" x="529" y="-493.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e42">Черновик (draft)</text>
+</g>
+<!-- open -->
+<g data-node="open"><title>Торги открыты (open)</title>
+<path fill="#e9f1f8" stroke="#537c9e" stroke-width="1.3" d="M337.5,-412C337.5,-412 192.5,-412 192.5,-412 186.5,-412 180.5,-406 180.5,-400 180.5,-400 180.5,-388 180.5,-388 180.5,-382 186.5,-376 192.5,-376 192.5,-376 337.5,-376 337.5,-376 343.5,-376 349.5,-382 349.5,-388 349.5,-388 349.5,-400 349.5,-400 349.5,-406 343.5,-412 337.5,-412"/>
+<text text-anchor="middle" x="265" y="-390.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e42">Торги открыты (open)</text>
+</g>
+<!-- paused -->
+<g data-node="paused"><title>Торги приостановлены (suspended)</title>
+<path fill="#e9f1f8" stroke="#537c9e" stroke-width="1.3" d="M604.5,-416C604.5,-416 453.5,-416 453.5,-416 447.5,-416 441.5,-410 441.5,-404 441.5,-404 441.5,-384 441.5,-384 441.5,-378 447.5,-372 453.5,-372 453.5,-372 604.5,-372 604.5,-372 610.5,-372 616.5,-378 616.5,-384 616.5,-384 616.5,-404 616.5,-404 616.5,-410 610.5,-416 604.5,-416"/>
+<text text-anchor="middle" x="529" y="-397.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e42">Торги приостановлены</text>
+<text text-anchor="middle" x="529" y="-384.4" font-family="DejaVu Sans" font-size="12.00" fill="#172e42">(suspended)</text>
+</g>
+<!-- closed -->
+<g data-node="closed"><title>Торги закрыты (closed)</title>
+<path fill="#e9f1f8" stroke="#537c9e" stroke-width="1.3" d="M341.5,-309C341.5,-309 188.5,-309 188.5,-309 182.5,-309 176.5,-303 176.5,-297 176.5,-297 176.5,-285 176.5,-285 176.5,-279 182.5,-273 188.5,-273 188.5,-273 341.5,-273 341.5,-273 347.5,-273 353.5,-279 353.5,-285 353.5,-285 353.5,-297 353.5,-297 353.5,-303 347.5,-309 341.5,-309"/>
+<text text-anchor="middle" x="265" y="-287.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e42">Торги закрыты (closed)</text>
+</g>
+<!-- pending -->
+<g data-node="pending"><title>Выплаты ожидают (resolved)</title>
+<path fill="#e9f1f8" stroke="#537c9e" stroke-width="1.3" d="M200,-210C200,-210 12,-210 12,-210 6,-210 0,-204 0,-198 0,-198 0,-186 0,-186 0,-180 6,-174 12,-174 12,-174 200,-174 200,-174 206,-174 212,-180 212,-186 212,-186 212,-198 212,-198 212,-204 206,-210 200,-210"/>
+<text text-anchor="middle" x="106" y="-188.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e42">Выплаты ожидают (resolved)</text>
+</g>
+<!-- paid -->
+<g data-node="paid"><title>Выплаты доступны (final)</title>
+<path fill="#e9f1f8" stroke="#537c9e" stroke-width="1.3" d="M281,-111C281,-111 115,-111 115,-111 109,-111 103,-105 103,-99 103,-99 103,-87 103,-87 103,-81 109,-75 115,-75 115,-75 281,-75 281,-75 287,-75 293,-81 293,-87 293,-87 293,-99 293,-99 293,-105 287,-111 281,-111"/>
+<text text-anchor="middle" x="198" y="-89.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e42">Выплаты доступны (final)</text>
+</g>
+<!-- void -->
+<g data-node="void"><title>Ставки возвращены (void)</title>
+<path fill="#e9f1f8" stroke="#537c9e" stroke-width="1.3" d="M479.5,-210C479.5,-210 308.5,-210 308.5,-210 302.5,-210 296.5,-204 296.5,-198 296.5,-198 296.5,-186 296.5,-186 296.5,-180 302.5,-174 308.5,-174 308.5,-174 479.5,-174 479.5,-174 485.5,-174 491.5,-180 491.5,-186 491.5,-186 491.5,-198 491.5,-198 491.5,-204 485.5,-210 479.5,-210"/>
+<text text-anchor="middle" x="394" y="-188.9" font-family="DejaVu Sans" font-size="12.00" fill="#172e42">Ставки возвращены (void)</text>
+</g>
+<!-- f -->
+<g data-node="f"><title>end</title>
+<ellipse fill="#17344c" stroke="#537c9e" stroke-width="1.3" cx="198" cy="-11" rx="7" ry="7"/>
+<ellipse fill="none" stroke="#537c9e" stroke-width="1.3" cx="198" cy="-11" rx="11" ry="11"/>
+</g>
+</g>
+</g>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#172e42">
+<path d="M25 631H859" stroke="#d7e3ed"/>
+<text x="25" y="657" font-size="14" font-weight="700">Условия переходов</text>
+<text x="25" y="686" fill="#235781" font-weight="700">[1]</text>
+<text x="63" y="686">Удалить черновик</text>
+<text x="25" y="704" fill="#235781" font-weight="700">[2]</text>
+<text x="63" y="704">Открыть / пересчитать котировки</text>
+<text x="25" y="722" fill="#235781" font-weight="700">[3]</text>
+<text x="63" y="722">Команда паузы</text>
+<text x="25" y="740" fill="#235781" font-weight="700">[4]</text>
+<text x="63" y="740">Команда закрытия</text>
+<text x="25" y="758" fill="#235781" font-weight="700">[5]</text>
+<text x="63" y="758">Пауза [команда или риск L3 при l3_pause]</text>
+<text x="25" y="776" fill="#235781" font-weight="700">[6]</text>
+<text x="63" y="776">Возобновить [команда или снижение риска]</text>
+<text x="25" y="794" fill="#235781" font-weight="700">[7]</text>
+<text x="63" y="794">Конец турнира, известный исход или команда</text>
+<text x="25" y="812" fill="#235781" font-weight="700">[8]</text>
+<text x="63" y="812">Подтверждена выплата</text>
+<text x="449" y="686" fill="#235781" font-weight="700">[9]</text>
+<text x="487" y="686">Подтверждение выплаты или авторасчёт по предложению</text>
+<text x="449" y="704" fill="#235781" font-weight="700">[10]</text>
+<text x="487" y="704">Отмена [указана причина]</text>
+<text x="449" y="722" fill="#235781" font-weight="700">[11]</text>
+<text x="487" y="722">Отмена [причина] или подтверждён возврат</text>
+<text x="449" y="740" fill="#235781" font-weight="700">[12]</text>
+<text x="487" y="740">Отмена с причиной, подтверждённый или автоматический</text>
+<text x="487" y="756">возврат</text>
+<text x="449" y="774" fill="#235781" font-weight="700">[13]</text>
+<text x="487" y="774">Продлить [указана причина] / сдвинуть срок</text>
+<text x="449" y="792" fill="#235781" font-weight="700">[14]</text>
+<text x="487" y="792">Срок истёк, окно нулевое или завершено досрочно</text>
+<text x="449" y="810" fill="#235781" font-weight="700">[15]</text>
+<text x="487" y="810">Откатить [указана причина] / восстановить позиции</text>
+<text x="449" y="828" fill="#235781" font-weight="700">[16]</text>
+<text x="487" y="828">Откатить [указана причина] / отменить выплаты</text>
+</g>
+</svg>

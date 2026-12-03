@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2128" height="2088" viewBox="0 0 2128 2088" role="img" aria-labelledby="title">
+<title id="title">19.1 Прогон симулятора маркет-мейкера · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Интерфейс запуска"><rect x="32" y="72" width="664" height="1984" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="664" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="364" y="104" dominant-baseline="central">Интерфейс запуска</text></g>
+<g data-lane="Симулятор"><rect x="696" y="72" width="664" height="1984" fill="#f5faf7" stroke="#a9bfd0"/><rect x="696" y="72" width="664" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="1028" y="104" dominant-baseline="central">Симулятор</text></g>
+<g data-lane="Сайт маркетов"><rect x="1360" y="72" width="368" height="1984" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="1360" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="1544" y="104" dominant-baseline="central">Сайт маркетов</text></g>
+<g data-lane="Управление потоком"><rect x="1728" y="72" width="368" height="1984" fill="#f5faf7" stroke="#a9bfd0"/><rect x="1728" y="72" width="368" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="1912" y="104" dominant-baseline="central">Управление потоком</text></g>
+<path data-edge="0" data-from="s" data-to="d1" class="flow" d="M360 216L360 272"><title>s → d1</title></path>
+<path data-edge="1" data-from="d1" data-to="a" class="flow" d="M427.2 328L824 328L824 440"><title>CLI: scenarios или открытие вкладки</title></path>
+<path data-edge="2" data-from="d1" data-to="b" class="flow" d="M427.2 296L1488 296L1488 432"><title>веб-запуск</title></path>
+<path data-edge="3" data-from="d1" data-to="d" class="flow" d="M472 312L1120 312L1120 440"><title>CLI: run</title></path>
+<path data-edge="4" data-from="b" data-to="d2" class="flow" d="M1544 512L1544 568"><title>b → d2</title></path>
+<path data-edge="5" data-from="d2" data-to="c" class="flow" d="M1544 648L1544 728"><title>да</title></path>
+<path data-edge="6" data-from="d2" data-to="mf" class="flow" d="M1432 608L232 608L232 1232L352 1232L352 1256"><title>ошибка проверки</title></path>
+<path data-edge="7" data-from="c" data-to="m1" class="flow" d="M1488 808L1488 880L1040 880"><title>c → m1</title></path>
+<path data-edge="8" data-from="d" data-to="m1" class="flow" d="M1064 472L1024 472L1024 864"><title>d → m1</title></path>
+<path data-edge="9" data-from="m1" data-to="e" class="flow" d="M1024 896L1024 952"><title>m1 → e</title></path>
+<path data-edge="10" data-from="e" data-to="d3" class="flow" d="M968 1016L968 1096L427.2 1096"><title>e → d3</title></path>
+<path data-edge="11" data-from="d3" data-to="g" class="flow" d="M427.2 1128L968 1128L968 1232"><title>да</title></path>
+<path data-edge="12" data-from="d3" data-to="mf" class="flow" d="M360 1152L360 1248"><title>ошибка прогона или тайм-аут веб-запуска</title></path>
+<path data-edge="13" data-from="g" data-to="d4" class="flow" d="M968 1296L968 1376L579.2 1376"><title>g → d4</title></path>
+<path data-edge="14" data-from="d4" data-to="h" class="flow" d="M579.2 1408L1488 1408L1488 1512"><title>да</title></path>
+<path data-edge="15" data-from="d4" data-to="m2" class="flow" d="M400 1392L360 1392L360 1632"><title>CLI</title></path>
+<path data-edge="16" data-from="h" data-to="m2" class="flow" d="M1488 1576L1488 1648L376 1648"><title>h → m2</title></path>
+<path data-edge="17" data-from="m2" data-to="i" class="flow" d="M360 1664L360 1720"><title>m2 → i</title></path>
+<path data-edge="18" data-from="a" data-to="m3" class="flow" d="M936 504L936 936L1920 936L1920 1864"><title>a → m3</title></path>
+<path data-edge="19" data-from="i" data-to="m3" class="flow" d="M472 1792L1912 1792L1912 1856"><title>i → m3</title></path>
+<path data-edge="20" data-from="f" data-to="m3" class="flow" d="M232 1424L232 1872L1896 1872"><title>f → m3</title></path>
+<path data-edge="21" data-from="m3" data-to="z" class="flow" d="M1912 1888L1912 1944"><title>m3 → z</title></path>
+<path data-edge="22" data-from="mf" data-to="f" class="flow" d="M360 1280L360 1376L328 1376"><title>mf → f</title></path>
+<g class="edge-guard"><rect x="538.26" y="335" width="135" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="605.76" y="347" dominant-baseline="central">[CLI: scenarios или</text><text class="guard" x="605.76" y="360" dominant-baseline="central">открытие вкладки]</text></g>
+<g class="edge-guard"><rect x="855.06" y="267" width="99" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="904.56" y="278" dominant-baseline="central">[веб-запуск]</text></g>
+<g class="edge-guard"><rect x="938.94" y="319" width="77" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="977.44" y="330" dominant-baseline="central">[CLI: run]</text></g>
+<g class="edge-guard"><rect x="1551" y="673" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="1571.5" y="684" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="644.5" y="615" width="135" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="712" y="626" dominant-baseline="central">[ошибка проверки]</text></g>
+<g class="edge-guard"><rect x="650.06" y="1135" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="670.56" y="1146" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="367" y="1176.7" width="160" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="447" y="1188.7" dominant-baseline="central">[ошибка прогона или</text><text class="guard" x="447" y="1201.7" dominant-baseline="central">тайм-аут веб-запуска]</text></g>
+<g class="edge-guard"><rect x="967.66" y="1415" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="988.16" y="1426" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="367" y="1489" width="47" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="390.5" y="1500" dominant-baseline="central">[CLI]</text></g>
+<g data-node="s" data-responsibility="Интерфейс запуска"><title>Начало · Интерфейс запуска</title><circle cx="360" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="d1" data-responsibility="Интерфейс запуска"><title>Что запрошено? · Интерфейс запуска</title><polygon class="decision" points="360,272 472,312 360,352 248,312"/><text class="node-label question" x="360" y="312" dominant-baseline="central">Что запрошено?</text></g>
+<g data-node="a" data-responsibility="Симулятор"><title>Вернуть список сценариев · Симулятор</title><rect class="action" x="768" y="440" width="224" height="64" rx="8"/><text class="node-label" x="880" y="464" dominant-baseline="central">Вернуть список</text><text class="node-label" x="880" y="480" dominant-baseline="central">сценариев</text></g>
+<g data-node="b" data-responsibility="Сайт маркетов"><title>Загрузить глобальные параметры мейкера и поправки прогона · Сайт маркетов</title><rect class="action" x="1432" y="432" width="224" height="80" rx="8"/><text class="node-label" x="1544" y="456" dominant-baseline="central">Загрузить глобальные</text><text class="node-label" x="1544" y="472" dominant-baseline="central">параметры мейкера и</text><text class="node-label" x="1544" y="488" dominant-baseline="central">поправки прогона</text></g>
+<g data-node="d2" data-responsibility="Сайт маркетов"><title>Параметры сайта допустимы? · Сайт маркетов</title><polygon class="decision" points="1544,568 1656,608 1544,648 1432,608"/><text class="node-label question" x="1544" y="600.75" dominant-baseline="central">Параметры сайта</text><text class="node-label question" x="1544" y="615.25" dominant-baseline="central">допустимы?</text></g>
+<g data-node="c" data-responsibility="Сайт маркетов"><title>Запустить отдельный процесс с ограничением времени · Сайт маркетов</title><rect class="action" x="1432" y="728" width="224" height="80" rx="8"/><text class="node-label" x="1544" y="752" dominant-baseline="central">Запустить отдельный</text><text class="node-label" x="1544" y="768" dominant-baseline="central">процесс с ограничением</text><text class="node-label" x="1544" y="784" dominant-baseline="central">времени</text></g>
+<g data-node="d" data-responsibility="Симулятор"><title>Прочитать параметры CLI · Симулятор</title><rect class="action" x="1064" y="440" width="224" height="64" rx="8"/><text class="node-label" x="1176" y="464" dominant-baseline="central">Прочитать параметры</text><text class="node-label" x="1176" y="480" dominant-baseline="central">CLI</text></g>
+<g data-node="m1" data-responsibility="Симулятор"><title>Слияние · Симулятор</title><polygon class="merge" points="1024,864 1040,880 1024,896 1008,880"/></g>
+<g data-node="e" data-responsibility="Симулятор"><title>Смоделировать рынок и работу мейкера · Симулятор</title><rect class="action" x="912" y="952" width="224" height="64" rx="8"/><text class="node-label" x="1024" y="976" dominant-baseline="central">Смоделировать рынок и</text><text class="node-label" x="1024" y="992" dominant-baseline="central">работу мейкера</text></g>
+<g data-node="d3" data-responsibility="Интерфейс запуска"><title>Получен результат прогона? · Интерфейс запуска</title><polygon class="decision" points="360,1072 472,1112 360,1152 248,1112"/><text class="node-label question" x="360" y="1097.5" dominant-baseline="central">Получен</text><text class="node-label question" x="360" y="1112" dominant-baseline="central">результат</text><text class="node-label question" x="360" y="1126.5" dominant-baseline="central">прогона?</text></g>
+<g data-node="mf" data-responsibility="Интерфейс запуска"><title>Слияние · Интерфейс запуска</title><polygon class="merge" points="360,1248 376,1264 360,1280 344,1264"/></g>
+<g data-node="f" data-responsibility="Интерфейс запуска"><title>Вернуть ошибку · Интерфейс запуска</title><rect class="action" x="104" y="1360" width="224" height="64" rx="8"/><text class="node-label" x="216" y="1392" dominant-baseline="central">Вернуть ошибку</text></g>
+<g data-node="g" data-responsibility="Симулятор"><title>Сформировать отчёт · Симулятор</title><rect class="action" x="912" y="1232" width="224" height="64" rx="8"/><text class="node-label" x="1024" y="1264" dominant-baseline="central">Сформировать отчёт</text></g>
+<g data-node="d4" data-responsibility="Интерфейс запуска"><title>Запуск с сайта? · Интерфейс запуска</title><polygon class="decision" points="512,1352 624,1392 512,1432 400,1392"/><text class="node-label question" x="512" y="1392" dominant-baseline="central">Запуск с сайта?</text></g>
+<g data-node="h" data-responsibility="Сайт маркетов"><title>Записать аудит sim.run · Сайт маркетов</title><rect class="action" x="1432" y="1512" width="224" height="64" rx="8"/><text class="node-label" x="1544" y="1544" dominant-baseline="central">Записать аудит sim.run</text></g>
+<g data-node="m2" data-responsibility="Интерфейс запуска"><title>Слияние · Интерфейс запуска</title><polygon class="merge" points="360,1632 376,1648 360,1664 344,1648"/></g>
+<g data-node="i" data-responsibility="Интерфейс запуска"><title>Показать показатели и графики либо вывести JSON · Интерфейс запуска</title><rect class="action" x="248" y="1720" width="224" height="80" rx="8"/><text class="node-label" x="360" y="1744" dominant-baseline="central">Показать показатели и</text><text class="node-label" x="360" y="1760" dominant-baseline="central">графики либо вывести</text><text class="node-label" x="360" y="1776" dominant-baseline="central">JSON</text></g>
+<g data-node="m3" data-responsibility="Управление потоком"><title>Слияние · Управление потоком</title><polygon class="merge" points="1912,1856 1928,1872 1912,1888 1896,1872"/></g>
+<g data-node="z" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="1912" cy="1960" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="1912" cy="1960" r="10.8" fill="#17344c"/></g>
+</svg>

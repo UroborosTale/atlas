@@ -51,11 +51,34 @@ const diagrams = new Set(readdirSync(diagramDirectory, {recursive: true}).filter
 for (const original of canonical.models) assert.ok(diagrams.has(original.diagram), original.id + ': доступность исходной версии SVG');
 const renderedDiagrams = new Set([...diagrams].filter(path => path.startsWith('diagrams/swimlanes-2.5/')));
 assert.equal(renderedDiagrams.size, atlas.models.filter(model => model.kind !== 'state').length, 'Комплект диаграмм с дорожками');
+const version = JSON.parse(readFileSync(resolve(__dirname, '../dist/version.json'), 'utf8'));
+assert.equal(atlas.version.id, version.id, 'Версия атласа');
+assert.equal(atlas.version.date, version.date, 'Дата версии атласа');
+const currentRevision = 'diagrams/review-' + version.id + '/';
+const reviewedDiagrams = new Set([...diagrams].filter(path => path.startsWith(currentRevision)));
+assert.deepEqual(reviewedDiagrams,
+  new Set(canonical.models.map(model => model.reviewedDiagram).filter(path => path?.startsWith(currentRevision))),
+  'Комплект обновлённых диаграмм текущей версии');
 const xmlEscapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' };
 const escapeXml = text => String(text).replace(/[&<>"']/g, char => xmlEscapes[char]);
+
+function verifyTransitions(model, xml) {
+  const transitions = [...xml.matchAll(/data-edge="(\d+)" data-from="([^"]+)" data-to="([^"]+)"[^>]*><title>([^<]*)<\/title>/g)]
+    .map(match => match.slice(1)).sort((a, b) => Number(a[0]) - Number(b[0]));
+  assert.deepEqual(transitions, model.edges.map(([from, to, guard], ordinal) =>
+    [String(ordinal), escapeXml(from), escapeXml(to), escapeXml(guard || (from + ' → ' + to))]),
+  model.id + ': переходы и условия на SVG-схеме');
+}
+
 for (const [index, model] of atlas.models.entries()) {
   const original = canonical.models[index];
-  const expectedPath = model.kind === 'state' ? original.diagram : 'diagrams/swimlanes-2.5/' + model.id + '.svg';
+  const defaultPath = model.kind === 'state' ? original.diagram : 'diagrams/swimlanes-2.5/' + model.id + '.svg';
+  if (original.reviewedDiagram) {
+    const [directory, revision, filename, ...extra] = original.reviewedDiagram.split('/');
+    assert.ok(directory === 'diagrams' && /^review-\d+\.\d+$/.test(revision) &&
+      filename === model.id + '.svg' && extra.length === 0, model.id + ': путь обновлённой диаграммы');
+  }
+  const expectedPath = original.reviewedDiagram || defaultPath;
   assert.equal(model.diagram, expectedPath, model.id + ': локальный путь модели');
   assert.ok(diagrams.has(model.diagram), model.id + ': отсутствующая диаграмма');
   const xml = readFileSync(resolve(__dirname, '../dist', model.diagram), 'utf8');
@@ -78,13 +101,14 @@ for (const [index, model] of atlas.models.entries()) {
     assert.deepEqual(new Map(rendered.map(match => [match[1], match[2]])),
       new Map(model.nodes.map(([id]) => [escapeXml(id), escapeXml(assigned.get(id))])),
       model.id + ': распределение элементов по дорожкам');
-    const transitions = [...xml.matchAll(/data-edge="(\d+)" data-from="([^"]+)" data-to="([^"]+)"[^>]*><title>([^<]*)<\/title>/g)];
-    assert.deepEqual(transitions.map(match => match.slice(1)),
-      model.edges.map(([from, to, guard], ordinal) =>
-        [String(ordinal), escapeXml(from), escapeXml(to), escapeXml(guard || (from + ' → ' + to))]),
-      model.id + ': переходы и условия на SVG-схеме');
+    verifyTransitions(model, xml);
   } else {
     assert.ok(!xml.includes('data-lane='), model.id + ': диаграмма состояний');
+    if (original.reviewedDiagram) {
+      assert.deepEqual(new Set([...xml.matchAll(/data-node="([^"]+)"/g)].map(match => match[1])),
+        new Set(model.nodes.map(([id]) => escapeXml(id))), model.id + ': состояния на SVG-схеме');
+      verifyTransitions(model, xml);
+    }
   }
   const owners = atlas.processes.filter(process => process.modelIds.includes(model.id));
   assert.deepEqual(model.processIds, owners.map(process => process.id), model.id + ': реестр процессов');

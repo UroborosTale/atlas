@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="856" height="2141" viewBox="0 0 856 2141" role="img" aria-labelledby="title">
+<title id="title">04.2 Мониторинг фермы и уведомления Telegram · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Telegram-бот фермы"><rect x="32" y="72" width="792" height="1992" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="792" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="428" y="104" dominant-baseline="central">Telegram-бот фермы</text></g>
+<path data-edge="0" data-from="s" data-to="events" class="flow" d="M424 232L424 336"><title>s → events</title></path>
+<path data-edge="1" data-from="events" data-to="resources" class="flow" d="M424 416L424 520"><title>events → resources</title></path>
+<path data-edge="2" data-from="resources" data-to="alerts" class="flow" d="M424 600L424 704"><title>resources → alerts</title></path>
+<path data-edge="3" data-from="restart" data-to="report" class="flow" d="M424 1384L424 1488"><title>restart → report</title></path>
+<path data-edge="4" data-from="alerts" data-to="notify" class="flow" d="M408 852.57L408 984L376 984"><title>простой при наблюдениях, предупреждение разрешено</title></path>
+<path data-edge="5" data-from="alerts" data-to="db-resume" class="flow" d="M440 852.57L440 1000L480 1000"><title>запись возобновилась</title></path>
+<path data-edge="6" data-from="db-resume" data-to="m" class="flow" d="M536 1032L536 1152L440 1152"><title>db-resume → m</title></path>
+<path data-edge="7" data-from="notify" data-to="m" class="flow" d="M320 1032L320 1152L408 1152"><title>notify → m</title></path>
+<path data-edge="8" data-from="alerts" data-to="m" class="flow" d="M424 864L424 1136"><title>нет уведомления о состоянии БД</title></path>
+<path data-edge="9" data-from="m" data-to="restart" class="flow" d="M424 1168L424 1272"><title>m → restart</title></path>
+<path data-edge="10" data-from="report" data-to="send" class="flow" d="M424 1616L424 1720"><title>да, отчёт включён</title></path>
+<path data-edge="11" data-from="send" data-to="e" class="flow" d="M456 1800L456 1920L440 1920"><title>send → e</title></path>
+<path data-edge="12" data-from="report" data-to="e" class="flow" d="M312 1552L296 1552L296 1880L424 1880L424 1904"><title>нет или отчёт выключен</title></path>
+<g class="edge-guard"><rect x="382.26" y="991" width="31" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="397.76" y="1002" dominant-baseline="central">[1]</text></g>
+<g class="edge-guard"><rect x="447" y="907.91" width="168" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="531" y="918.91" dominant-baseline="central">[запись возобновилась]</text></g>
+<g class="edge-guard"><rect x="260" y="889.02" width="136" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="328" y="901.02" dominant-baseline="central">[нет уведомления о</text><text class="guard" x="328" y="914.02" dominant-baseline="central">состоянии БД]</text></g>
+<g class="edge-guard"><rect x="431" y="1651.8" width="143" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="502.5" y="1662.8" dominant-baseline="central">[да, отчёт включён]</text></g>
+<g class="edge-guard"><rect x="106" y="1688.6" width="183" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="197.5" y="1699.6" dominant-baseline="central">[нет или отчёт выключен]</text></g>
+<g data-node="s" data-responsibility="Telegram-бот фермы"><title>Начало · Telegram-бот фермы</title><circle cx="424" cy="216" r="14" fill="#17344c"/></g>
+<g data-node="events" data-responsibility="Telegram-бот фермы"><title>Проверить события и отправить уведомления, если разрешено · Telegram-бот фермы</title><rect class="action" x="312" y="336" width="224" height="80" rx="8"/><text class="node-label" x="424" y="360" dominant-baseline="central">Проверить события и</text><text class="node-label" x="424" y="376" dominant-baseline="central">отправить уведомления,</text><text class="node-label" x="424" y="392" dominant-baseline="central">если разрешено</text></g>
+<g data-node="resources" data-responsibility="Telegram-бот фермы"><title>Проверить диск, память и CPU, предупредить с учётом пауз · Telegram-бот фермы</title><rect class="action" x="312" y="520" width="224" height="80" rx="8"/><text class="node-label" x="424" y="544" dominant-baseline="central">Проверить диск, память</text><text class="node-label" x="424" y="560" dominant-baseline="central">и CPU, предупредить с</text><text class="node-label" x="424" y="576" dominant-baseline="central">учётом пауз</text></g>
+<g data-node="restart" data-responsibility="Telegram-бот фермы"><title>Сообщить результат ожидаемого перезапуска при готовности или тайм-ауте · Telegram-бот фермы</title><rect class="action" x="312" y="1272" width="224" height="112" rx="8"/><text class="node-label" x="424" y="1296" dominant-baseline="central">Сообщить результат</text><text class="node-label" x="424" y="1312" dominant-baseline="central">ожидаемого</text><text class="node-label" x="424" y="1328" dominant-baseline="central">перезапуска при</text><text class="node-label" x="424" y="1344" dominant-baseline="central">готовности или</text><text class="node-label" x="424" y="1360" dominant-baseline="central">тайм-ауте</text></g>
+<g data-node="alerts" data-responsibility="Telegram-бот фермы"><title>Изменилось состояние записи в БД или превышен порог? · Telegram-бот фермы</title><polygon class="decision" points="424,704 536,784 424,864 312,784"/><text class="node-label question" x="424" y="762.25" dominant-baseline="central">Изменилось</text><text class="node-label question" x="424" y="776.75" dominant-baseline="central">состояние записи</text><text class="node-label question" x="424" y="791.25" dominant-baseline="central">в БД или</text><text class="node-label question" x="424" y="805.75" dominant-baseline="central">превышен порог?</text></g>
+<g data-node="notify" data-responsibility="Telegram-бот фермы"><title>Предупредить о простое записи с учётом паузы · Telegram-бот фермы</title><rect class="action" x="152" y="968" width="224" height="64" rx="8"/><text class="node-label" x="264" y="992" dominant-baseline="central">Предупредить о простое</text><text class="node-label" x="264" y="1008" dominant-baseline="central">записи с учётом паузы</text></g>
+<g data-node="m" data-responsibility="Telegram-бот фермы"><title>Слияние · Telegram-бот фермы</title><polygon class="merge" points="424,1136 440,1152 424,1168 408,1152"/></g>
+<g data-node="report" data-responsibility="Telegram-бот фермы"><title>Наступил час ещё не отправленного отчёта? · Telegram-бот фермы</title><polygon class="decision" points="424,1488 536,1552 424,1616 312,1552"/><text class="node-label question" x="424" y="1537.5" dominant-baseline="central">Наступил час ещё</text><text class="node-label question" x="424" y="1552" dominant-baseline="central">не отправленного</text><text class="node-label question" x="424" y="1566.5" dominant-baseline="central">отчёта?</text></g>
+<g data-node="send" data-responsibility="Telegram-бот фермы"><title>Сформировать и отправить суточный отчёт · Telegram-бот фермы</title><rect class="action" x="312" y="1720" width="224" height="80" rx="8"/><text class="node-label" x="424" y="1744" dominant-baseline="central">Сформировать и</text><text class="node-label" x="424" y="1760" dominant-baseline="central">отправить суточный</text><text class="node-label" x="424" y="1776" dominant-baseline="central">отчёт</text></g>
+<g data-node="e" data-responsibility="Telegram-бот фермы"><title>Конец · Telegram-бот фермы</title><circle cx="424" cy="1920" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="424" cy="1920" r="10.8" fill="#17344c"/></g>
+<g data-node="db-resume" data-responsibility="Telegram-бот фермы"><title>Сообщить о возобновлении записи · Telegram-бот фермы</title><rect class="action" x="480" y="968" width="224" height="64" rx="8"/><text class="node-label" x="592" y="992" dominant-baseline="central">Сообщить о</text><text class="node-label" x="592" y="1008" dominant-baseline="central">возобновлении записи</text></g>
+<g class="edge-guard"><rect x="44" y="2088" width="768" height="25" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="428" y="2100.5" dominant-baseline="central">[1] [простой при наблюдениях, предупреждение разрешено]</text></g>
+</svg>

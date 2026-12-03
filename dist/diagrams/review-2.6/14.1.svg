@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1096" height="1696" viewBox="0 0 1096 1696" role="img" aria-labelledby="title">
+<title id="title">14.1 Создание и открытие рынка · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Инициатор"><rect x="32" y="72" width="368" height="1592" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="216" y="104" dominant-baseline="central">Инициатор</text></g>
+<g data-lane="Биржа"><rect x="400" y="72" width="664" height="1592" fill="#f5faf7" stroke="#a9bfd0"/><rect x="400" y="72" width="664" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="732" y="104" dominant-baseline="central">Биржа</text></g>
+<path data-edge="0" data-from="s" data-to="choose" class="flow" d="M216 216L216 272"><title>s → choose</title></path>
+<path data-edge="1" data-from="choose" data-to="valid" class="flow" d="M272 336L272 432L616 432"><title>choose → valid</title></path>
+<path data-edge="2" data-from="valid" data-to="draft" class="flow" d="M744 466.29L744 584L768 584"><title>да</title></path>
+<path data-edge="3" data-from="valid" data-to="error" class="flow" d="M728 472L728 568L696 568"><title>нет</title></path>
+<path data-edge="4" data-from="error" data-to="eb" class="flow" d="M584 616L584 696"><title>error → eb</title></path>
+<path data-edge="5" data-from="draft" data-to="fund" class="flow" d="M880 616L880 672"><title>draft → fund</title></path>
+<path data-edge="6" data-from="fund" data-to="im" class="flow" d="M768 712L728 712L728 808"><title>fund → im</title></path>
+<path data-edge="7" data-from="im" data-to="op" class="flow" d="M728 904L728 984"><title>да</title></path>
+<path data-edge="8" data-from="im" data-to="m" class="flow" d="M616 856L600 856L600 1320L728 1320L728 1344"><title>нет, включая копирование</title></path>
+<path data-edge="9" data-from="op" data-to="model" class="flow" d="M728 1048L728 1104"><title>op → model</title></path>
+<path data-edge="10" data-from="model" data-to="maker" class="flow" d="M728 1168L728 1224"><title>model → maker</title></path>
+<path data-edge="11" data-from="maker" data-to="m" class="flow" d="M728 1288L728 1312L736 1312L736 1352"><title>maker → m</title></path>
+<path data-edge="12" data-from="m" data-to="ok" class="flow" d="M728 1376L728 1432"><title>m → ok</title></path>
+<path data-edge="13" data-from="ok" data-to="e" class="flow" d="M728 1496L728 1552"><title>ok → e</title></path>
+<g class="edge-guard"><rect x="751" y="508.26" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="771.5" y="519.26" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="673" y="504.2" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="697" y="515.2" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="735" y="929" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="755.5" y="940" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="490" y="1046.3" width="103" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="541.5" y="1058.3" dominant-baseline="central">[нет, включая</text><text class="guard" x="541.5" y="1071.3" dominant-baseline="central">копирование]</text></g>
+<g data-node="s" data-responsibility="Инициатор"><title>Начало · Инициатор</title><circle cx="216" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="choose" data-responsibility="Инициатор"><title>Задать вид и параметры рынка · Инициатор</title><rect class="action" x="104" y="272" width="224" height="64" rx="8"/><text class="node-label" x="216" y="296" dominant-baseline="central">Задать вид и параметры</text><text class="node-label" x="216" y="312" dominant-baseline="central">рынка</text></g>
+<g data-node="valid" data-responsibility="Биржа"><title>Параметры допустимы? · Биржа</title><polygon class="decision" points="728,392 840,432 728,472 616,432"/><text class="node-label question" x="728" y="424.75" dominant-baseline="central">Параметры</text><text class="node-label question" x="728" y="439.25" dominant-baseline="central">допустимы?</text></g>
+<g data-node="error" data-responsibility="Биржа"><title>Вернуть ошибку проверки · Биржа</title><rect class="action" x="472" y="552" width="224" height="64" rx="8"/><text class="node-label" x="584" y="576" dominant-baseline="central">Вернуть ошибку</text><text class="node-label" x="584" y="592" dominant-baseline="central">проверки</text></g>
+<g data-node="eb" data-responsibility="Биржа"><title>Конец · Биржа</title><circle cx="584" cy="712" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="584" cy="712" r="10.8" fill="#17344c"/></g>
+<g data-node="draft" data-responsibility="Биржа"><title>Создать черновик и исходы · Биржа</title><rect class="action" x="768" y="552" width="224" height="64" rx="8"/><text class="node-label" x="880" y="576" dominant-baseline="central">Создать черновик и</text><text class="node-label" x="880" y="592" dominant-baseline="central">исходы</text></g>
+<g data-node="fund" data-responsibility="Биржа"><title>Создать счёт мейкера и при необходимости перечислить бюджет · Биржа</title><rect class="action" x="768" y="672" width="224" height="80" rx="8"/><text class="node-label" x="880" y="696" dominant-baseline="central">Создать счёт мейкера и</text><text class="node-label" x="880" y="712" dominant-baseline="central">при необходимости</text><text class="node-label" x="880" y="728" dominant-baseline="central">перечислить бюджет</text></g>
+<g data-node="im" data-responsibility="Биржа"><title>При создании запрошено открытие? · Биржа</title><polygon class="decision" points="728,808 840,856 728,904 616,856"/><text class="node-label question" x="728" y="841.5" dominant-baseline="central">При создании</text><text class="node-label question" x="728" y="856" dominant-baseline="central">запрошено</text><text class="node-label question" x="728" y="870.5" dominant-baseline="central">открытие?</text></g>
+<g data-node="op" data-responsibility="Биржа"><title>Перевести рынок в open · Биржа</title><rect class="action" x="616" y="984" width="224" height="64" rx="8"/><text class="node-label" x="728" y="1016" dominant-baseline="central">Перевести рынок в open</text></g>
+<g data-node="model" data-responsibility="Биржа"><title>12 · Пересчитать модель рынка · Биржа</title><rect class="call" x="616" y="1104" width="224" height="64" rx="8"/><path d="M823 1158h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="728" y="1128" dominant-baseline="central">12 · Пересчитать модель</text><text class="node-label" x="728" y="1144" dominant-baseline="central">рынка</text></g>
+<g data-node="maker" data-responsibility="Биржа"><title>13 · Обновить котировки рынка · Биржа</title><rect class="call" x="616" y="1224" width="224" height="64" rx="8"/><path d="M823 1278h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="728" y="1248" dominant-baseline="central">13 · Обновить котировки</text><text class="node-label" x="728" y="1264" dominant-baseline="central">рынка</text></g>
+<g data-node="m" data-responsibility="Биржа"><title>Слияние · Биржа</title><polygon class="merge" points="728,1344 744,1360 728,1376 712,1360"/></g>
+<g data-node="ok" data-responsibility="Биржа"><title>Вернуть номер рынка и предупреждения по F и I · Биржа</title><rect class="action" x="616" y="1432" width="224" height="64" rx="8"/><text class="node-label" x="728" y="1456" dominant-baseline="central">Вернуть номер рынка и</text><text class="node-label" x="728" y="1472" dominant-baseline="central">предупреждения по F и I</text></g>
+<g data-node="e" data-responsibility="Биржа"><title>Конец · Биржа</title><circle cx="728" cy="1568" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="728" cy="1568" r="10.8" fill="#17344c"/></g>
+</svg>

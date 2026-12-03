@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1096" height="2824" viewBox="0 0 1096 2824" role="img" aria-labelledby="title">
+<title id="title">20.1 Проведение стресс-теста платформы и выпуск отчёта · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Пользователь"><rect x="32" y="72" width="368" height="2720" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="216" y="104" dominant-baseline="central">Пользователь</text></g>
+<g data-lane="Стресс-тест"><rect x="400" y="72" width="664" height="2720" fill="#f5faf7" stroke="#a9bfd0"/><rect x="400" y="72" width="664" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="732" y="104" dominant-baseline="central">Стресс-тест</text></g>
+<path data-edge="0" data-from="s" data-to="a" class="flow" d="M216 216L216 272"><title>s → a</title></path>
+<path data-edge="1" data-from="a" data-to="d1" class="flow" d="M272 336L272 416L660.8 416"><title>a → d1</title></path>
+<path data-edge="2" data-from="d1" data-to="d2" class="flow" d="M616 432L584 432L584 552"><title>calib или battery</title></path>
+<path data-edge="3" data-from="d1" data-to="k" class="flow" d="M744 466.29L744 624L768 624"><title>run</title></path>
+<path data-edge="4" data-from="d1" data-to="m2" class="flow" d="M795.2 448L1008 448L1008 2240L728 2240L728 2264"><title>report</title></path>
+<path data-edge="5" data-from="d2" data-to="cached" class="flow" d="M584 696L584 784"><title>да</title></path>
+<path data-edge="6" data-from="cached" data-to="ready" class="flow" d="M528 848L528 1048L456 1048L456 1520L712 1520"><title>cached → ready</title></path>
+<path data-edge="7" data-from="d2" data-to="source" class="flow" d="M600 685.71L600 752L880 752L880 776"><title>нет</title></path>
+<path data-edge="8" data-from="source" data-to="c" class="flow" d="M864 850.29L864 888L584 888L584 1064"><title>да</title></path>
+<path data-edge="9" data-from="source" data-to="d" class="flow" d="M880 856L880 1064"><title>нет</title></path>
+<path data-edge="10" data-from="c" data-to="m1" class="flow" d="M584 1128L584 1296"><title>c → m1</title></path>
+<path data-edge="11" data-from="d" data-to="m1" class="flow" d="M912 1128L912 1344L752 1344L752 1312L600 1312"><title>d → m1</title></path>
+<path data-edge="12" data-from="m1" data-to="e" class="flow" d="M584 1328L584 1384"><title>m1 → e</title></path>
+<path data-edge="13" data-from="e" data-to="ready" class="flow" d="M696 1432L728 1432L728 1504"><title>e → ready</title></path>
+<path data-edge="14" data-from="ready" data-to="r" class="flow" d="M728 1536L728 1592"><title>ready → r</title></path>
+<path data-edge="15" data-from="r" data-to="d3" class="flow" d="M728 1656L728 1712"><title>r → d3</title></path>
+<path data-edge="16" data-from="d3" data-to="f" class="flow" d="M744 1786.29L744 1912L768 1912"><title>да</title></path>
+<path data-edge="17" data-from="d3" data-to="cal" class="flow" d="M728 1792L728 1896L696 1896"><title>нет, calib</title></path>
+<path data-edge="18" data-from="cal" data-to="m3" class="flow" d="M600 1944L600 2608L712 2608"><title>cal → m3</title></path>
+<path data-edge="19" data-from="f" data-to="g" class="flow" d="M864 1952L864 2016L840 2016"><title>f → g</title></path>
+<path data-edge="20" data-from="g" data-to="h" class="flow" d="M728 2088L728 2144"><title>g → h</title></path>
+<path data-edge="21" data-from="h" data-to="m2" class="flow" d="M728 2208L728 2232L720 2232L720 2272"><title>h → m2</title></path>
+<path data-edge="22" data-from="m2" data-to="i" class="flow" d="M728 2296L728 2352"><title>m2 → i</title></path>
+<path data-edge="23" data-from="i" data-to="j" class="flow" d="M728 2416L728 2472"><title>i → j</title></path>
+<path data-edge="24" data-from="j" data-to="m3" class="flow" d="M728 2536L728 2592"><title>j → m3</title></path>
+<path data-edge="25" data-from="k" data-to="log" class="flow" d="M824 656L824 736L728 736L728 904"><title>k → log</title></path>
+<path data-edge="26" data-from="log" data-to="save" class="flow" d="M728 984L728 1176"><title>да</title></path>
+<path data-edge="27" data-from="save" data-to="result" class="flow" d="M784 1240L784 1312L864 1312"><title>save → result</title></path>
+<path data-edge="28" data-from="log" data-to="result" class="flow" d="M744 978.29L744 1160L880 1160L880 1296"><title>нет</title></path>
+<path data-edge="29" data-from="result" data-to="l" class="flow" d="M880 1328L880 1384"><title>result → l</title></path>
+<path data-edge="30" data-from="l" data-to="m3" class="flow" d="M992 1432L1024 1432L1024 2608L744 2608"><title>l → m3</title></path>
+<path data-edge="31" data-from="m3" data-to="z" class="flow" d="M728 2624L728 2680"><title>m3 → z</title></path>
+<g class="edge-guard"><rect x="440" y="475" width="137" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="508.5" y="486" dominant-baseline="central">[calib или battery]</text></g>
+<g class="edge-guard"><rect x="751" y="526.26" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="775" y="537.26" dominant-baseline="central">[run]</text></g>
+<g class="edge-guard"><rect x="855.96" y="455" width="70" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="890.96" y="466" dominant-baseline="central">[report]</text></g>
+<g class="edge-guard"><rect x="536" y="724.6" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="556.5" y="735.6" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="607" y="704.54" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="631" y="715.54" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="816" y="861.91" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="836.5" y="872.91" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="887" y="938.6" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="911" y="949.6" dominant-baseline="central">[нет]</text></g>
+<g class="edge-guard"><rect x="751" y="1831.86" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="771.5" y="1842.86" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="635" y="1827.8" width="86" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="678" y="1838.8" dominant-baseline="central">[нет, calib]</text></g>
+<g class="edge-guard"><rect x="680" y="1034.44" width="41" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="700.5" y="1045.44" dominant-baseline="central">[да]</text></g>
+<g class="edge-guard"><rect x="751" y="1025.43" width="48" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="775" y="1036.43" dominant-baseline="central">[нет]</text></g>
+<g data-node="s" data-responsibility="Пользователь"><title>Начало · Пользователь</title><circle cx="216" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="a" data-responsibility="Пользователь"><title>Запустить команду стресс-теста · Пользователь</title><rect class="action" x="104" y="272" width="224" height="64" rx="8"/><text class="node-label" x="216" y="296" dominant-baseline="central">Запустить команду</text><text class="node-label" x="216" y="312" dominant-baseline="central">стресс-теста</text></g>
+<g data-node="d1" data-responsibility="Стресс-тест"><title>Какая команда выбрана? · Стресс-тест</title><polygon class="decision" points="728,392 840,432 728,472 616,432"/><text class="node-label question" x="728" y="424.75" dominant-baseline="central">Какая команда</text><text class="node-label question" x="728" y="439.25" dominant-baseline="central">выбрана?</text></g>
+<g data-node="d2" data-responsibility="Стресс-тест"><title>Калибровка есть в кеше без запроса обновления? · Стресс-тест</title><polygon class="decision" points="584,552 696,624 584,696 472,624"/><text class="node-label question" x="584" y="602.25" dominant-baseline="central">Калибровка есть</text><text class="node-label question" x="584" y="616.75" dominant-baseline="central">в кеше без</text><text class="node-label question" x="584" y="631.25" dominant-baseline="central">запроса</text><text class="node-label question" x="584" y="645.75" dominant-baseline="central">обновления?</text></g>
+<g data-node="cached" data-responsibility="Стресс-тест"><title>Загрузить сохранённую калибровку · Стресс-тест</title><rect class="action" x="472" y="784" width="224" height="64" rx="8"/><text class="node-label" x="584" y="808" dominant-baseline="central">Загрузить сохранённую</text><text class="node-label" x="584" y="824" dominant-baseline="central">калибровку</text></g>
+<g data-node="source" data-responsibility="Стресс-тест"><title>Есть база парсера? · Стресс-тест</title><polygon class="decision" points="880,776 992,816 880,856 768,816"/><text class="node-label question" x="880" y="808.75" dominant-baseline="central">Есть база</text><text class="node-label question" x="880" y="823.25" dominant-baseline="central">парсера?</text></g>
+<g data-node="c" data-responsibility="Стресс-тест"><title>Получить параметры по данным турниров · Стресс-тест</title><rect class="action" x="472" y="1064" width="224" height="64" rx="8"/><text class="node-label" x="584" y="1088" dominant-baseline="central">Получить параметры по</text><text class="node-label" x="584" y="1104" dominant-baseline="central">данным турниров</text></g>
+<g data-node="d" data-responsibility="Стресс-тест"><title>Использовать запасные значения · Стресс-тест</title><rect class="action" x="768" y="1064" width="224" height="64" rx="8"/><text class="node-label" x="880" y="1088" dominant-baseline="central">Использовать запасные</text><text class="node-label" x="880" y="1104" dominant-baseline="central">значения</text></g>
+<g data-node="m1" data-responsibility="Стресс-тест"><title>Слияние · Стресс-тест</title><polygon class="merge" points="584,1296 600,1312 584,1328 568,1312"/></g>
+<g data-node="e" data-responsibility="Стресс-тест"><title>Сохранить калибровку в calib.json · Стресс-тест</title><rect class="action" x="472" y="1384" width="224" height="64" rx="8"/><text class="node-label" x="584" y="1408" dominant-baseline="central">Сохранить калибровку в</text><text class="node-label" x="584" y="1424" dominant-baseline="central">calib.json</text></g>
+<g data-node="ready" data-responsibility="Стресс-тест"><title>Слияние · Стресс-тест</title><polygon class="merge" points="728,1504 744,1520 728,1536 712,1520"/></g>
+<g data-node="r" data-responsibility="Стресс-тест"><title>Загрузить или обновить кеш повторов турниров · Стресс-тест</title><rect class="action" x="616" y="1592" width="224" height="64" rx="8"/><text class="node-label" x="728" y="1616" dominant-baseline="central">Загрузить или обновить</text><text class="node-label" x="728" y="1632" dominant-baseline="central">кеш повторов турниров</text></g>
+<g data-node="d3" data-responsibility="Стресс-тест"><title>Выбрана команда battery? · Стресс-тест</title><polygon class="decision" points="728,1712 840,1752 728,1792 616,1752"/><text class="node-label question" x="728" y="1744.75" dominant-baseline="central">Выбрана команда</text><text class="node-label question" x="728" y="1759.25" dominant-baseline="central">battery?</text></g>
+<g data-node="cal" data-responsibility="Стресс-тест"><title>Вывести сводку калибровки · Стресс-тест</title><rect class="action" x="472" y="1880" width="224" height="64" rx="8"/><text class="node-label" x="584" y="1904" dominant-baseline="central">Вывести сводку</text><text class="node-label" x="584" y="1920" dominant-baseline="central">калибровки</text></g>
+<g data-node="f" data-responsibility="Стресс-тест"><title>Выполнить набор прогонов и повторов турниров · Стресс-тест</title><rect class="action" x="768" y="1872" width="224" height="80" rx="8"/><text class="node-label" x="880" y="1896" dominant-baseline="central">Выполнить набор</text><text class="node-label" x="880" y="1912" dominant-baseline="central">прогонов и повторов</text><text class="node-label" x="880" y="1928" dominant-baseline="central">турниров</text></g>
+<g data-node="g" data-responsibility="Стресс-тест"><title>Найти и перепроверить сценарии повышенного риска · Стресс-тест</title><rect class="action" x="616" y="2008" width="224" height="80" rx="8"/><text class="node-label" x="728" y="2032" dominant-baseline="central">Найти и перепроверить</text><text class="node-label" x="728" y="2048" dominant-baseline="central">сценарии повышенного</text><text class="node-label" x="728" y="2064" dominant-baseline="central">риска</text></g>
+<g data-node="h" data-responsibility="Стресс-тест"><title>Сохранить DIR/raw.json.gz · Стресс-тест</title><rect class="action" x="616" y="2144" width="224" height="64" rx="8"/><text class="node-label" x="728" y="2168" dominant-baseline="central">Сохранить</text><text class="node-label" x="728" y="2184" dominant-baseline="central">DIR/raw.json.gz</text></g>
+<g data-node="m2" data-responsibility="Стресс-тест"><title>Слияние · Стресс-тест</title><polygon class="merge" points="728,2264 744,2280 728,2296 712,2280"/></g>
+<g data-node="i" data-responsibility="Стресс-тест"><title>Прочитать DIR/raw.json.gz · Стресс-тест</title><rect class="action" x="616" y="2352" width="224" height="64" rx="8"/><text class="node-label" x="728" y="2376" dominant-baseline="central">Прочитать</text><text class="node-label" x="728" y="2392" dominant-baseline="central">DIR/raw.json.gz</text></g>
+<g data-node="j" data-responsibility="Стресс-тест"><title>Сформировать отчёты в указанной папке · Стресс-тест</title><rect class="action" x="616" y="2472" width="224" height="64" rx="8"/><text class="node-label" x="728" y="2496" dominant-baseline="central">Сформировать отчёты в</text><text class="node-label" x="728" y="2512" dominant-baseline="central">указанной папке</text></g>
+<g data-node="k" data-responsibility="Стресс-тест"><title>Прочитать параметры и провести один прогон · Стресс-тест</title><rect class="action" x="768" y="592" width="224" height="64" rx="8"/><text class="node-label" x="880" y="616" dominant-baseline="central">Прочитать параметры и</text><text class="node-label" x="880" y="632" dominant-baseline="central">провести один прогон</text></g>
+<g data-node="log" data-responsibility="Стресс-тест"><title>Запрошен журнал событий? · Стресс-тест</title><polygon class="decision" points="728,904 840,944 728,984 616,944"/><text class="node-label question" x="728" y="936.75" dominant-baseline="central">Запрошен журнал</text><text class="node-label question" x="728" y="951.25" dominant-baseline="central">событий?</text></g>
+<g data-node="save" data-responsibility="Стресс-тест"><title>Записать события в JSONL · Стресс-тест</title><rect class="action" x="616" y="1176" width="224" height="64" rx="8"/><text class="node-label" x="728" y="1200" dominant-baseline="central">Записать события в</text><text class="node-label" x="728" y="1216" dominant-baseline="central">JSONL</text></g>
+<g data-node="result" data-responsibility="Стресс-тест"><title>Слияние · Стресс-тест</title><polygon class="merge" points="880,1296 896,1312 880,1328 864,1312"/></g>
+<g data-node="l" data-responsibility="Стресс-тест"><title>Вывести сводку или полный JSON · Стресс-тест</title><rect class="action" x="768" y="1384" width="224" height="64" rx="8"/><text class="node-label" x="880" y="1408" dominant-baseline="central">Вывести сводку или</text><text class="node-label" x="880" y="1424" dominant-baseline="central">полный JSON</text></g>
+<g data-node="m3" data-responsibility="Стресс-тест"><title>Слияние · Стресс-тест</title><polygon class="merge" points="728,2592 744,2608 728,2624 712,2608"/></g>
+<g data-node="z" data-responsibility="Стресс-тест"><title>Конец · Стресс-тест</title><circle cx="728" cy="2696" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="728" cy="2696" r="10.8" fill="#17344c"/></g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="776" height="1285" viewBox="0 0 776 1285" role="img" aria-labelledby="title">
+<title id="title">08 Выполнение служебных операций парсера · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Служебные команды парсера"><rect x="32" y="72" width="712" height="1136" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="712" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="388" y="104" dominant-baseline="central">Служебные команды парсера</text></g>
+<path data-edge="0" data-from="s" data-to="tool" class="flow" d="M384 216L384 272"><title>s → tool</title></path>
+<path data-edge="1" data-from="tool" data-to="cal" class="flow" d="M384 352L384 448L352 448"><title>калибровка</title></path>
+<path data-edge="2" data-from="tool" data-to="bench" class="flow" d="M400 346.29L400 480L424 480"><title>распознавание</title></path>
+<path data-edge="3" data-from="tool" data-to="data" class="flow" d="M272 312L112 312L112 560L184 560L184 584"><title>просмотр</title></path>
+<path data-edge="4" data-from="tool" data-to="base" class="flow" d="M451.2 328L664 328L664 552L592 552L592 576"><title>демо или экспорт</title></path>
+<path data-edge="5" data-from="tool" data-to="query" class="flow" d="M368 346.29L368 720"><title>поиск или ресурсы</title></path>
+<path data-edge="6" data-from="cal" data-to="m" class="flow" d="M352 512L408 512L408 704L512 704L512 848L392 848L392 880"><title>cal → m</title></path>
+<path data-edge="7" data-from="bench" data-to="m" class="flow" d="M648 512L680 512L680 904L416 904L416 896L392 896"><title>bench → m</title></path>
+<path data-edge="8" data-from="data" data-to="m" class="flow" d="M256 664L256 888L368 888"><title>data → m</title></path>
+<path data-edge="9" data-from="base" data-to="m" class="flow" d="M520 672L520 888L400 888"><title>base → m</title></path>
+<path data-edge="10" data-from="query" data-to="m" class="flow" d="M384 816L384 872"><title>query → m</title></path>
+<path data-edge="11" data-from="m" data-to="result" class="flow" d="M384 904L384 960"><title>m → result</title></path>
+<path data-edge="12" data-from="result" data-to="e" class="flow" d="M384 1040L384 1096"><title>result → e</title></path>
+<g class="edge-guard"><rect x="412" y="384.2" width="99" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="461.5" y="395.2" dominant-baseline="central">[калибровка]</text></g>
+<g class="edge-guard"><rect x="236" y="395.46" width="120" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="296" y="406.46" dominant-baseline="central">[распознавание]</text></g>
+<g class="edge-guard"><rect x="158" y="319" width="84" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="200" y="330" dominant-baseline="central">[просмотр]</text></g>
+<g class="edge-guard"><rect x="510.88" y="335" width="136" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="578.88" y="346" dominant-baseline="central">[демо или экспорт]</text></g>
+<g class="edge-guard"><rect x="330" y="671.63" width="31" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="345.5" y="682.63" dominant-baseline="central">[1]</text></g>
+<g data-node="s" data-responsibility="Служебные команды парсера"><title>Начало · Служебные команды парсера</title><circle cx="384" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="tool" data-responsibility="Служебные команды парсера"><title>Назначение команды · Служебные команды парсера</title><polygon class="decision" points="384,272 496,312 384,352 272,312"/><text class="node-label question" x="384" y="304.75" dominant-baseline="central">Назначение</text><text class="node-label question" x="384" y="319.25" dominant-baseline="central">команды</text></g>
+<g data-node="cal" data-responsibility="Служебные команды парсера"><title>Разметить области экрана или подтвердить сброс с резервной копией · Служебные команды парсера</title><rect class="action" x="128" y="432" width="224" height="96" rx="8"/><text class="node-label" x="240" y="456" dominant-baseline="central">Разметить области</text><text class="node-label" x="240" y="472" dominant-baseline="central">экрана или подтвердить</text><text class="node-label" x="240" y="488" dominant-baseline="central">сброс с резервной</text><text class="node-label" x="240" y="504" dominant-baseline="central">копией</text></g>
+<g data-node="bench" data-responsibility="Служебные команды парсера"><title>Замерить OCR, создать образцы или скачать веса · Служебные команды парсера</title><rect class="action" x="424" y="440" width="224" height="80" rx="8"/><text class="node-label" x="536" y="464" dominant-baseline="central">Замерить OCR, создать</text><text class="node-label" x="536" y="480" dominant-baseline="central">образцы или скачать</text><text class="node-label" x="536" y="496" dominant-baseline="central">веса</text></g>
+<g data-node="data" data-responsibility="Служебные команды парсера"><title>Запустить просмотр базы или экрана, вывести данные · Служебные команды парсера</title><rect class="action" x="128" y="584" width="224" height="80" rx="8"/><text class="node-label" x="240" y="608" dominant-baseline="central">Запустить просмотр</text><text class="node-label" x="240" y="624" dominant-baseline="central">базы или экрана,</text><text class="node-label" x="240" y="640" dominant-baseline="central">вывести данные</text></g>
+<g data-node="base" data-responsibility="Служебные команды парсера"><title>Сгенерировать демо-базу или экспортировать копию для рейтинга · Служебные команды парсера</title><rect class="action" x="424" y="576" width="224" height="96" rx="8"/><text class="node-label" x="536" y="600" dominant-baseline="central">Сгенерировать</text><text class="node-label" x="536" y="616" dominant-baseline="central">демо-базу или</text><text class="node-label" x="536" y="632" dominant-baseline="central">экспортировать копию</text><text class="node-label" x="536" y="648" dominant-baseline="central">для рейтинга</text></g>
+<g data-node="query" data-responsibility="Служебные команды парсера"><title>Выполнить поиск игроков и призов, вывести загрузку фермы · Служебные команды парсера</title><rect class="action" x="272" y="720" width="224" height="96" rx="8"/><text class="node-label" x="384" y="744" dominant-baseline="central">Выполнить поиск</text><text class="node-label" x="384" y="760" dominant-baseline="central">игроков и призов,</text><text class="node-label" x="384" y="776" dominant-baseline="central">вывести загрузку</text><text class="node-label" x="384" y="792" dominant-baseline="central">фермы</text></g>
+<g data-node="m" data-responsibility="Служебные команды парсера"><title>Слияние · Служебные команды парсера</title><polygon class="merge" points="384,872 400,888 384,904 368,888"/></g>
+<g data-node="result" data-responsibility="Служебные команды парсера"><title>Вернуть результат команды или запущенный сервис · Служебные команды парсера</title><rect class="action" x="272" y="960" width="224" height="80" rx="8"/><text class="node-label" x="384" y="984" dominant-baseline="central">Вернуть результат</text><text class="node-label" x="384" y="1000" dominant-baseline="central">команды или</text><text class="node-label" x="384" y="1016" dominant-baseline="central">запущенный сервис</text></g>
+<g data-node="e" data-responsibility="Служебные команды парсера"><title>Конец · Служебные команды парсера</title><circle cx="384" cy="1112" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="384" cy="1112" r="10.8" fill="#17344c"/></g>
+<g class="edge-guard"><rect x="44" y="1232" width="688" height="25" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="388" y="1244.5" dominant-baseline="central">[1] [поиск или ресурсы]</text></g>
+</svg>
