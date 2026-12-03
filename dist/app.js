@@ -120,7 +120,9 @@ function fromUrl() {
   if (routeId && view === 'atlas') {
     const route = index.scenario.get(routeId);
     if (!route) return { ...next, view: 'not-found', id: routeId };
-    const stepId = params.get('step');
+    const requestedStep = params.get('step');
+    const stepId = routeId === 'data' && ['data-launch', 'data-track'].includes(requestedStep) ?
+      route.initialStepId : requestedStep;
     const trail = stepId ? trailFor(route, stepId, (params.get('path') || '').split(',').filter(Boolean)) : [];
     if (!trail) return { ...next, view: 'not-found', id: stepId };
     next.scenario = { routeId, stepId, trail, follow: true, complete: false };

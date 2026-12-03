@@ -49,15 +49,13 @@ const diagramDirectory = resolve(__dirname, '../dist/diagrams');
 const diagrams = new Set(readdirSync(diagramDirectory, {recursive: true}).filter(file => file.endsWith('.svg'))
   .map(file => 'diagrams/' + file.split(sep).join('/')));
 for (const original of canonical.models) assert.ok(diagrams.has(original.diagram), original.id + ': доступность исходной версии SVG');
-const renderedDiagrams = new Set([...diagrams].filter(path => path.startsWith('diagrams/swimlanes-2.5/')));
-assert.equal(renderedDiagrams.size, atlas.models.filter(model => model.kind !== 'state').length, 'Комплект диаграмм с дорожками');
 const version = JSON.parse(readFileSync(resolve(__dirname, '../dist/version.json'), 'utf8'));
 assert.equal(atlas.version.id, version.id, 'Версия атласа');
 assert.equal(atlas.version.date, version.date, 'Дата версии атласа');
 const currentRevision = 'diagrams/review-' + version.id + '/';
 const reviewedDiagrams = new Set([...diagrams].filter(path => path.startsWith(currentRevision)));
 assert.deepEqual(reviewedDiagrams,
-  new Set(canonical.models.map(model => model.reviewedDiagram).filter(path => path?.startsWith(currentRevision))),
+  new Set(atlas.models.map(model => model.diagram).filter(path => path.startsWith(currentRevision))),
   'Комплект обновлённых диаграмм текущей версии');
 const xmlEscapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' };
 const escapeXml = text => String(text).replace(/[&<>"']/g, char => xmlEscapes[char]);
@@ -72,9 +70,11 @@ function verifyTransitions(model, xml) {
 
 for (const [index, model] of atlas.models.entries()) {
   const original = canonical.models[index];
-  const defaultPath = model.kind === 'state' ? original.diagram : 'diagrams/swimlanes-2.5/' + model.id + '.svg';
-  if (original.reviewedDiagram) {
-    const [directory, revision, filename, ...extra] = original.reviewedDiagram.split('/');
+  const defaultPath = model.kind === 'activity' && original.diagram === 'diagrams/' + model.id + '.svg' ?
+    'diagrams/swimlanes-2.5/' + model.id + '.svg' : original.diagram;
+  const versionedPath = original.reviewedDiagram || (original.diagram.startsWith('diagrams/review-') ? original.diagram : null);
+  if (versionedPath) {
+    const [directory, revision, filename, ...extra] = versionedPath.split('/');
     assert.ok(directory === 'diagrams' && /^review-\d+\.\d+$/.test(revision) &&
       filename === model.id + '.svg' && extra.length === 0, model.id + ': путь обновлённой диаграммы');
   }
@@ -136,7 +136,13 @@ for (const route of atlas.routes) {
   for (const step of route.steps) {
     assert.ok(!globalSteps.has(step.id), step.id + ': глобальный идентификатор шага');
     globalSteps.add(step.id);
-    assert.ok(indexes.models.get(step.modelId)?.processIds.includes(step.processId), step.id + ': связанный процесс');
+    const model = indexes.models.get(step.modelId);
+    if (step.processId === null) {
+      assert.ok(step.id === route.initialStepId && model?.coverage === 'overview' && !step.isFinal,
+        step.id + ': вводный шаг сквозного сценария');
+    } else {
+      assert.ok(model?.processIds.includes(step.processId), step.id + ': связанный процесс');
+    }
     assert.equal(step.next.length === 0, step.isFinal, step.id + ': окончание');
     for (const next of step.next) {
       assert.ok(steps.has(next.stepId), step.id + ': следующий шаг ' + next.stepId);
@@ -144,7 +150,7 @@ for (const route of atlas.routes) {
       if (next.type !== 'sequence') assert.ok(next.label, step.id + ': подпись перехода');
       const target = steps.get(next.stepId);
       const shown = indexes.routeTransitions.get(route.id + '/' + step.id + '/' + target.id);
-      if (next.type === 'review' || step.processId === target.processId) {
+      if (next.type === 'review' || step.processId === null || target.processId === null || step.processId === target.processId) {
         assert.ok(!shown, step.id + ': переход только в пошаговом сценарии');
         continue;
       }

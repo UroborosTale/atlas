@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="808" viewBox="0 0 800 808" role="img" aria-labelledby="title">
+<title id="title">03.0 Сбор данных · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Оператор / systemd"><rect x="32" y="72" width="368" height="704" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="216" y="104" dominant-baseline="central">Оператор / systemd</text></g>
+<g data-lane="Парсер"><rect x="400" y="72" width="368" height="704" fill="#f5faf7" stroke="#a9bfd0"/><rect x="400" y="72" width="368" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="584" y="104" dominant-baseline="central">Парсер</text></g>
+<path data-edge="0" data-from="s" data-to="launch" class="flow" d="M216 216L216 272"><title>s → launch</title></path>
+<path data-edge="1" data-from="launch" data-to="read" class="flow" d="M272 352L272 448L472 448"><title>launch → read</title></path>
+<path data-edge="2" data-from="read" data-to="save" class="flow" d="M584 488L584 544"><title>read → save</title></path>
+<path data-edge="3" data-from="save" data-to="e" class="flow" d="M584 608L584 664"><title>save → e</title></path>
+<g data-node="s" data-responsibility="Оператор / systemd"><title>Начало · Оператор / systemd</title><circle cx="216" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="launch" data-responsibility="Оператор / systemd"><title>Запустить ферму или отдельный рабочий процесс · Оператор / systemd</title><rect class="action" x="104" y="272" width="224" height="80" rx="8"/><text class="node-label" x="216" y="296" dominant-baseline="central">Запустить ферму или</text><text class="node-label" x="216" y="312" dominant-baseline="central">отдельный рабочий</text><text class="node-label" x="216" y="328" dominant-baseline="central">процесс</text></g>
+<g data-node="read" data-responsibility="Парсер"><title>Найти турнир и считать наблюдаемые данные (03) · Парсер</title><rect class="call" x="472" y="408" width="224" height="80" rx="8"/><path d="M679 478h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="584" y="432" dominant-baseline="central">Найти турнир и считать</text><text class="node-label" x="584" y="448" dominant-baseline="central">наблюдаемые данные</text><text class="node-label" x="584" y="464" dominant-baseline="central">(03)</text></g>
+<g data-node="save" data-responsibility="Парсер"><title>Сохранить данные в SQLite парсера · Парсер</title><rect class="action" x="472" y="544" width="224" height="64" rx="8"/><text class="node-label" x="584" y="568" dominant-baseline="central">Сохранить данные в</text><text class="node-label" x="584" y="584" dominant-baseline="central">SQLite парсера</text></g>
+<g data-node="e" data-responsibility="Парсер"><title>Конец · Парсер</title><circle cx="584" cy="680" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="584" cy="680" r="10.8" fill="#17344c"/></g>
+</svg>

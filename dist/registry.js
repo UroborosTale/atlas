@@ -25,9 +25,10 @@
   // Numbered modules from the source become processes where they share one purpose.
   // The local exchange is split by domain; overview and state diagrams are shared.
   const inventory = [
+    ['data-collection', 'Сбор данных', 'Получить сведения о турнирах и игроках и сохранить их в базе парсера.', ['03.0']],
     ['desktop', 'Управление настольным приложением', 'Запуск и остановка сценариев, открытие локальных сервисов.', ['01.1', '01.2']],
     ['farm', 'Запуск и управление фермой', 'Подготовка клиентов, контроль состояния и распределение назначений.', ['02.1', '02.2', '02.3']],
-    ['tracking', 'Наблюдение за игроками и турнирами', 'Поиск турниров, чтение состояния и сохранение результатов.', ['03.1', '03.2', '03.3', '03.4'], ['00.1', '00.2']],
+    ['tracking', 'Наблюдение за игроками и турнирами', 'Поиск турниров, чтение состояния и сохранение результатов.', ['03.1', '03.2', '03.3', '03.4'], ['00.2']],
     ['telegram', 'Управление и мониторинг через Telegram', 'Обработка команд, отчёты и оповещения о состоянии фермы.', ['04.1', '04.2']],
     ['lite', 'Облегчённый сбор и выгрузка данных', 'Сбор в режиме lite и подготовка ежедневной копии для рейтинга.', ['05'], ['00.1']],
     ['pokercraft', 'Импорт страниц PokerCraft', 'Перенос сохранённых страниц турниров в базу PokerCraft.', ['06']],
@@ -94,7 +95,8 @@
   }));
   const models = catalog.models.map(model => ({
     ...model,
-    diagram: model.reviewedDiagram || (model.kind === 'state' ? model.diagram : 'diagrams/swimlanes-2.5/' + model.id + '.svg'),
+    diagram: model.reviewedDiagram || (model.kind === 'activity' && model.diagram === 'diagrams/' + model.id + '.svg' ?
+      'diagrams/swimlanes-2.5/' + model.id + '.svg' : model.diagram),
     scope: model.sectionId === 'poly' ? 'poly' : 'current',
     source: model.source,
     ...(requiresClarification(model) ? {documentationStatus: 'needs-clarification'} : {}),
@@ -115,8 +117,10 @@
     ['lite', 'farm', 'call', 'Собрать данные доступных клиентов', '05'],
     ['lite', 'parser-tools', 'call', 'Создать сжатую копию базы', '05'],
     ['lite', 'rating', 'data', 'Подготовить ежедневный архив для рейтинга', '05'],
-    ['tracking', 'rating', 'data', 'Предоставить итоги турниров для пересчёта рейтинга', '00.1'],
-    ['tracking', 'live-markets', 'data', 'Предоставить снимки и состояние игроков', '11.2'],
+    ['data-collection', 'tracking', 'call', 'Выполнить наблюдение за турнирами и игроками', '03.0'],
+    ['data-collection', 'rating', 'data', 'Предоставить итоги турниров для пересчёта рейтинга', '00.1'],
+    ['data-collection', 'live-markets', 'data', 'Предоставить снимки и состояние игроков', '11.2'],
+    ['data-collection', 'lite', 'data', 'Предоставить сохранённые данные для выгрузки', '05'],
     ['rating', 'live-markets', 'data', 'Использовать рейтинг игроков для расчёта модели рынков', '00.1'],
     ['live-markets', 'market-management', 'call', 'Создать рынок по правилам биржи', '11.1'],
     ['live-markets', 'probability', 'call', 'Обновить модель при синхронизации', '11.2'],
@@ -147,8 +151,8 @@
     id: from + '/' + to + '/' + modelId, from, to, type, label, modelId, source: source(modelId)
   }));
   const sectionRelations = [
-    ['collection', 'Сбор и использование турнирных данных', '00.1'],
-    ['analytics', 'Связь сбора, рейтинга и рынков', '00.1'],
+    ['collection', 'Выгрузка готовых данных в режиме lite', '00.1'],
+    ['analytics', 'Использование готовых данных в рейтинге и рынках', '00.1'],
     ['exchange', 'Вылет, расчёт и восстановление работы', '00.2']
   ].map(([to, label, modelId]) => ({
     id: 'overview/' + to, from: 'overview', to, type: 'dependency', label, modelId, source: source(modelId)
@@ -174,19 +178,15 @@
 
   const routes = [
     route('data',
-      'Проследить, как наблюдение за турниром даёт данные рейтингу и рынкам.',
-      'Оператор запускает наблюдение или службу lite.',
-      'История сохраняется в базе парсера. Рейтинг и рынки обновляются по собственным запросам.',
+      'Проследить, как готовые данные используются в рейтинге, рынках и выгрузке lite.',
+      'Данные турнира уже сохранены в базе парсера и поступил запрос на их использование.',
+      'По своему триггеру обновился рейтинг, обновилось состояние рынков или подготовлена выгрузка.',
       [
-        step('data-launch', 'Запустить сбор данных', 'tracking', '00.1', [options('data-track')], {
-          description: 'Ферма или отдельный рабочий процесс начинает наблюдение.',
-          result: 'Рабочий процесс получает назначение и ищет турнир.'
-        }),
-        step('data-track', 'Сохранить данные наблюдения', 'tracking', '03.1', [
+        step('data-use', 'Определить способ использования готовых данных', null, '00.1', [
           options('data-rating', 'Запрошен пересчёт рейтинга', 'alternative'),
           options('data-markets', 'Цикл синхронизации рынков', 'alternative'),
           options('data-lite', 'Сработал таймер выгрузки lite', 'alternative')
-        ], {description: 'Рабочий получает снимки, записи о входах и результаты. Данные сохраняются в SQLite парсера.'}),
+        ], {description: 'Каждый потребитель читает сохранённые данные по собственному триггеру.'}),
         step('data-rating', 'Пересчитать рейтинг', 'rating', '09.1'),
         step('data-markets', 'Синхронизировать рынки', 'live-markets', '11.2'),
         step('data-lite', 'Подготовить ежедневную выгрузку', 'lite', '05')
@@ -275,7 +275,7 @@
     const steps = new Map(route.steps.map(step => [step.id, step]));
     return route.steps.flatMap(step => step.next.flatMap(edge => {
       const target = steps.get(edge.stepId);
-      if (edge.type === 'review' || !target || target.processId === step.processId) return [];
+      if (edge.type === 'review' || !step.processId || !target?.processId || target.processId === step.processId) return [];
       return [{
         id: route.id + '/' + step.id + '/' + target.id,
         routeId: route.id, from: step.processId, to: target.processId,
@@ -306,6 +306,6 @@
 
   window.ATLAS_DATA = {
     sections, processes, models, routes, relations, sectionRelations, routeTransitions, sectionRoutes,
-    version: {id: '2.6', date: '2026-12-03', description: 'UML-модели сверены с кодом программы'}
+    version: {id: '2.7', date: '2026-12-03', description: 'Сбор данных выделен в самостоятельный процесс'}
   };
 }());
