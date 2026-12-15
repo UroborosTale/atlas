@@ -21,7 +21,9 @@
       // Changing a step redraws the panel, including the button that received the click.
       const panel = event.currentTarget.closest('.scenario-panel');
       action();
-      panel.scrollIntoView({ block: 'start' });
+      if (matchMedia('(max-width: 979px)').matches) {
+        panel.querySelector('.scenario-sheet').scrollIntoView({ block: 'start' });
+      } else window.scrollTo(0,0);
       panel.querySelector('[data-scenario-control="current-title"]')?.focus({ preventScroll: true });
     }, options);
   }
@@ -231,7 +233,9 @@
     if (step.processId) actions.append(button('open-process', 'Открыть процесс', () => api.openProcess(step.processId)));
     if (step.modelId) actions.append(button('open-model', 'UML-модель ' + step.modelId, () => api.openModel(step.modelId)));
     actions.append(button('copy-step', 'Копировать ссылку на шаг', api.copyStep));
-    article.append(fields);
+    const facts = element('details','scenario-facts');
+    facts.append(element('summary','','Условие и результат'),fields);
+    article.append(facts);
     main.append(article, navigation(step, steps, state, api, route.initialStepId), actions);
     return main;
   }
@@ -242,7 +246,7 @@
       : null;
     const { routes, models, processes } = window.ATLAS_DATA;
     const route = routes.find(item => item.id === state.routeId);
-    const wasOpen = root.dataset.route === route?.id && root.querySelector('.scenario-flow')?.open;
+    const wasOpen = root.dataset.route === route?.id && root.querySelector('.scenario-flow:not(.scenario-trail)')?.open;
     root.dataset.route = route?.id || '';
     root.replaceChildren();
     root.hidden = !route;
@@ -256,9 +260,15 @@
     const current = !overviewOnly ? steps.get(state.stepId) : null;
     const header = element('div', 'scenario-header');
     const heading = element('div', 'scenario-heading');
-    const kicker = element('div', 'scenario-kicker', route.scope === 'poly'
+    const kicker = element('label', 'scenario-kicker', route.scope === 'poly'
       ? 'Сквозной сценарий · Планируемая интеграция' : 'Сквозной сценарий');
     kicker.prepend(window.AtlasMap.icon('overview'));
+    const choose = element('select');
+    choose.setAttribute('aria-label','Перейти к другому сценарию');
+    for (const other of routes) choose.append(new Option(other.title,other.id));
+    choose.value = route.id;
+    choose.addEventListener('change',()=>api.startScenario(choose.value));
+    kicker.append(choose);
     const h = element('h1', '', route.title);
     h.dataset.scenarioControl = 'route-title';
     h.tabIndex = -1;
@@ -270,16 +280,49 @@
     header.append(heading, close);
     root.append(header);
 
+    const body = element('div','scenario-body');
     const sheet = element('div', 'scenario-sheet');
-    sheet.append(current
-      ? details(current, route, steps, processesById, state, api)
-      : overview(route, begin, overviewOnly, api));
+    sheet.tabIndex = -1;
+    if (state.pickSection) {
+      const pick = element('div','scenario-branches scenario-pick');
+      const title = element('h2','','Выберите шаг в разделе');
+      title.tabIndex = -1;
+      pick.append(title);
+      for (const step of api.stepsInSection(state.pickSection)) {
+        const choice = stepButton('pick-' + step.id,step.title,()=>api.step(step.id));
+        choice.append(symbol('→'));
+        pick.append(choice);
+      }
+      pick.append(stepButton('cancel-pick','Отмена',api.dismissPick));
+      sheet.append(pick);
+    } else {
+      sheet.append(current
+        ? details(current, route, steps, processesById, state, api)
+        : overview(route, begin, overviewOnly, api));
+    }
+    if (state.trail?.length > 1) {
+      const history = element('details','scenario-flow scenario-trail');
+      const summary = element('summary','','Мой путь');
+      summary.append(element('span','scenario-count',String(state.trail.length)));
+      history.append(summary);
+      const visits = element('ol','scenario-visits');
+      state.trail.forEach((id, at) => {
+        const visit = element('li');
+        const link = stepButton('visit-' + at,steps.get(id).title,()=>api.rewind(at));
+        if (at === state.trail.length - 1) link.setAttribute('aria-current','step');
+        visit.append(link);
+        visits.append(visit);
+      });
+      history.append(visits);
+      sheet.append(history);
+    }
     if (route.steps.length) {
       const flow = stepList(route, state, api, overviewOnly, processesById, modelsById);
       flow.open = wasOpen || overviewOnly;
       sheet.append(flow);
     }
-    root.append(sheet);
+    body.append(sheet);
+    root.append(body);
 
     if (!overviewOnly) {
       const controls = element('div', 'actions scenario-controls');
@@ -292,7 +335,10 @@
       followLabel.append(follow, document.createTextNode('Следовать за шагом на карте'));
       controls.append(followLabel);
       if (current?.processId) controls.append(button('focus-step', 'Показать шаг на карте', api.focusStep));
-      root.append(controls);
+      const sectionId = processesById.get(current?.processId)?.sectionId || modelsById.get(current?.modelId)?.sectionId;
+      if (api.section()) controls.append(button('overview','К общей карте',api.overview));
+      else if (sectionId) controls.append(button('open-section','Открыть раздел',()=>api.openSection(sectionId)));
+      body.append(controls);
     }
 
     if (previousFocus) {

@@ -171,6 +171,11 @@ for (const route of atlas.routes) {
     assert.ok(!globalSteps.has(step.id), step.id + ': глобальный идентификатор шага');
     globalSteps.add(step.id);
     const model = indexes.models.get(step.modelId);
+    assert.ok(step.diagramNodes?.[step.modelId], step.id + ': точка входа в схему');
+    for (const [id, node] of Object.entries(step.diagramNodes)) {
+      assert.ok(id === step.modelId || route.referenceModelIds.includes(id), step.id + ': модель шага ' + id);
+      assert.ok(indexes.models.get(id).nodes.some(([key]) => key === node), step.id + ': блок ' + id + '/' + node);
+    }
     if (step.processId === null) {
       assert.ok(step.id === route.initialStepId && model?.coverage === 'overview' && !step.isFinal,
         step.id + ': вводный шаг сквозного сценария');

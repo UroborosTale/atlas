@@ -13,7 +13,7 @@ const byId = items => new Map(items.map(item => [item.id, item]));
 const index = { section: byId(sections), model: byId(models), process: byId(processes), scenario: byId(routes) };
 const titles = { home: 'Обзор', atlas: 'Карта процессов', processes: 'Процессы', models: 'UML-модели', scenarios: 'Сквозные сценарии', search: 'Поиск', 'not-found': 'Страница не найдена' };
 const blankFilters = () => ({ section: '', scope: '', kind: '', status: '' });
-const baseMap = () => ({ sectionId: null, processId: null, camera: null, selected: null, showRelations: false });
+const baseMap = () => ({ sectionId: null, processId: null, camera: null, selected: null, showRelations: false, around: null });
 const base = () => ({ view: 'atlas', id: null, tab: 'overview', query: '', filters: blankFilters(), map: baseMap(), free: null, scenario: null });
 let state = base();
 let map = null;
@@ -69,10 +69,12 @@ function url(view, id, options = {}) {
     if (id) params.set('id', id);
     if (view === 'process' && options.tab && options.tab !== 'overview') params.set('tab', options.tab);
     if (view === 'search' && options.query) params.set('q', options.query);
+    if (view === 'model' && options.node) params.set('node', options.node);
   }
   if (view === 'atlas' || view === 'scenario') {
     if (options.section) params.set('section', options.section);
     if (options.process) params.set('process', options.process);
+    if (view === 'atlas' && options.around) params.set('around', options.around);
   }
   return params.size ? '?' + params : './';
 }
@@ -83,7 +85,7 @@ function currentUrl() {
     return url('scenario', state.scenario.routeId, { step: state.scenario.stepId, path: state.scenario.trail, section, process });
   }
   if (state.view === 'not-found') return location.pathname + location.search;
-  return url(state.view, state.id, { tab: state.tab, query: state.query, section, process });
+  return url(state.view, state.id, { tab: state.tab, query: state.query, section, process, around: state.map.around, node:state.entry });
 }
 
 function trailFor(route, stepId, requested) {
@@ -105,7 +107,7 @@ function fromUrl() {
   const next = base();
   const params = new URLSearchParams(location.search);
   const legacyModel = params.get('model');
-  const mapLink = ['section', 'process', 'scenario', 'route'].some(key => params.has(key));
+  const mapLink = ['section', 'process', 'scenario', 'route', 'around'].some(key => params.has(key));
   const view = params.get('view') || (legacyModel ? 'model' : mapLink ? 'atlas' : 'home');
   const id = params.get('id') || legacyModel;
   const routeId = params.get('scenario') || (!legacyModel && params.get('route'));
@@ -117,6 +119,11 @@ function fromUrl() {
     if (processId && !process) return { ...next, view: 'not-found', id: processId };
     next.map.sectionId = process?.sectionId || sectionId;
     next.map.processId = process?.id || null;
+    const around = params.get('around');
+    if (around && !routeId) {
+      if (!index.process.has(around)) return { ...next, view:'not-found', id:around };
+      next.map.around = around;
+    }
   }
   if (routeId && view === 'atlas') {
     const route = index.scenario.get(routeId);
@@ -131,6 +138,8 @@ function fromUrl() {
   }
   next.view = Object.hasOwn(titles, view) || Object.hasOwn(index, view) ? view : 'not-found';
   next.id = id;
+  const entry = params.get('node');
+  if (view === 'model' && index.model.get(id)?.nodes.some(([node])=>node===entry)) next.entry = entry;
   next.tab = ['overview', 'diagrams', 'io', 'relations'].includes(params.get('tab')) ? params.get('tab') : 'overview';
   next.query = params.get('q') || '';
   if (Object.hasOwn(index, view) && !index[view].has(id)) next.view = 'not-found';
@@ -155,6 +164,11 @@ function go(view, id = null, options = {}) {
   if (view === 'home' || view === 'atlas') return portal.openRoot(view);
   const same = state.view === view && state.id === id;
   persist();
+  state.fromRoute = view === 'model' && state.view === 'atlas' ? currentRoute()?.id : null;
+  if (!same) {
+    state.reader = null;
+    state.entry = view === 'model' ? options.node || currentStep()?.diagramNodes?.[id] || null : null;
+  }
   // The previous history entry keeps the scenario and its branch for Back.
   state.scenario = null;
   state.free = null;
@@ -182,6 +196,9 @@ function back() {
 
 let copyTimer;
 function copy(view, id, options = {}) {
+  if (view === 'model' && state.view === 'model' && state.id === id) {
+    options = { ...options, node: state.reader?.active || state.entry };
+  }
   const href = new URL(url(view, id, options), location.href).href;
   if (navigator.clipboard?.writeText) navigator.clipboard.writeText(href).then(() => {
     const message = $('copy-notice');
@@ -229,6 +246,11 @@ function buildMapPage() {
     setLevel(state.map.processId ? state.map.sectionId : null, null, { fit: false });
   });
   screen.prepend($('scenario-panel'));
+  const connections = element('section','connections');
+  connections.id = 'connections';
+  connections.hidden = true;
+  connections.setAttribute('aria-label','Связи выбранного процесса');
+  $('map-host').after(connections);
   $('atlas-description').addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -237,6 +259,7 @@ function buildMapPage() {
   });
   map = new window.AtlasMap($('map-host'), {
     onSelect: openAtlasNode,
+    onRouteSection: selectRouteSection,
     onTrace: portal.trace,
     onBackground() { closeInspector(false); },
     onRelations(items, connection) {
@@ -293,9 +316,8 @@ function buildFilters() {
   status.id = 'filter-status';
   status.setAttribute('aria-live', 'polite');
   panel.append(status);
-  const steps = control('К шагам сценария', () => {
-    const target = $('scenario-panel');
-    target.tabIndex = -1;
+  const steps = control('К шагам', () => {
+    const target = $('scenario-panel').querySelector('.scenario-sheet');
     target.focus({ preventScroll: true });
     target.scrollIntoView({ block: 'start' });
   });
@@ -313,6 +335,10 @@ function filter(name, value) {
 function renderMapPage() {
   if (!map) buildMapPage();
   const route = currentRoute(), step = currentStep(), matches = activeMatches();
+  screen.classList.toggle('route-active', !!route);
+  screen.classList.toggle('route-nested', !!route && !!state.map.sectionId);
+  // Its visibility also changes the map height. Set it before restoring the camera.
+  $('scenario-panel').hidden = !route;
   const section = index.section.get(state.map.sectionId);
   const process = index.process.get(state.map.processId);
   const modelIds = process?.modelIds || (section && !section.processIds.length ? section.modelIds : null);
@@ -329,11 +355,12 @@ function renderMapPage() {
     heading.id = 'atlas-heading';
     $('atlas-heading').replaceWith(heading);
   }
-  $('atlas-heading').textContent = process?.title || section?.title || titles.atlas;
-  $('atlas-level').hidden = !section;
+  const around = index.process.get(state.map.around);
+  $('atlas-heading').textContent = around ? 'Связи процессов' : process?.title || section?.title || titles.atlas;
+  $('atlas-level').hidden = !section || !!around;
   $('atlas-level').textContent = process ? 'К разделу' : 'К общей карте';
   const description = $('atlas-description');
-  description.hidden = !section;
+  description.hidden = !section || !!around;
   if (section) {
     description.textContent = process ? 'О процессе' : 'О разделе';
     description.href = url(process ? 'process' : 'section', process?.id || section.id);
@@ -342,6 +369,7 @@ function renderMapPage() {
     section ? (section.processIds.length ? numberLabel(section.processIds.length, 'процесс', 'процесса', 'процессов') + ' · ' : '') + schemeCount(section.modelIds.length)
     : numberLabel(sections.length, 'раздел', 'раздела', 'разделов') + ' · ' + numberLabel(processes.length, 'процесс', 'процесса', 'процессов') + ' · ' + schemeCount(models.length);
   $('map-filters').querySelector('select').value = route?.id || '';
+  if (around) $('map-summary').textContent = 'Выберите соседний процесс, чтобы проследить передачу данных и вызовы.';
   $('scenario-steps-jump').hidden = !route;
   const filters = $('map-filter-fields');
   filters.disabled = Boolean(route);
@@ -358,6 +386,7 @@ function renderMapPage() {
     edge.fromSection === section.id && edge.toSection === section.id) : [];
   const visitedSteps = state.scenario?.trail.map(id => route.steps.find(s => s.id === id)).filter(Boolean) || [];
   const mapState = { sectionId: section?.id || null, processId: process?.id || null, selected: state.map.selected, scenarioProcessIds: processIds,
+    route, currentStepId: step?.id, routeTrail: state.scenario?.trail || [],
     scenarioPairs, scenarioActive: Boolean(route), currentProcessId: step?.processId || null, activeRouteId: route?.id,
     sectionRoutes: localRoutes, sectionScenarioConnections: localTransitions,
     scenarioModelIds: route?.steps.map(s => s.modelId).filter(Boolean) || [], currentModelId: step?.modelId || null,
@@ -366,6 +395,8 @@ function renderMapPage() {
     stepNumber: step ? route.steps.indexOf(step) + 1 : null, matches, showRelations: state.map.showRelations,
     camera: state.map.camera };
   map.render(mapState);
+  $('connections').hidden = !around;
+  if (around) AtlasConnections.render($('connections'), around, {explore: exploreConnections});
   renderObjectList(section, process, modelIds, modelMatches, matches, localRoutes);
   renderInspector();
   renderSectionHandoffs(section, modelIds ? [] : confirmed);
@@ -374,7 +405,7 @@ function renderMapPage() {
 }
 
 function renderObjectList(section, process, modelIds, modelMatches, matches, localRoutes) {
-  const key = [section?.id, process?.id, modelMatches?.join(',') ?? '*', matches?.join(',') ?? '*'].join('|');
+  const key = [state.scenario?.routeId,section?.id, process?.id, modelMatches?.join(',') ?? '*', matches?.join(',') ?? '*'].join('|');
   if (key === listKey) return;
   listKey = key;
   const target = $('map-object-list');
@@ -419,9 +450,63 @@ function renderSectionHandoffs(section, transitions) {
   root.append(element('h2', '', 'Переходы сценария между разделами'), grid);
 }
 
+function exploreConnections(id) {
+  const owner = index.model.get(state.map.selected?.id)?.processIds[0];
+  const seed = id || state.map.around || state.map.processId || (state.map.selected?.type === 'process' && state.map.selected.id)
+    || owner || currentStep()?.processId || index.section.get(state.map.sectionId || state.filters.section)?.processIds[0]
+    || 'live-markets';
+  if (!index.process.has(seed) || (state.view === 'atlas' && seed === state.map.around)) return;
+  persist();
+  if (state.view !== 'atlas') state.map = baseMap();
+  state.view = 'atlas';
+  state.id = null;
+  state.scenario = null;
+  state.free = null;
+  state.map.around = seed;
+  state.map.selected = null;
+  relationPick = null;
+  previousViews++;
+  render();
+  persist('pushState');
+  $('connections').querySelector('h2')?.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+
+function stepsInSection(sectionId) {
+  return currentRoute()?.steps.filter(step => (index.process.get(step.processId)?.sectionId ||
+    index.model.get(step.modelId)?.sectionId) === sectionId) || [];
+}
+
+function selectRouteSection(id, stepId) {
+  const members = stepsInSection(id);
+  if (!members.length) return setLevel(id);
+  const step = currentStep();
+  const outgoing = step?.next.filter(edge => members.some(s=>s.id===edge.stepId)) || [];
+  const target = members.find(s=>s.id===stepId) || members.find(s=>s.id===step?.id) ||
+    (outgoing.length===1 ? members.find(s=>s.id===outgoing[0].stepId) : members[0]);
+  // Picking a section should never decide between two parallel outcomes.
+  const candidates = outgoing.length > 1 || (members.length > 1 && currentRoute().id === 'data');
+  if (candidates && !members.includes(step)) {
+    state.scenario.pickSection = id;
+    renderMapPage();
+  } else if (target !== step) {
+    const visited = state.scenario.trail.lastIndexOf(target.id);
+    if (visited >= 0 && !outgoing.some(e=>e.stepId===target.id)) scenarioApi.rewind(visited);
+    else setStep(target.id);
+  } else if (state.scenario.pickSection) {
+    state.scenario.pickSection = null;
+    renderMapPage();
+  }
+  portal.exitExpanded();
+  const panel = $('scenario-panel').querySelector('.scenario-sheet');
+  if (matchMedia('(max-width: 979px)').matches) panel.scrollIntoView({block:'start'});
+  panel.querySelector('h2,button')?.focus({preventScroll:true});
+}
+
 function openAtlasNode(type, id) {
   const item = index[type]?.get(id);
   if (!item) return;
+  if (type === 'section' && state.scenario && stepsInSection(id).length) return selectRouteSection(id);
   if (type === 'section') return setLevel(id);
   if (type === 'model') return go('model', id);
   if (type === 'scenario') return startScenario(id);
@@ -432,7 +517,7 @@ function openAtlasNode(type, id) {
 }
 
 function setLevel(sectionId, processId = null, { fit = true } = {}) {
-  if (state.view === 'atlas' && state.map.sectionId === sectionId && state.map.processId === processId) {
+  if (state.view === 'atlas' && !state.map.around && state.map.sectionId === sectionId && state.map.processId === processId) {
     closeMenu();
     closeInspector(false);
     return;
@@ -484,6 +569,7 @@ const modelKind = model => model.kind === 'state' ? 'Диаграмма сост
 
 function renderInspector(focus = false) {
   const root = $('inspector');
+  if (state.map.around) { root.hidden = true; root.replaceChildren(); return; }
   const selected = state.map.selected;
   const item = index[selected?.type]?.get(selected?.id);
   if (!item && !relationPick) { root.hidden = true; root.replaceChildren(); return; }
@@ -545,7 +631,7 @@ function renderInspector(focus = false) {
       renderMapPage();
       if (state.map.showRelations) $('inspector').querySelector('.relation-list')?.focus({ preventScroll: true });
     }, 'secondary');
-    actions.append(related);
+    actions.append(related, control('Входящие и исходящие', () => exploreConnections(item.id), 'secondary'));
     root.append(actions);
     if (state.map.showRelations) appendRelations(root, relations.filter(r => r.from === item.id || r.to === item.id));
     const facts = element('dl', 'facts');
@@ -637,10 +723,11 @@ function startScenario(id, sectionId) {
   persist();
   const returnTo = state.view === 'atlas' ? state.scenario?.returnTo : {view: state.view, id: state.id, tab: state.tab};
   if (!state.scenario) state.free = duplicate(state.map);
-  if (changeSection) state.map = { ...baseMap(), sectionId };
+  if (changeSection || state.map.around || state.map.selected) state.map = { ...baseMap(), sectionId };
   state.view = 'atlas';
   state.id = null;
-  state.scenario = { routeId: id, stepId: null, trail: [], follow: state.scenario?.follow ?? true, complete: false, returnTo };
+  state.scenario = { routeId: id, stepId: null, trail: [], follow: state.scenario?.follow ?? true, complete: false, returnTo, freeMode:state.scenario ? state.scenario.freeMode : state.mapMode };
+  state.mapMode = 'map';
   relationPick = null;
   previousViews += 1;
   render();
@@ -653,6 +740,7 @@ function closeScenario() {
   if (!state.scenario) return;
   persist();
   const returnTo = state.scenario.returnTo;
+  state.mapMode = state.scenario.freeMode;
   state.scenario = null;
   state.map = duplicate(state.free) || baseMap();
   state.free = null;
@@ -667,9 +755,9 @@ function closeScenario() {
 
 function focusStep() {
   const step = currentStep();
-  if (!step?.processId || !map) return;
+  if (!step || !map) return;
   const process = index.process.get(step.processId);
-  const sectionId = process.sectionId;
+  const sectionId = process?.sectionId || index.model.get(step.modelId)?.sectionId;
   if (state.map.processId && step.modelId && index.process.get(state.map.processId).modelIds.includes(step.modelId)) {
     map.focus('model', step.modelId);
     persist();
@@ -687,14 +775,17 @@ function focusStep() {
     renderMapPage();
     updateChrome();
   }
-  if (state.map.sectionId) map.focus('process', step.processId);
-  else map.focus('section', sectionId);
+  if (state.map.sectionId) {
+    if (process) map.focus('process', step.processId);
+    else map.focus('model', step.modelId);
+  } else map.fit();
   persist();
 }
 
 function setStep(stepId, backwards = false) {
   const route = currentRoute(), scenario = state.scenario;
   if (!route || (route.mode && ['overview', 'survey'].includes(route.mode))) return;
+  scenario.pickSection = null;
   if (backwards) {
     if (scenario.complete) scenario.complete = false;
     else if (scenario.trail.length < 2) return;
@@ -718,16 +809,34 @@ function setStep(stepId, backwards = false) {
 }
 
 const scenarioApi = {
-  step: setStep, previous: () => setStep(null, true), closeScenario,
-  openProcess: id => go('process', id), openModel: id => go('model', id),
+  step: setStep, previous: () => setStep(null, true), closeScenario, startScenario,
+  openProcess: id => go('process', id),
+  openModel(id) {
+    go('model', id);
+  },
+  openSection: id => setLevel(id),
+  overview: () => setLevel(null),
+  section: () => state.map.sectionId,
+  stepsInSection,
+  dismissPick() { state.scenario.pickSection = null; renderMapPage(); persist(); },
+  rewind(at) {
+    const scenario = state.scenario;
+    if (!scenario?.trail[at]) return;
+    scenario.trail = scenario.trail.slice(0,at+1);
+    scenario.stepId = scenario.trail[at];
+    scenario.complete = false;
+    scenario.pickSection = null;
+    renderMapPage();
+    if (scenario.follow) focusStep();
+    persist();
+  },
   follow(value) { state.scenario.follow = value; renderMapPage(); if (value) focusStep(); persist(); },
   focusStep() {
     portal.showGraph();
     focusStep();
-    const heading = $('atlas-heading');
-    heading.scrollIntoView({ block: 'start' });
-    heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
+    const graph = $('map-host');
+    graph.scrollIntoView({ block: 'center' });
+    graph.querySelector('.graph-viewport')?.focus({ preventScroll: true });
   },
   finish() { state.scenario.complete = true; renderMapPage(); persist(); },
   copyStep() { const s = state.scenario; copy('scenario', s.routeId, { step: s.stepId, path: s.trail }); }
@@ -735,6 +844,14 @@ const scenarioApi = {
 
 const pageApi = {
   icon: portal.icon,
+  getReader() { return state.reader?.modelId === state.id ? state.reader : null; },
+  saveReader(snapshot) {
+    if (state.view !== 'model' || state.id !== snapshot.modelId) return;
+    state.reader = snapshot;
+    persist();
+  },
+  entryNode(modelId) { return state.id === modelId ? state.entry : null; },
+  exploreConnections,
   go, back, showOnMap, copy, url, startScenario, filter,
   query(value) {
     state.query = value;
@@ -747,6 +864,7 @@ const pageApi = {
 function render(focus = false) {
   portal.exitExpanded();
   document.body.dataset.view = state.view;
+  if (state.view !== 'atlas') screen.classList.remove('route-active','route-nested');
   updateChrome();
   const key = state.view + ':' + (state.id || '');
   if (state.view === 'atlas') renderMapPage();
@@ -755,6 +873,14 @@ function render(focus = false) {
     if (state.view === 'home') renderOverview();
     else {
       window.AtlasPages.render(screen, state, pageApi);
+      if (state.view === 'model' && state.fromRoute) {
+        const back = screen.querySelector('.reader-back');
+        if (back) {
+          back.title = 'К сценарию «' + index.scenario.get(state.fromRoute).title + '»';
+          back.setAttribute('aria-label',back.title);
+          back.querySelector('span').textContent = 'К сценарию';
+        }
+      }
       portal.styleRecords();
     }
   }

@@ -1,0 +1,37 @@
+/* The first grid cell is the scrollable diagram, including in the dialog.
+   The overview is outside the scrolling content and never covers the steps. */
+.uml-direct-viewer .reader-stage { position: relative; }
+.uml-direct-viewer .reader-minimap {
+  position: absolute;
+  grid-area: 1 / 1 / 2 / 2;
+  z-index: 2;
+  bottom: 14px;
+  right: 14px;
+  padding: 6px;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 2px 6px #2024590a, 0 6px 18px #2c315315;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+.reader-stage .reader-minimap[data-corner^="t"] { bottom: auto; top: 14px; }
+.reader-stage .reader-minimap[data-corner$="l"] { right: auto; left: 14px; }
+.reader-stage .reader-minimap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.reader-stage .reader-minimap svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.reader-minimap :is(.mini-edge,.mini-node,.mini-camera) { vector-effect: non-scaling-stroke; }
+.reader-minimap .mini-edge { fill: none; stroke: #b6bed6; stroke-width: .8; }
+.reader-minimap .mini-node { fill: #d7ddf0; stroke: #8995b9; stroke-width: .8; }
+.reader-minimap polygon.mini-node { fill: #ffe2a1; stroke: #ba8733; }
+.reader-minimap .mini-node.is-active { fill: var(--accent); stroke: var(--accent-strong); stroke-width: 2.5; }
+.reader-minimap .mini-camera {
+  fill: var(--accent);
+  fill-opacity: .1;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  cursor: grab;
+}
+.reader-stage .reader-minimap:active, .reader-minimap:active .mini-camera { cursor: grabbing; }
+.uml-toolbar .reader-minimap-toggle[aria-expanded="true"] { background: var(--accent-wash); color: var(--accent-strong); }

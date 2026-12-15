@@ -285,6 +285,35 @@
     }));
   });
 
+  // Entry points in the overview and in the detailed UML use the same IDs as the SVG.
+  const diagramNodes = {
+    'payout-bust': {'00.2':'a'},
+    'payout-market': {'00.2':'c', '11.2':'read'},
+    'payout-confirm': {'00.2':'d3', '14.4':'auto'},
+    'payout-dispute': {'00.2':'k', '14.5':'what'},
+    'payout-final': {'00.2':'l', '14.5':'pay'},
+    'payout-return': {'00.2':'j', '14.4':'void'},
+    'data-use': {'00.1':'use'},
+    'data-rating': {'00.1':'rate', '09.1':'validate'},
+    'data-markets': {'00.1':'markets', '11.2':'origin'},
+    'data-lite': {'00.1':'timer', '05':'export'},
+    'outage-check': {'00.3':'a'},
+    'outage-pause': {'00.3':'c'},
+    'outage-manual': {'00.3':'e', '15.1':'enter'},
+    'outage-return': {'00.3':'h', '15.2':'off'},
+    'outage-resume': {'00.3':'i', '11.2':'read'},
+    'outage-settlement': {'00.3':'f', '14.4':'proposal'},
+    'poly-roles': {'21.1':'event'},
+    'poly-open': {'21.2':'receive'},
+    'poly-exchange': {'21.3':'event'},
+    'poly-result': {'21.5':'publish'},
+    'poly-close': {'21.6':'request'},
+    'poly-emergency': {'21.4':'pause'}
+  };
+  for (const route of routes) {
+    for (const step of route.steps) step.diagramNodes = diagramNodes[step.id];
+  }
+
   const sectionRoutes = Object.fromEntries(sections.map(section => {
     const localRoutes = routes.flatMap(route => {
       const steps = route.steps.filter(step => processSection.get(step.processId) === section.id);
@@ -304,6 +333,6 @@
 
   window.ATLAS_DATA = {
     sections, processes, models, routes, relations, sectionRelations, routeTransitions, sectionRoutes,
-    version: {id: '3.1', date: '2026-12-15', description: 'Чтение UML по ходу процесса и по ролям'}
+    version: {id: '3.2', date: '2026-12-15', description: 'Маршруты и связи процессов, фокус, история шагов и мини-карта UML'}
   };
 }());

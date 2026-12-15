@@ -6,6 +6,17 @@
   const card = { width: 222, height: 124, columnGap: 92, rowGap: 82 };
   const lane = { inset: 20, separation: 102, gap: 20, cardHeight: 110, heading: 52 };
   const sectionOrder = ['collection', 'analytics', 'exchange', 'simulation', 'overview', 'poly'];
+  const shortTitles = {
+    collection:'Сбор данных', analytics:'Рейтинг и рынки', exchange:'Биржа и турниры',
+    simulation:'Симуляции', overview:'Сквозные процессы', poly:'Интеграция с Poly'
+  };
+  // Map labels describe a section's role in this scenario, not the title
+  // of any single step: several decisions can be made in one section.
+  const routeLabels = {
+    payout: { collection:'Проверка вылета', analytics:'Обновление рынка', exchange:'Расчёт и выплаты' },
+    data: { overview:'Выбор назначения', analytics:'Рейтинг или рынки', collection:'Выгрузка lite' },
+    'parser-outage': { analytics:'Контроль данных', exchange:'Ручной ввод и расчёт' },
+  };
   const accent = {
     overview: ['#efebff', '#7055e9', '#b5caf4', 'M8 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM21 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9'],
     collection: ['#e3f1ff', '#327ced', '#addbd0', 'M4 5.5a8 3.2 0 1 0 16 0 8 3.2 0 1 0-16 0ZM4 5.5v13c0 4.2 16 4.2 16 0v-13M4 12c0 4.2 16 4.2 16 0'],
@@ -138,7 +149,15 @@
   }
 
   function pathSvg(points) {
-    return points.map((point, index) => (index ? 'L' : 'M') + point.x + ',' + point.y).join(' ');
+    const xy = p => p.x + ',' + p.y;
+    let d = 'M' + xy(points[0]);
+    for (let i=1; i<points.length-1; i++) {
+      const a = points[i-1], p = points[i], b = points[i+1];
+      const r = Math.min(12, pathLength(p,a)/2, pathLength(p,b)/2);
+      const toward = q => xy({x:p.x + Math.sign(q.x-p.x)*r, y:p.y + Math.sign(q.y-p.y)*r});
+      d += 'L' + toward(a) + 'Q' + xy(p) + ' ' + toward(b);
+    }
+    return d + 'L' + xy(points.at(-1));
   }
 
   function connectionPath(points) {
@@ -172,6 +191,69 @@
     const element = svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
     element.append(svg('path', { d: (accent[sectionId] || accent.overview)[3] }));
     return element;
+  }
+
+  // A section can contain many steps. Show the number used by the step
+  // panel and keep alternative destinations unnumbered until chosen.
+  function projectRoute(route, state, locate, byStep = false) {
+    const steps = new Map(route.steps.map(s => [s.id,s]));
+    const current = steps.get(state.currentStepId);
+    const trail = (state.routeTrail || []).map(id => steps.get(id)).filter(Boolean);
+    if (!trail.length) trail.push(current || steps.get(route.initialStepId));
+    const groups = new Map(), included = new Map(), paths = new Set(), branches = new Set();
+    for (const step of route.steps) {
+      const id = locate(step);
+      if (!id) continue;
+      if (!groups.has(id)) groups.set(id, []);
+      groups.get(id).push(step);
+      for (const edge of step.next) {
+        const to = locate(steps.get(edge.stepId));
+        if (to && to !== id && (byStep || edge.type !== 'review')) branches.add(pairKey(id,to));
+      }
+    }
+    for (const [i, step] of trail.entries()) {
+      const id = locate(step);
+      if (id) included.set(id,step);
+      if (i) paths.add(pairKey(locate(trail[i-1]),id));
+    }
+    // Continue numbering through an unambiguous exit only. If a valid
+    // ending can already be reached here the next section is optional.
+    let pending = [trail.at(-1)];
+    while (pending.length) {
+      const id = locate(pending[0]), seen = new Set(), exits = new Map();
+      let canEnd = false;
+      while (pending.length) {
+        const step = pending.pop();
+        if (seen.has(step.id)) continue;
+        seen.add(step.id);
+        if (!step.next.length) canEnd = true;
+        for (const edge of step.next) {
+          const next = steps.get(edge.stepId), to = locate(next);
+          if (!to || (!byStep && edge.type === 'review')) canEnd = true;
+          else if (to === id) pending.push(next);
+          else {
+            if (!exits.has(to)) exits.set(to, []);
+            exits.get(to).push(next);
+          }
+        }
+      }
+      if (canEnd || exits.size !== 1) break;
+      const [to, targets] = exits.entries().next().value;
+      if (included.has(to)) break;
+      paths.add(pairKey(id,to));
+      included.set(to, targets[0]);
+      pending = targets;
+    }
+    const targets = new Map(), numbers = new Map();
+    const source = current || steps.get(route.initialStepId);
+    for (const [id, members] of groups) {
+      const choices = members.filter(s=>source.next.some(n=>n.stepId === s.id));
+      const target = members.includes(source) ? source :
+        choices.length === 1 ? choices[0] : choices.length > 1 ? null : included.get(id) || members[0];
+      targets.set(id, target?.id);
+      if (target && included.has(id)) numbers.set(id, route.steps.indexOf(target) + 1);
+    }
+    return { groups, numbers, paths, branches, targets, current: current && locate(current) };
   }
 
   class AtlasMap {
@@ -331,9 +413,15 @@
       const size = { width: this.clip.clientWidth, height: this.clip.clientHeight };
       const previous = this.viewSize;
       this.viewSize = size;
+      if (this.layout !== this.layoutMode()) {
+        this.buildLevel();
+        this.decorate();
+        this.fit();
+        return;
+      }
       if (this.isFitted || !previous || this.needsFit) {
         this.fit();
-      } else {
+      } else if (previous.width && previous.height) {
         const { x, y, scale } = this.camera;
         this.setCamera({ x: x + (size.width - previous.width) / 2, y: y + (size.height - previous.height) / 2, scale });
       }
@@ -341,15 +429,26 @@
 
     get camera() { return { ...this._camera }; }
 
+    restoreCamera(camera) {
+      // The snapshot already uses the destination viewport. Do not shift it
+      // again when the side panel closes or the map becomes visible.
+      this.needsFit = false;
+      this.viewSize = { width:this.clip.clientWidth, height:this.clip.clientHeight };
+      this.setCamera(camera);
+    }
+
     setCamera(camera, fitted = false) {
       if (![camera.x, camera.y, camera.scale].every(Number.isFinite) || camera.scale <= 0) return;
       this._camera = { ...camera };
       this.isFitted = fitted;
       this.scene.style.transform = 'translate(' + camera.x + 'px, ' + camera.y + 'px) scale(' + camera.scale + ')';
+      const detail = camera.scale < (this.layout ? .72 : .8) ? 'overview' : camera.scale > 1.14 ? 'detail' : 'normal';
+      if (this.clip.dataset.detail !== detail) this.clip.dataset.detail = detail;
       this.zoomLabel.value = Math.round(camera.scale * 100) + '%';
       this.outButton.disabled = camera.scale <= .16;
       this.inButton.disabled = camera.scale >= 2.2;
-      if (this.level !== undefined) this.cameras.set(this.level, this.camera);
+      // The scenario overview occupies a different canvas than the free map.
+      if (this.level !== undefined && !this.layout) this.cameras.set(this.level, this.camera);
       this.options.onCamera?.(this.camera);
     }
 
@@ -359,11 +458,12 @@
       this.needsFit = false;
       this.viewSize = { width, height };
       const scale = clamp(Math.min((width - 12) / this.worldWidth, (height - 58) / this.worldHeight), .16, 1.25);
-      if (!showAll && width < 720 && scale < .8 && this.items.size) {
+      if (!showAll && !this.layout && width < 720 && scale < .8 && this.items.size) {
         const node = [...this.items.values()].find(entry=>entry.element.classList.contains('is-current')) || this.items.values().next().value;
         const r = node.rect;
         const k = Math.min(1,(width-32)/r.w);
-        this.setCamera({ x:Math.min(50,(width-r.w*k)/2)-r.x*k, y:Math.min(55,(height-60-r.h*k)/2)-r.y*k, scale:k });
+        const x = this.state.scenarioActive ? (width-r.w*k)/2 : Math.min(50,(width-r.w*k)/2);
+        this.setCamera({ x:x-r.x*k, y:Math.min(55,(height-60-r.h*k)/2)-r.y*k, scale:k });
         return;
       }
       this.setCamera({ x: (width - this.worldWidth * scale) / 2, y: Math.max(0, (height - 49 - this.worldHeight * scale) / 2), scale }, true);
@@ -384,6 +484,12 @@
       const node = this.findItem(type, id);
       if (!node) return false;
       const { x, y, w, h } = node.rect;
+      // Selecting a stage should not zoom its neighbours out of view.
+      if (this.layout) {
+        const c = this.camera;
+        if (x*c.scale+c.x >= 0 && (x+w)*c.scale+c.x <= this.clip.clientWidth &&
+          y*c.scale+c.y >= 0 && (y+h)*c.scale+c.y <= this.clip.clientHeight - 49) return true;
+      }
       const scale = Math.max(this.camera.scale, Math.min(1, (this.clip.clientWidth - 40) / w));
       this.setCamera({
         x: this.clip.clientWidth / 2 - (x + w / 2) * scale,
@@ -405,27 +511,87 @@
     }
 
     render(state = {}) {
+      const oldRoute = this.state.route?.id;
       this.state = state;
       const process = this.processes.get(state.processId);
       const section = this.sections.get(process?.sectionId || state.sectionId);
       const hasModels = Boolean(process || section && !section.processIds.length);
       const next = process ? 'models:' + process.id : section?.id || null;
-      if (next !== this.level) {
+      const changed = next !== this.level;
+      this.levelType = hasModels ? 'model' : section ? 'process' : 'section';
+      this.route = state.route ? projectRoute(state.route, state, step => {
+        if (this.levelType === 'model') return step.modelId;
+        if (this.levelType === 'process') return step.processId;
+        return this.processes.get(step.processId)?.sectionId || this.models.get(step.modelId)?.sectionId;
+      }) : null;
+      // A route that stays in one section has no inter-section map. Show
+      // its actual steps instead. Review edges are reading order only here.
+      this.stepSection = !next && this.route?.groups.size === 1 && state.route.steps.length > 1
+        ? this.route.groups.keys().next().value : null;
+      if (this.stepSection) this.route = projectRoute(state.route, state, step => step.id, true);
+      const routeChanged = !next && oldRoute !== state.route?.id;
+      if (changed || routeChanged || this.layout !== this.layoutMode()) {
         this.level = next;
-        this.levelType = hasModels ? 'model' : section ? 'process' : 'section';
         this.levelItems = this.levelType === 'model' ? (process || section).modelIds.map(id => this.models.get(id)).filter(Boolean)
           : section ? this.data.processes.filter(item => item.sectionId === section.id)
             : [...this.data.sections].sort((a, b) => sectionOrder.indexOf(a.id) - sectionOrder.indexOf(b.id));
         this.buildLevel();
-        if (state.camera) this.setCamera(state.camera);
-        else if (this.cameras.has(next)) this.setCamera(this.cameras.get(next));
+        if (this.layout) this.fit();
+        else if (state.camera) this.restoreCamera(state.camera);
+        else if (this.cameras.has(next)) this.restoreCamera(this.cameras.get(next));
         else this.fit();
       } else if (state.camera) {
         const camera = this.camera;
-        if (['x', 'y', 'scale'].some(key => camera[key] !== state.camera[key])) this.setCamera(state.camera);
+        if (['x', 'y', 'scale'].some(key => camera[key] !== state.camera[key])) this.restoreCamera(state.camera);
       }
       this.decorate();
       return this;
+    }
+
+    layoutMode() {
+      if (!this.route || this.levelType !== 'section') return '';
+      const width = this.clip.clientWidth || innerWidth;
+      return width < 560 ? 'stack' : width < 880 ? 'compact' : 'wide';
+    }
+
+    routeSteps() {
+      const steps = this.state.route.steps;
+      const stack = this.layout === 'stack', tight = this.layout === 'compact';
+      const cols = stack ? 1 : 3, rows = Math.ceil(steps.length / cols);
+      const w = stack ? 252 : tight ? 186 : 238, h = stack ? 64 : 126;
+      const dx = tight ? 38 : 60, dy = stack ? 26 : 84;
+      const inset = stack ? 25 : 20;
+      this.worldWidth = cols*w + (cols-1)*dx + 2*inset;
+      this.worldHeight = rows*h + (rows-1)*dy + 28;
+      for (const [i, step] of steps.entries()) {
+        const row = Math.floor(i / cols), col = row%2 ? cols - 1 - i%cols : i%cols;
+        this.addItem({...step,sectionId:this.stepSection,number:i+1},
+          { x:inset + col*(w+dx), y:14 + row*(h+dy), w, h }, 'step');
+      }
+    }
+
+    routeSections() {
+      const stack = this.layout === 'stack', tight = this.layout === 'compact';
+      const w = stack ? 254 : tight ? 192 : 248;
+      const h = stack ? 80 : tight ? 132 : 148;
+      const gap = stack ? 32 : tight ? 40 : 72;
+      const inset = stack ? 24 : tight ? 16 : 32;
+      const items = stack ? Array.from(this.route.groups.keys(), id => this.sections.get(id)) : this.levelItems;
+      const top = stack ? 14 : tight ? 24 : 32;
+      const rows = stack ? items.length : 2;
+      const cols = stack ? 1 : 3;
+      const rowGap = stack ? gap : tight ? 60 : 72;
+      const rowHeights = Array.from({length:rows}, (_, i) =>
+        items.slice(i*cols, (i+1)*cols).some(s => this.route.groups.has(s.id)) ? h : 76);
+      this.worldWidth = cols*w + (cols-1)*gap + inset*2;
+      this.worldHeight = top*2 + rowHeights.reduce((a,b)=>a+b) + (rows-1)*rowGap;
+      let y = top;
+      for (const [i, item] of items.entries()) {
+        const row = Math.floor(i / cols);
+        const height = this.route.groups.has(item.id) ? h : 76;
+        this.addItem(item, { x:inset + (i%cols)*(w+gap), y:y + (rowHeights[row]-height)/2, w, h:height });
+        if ((i+1)%cols === 0) y += rowHeights[row]+rowGap;
+      }
     }
 
     buildLevel() {
@@ -435,6 +601,8 @@
       this.overlay.replaceChildren();
       for (const group of this.edgeLayer.querySelectorAll('g')) group.remove();
       const items = this.levelItems;
+      this.layout = this.layoutMode();
+      this.clip.dataset.layout = this.layout;
       const localRoutes = this.levelType === 'process' ? this.state.sectionRoutes || [] : [];
       const { columns } = world;
       const overview = this.levelType === 'section';
@@ -455,6 +623,9 @@
       this.worldHeight = Math.max(world.minHeight, contentHeight, laneHeight + lane.inset * 2);
       this.worldWidth = nodeWidth + laneWidth;
       const firstRow = top + (this.worldHeight - contentHeight) / 2;
+      this.clip.classList.toggle('has-steps',!!this.stepSection);
+      if (this.stepSection) this.routeSteps();
+      else if (this.layout) this.routeSections();
       this.scene.style.width = this.worldWidth + 'px';
       this.scene.style.height = this.worldHeight + 'px';
       this.edgeLayer.setAttribute('viewBox', '0 0 ' + this.worldWidth + ' ' + this.worldHeight);
@@ -465,7 +636,7 @@
       if (!items.length) {
         this.empty.append(make('strong', '', 'Связанных блоков пока нет'));
       }
-      items.forEach((item, index) => {
+      if (!this.layout) items.forEach((item, index) => {
         const row = Math.floor(index / columns), column = index % columns;
         const inRow = Math.min(columns, items.length - row * columns);
         const groupWidth = inRow * w + (inRow - 1) * columnGap;
@@ -499,11 +670,17 @@
       Object.assign(node.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
       for (const [i, name] of ['--node-bg', '--node-ink', '--node-border'].entries()) node.style.setProperty(name, colors[i]);
       const title = make('span', 'graph-node-title');
-      title.append(icon(key), make('strong', '', item.title));
+      const name = make('strong', '', item.title);
+      if (type === 'section') {
+        name.replaceChildren(make('span','graph-full-title',item.title),
+          make('span','graph-short-title',shortTitles[item.id] || item.title));
+      }
+      title.append(icon(key), name);
       const description = make('span', 'graph-node-desc', item.summary || item.goal || item.trigger || item.description);
       description.title = item.description || description.textContent;
       let label;
-      if (type === 'scenario') {
+      if (type === 'step') label = 'UML ' + item.modelId;
+      else if (type === 'scenario') {
         const members = new Set((item.related || []).map(relation => relation.to));
         label = processCount(members.size) + ' в разделе';
       } else if (type === 'model') {
@@ -517,14 +694,23 @@
       const meta = make('span', 'graph-node-meta', label);
       const badge = make('span', 'graph-node-badge');
       badge.hidden = true;
-      node.append(title, description, meta, badge);
+      node.append(title, description);
+      const caption = this.layout && routeLabels[this.state.route.id]?.[item.id];
+      if (caption) node.append(make('span','graph-route-caption',caption));
+      node.append(meta, badge);
       node.title = [item.title, description.textContent].filter(Boolean).join('\n');
       const highlight = () => this.trace(item.id);
       node.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') highlight(); });
       node.addEventListener('pointerleave', () => this.trace());
       node.addEventListener('blur', () => this.trace());
-      node.setAttribute('aria-label', item.title + '. ' + label);
-      node.addEventListener('click', () => this.options.onSelect?.(type, item.id));
+      const accessibleName = [item.title, caption, label].filter(Boolean).join('. ');
+      node.setAttribute('aria-label', accessibleName);
+      node.addEventListener('click', () => {
+        if (type === 'step') this.options.onRouteSection(item.sectionId,item.id);
+        else if (type === 'section' && this.route?.targets.has(item.id) && this.options.onRouteSection) {
+          this.options.onRouteSection(item.id, this.route.targets.get(item.id));
+        } else this.options.onSelect?.(type, item.id);
+      });
       node.addEventListener('focus', () => {
         if (!node.matches(':focus-visible')) return;
         highlight();
@@ -532,7 +718,7 @@
         if (box.left < clip.left || box.right > clip.right || box.top < clip.top || box.bottom > clip.bottom - 49) this.focus(type, item.id);
       });
       this.nodeLayer.append(node);
-      this.items.set(item.id, { item, type, element: node, badge, rect });
+      this.items.set(item.id, { item, type, element: node, badge, rect, accessibleName });
     }
 
     trace(id, connection) {
@@ -554,7 +740,9 @@
         entry.element.classList.toggle('on-path', neighbours.has(key));
       }
       const edge = this.edges.get(connection);
-      this.options.onTrace?.(edge ? [edge.from, edge.to].map(k => this.items.get(k).item.title).join(edge.membership ? ' · ' : ' → ') : '');
+      const item = this.items.get(id)?.item;
+      this.options.onTrace?.(edge ? [edge.from, edge.to].map(k => this.items.get(k).item.title).join(edge.membership ? ' · ' : ' → ') :
+        item ? item.title + (item.summary ? ' · ' + item.summary : '') : '');
     }
 
     makeConnections(localRoutes) {
@@ -563,11 +751,24 @@
       const add = (from, to, relation) => {
         if (!from || !to || from === to || !this.items.has(from) || !this.items.has(to)) return;
         const key = pairKey(from, to);
+        // On the scenario overview a reverse dependency between sections
+        // would look like a return step, especially on the narrow map.
+        if (this.layout && !this.route.branches.has(key)) return;
         if (!grouped.has(key)) grouped.set(key, { from, to, relations: [] });
         grouped.get(key).relations.push(relation);
       };
+      if (this.stepSection) {
+        for (const step of this.state.route.steps) {
+          for (const edge of step.next) add(step.id,edge.stepId,{type:'scenario',transition:edge.type,label:edge.label || 'Далее'});
+        }
+      }
       for (const relation of this.data.relations) add(loc(relation.from), loc(relation.to), relation);
       if (!this.level) for (const relation of this.data.sectionRelations || []) add(relation.from, relation.to, relation);
+      if (this.layout) {
+        for (const relation of this.data.routeTransitions || []) {
+          if (relation.routeId === this.state.route.id) add(relation.fromSection, relation.toSection, relation);
+        }
+      }
       if (this.levelType === 'process') {
         for (const relation of this.state.sectionScenarioConnections || []) add(relation.from, relation.to, relation);
         for (const route of localRoutes) {
@@ -588,7 +789,7 @@
         const a = this.items.get(group.from), b = this.items.get(group.to);
         const membership = isMembership(group);
         const reciprocal = grouped.has(pairKey(group.to, group.from));
-        const offset = reciprocal ? (group.from < group.to ? -18 : 18) : (i % 5 - 2) * 10;
+        const offset = reciprocal ? (group.from < group.to ? -18 : 18) : this.layout ? 0 : (i % 5 - 2) * 10;
         const points = routeLine(a.rect, b.rect, rects, offset, reserved);
         if (!points) return;
         reserved.push(...segmentsOf(points));
@@ -616,7 +817,8 @@
         } else {
           badge.append(svg('circle', { r: 4.5 }));
         }
-        const show = () => this.options.onRelations?.(group.relations, {
+        const show = () => this.stepSection ? this.options.onRouteSection(this.stepSection,group.to) :
+          this.options.onRelations?.(group.relations, {
           from: group.from, to: group.to, fromType: a.type, toType: b.type
         });
         badge.addEventListener('click', show);
@@ -643,12 +845,13 @@
       const state = this.state;
       const modelLevel = this.levelType === 'model';
       const locate = id => this.level ? id : this.processes.get(id)?.sectionId;
-      const participating = new Set(modelLevel ? state.scenarioModelIds : (state.scenarioProcessIds || []).map(locate));
-      const visited = new Set(modelLevel ? state.visitedModelIds : (state.visitedProcessIds || []).map(locate));
-      const current = modelLevel ? state.currentModelId : locate(state.currentProcessId);
+      const participating = this.route?.groups || new Set(modelLevel ? state.scenarioModelIds : (state.scenarioProcessIds || []).map(locate));
+      const visited = this.stepSection ? new Set(state.routeTrail) : new Set(modelLevel ? state.visitedModelIds : (state.visitedProcessIds || []).map(locate));
+      const current = this.route?.current || (modelLevel ? state.currentModelId : locate(state.currentProcessId));
       const matches = modelLevel ? (state.modelMatches && new Set(state.modelMatches))
         : state.matches == null ? null : new Set([...state.matches].map(locate));
       const scenarioActive = state.scenarioActive ?? Boolean(participating.size);
+      this.clip.classList.toggle('has-scenario', scenarioActive);
       const selected = this.findItem(state.selected?.type, state.selected?.id)?.item.id;
       for (const [id, node] of this.items) {
         const element = node.element;
@@ -664,8 +867,14 @@
         element.setAttribute('aria-pressed', String(id === selected || activeRoute));
         if (id === current) element.setAttribute('aria-current', 'step');
         else element.removeAttribute('aria-current');
-        node.badge.hidden = id !== current && !(this.level && visited.has(id));
-        node.badge.textContent = id === current ? (state.stepNumber ? 'Шаг ' + state.stepNumber : 'Текущий шаг') : 'Просмотрено';
+        const order = this.stepSection ? node.item.number : this.layout && this.route.numbers.get(id);
+        const possible = this.layout && inScenario && !order;
+        element.classList.toggle('is-branch', Boolean(possible));
+        node.badge.hidden = this.layout ? !inScenario : id !== current && !(this.level && visited.has(id));
+        node.badge.textContent = this.layout ? order || 'Вариант' :
+          id === current ? 'Текущий шаг' : 'Просмотрено';
+        const status = possible ? 'Возможная ветвь' : order ? 'Шаг ' + order : node.badge.textContent;
+        element.setAttribute('aria-label', (node.badge.hidden ? '' : status + '. ') + node.accessibleName);
       }
 
       if (modelLevel) return;
@@ -673,9 +882,13 @@
       this.overlay.replaceChildren();
       for (const [key, edge] of this.edges) {
         const related = state.showRelations && selected && (edge.from === selected || edge.to === selected);
-        const within = edge.membership ? edge.from === state.activeRouteId : pairs.has(key);
-        for (const element of [edge.path, edge.badge]) {
+        const within = edge.membership ? edge.from === state.activeRouteId :
+          this.route ? this.route.branches.has(key) : pairs.has(key);
+        const alternate = within && this.route && !edge.membership && !this.route.paths.has(key) &&
+          (!this.stepSection || edge.relations.some(relation=>relation.transition === 'alternative'));
+        for (const element of [edge.path, edge.badge, edge.halo]) {
           element.classList.toggle('is-active', within || Boolean(related));
+          element.classList.toggle('is-branch', Boolean(alternate));
           element.classList.toggle('is-muted', scenarioActive && !within && !related);
         }
         if (!edge.membership) edge.path.setAttribute('marker-end', 'url(#atlas-' + this.instance + '-' + (within || related ? 'active' : 'edge') + ')');

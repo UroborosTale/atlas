@@ -98,7 +98,7 @@ const portal = (() => {
   }
   function openRoot(view) {
     closeMenu();
-    if (state.scenario || state.view !== view || state.map.sectionId || activeMatches() || state.map.selected) {
+    if (state.scenario || state.view !== view || state.map.sectionId || state.map.around || activeMatches() || state.map.selected) {
       persist();
       previousViews++;
       state = { ...base(), layout: state.layout };
@@ -148,7 +148,9 @@ const portal = (() => {
       }
       nav.append(element('span','',path));
     }
-    const title = onMap ? currentRoute()?.title || process?.title || section?.title || 'Карта процессов' : path;
+    const around = onMap && index.process.get(state.map.around);
+    const title = around ? 'Связи · ' + around.title :
+      onMap ? currentRoute()?.title || process?.title || section?.title || 'Карта процессов' : path;
     document.title = state.view === 'home' ? 'Атлас процессов' : title+' · Атлас процессов';
     recentModels();
     return section?.id;
@@ -169,9 +171,20 @@ const portal = (() => {
     node.append(AtlasMap.icon(key),copy,icon('next'));
     return node;
   }
-  const isList = () => state.mapMode ? state.mapMode === 'list' : compact.matches && !!(state.map.sectionId || state.scenario);
+  const isList = () => state.mapMode ? state.mapMode === 'list' : compact.matches && !!state.map.sectionId && !state.scenario;
   function switchView(choice) {
     if (!map) return;
+    if (choice === 'connections') return exploreConnections();
+    if (state.map.around) {
+      persist();
+      previousViews++;
+      state.map.around = null;
+      state.mapMode = choice;
+      updateChrome();
+      renderMapPage();
+      persist('pushState');
+      return;
+    }
     state.mapMode = choice;
     refreshMap();
     if (!isList()) map.fit();
@@ -208,12 +221,15 @@ const portal = (() => {
     const views = element('div','views');
     views.setAttribute('role','group');
     views.setAttribute('aria-label','Вид раздела');
-    for (const [k,name,key] of [['map','Карта','map'],['list','Карточки','cards']]) {
+    for (const [k,name,key] of [['map','Карта','map'],['list','Карточки','cards'],['connections','Связи','diagram']]) {
       const b = control(name,()=>{ switchView(k); persist(); },'view-switch');
       b.id = 'switch-'+k;
       b.prepend(icon(key));
       views.append(b);
     }
+    const diagram = control('',()=>scenarioApi.openModel(diagram.dataset.model),'view-switch');
+    diagram.id = 'switch-diagram';
+    views.append(diagram);
     bar.prepend(views);
     const label = $('map-filters').firstElementChild;
     label.prepend(icon('route'));
@@ -223,7 +239,7 @@ const portal = (() => {
     legend.querySelector('.legend-body').replaceChildren(...[
       'Стрелка показывает направление связи. Нажмите на линию или число, чтобы изучить переходы.',
       'Число на линии показывает, сколько связей соединяет блоки. Кружок обозначает одну связь.',
-      'Пунктир связывает сценарий с его процессами. Выбранный маршрут выделен фиолетовым.'
+      'Фиолетовый контур отмечает текущий шаг. Пунктир показывает варианты продолжения или связь сценария с процессами.'
     ].map(t=>element('p','',t)));
     const region = $('accessible-map-list');
     const cards = element('div','card-view');
@@ -245,18 +261,37 @@ const portal = (() => {
   }
   function trace(text) {
     const note = $('map-hint');
-    if (note) note.textContent = text || note.dataset.hint || '';
+    // Keep the instructions below the stacked route at a stable height.
+    // Replacing them on hover shifts the page when the step is in view.
+    if (note) note.textContent = (map?.layout === 'stack' ? '' : text) || note.dataset.hint || '';
   }
   function refreshMap() {
     if (!map) return;
-    const cards = isList();
-    $('map-host').hidden = cards;
+    const around = !!state.map.around;
+    const cards = !around && isList();
+    $('map-host').hidden = cards || around;
     $('accessible-map-list').hidden = !cards;
-    $('switch-map').setAttribute('aria-pressed',String(!cards));
+    $('switch-map').setAttribute('aria-pressed',String(!cards && !around));
     $('switch-list').setAttribute('aria-pressed',String(cards));
+    $('switch-connections').setAttribute('aria-pressed',String(around));
+    $('switch-connections').hidden = !!state.scenario;
+    const diagram = $('switch-diagram');
+    const route = currentRoute();
+    diagram.hidden = !route;
+    if (route) {
+      const id = route.referenceModelIds[0] || currentStep()?.modelId || route.steps[0].modelId;
+      diagram.dataset.model = id;
+      diagram.title = 'Открыть схему «' + index.model.get(id).title + '»';
+      diagram.replaceChildren(icon('diagram'), 'UML ' + id);
+    }
+    $('map-filters').hidden = around;
     const note = $('map-hint');
-    note.hidden = cards || !map.edges.size;
-    note.dataset.hint = compact.matches
+    note.hidden = cards || around || !map.edges.size;
+    note.dataset.hint = map.stepSection
+      ? 'Выберите шаг. Стрелки показывают порядок просмотра и возможные ответвления.'
+      : state.scenario && !state.map.sectionId
+      ? 'Выберите раздел маршрута, чтобы перейти к его шагам.'
+      : compact.matches
       ? 'Перетаскивайте карту пальцем. Для обзора нажмите «Показать всё».'
       : 'Нажмите на блок, чтобы открыть его. Нажмите на стрелку, чтобы увидеть связи.';
     trace();
@@ -269,7 +304,7 @@ const portal = (() => {
     const lead = $('atlas-description');
     if (!lead.querySelector('svg')) lead.prepend(icon('legend'));
     const legend = document.querySelector('.legend');
-    legend.hidden = cards || !map.edges.size;
+    legend.hidden = cards || around || !map.edges.size;
     if (legend.hidden) legend.open = false;
     const current = currentStep();
     for (const tile of $('map-object-list').querySelectorAll('button')) {
@@ -288,7 +323,7 @@ const portal = (() => {
   function revealScenario() {
     const panel = $('scenario-panel');
     if (!panel || panel.hidden) return;
-    panel.scrollIntoView({block:'start'});
+    window.scrollTo(0,0);
     panel.querySelector('[data-scenario-control="route-title"]')?.focus({preventScroll:true});
   }
   function styleRecords() {
@@ -325,7 +360,7 @@ const portal = (() => {
       a.prepend(AtlasMap.icon(a.dataset.section));
     }
     $('build-info').append(element('span','','Версия '+version.id),element('span','',version.date?.split('-').reverse().join('.')));
-    compact.addEventListener('change',()=>switchView(''));
+    compact.addEventListener('change',()=>{ if (map && !state.map.around) switchView(''); });
     narrowMenu.addEventListener('change',closeMenu);
     $('menu-shade').addEventListener('click',closeMenu);
     $('phone-search').addEventListener('click',()=>document.body.classList.contains('phone-search-open')?hideSearch():focusSearch());

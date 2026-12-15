@@ -395,6 +395,7 @@
       panel.append(blockGroup('Сквозные сценарии', routes.length ? scenarioBlocks :
         el('p', 'status', 'Связи со сквозными сценариями в реестре отсутствуют.')));
       const relationBlocks = blockGroup('Связанные процессы');
+      relationBlocks.append(action('Показать связи на карте', () => api.exploreConnections(item.id), 'secondary'));
       panel.append(relationBlocks);
       if (relations.length) {
         const grid = group('cards');
@@ -589,6 +590,8 @@
     link: 'M10 14l4-4M7 11l-2 2a4.2 4.2 0 0 0 6 6l2-2M11 7l2-2a4.2 4.2 0 0 1 6 6l-2 2',
     minus: 'M5 12h14', plus: 'M5 12h14M12 5v14',
     fit: 'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M7 8h10v8H7z',
+    focus: 'M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+    history: 'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2',
     full: 'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7',
     close: 'M5 5l14 14M19 5 5 19',
     steps: 'M4 4h5v5H4zM15 15h5v5h-5zM9 6.5h8.5V12M15 10l2.5 2.5L20 10M4 17h7',
@@ -640,6 +643,21 @@
     const mask = add(defs, 'mask', {id:'trace-labels',maskUnits:'userSpaceOnUse',
       x:0,y:0,width:'100%',height:'100%'});
     add(mask, 'rect', {width:'100%',height:'100%',fill:'white'});
+    // Reveal the original drawing through cut-outs, leaving the rest visible
+    // for orientation. The marks above this veil remain clickable everywhere.
+    const neighborhood = add(defs, 'mask', {id:'reader-neighborhood',maskUnits:'userSpaceOnUse',
+      x:0,y:0,width:'100%',height:'100%'});
+    add(neighborhood,'rect',{width:'100%',height:'100%',fill:'white'});
+    const veil = add(layer,'rect',{class:'reader-veil',width:'100%',height:'100%',mask:'url(#reader-neighborhood)'});
+    function cutout(shape, line = false) {
+      const copy = shape.cloneNode(false);
+      copy.removeAttribute('class');
+      copy.setAttribute('fill',line ? 'none' : 'black');
+      copy.setAttribute('stroke','black');
+      copy.setAttribute('stroke-width',line ? 12 : 5);
+      neighborhood.append(copy);
+      return copy;
+    }
     const routes = add(layer, 'g', {class:'reader-lines',mask:'url(#trace-labels)'});
     const guards = new Map();
     for (const rect of root.querySelectorAll('g[data-guard] > rect')) {
@@ -659,7 +677,7 @@
       if (!link.guard || !nodes.has(link.to)) continue;
       const title = add(link.guard, 'title', {});
       title.textContent = 'Перейти к блоку «' + nodeLabel(nodes.get(link.to)) + '»';
-      link.guard.addEventListener('click', () => follow(link.to));
+      link.guard.addEventListener('click', () => follow(link.index));
     }
     const marks = new Map();
     for (const source of root.querySelectorAll('g[data-node]')) {
@@ -685,31 +703,57 @@
       marks.set(id,mark);
       layer.append(mark);
     }
-    function trace(id, option) {
+    const holes = new Map(Array.from(marks, ([id, mark]) => [id, cutout(mark)]));
+    for (const link of links) {
+      link.cutout = cutout(link.line,true);
+      if (link.guard) link.labelCutout = cutout(link.guard);
+    }
+    // An unlabelled merge may sit between an action and its real neighbours.
+    // Walk through joins only, in the same direction, and stop at actions.
+    function adjacent(id, reverse, option) {
       const targets = new Set();
       const queue = [id], visited = new Set();
-      const highlighted = new Set();
+      const edges = new Set();
       while (queue.length) {
         const from = queue.pop();
         if (visited.has(from)) continue;
         visited.add(from);
         for (const link of links) {
-          if (link.from !== from || (from === id && option != null && link.index !== option)) continue;
-          highlighted.add(link);
-          if (nodes.get(link.to)?.[1] === 'merge') queue.push(link.to);
-          else targets.add(link.to);
+          if ((reverse ? link.to : link.from) !== from) continue;
+          if (from === id && option != null && link.index !== option) continue;
+          edges.add(link);
+          const next = reverse ? link.from : link.to;
+          targets.add(next);
+          if (nodes.get(next)?.[1] === 'merge') queue.push(next);
         }
       }
+      return {edges,targets};
+    }
+    function trace(id, option, focused) {
+      const outgoing = adjacent(id,false,option);
+      const incoming = focused ? adjacent(id,true) : null;
+      veil.classList.toggle('is-on',focused);
       for (const link of links) {
-        link.line.classList.toggle('is-lit', highlighted.has(link));
-        link.guard?.classList.toggle('is-lit', highlighted.has(link));
+        const lit = outgoing.edges.has(link);
+        link.line.classList.toggle('is-lit',lit);
+        link.guard?.classList.toggle('is-lit',lit);
+        if (focused) {
+          const visible = lit || incoming.edges.has(link);
+          link.cutout.style.display = visible ? '' : 'none';
+          if (link.labelCutout) link.labelCutout.style.display = visible ? '' : 'none';
+        }
       }
-      for (const [key, mark] of marks) mark.classList.toggle('is-next', option != null && targets.has(key));
+      for (const [key, mark] of marks) {
+        const near = focused && (key === id || outgoing.targets.has(key) || incoming.targets.has(key));
+        mark.classList.toggle('is-next',option != null && outgoing.targets.has(key));
+        mark.classList.toggle('is-near',near);
+        if (focused) holes.get(key).style.display = near ? '' : 'none';
+      }
     }
     return {layer,marks,trace};
   }
 
-  function viewer(model) {
+  function viewer(model, api) {
     const frame = el('section', 'panel uml-panel uml-direct-viewer');
     frame.setAttribute('aria-label', 'Просмотр UML-модели');
     const viewport = el('div', 'uml-viewport');
@@ -740,22 +784,51 @@
     }
     const start = model.nodes.find(node => node[1] === 'start')?.[0] || model.nodes[0][0];
     const first = out(start).length === 1 && !out(start)[0][2] ? forward(out(start)[0][1]) : start;
-    let active = first;
-    let lanes = false;
+    const saved = api.getReader?.();
+    const restored = saved?.modelId === model.id && nodes.has(saved.active);
+    const entry = api.entryNode?.(model.id);
+    let active = restored ? saved.active : nodes.has(entry) ? entry : first;
+    let lanes = Boolean(model.flowDiagram && restored && saved.lanes);
+    let focused = Boolean(restored && saved.focus);
+    let mini;
     let trace = null;
     let marks = new Map();
     let loaded = false;
     let zoom = 'readable', readableZoom = 1, fittedZoom = 1;
-    const trail = [];
+    // Each visit has its own position, even when a loop reaches a node again.
+    // Store the actual edge index: several choices can have the same target.
+    const trail = restored && Array.isArray(saved.trail) && saved.trail.every(visit=>nodes.has(visit?.id))
+      ? saved.trail.slice() : [];
     const panel = el('section', 'reader-panel');
     panel.id = 'reader-steps';
     panel.setAttribute('aria-label', 'Пошаговое чтение схемы');
     const compact = window.matchMedia('(max-width: 820px)');
-    panel.hidden = compact.matches && out(first).length < 2;
+    panel.hidden = restored ? !saved.stepsOpen : compact.matches && !nodes.has(entry) && out(active).length < 2;
+    function save() {
+      api.saveReader?.({modelId:model.id,active,lanes,focus:focused,stepsOpen:!panel.hidden,trail:trail.slice()});
+    }
+    function highlight(option) {
+      trace?.(active,option,focused);
+    }
     const stage = group('reader-stage',viewport,panel);
     const value = el('output', 'uml-scale', '—');
     value.setAttribute('aria-live', 'polite');
     const scale = () => zoom === 'readable' ? readableZoom : zoom === 'fit' ? fittedZoom : zoom;
+    function readingBounds() {
+      const box = marks.get(active)?.getBBox();
+      if (!box || lanes || !compact.matches || nodes.get(active)?.[1] !== 'decision') return box;
+      // Include nearby branch labels when a small shift or zoom is enough.
+      // A distant return path must never shrink the whole diagram.
+      let left = box.x, right = box.x + box.width;
+      for (const label of sheet.querySelectorAll('.reader-condition.is-lit')) {
+        const bounds = label.getBBox();
+        if (Math.abs(bounds.y - box.y) > 280) continue;
+        left = Math.min(left,bounds.x);
+        right = Math.max(right,bounds.x + bounds.width);
+      }
+      if ((right-left)*.78 > viewport.clientWidth-18) return box;
+      return {x:left,width:right-left,height:box.height};
+    }
     function size() {
       if (!loaded || !viewport.clientWidth || !viewport.clientHeight) return;
       const width = picture.naturalWidth;
@@ -763,7 +836,7 @@
       const availableWidth = Math.max(viewport.clientWidth - 4, 1);
       const availableHeight = Math.max(viewport.clientHeight - 4, 1);
       fittedZoom = Math.min(1, availableWidth / width, availableHeight / height);
-      const box = marks.get(active)?.getBBox();
+      const box = readingBounds();
       const safeRatio = box ? Math.min((availableWidth - 14) / box.width, (availableHeight - 14) / box.height) : 1.25;
       const readingScale = lanes ? 1 : Math.max(compact.matches ? .97 : .85, Math.min(1.05, availableWidth / width));
       readableZoom = Math.max(.35, Math.min(readingScale, availableWidth / 265, safeRatio));
@@ -782,6 +855,7 @@
       minus.disabled = ratio <= Math.min(.1,fittedZoom);
       plus.disabled = ratio >= 4;
       fit.setAttribute('aria-pressed',String(zoom === 'fit'));
+      mini?.update();
     }
     function center() {
       const mark = marks.get(active);
@@ -789,7 +863,9 @@
       const box = mark.getBoundingClientRect();
       const bounds = viewport.getBoundingClientRect();
       const header = laneHeader.offsetHeight;
-      viewport.scrollLeft += box.left + box.width/2 - bounds.left - viewport.clientWidth/2;
+      const group = zoom === 'readable' && readingBounds();
+      const shift = group ? (group.x + group.width/2 - mark.getBBox().x) * scale() : box.width/2;
+      viewport.scrollLeft += box.left + shift - bounds.left - viewport.clientWidth/2;
       const available = viewport.clientHeight - header;
       const offset = Math.min(available / 2,Math.max(available * .34,box.height / 2 + 14));
       viewport.scrollTop += box.top + box.height/2 - bounds.top - header - offset;
@@ -813,9 +889,13 @@
       viewport.scrollLeft += x * after.width + after.left - base.left - viewport.clientWidth/2;
       viewport.scrollTop += y * after.height + after.top - base.top - viewport.clientHeight/2;
     }
-    const back = readerButton('back', 'Назад', () => {
-      if (trail.length) select(trail.pop(), false);
-    });
+    function rewind(position) {
+      if (!trail[position]) return;
+      const {id} = trail[position];
+      trail.length = position;
+      select(id,false);
+    }
+    const back = readerButton('back', 'Назад', () => rewind(trail.length-1));
     const restart = readerButton('reset', 'В начало', () => {
       trail.length = 0;
       select(first,false);
@@ -838,13 +918,49 @@
     const details = el('div', 'reader-details');
     const close = readerButton('close', 'Скрыть шаги', () => {
       showSteps(false);
+      save();
       steps.focus({preventScroll:true});
     },'reader-square');
-    panel.append(group('reader-history',back,restart,close),details,group('reader-index',blockPick));
+    const path = el('details','reader-trail');
+    const summary = el('summary');
+    const count = el('span','reader-count');
+    const visits = el('ol','reader-visits');
+    summary.append(readerIcon('history'),el('span','','История шагов'),count);
+    path.append(summary,visits);
+    panel.append(group('reader-history',back,restart,close),path,details,group('reader-index',blockPick));
+    function guardBadge(guard) {
+      const badge = el('strong','reader-guard',guard);
+      if (/^(да|нет)$/i.test(guard)) badge.dataset.answer = guard.toLowerCase();
+      return badge;
+    }
+    function drawTrail() {
+      path.hidden = !trail.length;
+      count.textContent = trail.length;
+      visits.replaceChildren();
+      if (!path.open) return;
+      for (const [position, visit] of trail.entries()) {
+        const node = nodes.get(visit.id);
+        const edge = model.edges[visit.edge];
+        const button = action('',()=>rewind(position),'reader-visit');
+        button.dataset.nodeId = visit.id;
+        const caption = el('span','reader-visit-label');
+        caption.append(el('span','',nodeLabel(node)));
+        if (edge?.[2]) caption.append(guardBadge(edge[2]));
+        if (!edge) caption.append(el('small','','Переход вручную'));
+        const number = el('span','reader-seq',String(position+1));
+        button.append(number,caption,readerIcon('reset'));
+        const item = el('li');
+        item.append(button);
+        visits.append(item);
+      }
+    }
+    path.addEventListener('toggle',drawTrail);
     function paint() {
       const node = nodes.get(active);
       for (const [id,mark] of marks) mark.classList.toggle('is-chosen',id === active);
-      trace?.(active);
+      highlight();
+      mini?.update();
+      drawTrail();
       const edges = out(active);
       back.disabled = !trail.length;
       restart.disabled = active === first && !trail.length;
@@ -871,19 +987,16 @@
           const [,to,guard] = edge;
           const id = forward(to);
           const next = nodes.get(id);
-          const button = action('',() => select(id),'reader-option');
+          const index = model.edges.indexOf(edge);
+          const button = action('',() => follow(index),'reader-option');
           button.dataset.nodeId = id;
-          const preview = () => trace?.(active, model.edges.indexOf(edge));
+          const preview = () => highlight(index);
           button.addEventListener('pointerenter',preview);
           button.addEventListener('focus',preview);
-          button.addEventListener('pointerleave',()=>trace?.(active));
-          button.addEventListener('blur',()=>trace?.(active));
+          button.addEventListener('pointerleave',()=>highlight());
+          button.addEventListener('blur',()=>highlight());
           const text = group('reader-option-label');
-          if (guard) {
-            const badge = el('strong','reader-guard',guard);
-            if (/^(да|нет)$/i.test(guard)) badge.dataset.answer = guard.toLowerCase();
-            text.append(badge);
-          }
+          if (guard) text.append(guardBadge(guard));
           text.append(el('span','',nodeLabel(next)));
           if (next[3] && next[3] !== 'Управление потоком') text.append(el('small','',next[3]));
           button.append(text,readerIcon('next'));
@@ -898,12 +1011,27 @@
       stage.classList.toggle('is-reading',open);
       size();
     }
+    function follow(index) {
+      const edge = model.edges[index];
+      if (!edge) return;
+      const [from,to] = edge;
+      // Selecting a guard elsewhere first jumps to its source. Do not invent
+      // an edge from the previously selected node to that branch.
+      if (from !== active) trail.push({id:active,edge:null});
+      trail.push({id:from,edge:index});
+      select(forward(to),false);
+    }
     function select(id,remember = true) {
       if (!nodes.has(id)) return;
-      if (remember) trail.push(active);
+      if (remember && id !== active) {
+        const options = out(active).filter(([,to])=>to === id || forward(to) === id);
+        trail.push({id:active,edge:options.length === 1 ? model.edges.indexOf(options[0]) : null});
+      }
       active = id;
+      path.open = false;
       showSteps(true);
       paint();
+      save();
       frame.dispatchEvent(new CustomEvent('reader-select',{detail:id}));
       focusBlock();
       panel.scrollTop = 0;
@@ -913,7 +1041,9 @@
     function load(retry = false) {
       loaded = false;
       marks = new Map();
+      mini?.update();
       trace = null;
+      focus.disabled = true;
       sheet.querySelector('.reader-overlay')?.remove();
       picture.hidden = true;
       laneHeader.hidden = true;
@@ -928,9 +1058,10 @@
         return response.text();
       }).then(xml => {
         if (picture.src !== url.href) return;
-        const overlay = nodeLayer(xml,nodes,select,id=>select(forward(id)));
+        const overlay = nodeLayer(xml,nodes,select,follow);
         marks = overlay.marks;
         trace = overlay.trace;
+        focus.disabled = !marks.size;
         sheet.append(overlay.layer);
         paint();
         if (loaded) { size(); center(); }
@@ -977,6 +1108,15 @@
       if (zoom === 'fit') focusBlock();
       else {zoom = 'fit'; size(); viewport.scrollTo(0,0);}
     },'reader-fit');
+    const focus = readerButton('focus','Фокус',()=>{
+      focused = !focused;
+      focus.setAttribute('aria-pressed',String(focused));
+      highlight();
+      if (focused && zoom !== 'fit') center();
+      save();
+    },'reader-focus');
+    focus.title = 'Фокус на выбранном блоке и ближайших переходах';
+    focus.setAttribute('aria-pressed',String(focused));
     const full = readerButton('full','На весь экран',() => {
       const dialog = el('dialog','uml-dialog');
       dialog.setAttribute('aria-label',model.title);
@@ -1001,13 +1141,14 @@
     },'reader-full');
     const steps = readerButton('steps','По шагам',() => {
       showSteps(panel.hidden);
+      save();
       if (!panel.hidden) {
         focusBlock();
         if (compact.matches) frame.scrollIntoView({block:'start'});
       }
     },'reader-toggle');
     steps.setAttribute('aria-controls',panel.id);
-    const toolbar = group('uml-toolbar actions',group('reader-zoom',minus,value,plus),fit,full,steps);
+    const toolbar = group('uml-toolbar actions',group('reader-zoom',minus,value,plus),fit,full,focus,steps);
     if (model.flowDiagram) {
       const modes = group('reader-modes');
       modes.setAttribute('role','group');
@@ -1020,9 +1161,10 @@
           for (const item of modes.children) item.setAttribute('aria-pressed',String(item === button));
           zoom = 'readable';
           viewport.scrollTo(0,0);
+          save();
           load();
         });
-        button.setAttribute('aria-pressed',String(key === 'flow'));
+        button.setAttribute('aria-pressed',String(lanes === (key === 'lanes')));
         modes.append(button);
       }
       toolbar.prepend(modes);
@@ -1042,6 +1184,7 @@
     tip.append(hint);
     viewport.append(status,sheet);
     frame.append(toolbar,stage,tip);
+    mini = window.AtlasMiniMap.create({viewport,stage,sheet,toolbar,frame,picture,getActive:()=>active,getMarks:()=>marks});
     showSteps(!panel.hidden);
     paint();
     const observer = new ResizeObserver(() => {
@@ -1050,7 +1193,7 @@
     });
     observer.observe(viewport);
     load();
-    return {frame, first, locate(id) {
+    return {frame, first: active, locate(id) {
       select(id,id !== active);
       frame.scrollIntoView({block:'start'});
     }};
@@ -1058,7 +1201,7 @@
 
   function modelPage(root, item, api) {
     root.classList.add('uml-page');
-    const display = viewer(item);
+    const display = viewer(item,api);
     const back = readerButton('back','Назад',() => api.back(),'reader-back');
     const onMap = readerButton('map','На карте',() => api.showOnMap('model',item.id));
     const copy = readerButton('link','Копировать ссылку',() => api.copy('model',item.id),'reader-copy');

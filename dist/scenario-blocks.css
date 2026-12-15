@@ -1,5 +1,5 @@
 .scenario-panel {
-  --inset: clamp(18px, 2.3vw, 32px);
+  --inset: clamp(16px, 1.55vw, 23px);
   margin: 0 0 32px;
   padding: 0;
   border: 0;
@@ -43,15 +43,15 @@
 
 .scenario-panel .scenario-intro {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: start;
   gap: 18px;
 }
 
 .scenario-panel .scenario-goal {
   margin: 0;
   max-width: 62ch;
-  font-size: 1.125rem;
+  font-size: 1.045rem;
   font-weight: 550;
   line-height: 1.55;
 }
@@ -92,10 +92,10 @@
   line-height: 1.6;
 }
 
-/* Place choices beside the explanation on wide screens, below it on mobile. */
+/* The step and its choices read down the side of the map. */
 .scenario-panel .scenario-step {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(315px, 35%);
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px var(--inset);
 }
 
@@ -114,16 +114,14 @@
   font-weight: 650;
 }
 
-.scenario-panel .scenario-step h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
-.scenario-panel .scenario-description { margin: 10px 0 0; line-height: 1.65; }
+.scenario-panel .scenario-step h2 { font-size: 1.32rem; line-height: 1.25; }
+.scenario-panel .scenario-description { margin: 10px 0 0; line-height: 1.55; font-size: .94rem; }
 .scenario-panel .scenario-navigation {
-  grid-column: 2;
-  grid-row: 1 / 3;
   display: grid;
   align-self: start;
   justify-items: start;
   gap: 12px;
-  padding: 20px;
+  padding: 14px;
   border-radius: 12px;
   background: var(--page);
 }
@@ -223,7 +221,7 @@
 
 .scenario-panel .scenario-flow-node {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 16px;
   padding-block: 10px;
@@ -290,3 +288,115 @@
   .scenario-panel .scenario-links button { min-height: 42px; }
   .scenario-panel .scenario-edges { padding-inline: 5px; }
 }
+
+/* The header spans the page. Reading order within the panel stays the same
+   whether the map sits alongside it or above it. */
+#screen.route-active {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(340px,30%,405px);
+  grid-template-rows: auto auto auto auto 1fr;
+  column-gap: 20px;
+  align-items: start;
+}
+.route-active > .scenario-panel { display: contents; }
+.route-active .scenario-header { grid-area: 1 / 1 / 2 / -1; gap: 10px; }
+.route-active .scenario-heading h1 { font-size: clamp(25px,2.4vw,36px); line-height: 1.2; margin: 0; }
+.route-active .scenario-body { grid-area: 2 / 2 / 6 / 3; min-width: 0; }
+.route-active > .screen-header { grid-area: 2 / 1; }
+#screen.route-active:not(.route-nested) > .screen-header { display: none; }
+#screen.route-nested #atlas-heading { font-size: 1.3rem; }
+.route-active > .atlas-toolbar { grid-area: 3 / 1; min-width: 0; justify-content: space-between; }
+.route-active > .atlas-layout { grid-area: 4 / 1; min-width: 0; }
+.route-active > .section-handoffs { grid-area: 5 / 1; min-width: 0; }
+.route-active #map-filters > label,.route-active #filter-status { display: none; }
+.route-active #map-filters { flex: 0 1 auto; margin-left: auto; }
+.route-active .view-switch { white-space: nowrap; }
+.route-active .scenario-sheet { scroll-margin-top: calc(var(--header-height) + 10px); }
+.scenario-panel .scenario-pick { padding: var(--inset); }
+.scenario-panel .scenario-pick h2 { font-size: 1.2rem; }
+.scenario-panel .scenario-facts { margin-top: 9px; font-size: .89rem; }
+.scenario-panel .scenario-facts summary { color: var(--accent-strong); font-weight: 550; padding: 5px 0; }
+.scenario-panel .scenario-facts .scenario-fields { margin-top: 6px; padding-top: 10px; }
+.scenario-panel .scenario-navigation h3 { font-size: .96rem; }
+.scenario-panel .scenario-navigation .primary { width: 100%; }
+.scenario-panel .scenario-branches button { padding: 10px 12px; }
+.scenario-panel .scenario-branches button:hover { border-color: var(--accent); background: white; }
+.scenario-panel .scenario-controls { gap: 6px; padding: 6px; }
+.scenario-panel .scenario-controls label { width: 100%; font-size: .86rem; }
+.scenario-panel .scenario-controls button { min-height: 36px; font-size: .84rem; padding: 6px 9px; }
+.scenario-panel .scenario-links { gap: 0 16px; margin: 0; }
+.scenario-panel .scenario-links button { font-size: .87rem; min-height: 34px; }
+.scenario-panel .scenario-visits { margin: 0 0 12px; padding-left: 1.4em; color: var(--muted); }
+.scenario-panel .scenario-visits button {
+  text-align: left;
+  color: var(--accent-strong);
+  border: none;
+  padding: 7px;
+  background: none;
+  font-size: .9rem;
+  font-weight: 500;
+}
+.scenario-panel .scenario-visits button:hover { text-decoration: underline; }
+.scenario-panel .scenario-visits [aria-current] { color: var(--text); font-weight: 650; }
+.scenario-panel .scenario-flow-node { gap: 7px; }
+.scenario-panel .scenario-references button { white-space: normal; text-align: left; }
+@media (min-width: 980px) {
+  .route-active #map-filters { display: none; }
+  .route-active .atlas-layout:has(#inspector:not([hidden])) { grid-template-columns: minmax(0,1fr); }
+  #screen.route-active .inspector:not([hidden]) {
+    position: fixed;
+    right: 16px;
+    top: calc(var(--header-height) + 16px);
+    z-index: 35;
+    width: 350px;
+    max-height: calc(100dvh - var(--header-height) - 32px);
+    overflow: auto;
+  }
+}
+@media (max-width: 979px) {
+  #screen.route-active { grid-template-columns: minmax(0,1fr); grid-template-rows: repeat(6,auto); }
+  .route-active .scenario-body { grid-area: 5 / 1; margin-top: 16px; }
+  .route-active > .section-handoffs { grid-area: 6 / 1; }
+  #screen.route-active:has(#scenario-panel:not([hidden])) #map-host:not(:has(.has-route-lane)) { height: 420px; }
+  .route-active #map-filters { order: 0; }
+  .route-active .views { flex: 0 1 auto; }
+  .route-active #scenario-steps-jump { white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .route-active .atlas-toolbar { padding: 8px; gap: 6px; }
+  .route-active .view-switch { padding: 5px 8px; font-size: 13px; }
+  .route-active .views { flex: 1; }
+  .route-active .view-switch svg { display: none; }
+  .route-active #map-filters { display: none; }
+}
+@media (max-width: 370px) {
+  .route-active .view-switch { padding: 4px; font-size: 12px; }
+  .route-active .atlas-toolbar { padding: 6px; gap: 2px; }
+}
+.scenario-heading .scenario-kicker {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding: 2px 0;
+  cursor: pointer;
+}
+.scenario-heading .scenario-kicker::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.scenario-kicker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.scenario-kicker:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
+.scenario-kicker:hover { text-decoration: underline; text-underline-offset: .18em; }
