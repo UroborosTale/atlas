@@ -28,6 +28,23 @@
   max-height: none;
 }
 .uml-direct-viewer .uml-viewport img[hidden] { display: none; }
+.uml-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: auto;
+}
+.uml-sheet > img, .uml-lane-header {
+  grid-area: 1 / 1;
+  width: 100%;
+}
+.uml-lane-header {
+  position: sticky;
+  top: -10px;
+  align-self: start;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  pointer-events: none;
+}
 .page-view > .facts > .fact,
 .page-block-group > .facts > .fact {
   padding: 12px;

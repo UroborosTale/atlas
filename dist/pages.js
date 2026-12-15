@@ -550,6 +550,11 @@
     const picture = el('img');
     picture.alt = 'UML-схема «' + model.title + '»';
     picture.decoding = 'async';
+    const sheet = el('div', 'uml-sheet');
+    const laneHeader = el('div', 'uml-lane-header');
+    laneHeader.setAttribute('aria-hidden', 'true');
+    laneHeader.hidden = true;
+    sheet.append(picture, laneHeader);
     const status = el('p', 'status', 'Загружается схема…');
     status.setAttribute('role', 'status');
     let zoom = 'readable';
@@ -570,7 +575,16 @@
       const minimum = availableWidth < 600 ? .6 : .78;
       readableZoom = model.kind === 'state' ? Math.min(widthZoom, Math.max(fittedZoom, .75)) :
         Math.max(fittedZoom, minimum);
-      picture.style.width = width * scale() + 'px';
+      sheet.style.width = width * scale() + 'px';
+      // Mirror the SVG header at its original scale, including horizontal scrolling.
+      if (model.kind === 'activity') {
+        const top = 72 * scale();
+        const rowHeight = 64 * scale();
+        laneHeader.hidden = height * scale() <= availableHeight || rowHeight > availableHeight / 3;
+        laneHeader.style.marginTop = top + 'px';
+        laneHeader.style.height = rowHeight + 'px';
+        laneHeader.style.backgroundPositionY = -top + 'px';
+      }
       value.textContent = Math.round(scale() * 100) + '%';
     }
     function setZoom(next) {
@@ -580,6 +594,7 @@
     function load(retry = false) {
       loaded = false;
       picture.hidden = true;
+      laneHeader.hidden = true;
       status.hidden = false;
       status.textContent = 'Загружается схема…';
       const url = new URL(model.diagram, document.baseURI);
@@ -589,6 +604,7 @@
     picture.addEventListener('load', () => {
       loaded = true;
       picture.hidden = false;
+      if (model.kind === 'activity') laneHeader.style.backgroundImage = 'url("' + picture.src + '")';
       status.hidden = true;
       size();
     });
@@ -621,7 +637,7 @@
         inside.resize();
       }));
     }
-    viewport.append(status, picture);
+    viewport.append(status, sheet);
     frame.append(toolbar, viewport);
     const observer = new ResizeObserver(() => {
       if (!frame.isConnected) { observer.disconnect(); return; }

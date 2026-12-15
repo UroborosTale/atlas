@@ -249,7 +249,7 @@ function routeEdges(nodes, arrows, scene) {
         const position = flat(p.x,p.y);
         if (occupied[position]) continue;
         const nudge = offset ? (Math.sign(offset) === Math.sign(across) ? 2 : 5) : 0;
-        const cost = Number(outOfFlow) * 13 + Number(before && !forward) * 8 + nudge + portsUsed[flat(x,y)] * 72;
+        const cost = Number(outOfFlow) * 13 + Number(before && !forward) * 8 + nudge + portsUsed[flat(x,y)] * 500;
         const diamond = n.type === 'decision' || n.type === 'merge';
         const start = {
           x: x - (diamond && dx ? dx * Math.abs(offset) * n.w / n.h : 0),
@@ -302,7 +302,7 @@ function routeEdges(nodes, arrows, scene) {
         if (occupied[next]) continue;
         const along = dx ? horizontal : vertical;
         const across = dx ? vertical : horizontal;
-        const overlap = along[cell] && along[next] ? 47 : 0;
+        const overlap = along[cell] && along[next] ? 500 : 0;
         const beside = dx ? width : 1;
         const near = along[next-beside] || along[next+beside] ? 1.25 : 0;
         const cross = across[next] ? 65 : 0;

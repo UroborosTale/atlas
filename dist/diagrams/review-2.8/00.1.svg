@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1904" height="936" viewBox="0 0 1904 936" role="img" aria-labelledby="title">
+<title id="title">00.1 Использование данных турнира · Дорожки ответственности</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}
+.lane-label{font-size:15px;font-weight:700;fill:#173b54}
+.node-label{font-size:13.6px;font-weight:650}
+.question{font-size:12.4px}
+.guard{font-size:11.2px;font-weight:600;fill:#235781}
+.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.back{stroke:#3d6c9b;stroke-dasharray:6 4}
+.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}
+.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}
+.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g data-lane="Управление потоком"><rect x="32" y="72" width="368" height="832" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="32" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="216" y="104" dominant-baseline="central">Управление потоком</text></g>
+<g data-lane="Модуль рейтинга"><rect x="400" y="72" width="368" height="832" fill="#f5faf7" stroke="#a9bfd0"/><rect x="400" y="72" width="368" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="584" y="104" dominant-baseline="central">Модуль рейтинга</text></g>
+<g data-lane="Сервер маркетов"><rect x="768" y="72" width="368" height="832" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="768" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="952" y="104" dominant-baseline="central">Сервер маркетов</text></g>
+<g data-lane="systemd"><rect x="1136" y="72" width="368" height="832" fill="#f5faf7" stroke="#a9bfd0"/><rect x="1136" y="72" width="368" height="64" fill="#e5f1ea" stroke="#a9bfd0"/><text class="lane-label" x="1320" y="104" dominant-baseline="central">systemd</text></g>
+<g data-lane="Модуль экспорта"><rect x="1504" y="72" width="368" height="832" fill="#f5f8fc" stroke="#a9bfd0"/><rect x="1504" y="72" width="368" height="64" fill="#e5eff8" stroke="#a9bfd0"/><text class="lane-label" x="1688" y="104" dominant-baseline="central">Модуль экспорта</text></g>
+<path data-edge="0" data-from="s" data-to="use" class="flow" d="M216 216L216 272"><title>s → use</title></path>
+<path data-edge="1" data-from="use" data-to="rate" class="flow" d="M283.2 328L528 328L528 432"><title>пересчёт рейтинга</title></path>
+<path data-edge="2" data-from="use" data-to="markets" class="flow" d="M328 312L896 312L896 440"><title>синхронизация рынков</title></path>
+<path data-edge="3" data-from="use" data-to="timer" class="flow" d="M283.2 296L1264 296L1264 440"><title>выгрузка lite по расписанию</title></path>
+<path data-edge="4" data-from="timer" data-to="report" class="flow" d="M1376 504L1376 608L1576 608"><title>timer → report</title></path>
+<path data-edge="5" data-from="rate" data-to="result" class="flow" d="M472 472L216 472L216 704"><title>rate → result</title></path>
+<path data-edge="6" data-from="markets" data-to="result" class="flow" d="M896 504L896 720L232 720"><title>markets → result</title></path>
+<path data-edge="7" data-from="report" data-to="result" class="flow" d="M1632 648L1632 736L248 736L248 728L224 728"><title>report → result</title></path>
+<path data-edge="8" data-from="result" data-to="e" class="flow" d="M216 736L216 792"><title>result → e</title></path>
+<g class="edge-guard"><rect x="357.08" y="335" width="146" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="430.08" y="346" dominant-baseline="central">[пересчёт рейтинга]</text></g>
+<g class="edge-guard"><rect x="583.3" y="319" width="171" height="22" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="668.8" y="330" dominant-baseline="central">[синхронизация рынков]</text></g>
+<g class="edge-guard"><rect x="661.56" y="252" width="126" height="37" rx="3" fill="#fff" stroke="#dae7f0"/><text class="guard" x="724.56" y="264" dominant-baseline="central">[выгрузка lite по</text><text class="guard" x="724.56" y="277" dominant-baseline="central">расписанию]</text></g>
+<g data-node="s" data-responsibility="Управление потоком"><title>Начало · Управление потоком</title><circle cx="216" cy="200" r="14" fill="#17344c"/></g>
+<g data-node="use" data-responsibility="Управление потоком"><title>Что запущено? · Управление потоком</title><polygon class="decision" points="216,272 328,312 216,352 104,312"/><text class="node-label question" x="216" y="312" dominant-baseline="central">Что запущено?</text></g>
+<g data-node="rate" data-responsibility="Модуль рейтинга"><title>Прочитать результаты и пересчитать рейтинг (09) · Модуль рейтинга</title><rect class="call" x="472" y="432" width="224" height="80" rx="8"/><path d="M679 502h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="584" y="456" dominant-baseline="central">Прочитать результаты</text><text class="node-label" x="584" y="472" dominant-baseline="central">и пересчитать рейтинг</text><text class="node-label" x="584" y="488" dominant-baseline="central">(09)</text></g>
+<g data-node="markets" data-responsibility="Сервер маркетов"><title>Синхронизировать турнир и рынки (11) · Сервер маркетов</title><rect class="call" x="840" y="440" width="224" height="64" rx="8"/><path d="M1047 494h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="952" y="464" dominant-baseline="central">Синхронизировать</text><text class="node-label" x="952" y="480" dominant-baseline="central">турнир и рынки (11)</text></g>
+<g data-node="timer" data-responsibility="systemd"><title>Запустить службу выгрузки по таймеру · systemd</title><rect class="action" x="1208" y="440" width="224" height="64" rx="8"/><text class="node-label" x="1320" y="464" dominant-baseline="central">Запустить службу</text><text class="node-label" x="1320" y="480" dominant-baseline="central">выгрузки по таймеру</text></g>
+<g data-node="report" data-responsibility="Модуль экспорта"><title>Скопировать выбранные таблицы и сжать файл (05) · Модуль экспорта</title><rect class="call" x="1576" y="568" width="224" height="80" rx="8"/><path d="M1783 638h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/><text class="node-label" x="1688" y="592" dominant-baseline="central">Скопировать</text><text class="node-label" x="1688" y="608" dominant-baseline="central">выбранные таблицы и</text><text class="node-label" x="1688" y="624" dominant-baseline="central">сжать файл (05)</text></g>
+<g data-node="result" data-responsibility="Управление потоком"><title>Слияние · Управление потоком</title><polygon class="merge" points="216,704 232,720 216,736 200,720"/></g>
+<g data-node="e" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="216" cy="808" r="14" fill="#fff" stroke="#17344c" stroke-width="1.5"/><circle cx="216" cy="808" r="10.8" fill="#17344c"/></g>
+</svg>

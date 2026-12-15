@@ -2,33 +2,8 @@
 
 const FLOW = 'Управление потоком';
 
-// These models describe the responsible component in their process notes.
-const processOwners = new Map([
-  ['01.1', 'Приложение'],
-  ['01.2', 'Приложение'],
-  ['02.1', 'Оркестратор фермы'],
-  ['02.2', 'Оркестратор фермы'],
-  ['02.3', 'Оркестратор фермы'],
-  ['03.1', 'Рабочий парсера'],
-  ['03.2', 'Фоновый сканер'],
-  ['03.3', 'Рабочий парсера'],
-  ['03.4', 'Рабочий парсера'],
-  ['04.1', 'Telegram-бот фермы'],
-  ['04.2', 'Telegram-бот фермы'],
-  ['05', 'Сборщик lite'],
-  ['06', 'Импорт PokerCraft'],
-  ['07', 'Сборщик стеков'],
-  ['08', 'Служебные команды парсера'],
-]);
-
-// Decisions shared by independent participants use a control partition.
-// The remaining entries mark handoffs that the source diagrams leave implicit.
-const nodeOwners = new Map([
-  ['00.1', { use: FLOW }],
-  ['00.3', { d2: 'Сервер маркетов', repair: 'Сервер маркетов' }],
-  ['04.1', { yes: 'Оператор' }],
-  ['05', { cause: FLOW, export: 'systemd', rotate: 'systemd', rank: 'Оператор' }],
-  ['19.1', { d1: 'Интерфейс запуска', d4: 'Интерфейс запуска' }],
+// The target Poly specification assigns these handoffs at process level.
+const specificationOwners = new Map([
   ['21.1', { event: FLOW }],
   ['21.2', { ready: 'Poly и ПК 8' }],
   ['21.3', { event: FLOW }],
@@ -73,8 +48,7 @@ module.exports = function responsibilities(model) {
   const owners = new Map();
   const incoming = new Map(model.nodes.map(([id]) => [id, []]));
   const outgoing = new Map(model.nodes.map(([id]) => [id, []]));
-  const overrides = nodeOwners.get(model.id);
-  const processOwner = processOwners.get(model.id);
+  const overrides = specificationOwners.get(model.id);
 
   for (const [from, to] of model.edges) {
     outgoing.get(from).push(to);
@@ -85,7 +59,7 @@ module.exports = function responsibilities(model) {
     if (explicitOwner) {
       owners.set(id, ownerAliases.get(explicitOwner) || explicitOwner);
     } else if (!controlNodes.has(type)) {
-      const owner = overrides?.[id] || processOwner;
+      const owner = overrides?.[id];
       if (!owner) throw new Error(`Missing UML responsibility for ${model.id}/${id}`);
       owners.set(id, owner);
     }

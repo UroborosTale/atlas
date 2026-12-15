@@ -42,6 +42,12 @@ for (const process of atlas.processes) {
   for (const id of process.modelIds) {
     assert.ok(indexes.models.get(id)?.processIds.includes(process.id), process.id + ': модель ' + id);
   }
+  if (process.scope === 'current') {
+    const roles = process.primaryModelIds.flatMap(id => indexes.models.get(id).nodes)
+      .filter(node => ['action', 'call', 'decision'].includes(node[1]))
+      .map(node => node[3]).filter(role => role !== 'Управление потоком');
+    assert.deepEqual(process.participants, [...new Set(roles)], process.id + ': исполнители процесса');
+  }
 }
 
 assert.deepEqual(atlas.models.map(item => item.id), canonical.models.map(item => item.id), 'Инвентаризация UML-моделей');
@@ -93,6 +99,13 @@ for (const [index, model] of atlas.models.entries()) {
   assert.deepEqual(model.nodes, original.nodes, model.id + ': исходные действия');
   if (model.kind !== 'state') {
     const assigned = responsibilities(model);
+    if (model.scope === 'current') {
+      for (const [id, type, , role] of model.nodes) {
+        if (!['action', 'call', 'decision'].includes(type)) continue;
+        assert.ok(role?.trim() && role === assigned.get(id), model.id + '/' + id + ': явная роль на дорожке');
+        assert.ok(type === 'decision' || role !== 'Управление потоком', model.id + '/' + id + ': исполнитель действия');
+      }
+    }
     const swimlanes = [...xml.matchAll(/data-lane="([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(new Set(swimlanes), new Set([...assigned.values()].map(escapeXml)), model.id + ': дорожки ответственности');
     assert.equal(swimlanes.length, new Set(swimlanes).size, model.id + ': повторяющиеся дорожки');

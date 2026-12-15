@@ -6,12 +6,6 @@
   const source = id => originals.get(id).source;
   const unique = values => [...new Set(values.filter(Boolean))];
   const meaningful = node => ['action', 'call', 'decision', 'state'].includes(node[1]);
-  const documentedRoles = {
-    tracking: ['Оператор', 'Оркестратор фермы', 'Рабочий парсера', 'Фоновый сканер'],
-    telegram: ['Пользователь Telegram', 'Telegram-бот фермы'],
-    legacy: ['Оператор', 'Сборщик стеков'],
-    'parser-tools': ['Оператор', 'Служебные команды парсера']
-  };
   const sectionSummaries = {
     overview: 'От входных данных до результатов системы',
     collection: 'Парсер, ферма и турнирные данные',
@@ -80,7 +74,7 @@
       source: main.source,
       primaryModelIds, modelIds: unique([...primaryModelIds, ...shared]),
       trigger: main.trigger, inputs: main.inputs, outputs: main.outputs,
-      participants: unique(nodes.map(node => node[3]).concat(documentedRoles[id] || [])),
+      participants: unique(nodes.map(node => node[3]).filter(role => role !== 'Управление потоком')),
       actions: unique(evidence[0].nodes.filter(meaningful).map(node => node[2])),
       outcomes: unique(evidence.flatMap(endingActions)),
       ...(evidence.some(requiresClarification) ? {documentationStatus: 'needs-clarification'} : {})
@@ -114,9 +108,10 @@
     ['tracking', 'farm', 'data', 'Передать отчёт рабочего ферме', '03.1'],
     ['farm', 'telegram', 'call', 'Запустить бота с настройками фермы', '02.1'],
     ['telegram', 'farm', 'call', 'Выполнить команду управления клиентами', '04.1'],
-    ['lite', 'farm', 'call', 'Собрать данные доступных клиентов', '05'],
+    ['lite', 'farm', 'call', 'Запустить службу фермы с рабочими процессами', '05'],
     ['lite', 'parser-tools', 'call', 'Создать сжатую копию базы', '05'],
     ['lite', 'rating', 'data', 'Подготовить ежедневный архив для рейтинга', '05'],
+    ['data-collection', 'farm', 'call', 'При запуске фермы распределить задания между рабочими', '03.0'],
     ['data-collection', 'tracking', 'call', 'Выполнить наблюдение за турнирами и игроками', '03.0'],
     ['data-collection', 'rating', 'data', 'Предоставить итоги турниров для пересчёта рейтинга', '00.1'],
     ['data-collection', 'live-markets', 'data', 'Предоставить снимки и состояние игроков', '11.2'],
@@ -139,6 +134,7 @@
     ['manual-tournament', 'live-markets', 'data', 'После переключения применить снимок парсера', '15.2'],
     ['manual-tournament', 'market-management', 'call', 'Создать и открыть стандартные рынки', '15.3'],
     ['demo', 'probability', 'call', 'Рассчитать модель на шаге демо-турнира', '16.1'],
+    ['demo', 'quoting', 'call', 'Обновить котировки после расчёта модели', '16.1'],
     ['demo', 'settlement', 'call', 'Передать рынки на расчёт при окончании', '16.1'],
     ['participant-api', 'orders', 'call', 'Поставить либо отменить заявку участника', '17.1'],
     ['priority-tracking', 'tracking', 'data', 'Передать приоритетные назначения совместимым рабочим', '18.1'],
@@ -196,8 +192,8 @@
       'Парсер подтверждает пропажу игрока при чтении турнира.',
       'Выплата становится доступна или рынок отменяется с возвратом ставок. Откат возвращает расчёт на подтверждение.',
       [
-        step('payout-bust', 'Подтвердить вылет игрока', 'tracking', '00.2', [options('payout-market')], {
-          description: 'Парсер закрывает вход или фиксирует поздний вылет. Скриншот сохраняется при наличии кадра и включённой записи.',
+        step('payout-bust', 'Проверить пропажу игрока', 'tracking', '00.2', [options('payout-market')], {
+          description: 'Рабочий парсера проверяет пропажу. Модуль хранения закрывает вход или записывает отметку о позднем вылете. Скриншот сохраняется при наличии кадра и включённой записи.',
           result: 'Сервер маркетов читает состояние первого входа из базы парсера.'
         }),
         step('payout-market', 'Обновить данные рынка', 'live-markets', '11.2', [
@@ -205,9 +201,10 @@
           options('payout-confirm', 'Исходы рынка определены или турнир завершился', 'alternative')
         ], {description: 'По новому снимку модель и мейкер обновляют вероятности и котировки. При завершении турнира с выбывшими без места прогон модели пропускается, расчёт готовится по правилам рынка.'}),
         step('payout-confirm', 'Подготовить и подтвердить расчёт', 'settlement', '14.4', [
-          options('payout-dispute', 'Подтверждены выплаты', 'alternative'),
+          options('payout-dispute', 'Выплаты подтверждены, действует окно спора', 'alternative'),
+          options('payout-final', 'Выплаты подтверждены, окно спора нулевое', 'alternative'),
           options('payout-return', 'Подтверждён возврат ставок', 'alternative')
-        ]),
+        ], {description: 'Сервер готовит предложение. При включённом авторасчёте оно применяется сразу. В ручном режиме администратор подтверждает предложение или задаёт собственное решение, которое проверяет сервер.'}),
         step('payout-dispute', 'Провести окно спора', 'settlement', '14.5', [
           options('payout-dispute', 'Продлить окно с указанной причиной', 'alternative'),
           options('payout-final', 'Срок истёк либо окно завершено досрочно', 'alternative'),
@@ -215,11 +212,11 @@
         ], {result: 'Ожидающие выплаты зачисляются после закрытия окна. При откате позиции восстанавливаются.'}),
         step('payout-final', 'Сделать выплаты доступными', 'settlement', '14.5', [], {
           condition: 'Срок окна спора истёк, окно нулевое или завершено досрочно.',
-          result: 'Рынок получает статус final. Возвращается бюджет мейкера.'
+          result: 'Биржа переводит выплаты в доступный баланс и присваивает рынку статус final. В фоновом цикле сервер поручает мейкеру вернуть доступный остаток бюджета в казначейство.'
         }),
         step('payout-return', 'Вернуть ставки', 'settlement', '14.4', [], {
           condition: 'Подтверждён возврат либо авторасчёт применил предложение возврата.',
-          result: 'Рынок получает статус void. Сделки отменены, ставки и комиссия тейкеру возвращены.'
+          result: 'Биржа отменяет сделки, возвращает ставки и комиссию тейкеру. Для рынка void действует та же фоновая проверка остатка бюджета мейкера, что и для final.'
         })
       ], ['00.2', '14.S1']),
     route('parser-outage',
@@ -231,12 +228,12 @@
           options('outage-resume', 'Свежий снимок поступил', 'alternative'),
           options('outage-pause', 'Истёк порог свежести', 'alternative')
         ], {description: 'Сервер сопоставляет время последнего снимка с порогом свежести. До истечения порога опрос продолжается.'}),
-        step('outage-pause', 'Снять заявки мейкера', 'quoting', '00.3', [
+        step('outage-pause', 'Приостановить котирование', 'quoting', '00.3', [
           options('outage-resume', 'Парсер восстановился', 'alternative'),
           options('outage-manual', 'Администратор вводит данные', 'alternative'),
           options('outage-pause', 'Ожидание свежих данных', 'alternative')
         ], {condition: 'Истёк порог свежести mm_stale_s, по умолчанию 900 секунд.',
-          result: 'Мейкер переходит в HALTED и снимает свои заявки. Торги участников локальной биржи остаются доступными.'}),
+          result: 'Мейкер переходит в HALTED. В LIVE биржа выполняет запрошенные отмены заявок мейкера, в PAPER мейкер только записывает план. Торги участников локальной биржи остаются доступными.'}),
         step('outage-manual', 'Ввести состояние турнира вручную', 'manual-tournament', '15.1', [
           options('outage-settlement', 'Турнир окончен по ручным данным', 'alternative'),
           options('outage-return', 'Парсер восстановлен и выбран возврат', 'alternative'),
@@ -306,6 +303,6 @@
 
   window.ATLAS_DATA = {
     sections, processes, models, routes, relations, sectionRelations, routeTransitions, sectionRoutes,
-    version: {id: '2.7', date: '2026-12-03', description: 'Сбор данных выделен в самостоятельный процесс'}
+    version: {id: '2.8', date: '2026-12-15', description: 'Уточнены исполнители и переходы по коду программы'}
   };
 }());

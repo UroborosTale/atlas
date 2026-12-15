@@ -132,7 +132,7 @@ for (const model of activity) {
   const box = layout(model, assign(model));
   const result = render(model, box);
   if (checkOnly) {
-    if (fs.readFileSync(file, 'utf8') !== result) mismatches.push(model.id);
+    if (fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') !== result) mismatches.push(model.id);
   } else {
     fs.mkdirSync(path.dirname(file), {recursive: true});
     fs.writeFileSync(file, result, 'utf8');
