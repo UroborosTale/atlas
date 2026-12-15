@@ -89,6 +89,7 @@
   }));
   const models = catalog.models.map(model => ({
     ...model,
+    flowDiagram: model.kind === 'activity' ? 'diagrams/flow/' + model.id + '.svg' : null,
     diagram: model.reviewedDiagram || (model.kind === 'activity' && model.diagram === 'diagrams/' + model.id + '.svg' ?
       'diagrams/swimlanes-2.5/' + model.id + '.svg' : model.diagram),
     scope: model.sectionId === 'poly' ? 'poly' : 'current',
@@ -303,6 +304,6 @@
 
   window.ATLAS_DATA = {
     sections, processes, models, routes, relations, sectionRelations, routeTransitions, sectionRoutes,
-    version: {id: '3.0', date: '2026-12-15', description: 'Новый обзор атласа, навигация и пошаговое чтение сценариев'}
+    version: {id: '3.1', date: '2026-12-15', description: 'Чтение UML по ходу процесса и по ролям'}
   };
 }());

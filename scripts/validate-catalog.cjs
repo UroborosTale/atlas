@@ -72,6 +72,19 @@ function verifyTransitions(model, xml) {
   assert.deepEqual(transitions, model.edges.map(([from, to, guard], ordinal) =>
     [String(ordinal), escapeXml(from), escapeXml(to), escapeXml(guard || (from + ' → ' + to))]),
   model.id + ': переходы и условия на SVG-схеме');
+  // Compare visible labels too. A complete <title> alone is not sufficient
+  // if a diagram dropped part of the wording when breaking lines.
+  const normalize = value => value.replace(/\s+/gu, '');
+  const visible = group => normalize([...group.matchAll(/<text class="(?!actor)[^"]*"[^>]*>([^<]*)<\/text>/g)]
+    .map(match => match[1]).join(''));
+  const guards = [...xml.matchAll(/<g data-guard="(\d+)">([\s\S]*?)<\/g>/g)];
+  assert.deepEqual(guards.map(m => [Number(m[1]), visible(m[2])]),
+    model.edges.flatMap(([, , guard], i) => guard ? [[i, normalize(escapeXml(guard))]] : []),
+    model.id + ': полные подписи условий');
+  const captions = [...xml.matchAll(/<g data-node="([^"]+)"[^>]*>([\s\S]*?)<\/g>/g)];
+  assert.deepEqual(new Map(captions.map(m => [m[1], visible(m[2])])),
+    new Map(model.nodes.map(([id,,name]) => [escapeXml(id), normalize(escapeXml(name || ''))])),
+    model.id + ': подписи блоков');
 }
 
 for (const [index, model] of atlas.models.entries()) {
@@ -115,6 +128,14 @@ for (const [index, model] of atlas.models.entries()) {
       new Map(model.nodes.map(([id]) => [escapeXml(id), escapeXml(assigned.get(id))])),
       model.id + ': распределение элементов по дорожкам');
     verifyTransitions(model, xml);
+    assert.equal(model.flowDiagram, 'diagrams/flow/' + model.id + '.svg');
+    const flow = readFileSync(resolve(__dirname, '../dist', model.flowDiagram), 'utf8');
+    assert.match(flow, /<svg [^>]+viewBox=/);
+    assert.doesNotMatch(flow, /<script|<iframe|<foreignObject|data-lane=/i);
+    const compactNodes = [...flow.matchAll(/data-node="([^"]+)" data-responsibility="([^"]+)"/g)];
+    assert.deepEqual(compactNodes.map(match => match.slice(1)), rendered.map(match => match.slice(1)),
+      model.id + ': одинаковые блоки и исполнители в обоих видах');
+    verifyTransitions(model, flow);
   } else {
     assert.ok(!xml.includes('data-lane='), model.id + ': диаграмма состояний');
     if (original.reviewedDiagram) {

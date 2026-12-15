@@ -581,6 +581,8 @@
   }
 
   const symbols = {
+    lanes: 'M3 4h18v16H3z M9 4v16 M15 4v16 M3 9h18',
+    flow: 'M6 3h12v5H6z M2 16h8v5H2z M14 16h8v5h-8z M12 8v4 M6 16v-4h12v4',
     back: 'M20 12H4m7-7-7 7 7 7',
     next: 'M4 12h16m-7-7 7 7-7 7',
     map: 'M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3z M9 2v17 M15 5v17',
@@ -617,13 +619,48 @@
 
   // Read only geometric data. The original, unmodified SVG stays visible as an image.
   // Never inject fetched markup or styles into the document.
-  function nodeLayer(xml, nodes, choose) {
+  function nodeLayer(xml, nodes, choose, follow) {
     const root = new DOMParser().parseFromString(xml, 'image/svg+xml').documentElement;
     const ns = 'http://www.w3.org/2000/svg';
     const layer = document.createElementNS(ns, 'svg');
     layer.setAttribute('viewBox', root.getAttribute('viewBox'));
     layer.setAttribute('class', 'reader-overlay');
     layer.setAttribute('aria-hidden', 'true');
+    const add = (parent, tag, attrs) => {
+      const el = document.createElementNS(ns, tag);
+      for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+      parent.append(el);
+      return el;
+    };
+    const defs = add(layer, 'defs', {});
+    const marker = add(defs, 'marker', {id:'trace-arrow', markerWidth:12, markerHeight:12,
+      refX:11, refY:6, orient:'auto', markerUnits:'userSpaceOnUse'});
+    add(marker, 'path', {d:'M0 0L11 6 0 12 2.5 6Z',fill:'var(--accent)'});
+    // Hide the coloured line under the existing condition, even on a bend.
+    const mask = add(defs, 'mask', {id:'trace-labels',maskUnits:'userSpaceOnUse',
+      x:0,y:0,width:'100%',height:'100%'});
+    add(mask, 'rect', {width:'100%',height:'100%',fill:'white'});
+    const routes = add(layer, 'g', {class:'reader-lines',mask:'url(#trace-labels)'});
+    const guards = new Map();
+    for (const rect of root.querySelectorAll('g[data-guard] > rect')) {
+      const attrs = {};
+      for (const key of ['x','y','width','height','rx','ry']) {
+        if (rect.hasAttribute(key)) attrs[key] = Number(rect.getAttribute(key));
+      }
+      add(mask,'rect',{...attrs,fill:'black'});
+      guards.set(rect.parentNode.dataset.guard, add(layer,'rect',{...attrs,class:'reader-condition'}));
+    }
+    const links = Array.from(root.querySelectorAll('path[data-edge]'), path => ({
+      index: Number(path.dataset.edge),
+      from: path.dataset.from, to: path.dataset.to, guard: guards.get(path.dataset.edge),
+      line: add(routes,'path',{d:path.getAttribute('d'),class:path.classList.contains('back') ? 'return' : 'forward'})
+    }));
+    for (const link of links) {
+      if (!link.guard || !nodes.has(link.to)) continue;
+      const title = add(link.guard, 'title', {});
+      title.textContent = 'Перейти к блоку «' + nodeLabel(nodes.get(link.to)) + '»';
+      link.guard.addEventListener('click', () => follow(link.to));
+    }
     const marks = new Map();
     for (const source of root.querySelectorAll('g[data-node]')) {
       const id = source.dataset.node;
@@ -643,11 +680,33 @@
       title.textContent = nodeLabel(nodes.get(id)) + ' · Открыть шаг';
       mark.append(title);
       mark.dataset.id = id;
+      mark.classList.add('reader-mark');
       mark.addEventListener('click', () => choose(id));
       marks.set(id,mark);
       layer.append(mark);
     }
-    return {layer,marks};
+    function trace(id, option) {
+      const targets = new Set();
+      const queue = [id], visited = new Set();
+      const highlighted = new Set();
+      while (queue.length) {
+        const from = queue.pop();
+        if (visited.has(from)) continue;
+        visited.add(from);
+        for (const link of links) {
+          if (link.from !== from || (from === id && option != null && link.index !== option)) continue;
+          highlighted.add(link);
+          if (nodes.get(link.to)?.[1] === 'merge') queue.push(link.to);
+          else targets.add(link.to);
+        }
+      }
+      for (const link of links) {
+        link.line.classList.toggle('is-lit', highlighted.has(link));
+        link.guard?.classList.toggle('is-lit', highlighted.has(link));
+      }
+      for (const [key, mark] of marks) mark.classList.toggle('is-next', option != null && targets.has(key));
+    }
+    return {layer,marks,trace};
   }
 
   function viewer(model) {
@@ -682,6 +741,8 @@
     const start = model.nodes.find(node => node[1] === 'start')?.[0] || model.nodes[0][0];
     const first = out(start).length === 1 && !out(start)[0][2] ? forward(out(start)[0][1]) : start;
     let active = first;
+    let lanes = false;
+    let trace = null;
     let marks = new Map();
     let loaded = false;
     let zoom = 'readable', readableZoom = 1, fittedZoom = 1;
@@ -690,7 +751,7 @@
     panel.id = 'reader-steps';
     panel.setAttribute('aria-label', 'Пошаговое чтение схемы');
     const compact = window.matchMedia('(max-width: 820px)');
-    panel.hidden = compact.matches;
+    panel.hidden = compact.matches && out(first).length < 2;
     const stage = group('reader-stage',viewport,panel);
     const value = el('output', 'uml-scale', '—');
     value.setAttribute('aria-live', 'polite');
@@ -704,11 +765,12 @@
       fittedZoom = Math.min(1, availableWidth / width, availableHeight / height);
       const box = marks.get(active)?.getBBox();
       const safeRatio = box ? Math.min((availableWidth - 14) / box.width, (availableHeight - 14) / box.height) : 1.25;
-      readableZoom = Math.max(.35, Math.min(model.kind === 'state' ? 1.24 : 1.08, availableWidth / 275, safeRatio));
+      const readingScale = lanes ? 1 : Math.max(compact.matches ? .97 : .85, Math.min(1.05, availableWidth / width));
+      readableZoom = Math.max(.35, Math.min(readingScale, availableWidth / 265, safeRatio));
       const ratio = scale();
       sheet.style.width = width * ratio + 'px';
-      if (model.kind === 'activity') {
-        const top = 72 * ratio;
+      if (lanes) {
+        const top = 16 * ratio;
         const rowHeight = 64 * ratio;
         laneHeader.hidden = height * ratio <= availableHeight || rowHeight > availableHeight / 3 ||
           rowHeight + (box?.height || 0) * ratio + 14 > availableHeight;
@@ -729,8 +791,9 @@
       const header = laneHeader.offsetHeight;
       viewport.scrollLeft += box.left + box.width/2 - bounds.left - viewport.clientWidth/2;
       const available = viewport.clientHeight - header;
-      const offset = Math.min(available / 2,Math.max(available * .42,box.height / 2 + 8));
+      const offset = Math.min(available / 2,Math.max(available * .34,box.height / 2 + 14));
       viewport.scrollTop += box.top + box.height/2 - bounds.top - header - offset;
+      if (active === first && viewport.scrollTop < 80 * scale()) viewport.scrollTop = 0;
     }
     function focusBlock() {
       const block = marks.get(active)?.getBBox();
@@ -781,6 +844,7 @@
     function paint() {
       const node = nodes.get(active);
       for (const [id,mark] of marks) mark.classList.toggle('is-chosen',id === active);
+      trace?.(active);
       const edges = out(active);
       back.disabled = !trail.length;
       restart.disabled = active === first && !trail.length;
@@ -803,13 +867,23 @@
       } else {
         const options = group('reader-options');
         options.append(el('h4','',edges.length > 1 ? 'Выберите переход' : 'Следующий шаг'));
-        for (const [,to,guard] of edges) {
+        for (const edge of edges) {
+          const [,to,guard] = edge;
           const id = forward(to);
           const next = nodes.get(id);
           const button = action('',() => select(id),'reader-option');
           button.dataset.nodeId = id;
+          const preview = () => trace?.(active, model.edges.indexOf(edge));
+          button.addEventListener('pointerenter',preview);
+          button.addEventListener('focus',preview);
+          button.addEventListener('pointerleave',()=>trace?.(active));
+          button.addEventListener('blur',()=>trace?.(active));
           const text = group('reader-option-label');
-          if (guard) text.append(el('strong','reader-guard',guard));
+          if (guard) {
+            const badge = el('strong','reader-guard',guard);
+            if (/^(да|нет)$/i.test(guard)) badge.dataset.answer = guard.toLowerCase();
+            text.append(badge);
+          }
           text.append(el('span','',nodeLabel(next)));
           if (next[3] && next[3] !== 'Управление потоком') text.append(el('small','',next[3]));
           button.append(text,readerIcon('next'));
@@ -838,11 +912,15 @@
     }
     function load(retry = false) {
       loaded = false;
+      marks = new Map();
+      trace = null;
+      sheet.querySelector('.reader-overlay')?.remove();
       picture.hidden = true;
       laneHeader.hidden = true;
       status.hidden = false;
       status.textContent = 'Загружается схема…';
-      const url = new URL(model.diagram, document.baseURI);
+      const url = new URL(lanes || !model.flowDiagram ? model.diagram : model.flowDiagram, document.baseURI);
+      url.searchParams.set('v', data().source.version.id);
       if (retry) url.searchParams.set('retry', String(Date.now()));
       picture.src = url.href;
       fetch(url).then(response => {
@@ -850,18 +928,18 @@
         return response.text();
       }).then(xml => {
         if (picture.src !== url.href) return;
-        const overlay = nodeLayer(xml,nodes,select);
-        sheet.querySelector('.reader-overlay')?.remove();
+        const overlay = nodeLayer(xml,nodes,select,id=>select(forward(id)));
         marks = overlay.marks;
+        trace = overlay.trace;
         sheet.append(overlay.layer);
         paint();
-        if (loaded && !viewport.scrollLeft && !viewport.scrollTop) { size(); center(); }
+        if (loaded) { size(); center(); }
       }).catch(() => { /* Keep the native image and text navigation available offline. */ });
     }
     picture.addEventListener('load', () => {
       loaded = true;
       picture.hidden = false;
-      if (model.kind === 'activity') laneHeader.style.backgroundImage = 'url("' + picture.src + '")';
+      if (lanes) laneHeader.style.backgroundImage = 'url("' + picture.src + '")';
       status.hidden = true;
       size();
       center();
@@ -930,8 +1008,38 @@
     },'reader-toggle');
     steps.setAttribute('aria-controls',panel.id);
     const toolbar = group('uml-toolbar actions',group('reader-zoom',minus,value,plus),fit,full,steps);
-    const tip = group('reader-help',readerIcon('drag'),el('span','','Перетащите схему для перемещения'),
-      readerIcon('select'),el('span','','Выберите блок, чтобы увидеть его связи'));
+    if (model.flowDiagram) {
+      const modes = group('reader-modes');
+      modes.setAttribute('role','group');
+      modes.setAttribute('aria-label','Вид диаграммы');
+      for (const [key,title] of [['flow','Ход процесса'],['lanes','По ролям']]) {
+        const button = readerButton(key,title,()=>{
+          const next = key === 'lanes';
+          if (lanes === next) return;
+          lanes = next;
+          for (const item of modes.children) item.setAttribute('aria-pressed',String(item === button));
+          zoom = 'readable';
+          viewport.scrollTo(0,0);
+          load();
+        });
+        button.setAttribute('aria-pressed',String(key === 'flow'));
+        modes.append(button);
+      }
+      toolbar.prepend(modes);
+    }
+    const tip = group('reader-help');
+    const keyItems = model.flowDiagram
+      ? [['action','Действие'],['decision','Условие'],['call','Подпроцесс'],['merge','Слияние']]
+      : [['action','Состояние'],['decision','Условие']];
+    for (const [key, text] of keyItems) {
+      if (!model.nodes.some(([,type])=>type === key || (key === 'action' && type === 'state'))) continue;
+      const entry = el('span','reader-key');
+      entry.append(el('i','key-'+key),text);
+      tip.append(entry);
+    }
+    const hint = el('span','reader-key hint');
+    hint.append(readerIcon('select'),'Нажмите на блок или условие перехода');
+    tip.append(hint);
     viewport.append(status,sheet);
     frame.append(toolbar,stage,tip);
     showSteps(!panel.hidden);

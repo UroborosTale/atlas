@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="1168" viewBox="0 0 616 1168" role="img" aria-labelledby="title">
+<title id="title">21.2 Получить и открыть рынок Poly · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M308 72L308 128"/><path data-edge="0" data-from="s" data-to="create" class="flow" d="M308 72L308 128"><title>s → create</title></path>
+<path class="halo" d="M308 224L308 280"/><path data-edge="1" data-from="create" data-to="notify" class="flow" d="M308 224L308 280"><title>create → notify</title></path>
+<path class="halo" d="M308 376L308 432"/><path data-edge="2" data-from="notify" data-to="receive" class="flow" d="M308 376L308 432"><title>notify → receive</title></path>
+<path class="halo" d="M308 528L308 584"/><path data-edge="3" data-from="receive" data-to="ready" class="flow" d="M308 528L308 584"><title>receive → ready</title></path>
+<path class="halo" d="M308 776L308 910Q308 920 318 920L332 920"/><path data-edge="4" data-from="ready" data-to="open" class="flow" d="M308 776L308 910Q308 920 318 920L332 920"><title>оба условия выполнены</title></path>
+<path class="halo" d="M188 680L166 680Q156 680 156 690L156 872"/><path data-edge="5" data-from="ready" data-to="hold" class="flow" d="M188 680L166 680Q156 680 156 690L156 872"><title>условия пока не выполнены</title></path>
+<path class="halo" d="M284 936L298 936Q308 936 308 946L308 1024"/><path data-edge="6" data-from="hold" data-to="e" class="flow" d="M284 936L298 936Q308 936 308 946L308 1024"><title>hold → e</title></path>
+<path class="halo" d="M460 960L460 1030Q460 1040 450 1040L324 1040"/><path data-edge="7" data-from="open" data-to="e" class="flow" d="M460 960L460 1030Q460 1040 450 1040L324 1040"><title>open → e</title></path>
+<g data-guard="4"><rect x="207.5" y="838.82" width="201" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="308" y="852.32" dominant-baseline="central">оба условия выполнены</text></g>
+<g data-guard="5"><rect x="92" y="790.48" width="128" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="156" y="803.98" dominant-baseline="central">условия пока</text><text class="guard condition" x="156" y="820.98" dominant-baseline="central">не выполнены</text></g>
+<g data-node="s" data-responsibility="Администратор"><title>Начало · Администратор</title><circle cx="308" cy="56" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="create" data-responsibility="Администратор"><title>Создать рынок в админке Poly · Администратор</title><rect class="action" x="180" y="128" width="256" height="96" rx="16"/><text class="actor" x="308" y="153" dominant-baseline="central">Администратор</text><text class="node-label" x="308" y="177.5" dominant-baseline="central">Создать рынок</text><text class="node-label" x="308" y="197.5" dominant-baseline="central">в админке Poly</text></g>
+<g data-node="notify" data-responsibility="Poly"><title>Отправить уведомление о рынке · Poly</title><rect class="action" x="180" y="280" width="256" height="96" rx="16"/><text class="actor" x="308" y="305" dominant-baseline="central">Poly</text><text class="node-label" x="308" y="329.5" dominant-baseline="central">Отправить</text><text class="node-label" x="308" y="349.5" dominant-baseline="central">уведомление о рынке</text></g>
+<g data-node="receive" data-responsibility="ПК 8"><title>Принять рынок для турнира · ПК 8</title><rect class="action" x="180" y="432" width="256" height="96" rx="16"/><text class="actor" x="308" y="457" dominant-baseline="central">ПК 8</text><text class="node-label" x="308" y="481.5" dominant-baseline="central">Принять рынок</text><text class="node-label" x="308" y="501.5" dominant-baseline="central">для турнира</text></g>
+<g data-node="ready" data-responsibility="Poly и ПК 8"><title>Регистрация завершена и число призовых мест известно? · Poly и ПК 8</title><polygon class="decision" points="308,584 428,680 308,776 188,680"/><text class="actor check" x="308" y="632.5" dominant-baseline="central">Poly и ПК 8</text><text class="node-label question" x="308" y="651.5" dominant-baseline="central">Регистрация</text><text class="node-label question" x="308" y="670.5" dominant-baseline="central">завершена</text><text class="node-label question" x="308" y="689.5" dominant-baseline="central">и число</text><text class="node-label question" x="308" y="708.5" dominant-baseline="central">призовых мест</text><text class="node-label question" x="308" y="727.5" dominant-baseline="central">известно?</text></g>
+<g data-node="hold" data-responsibility="Poly и ПК 8"><title>Оставить рынок в ожидании открытия · Poly и ПК 8</title><rect class="action" x="28" y="872" width="256" height="96" rx="16"/><text class="actor" x="156" y="897" dominant-baseline="central">Poly и ПК 8</text><text class="node-label" x="156" y="921.5" dominant-baseline="central">Оставить рынок</text><text class="node-label" x="156" y="941.5" dominant-baseline="central">в ожидании открытия</text></g>
+<g data-node="open" data-responsibility="Poly"><title>Открыть торги по рынку · Poly</title><rect class="action" x="332" y="880" width="256" height="80" rx="16"/><text class="actor" x="460" y="907" dominant-baseline="central">Poly</text><text class="node-label" x="460" y="931.5" dominant-baseline="central">Открыть торги по рынку</text></g>
+<g data-node="e" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="308" cy="1040" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="308" cy="1040" r="10" fill="#363461"/></g>
+</svg>

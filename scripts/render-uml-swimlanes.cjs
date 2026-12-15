@@ -11,21 +11,7 @@ global.window = {};
 require(path.join(dist, 'catalog.js'));
 require(path.join(dist, 'registry.js'));
 
-const escaping = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' };
-const xml = value => String(value ?? '').replace(/[&<>"']/g, char => escaping[char]);
-const round = value => Number(value.toFixed(2));
-const sty = [
-  'text{font-family:Segoe UI,Arial,sans-serif;fill:#172e42;text-anchor:middle}',
-  '.lane-label{font-size:15px;font-weight:700;fill:#173b54}',
-  '.node-label{font-size:13.6px;font-weight:650}',
-  '.question{font-size:12.4px}',
-  '.guard{font-size:11.2px;font-weight:600;fill:#235781}',
-  '.flow{fill:none;stroke:#50677b;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}',
-  '.back{stroke:#3d6c9b;stroke-dasharray:6 4}',
-  '.action{fill:#fff;stroke:#537c9e;stroke-width:1.35}',
-  '.call{fill:#ecf7f3;stroke:#377e70;stroke-width:1.35}',
-  '.decision,.merge{fill:#fffae9;stroke:#aa742c;stroke-width:1.35}'
-].join('\n');
+const { drawEdge, drawGuard, marker, textLines, xml, sty } = require('./uml-svg.cjs');
 
 function breakLines(text, limit) {
   const lines = [];
@@ -40,84 +26,61 @@ function breakLines(text, limit) {
   return lines;
 }
 
-function textLines(lines, x, cy, lineHeight, className) {
-  const y = cy - (lines.length - 1) * lineHeight / 2;
-  return lines.map((line, i) => '<text class="' + className + '" x="' + round(x) + '" y="' +
-    round(y + i * lineHeight) + '" dominant-baseline="central">' + xml(line) + '</text>').join('');
-}
-
 function drawLane(lane, headerHeight, index) {
   const { x, y, width, height, label } = lane;
-  const lines = breakLines(label, Math.max(12, Math.floor((width - 22) / 8)));
-  const fill = index % 2 ? '#f5faf7' : '#f5f8fc';
-  const header = index % 2 ? '#e5f1ea' : '#e5eff8';
+  const lines = breakLines(label, Math.max(12, Math.floor((width - 30) / 9)));
+  const fill = index % 2 ? '#f6f7fd' : '#fcfcff';
   return '<g data-lane="' + xml(label) + '">' +
-    '<rect x="' + x + '" y="' + y + '" width="' + width + '" height="' + height + '" fill="' + fill + '" stroke="#a9bfd0"/>' +
-    '<rect x="' + x + '" y="' + y + '" width="' + width + '" height="' + headerHeight + '" fill="' + header + '" stroke="#a9bfd0"/>' +
-    textLines(lines, x + width / 2, y + headerHeight / 2, 17, 'lane-label') + '</g>';
+    '<rect x="' + x + '" y="' + y + '" width="' + width + '" height="' + height + '" fill="' + fill + '" stroke="#dfe2f1"/>' +
+    '<rect x="' + x + '" y="' + y + '" width="' + width + '" height="' + headerHeight + '" fill="#eeecff" stroke="#d9d5f7"/>' +
+    textLines(lines, x + width / 2, y + headerHeight / 2, 19, 'lane-label') + '</g>';
 }
 
 function drawNode(node) {
-  const { id, type, label, role, x, y, w, h, lines } = node;
+  const { id, type, label, role, x, y, w, h, lines, actorLines } = node;
   const cx = x + w / 2, cy = y + h / 2;
   let shape;
   if (type === 'start' || type === 'end') {
-    const radius = Math.min(w, h) / 2 - 2;
-    shape = type === 'start' ? '<circle cx="' + cx + '" cy="' + cy + '" r="' + radius + '" fill="#17344c"/>' :
-      '<circle cx="' + cx + '" cy="' + cy + '" r="' + radius + '" fill="#fff" stroke="#17344c" stroke-width="1.5"/>' +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (radius - 3.2) + '" fill="#17344c"/>';
+    shape = type === 'start'
+      ? '<circle cx="' + cx + '" cy="' + cy + '" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/>'
+      : '<circle cx="' + cx + '" cy="' + cy + '" r="15" fill="white" stroke="#363461" stroke-width="2"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="10" fill="#363461"/>';
   } else if (type === 'decision' || type === 'merge') {
     const points = [cx + ',' + y, (x + w) + ',' + cy, cx + ',' + (y + h), x + ',' + cy].join(' ');
     shape = '<polygon class="' + type + '" points="' + points + '"/>';
+    shape += textLines(actorLines, cx, cy - lines.length * 9.5, 19, 'actor check');
+    shape += textLines(lines, cx, cy + actorLines.length * 9.5, 19, 'node-label question');
   } else {
-    shape = '<rect class="' + (type === 'call' ? 'call' : 'action') + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8"/>';
+    shape = '<rect class="' + type + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="16"/>';
     if (type === 'call') {
-      const px = x + w - 17, py = y + h - 10;
-      shape += '<path d="M' + px + ' ' + py + 'h10m-5-4v8m-5-4v4m10-4v4" fill="none" stroke="#377e70" stroke-width="1.2"/>';
+      // UML rake identifies an invocation of another activity.
+      shape += '<path d="M' + (x+w-26) + ' ' + (y+h-13) + 'h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/>';
     }
+    const offset = actorLines.length ? (actorLines.length * 17 + 6) / 2 : 0;
+    shape += textLines(actorLines, cx, cy - lines.length * 10 - 3, 17, type === 'call' ? 'actor sub' : 'actor');
+    shape += textLines(lines, cx, cy + offset, 20, 'node-label');
   }
   const name = label || ({ start: 'Начало', end: 'Конец', merge: 'Слияние' })[type] || type;
   return '<g data-node="' + xml(id) + '" data-responsibility="' + xml(role) + '"><title>' +
-    xml(name + ' · ' + role) + '</title>' + shape +
-    textLines(label ? lines : [], cx, cy, type === 'decision' ? 14.5 : 16, type === 'decision' ? 'node-label question' : 'node-label') + '</g>';
-}
-
-function drawEdge(edge, nodes, index) {
-  const backwards = edge.back ?? nodes.get(edge.to).y < nodes.get(edge.from).y;
-  const d = edge.points.map(({x, y}, i) => (i ? 'L' : 'M') + round(x) + ' ' + round(y)).join('');
-  return '<path data-edge="' + index + '" data-from="' + xml(edge.from) + '" data-to="' + xml(edge.to) +
-    '" class="flow' + (backwards ? ' back' : '') + '" d="' + d + '"><title>' +
-    xml(edge.guard || (edge.from + ' → ' + edge.to)) + '</title></path>';
-}
-
-function drawGuard(edge) {
-  if (!edge.guard || !edge.labelRect) return '';
-  const {x, y, w, h} = edge.labelRect;
-  const lines = edge.guardLines || edge.labelLines || edge.labelRect.lines || ['[' + edge.guard + ']'];
-  return '<g class="edge-guard"><rect x="' + round(x) + '" y="' + round(y) + '" width="' + round(w) +
-    '" height="' + round(h) + '" rx="3" fill="#fff" stroke="#dae7f0"/>' +
-    textLines(lines, x + w / 2, y + h / 2, 13, 'guard') + '</g>';
+    xml(name + ' · ' + role) + '</title>' + shape + '</g>';
 }
 
 function render(model, box) {
-  const {width, height, lanes, nodes, edges, headerHeight, guardLegend = []} = box;
-  const nodeIndex = new Map(nodes.map(node => [node.id, node]));
-  assert.equal(nodeIndex.size, model.nodes.length, model.id + ': layout nodes');
+  const {width, height, lanes, nodes, edges, headerHeight, compact} = box;
+  assert.equal(nodes.length, model.nodes.length, model.id + ': layout nodes');
   assert.equal(edges.length, model.edges.length, model.id + ': layout edges');
-  const label = model.id + ' ' + model.title + ' · Дорожки ответственности';
+  const label = model.id + ' ' + model.title + (compact ? ' · Ход процесса' : ' · Дорожки ответственности');
   return [
     '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height +
       '" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-labelledby="title">',
     '<title id="title">' + xml(label) + '</title>',
     '<style>' + sty + '</style>',
-    '<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="11" viewBox="0 0 10 11" refX="9" refY="5.5" orient="auto"><path d="M1 1L9 5.5 1 10z" fill="#50677b"/></marker></defs>',
-    '<rect width="100%" height="100%" fill="#fff"/>',
-    ...lanes.map((lane, i) => drawLane(lane, headerHeight, i)),
-    ...edges.map((edge, i) => drawEdge(edge, nodeIndex, i)),
-    ...edges.filter(edge => edge.guard).map(drawGuard),
+    '<defs>' + marker('arrow','#7d86a5') + marker('return','#7664c8') + '</defs>',
+    '<rect width="100%" height="100%" fill="#fafbff"/>',
+    ...(compact ? [] : lanes.map((lane, i) => drawLane(lane, headerHeight, i))),
+    ...edges.map(drawEdge),
+    ...edges.map(drawGuard).filter(Boolean),
     ...nodes.map(drawNode),
-    ...guardLegend.map(item => drawGuard({ guard: item.guard, labelRect: item,
-      guardLines: item.lines || [item.mark + ' [' + item.guard + ']'] })),
     '</svg>',
     ''
   ].join('\n');
@@ -127,16 +90,18 @@ const checkOnly = process.argv.includes('--check');
 const mismatches = [];
 const activity = window.ATLAS_DATA.models.filter(model => model.kind !== 'state');
 for (const model of activity) {
-  const file = path.join(dist, model.diagram);
-  assert.ok(path.dirname(file).startsWith(path.join(dist, 'diagrams') + path.sep));
-  const box = layout(model, assign(model));
-  const result = render(model, box);
-  if (checkOnly) {
-    if (fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') !== result) mismatches.push(model.id);
-  } else {
-    fs.mkdirSync(path.dirname(file), {recursive: true});
-    fs.writeFileSync(file, result, 'utf8');
+  const roles = assign(model);
+  for (const compact of [false, true]) {
+    const file = path.join(dist, compact ? model.flowDiagram : model.diagram);
+    assert.ok(path.dirname(file).startsWith(path.join(dist, 'diagrams') + path.sep));
+    const result = render(model, layout(model, roles, compact));
+    if (checkOnly) {
+      if (fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') !== result) mismatches.push(file);
+    } else {
+      fs.mkdirSync(path.dirname(file), {recursive: true});
+      fs.writeFileSync(file, result, 'utf8');
+    }
   }
 }
 if (mismatches.length) throw Error('Расхождение UML-схем: ' + mismatches.join(', '));
-console.log(JSON.stringify({swimlaneModels:activity.length, mode:checkOnly?'check':'write'}));
+console.log(JSON.stringify({swimlaneModels:activity.length,flowModels:activity.length,mode:checkOnly?'check':'write'}));

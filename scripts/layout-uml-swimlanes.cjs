@@ -2,9 +2,9 @@
 
 const GRID = 8;
 const MARGIN = 4;
-const LANE_TOP = 9;
+const LANE_TOP = 2;
 const HEADER = 8;
-const BODY_TOP = LANE_TOP + HEADER;
+const FLOW = 'Управление потоком';
 const DIR = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 
 const evenUnits = pixels => Math.ceil(pixels / (GRID * 2)) * 2;
@@ -21,62 +21,66 @@ function textWidth(text, size) {
   return width * size;
 }
 
+// Balance lines within a label. Do not lose parts of a word or leave a
+// reference like "(09)" alone when the preceding word fits beside it.
 function wrapText(text, maxWidth, size) {
   const clean = tidy(text);
   if (!clean) return [];
-  const lines = [];
-  let line = '';
-  for (const word of clean.split(' ')) {
-    if (line && textWidth(line + ' ' + word, size) <= maxWidth) {
-      line += ' ' + word;
-      continue;
-    }
-    if (line) lines.push(line);
-    line = '';
-    for (const char of word) {
-      if (line && textWidth(line + char, size) > maxWidth) {
-        lines.push(line);
-        line = '';
-      }
-      line += char;
+  const words = clean.split(' ').flatMap(word =>
+    textWidth(word, size) > maxWidth ? word.split(/(?<=-)(?=\p{L})/u) : [word]);
+  const best = [{cost:0, lines:[]}];
+  for (let i=1; i<=words.length; i++) {
+    let line = '';
+    for (let j=i-1; j>=0; j--) {
+      line = words[j] + (line && !words[j].endsWith('-') ? ' ' : '') + line;
+      const width = textWidth(line,size);
+      if (j < i-1 && width > maxWidth) break;
+      const dangling = i < words.length && /^(?:а|в|с|и|к|о|у|из|на|по|от|до|за|или)$/iu.test(words[i-1]);
+      const cost = best[j].cost + (maxWidth - width)**2 + (dangling ? maxWidth*maxWidth*.3 : 0);
+      if (!best[i] || cost < best[i].cost) best[i] = {cost, lines:[...best[j].lines,line]};
     }
   }
-  if (line) lines.push(line);
-  return lines;
+  return best[words.length].lines;
 }
 
-function longestWordWidth(text, fontSize) {
-  return Math.max(...tidy(text).split(' ').map(word => textWidth(word, fontSize)));
+function longestWordWidth(text, size) {
+  return Math.max(...tidy(text).split(' ').map(word => textWidth(word, size)));
 }
 
-function questionShape(label) {
-  const fontSize = 13.3;
-  const lineHeight = 14.5;
-  const lines = wrapText(label, Math.max(130, longestWordWidth(label, fontSize)), fontSize);
-  const lineWidths = lines.map(line => textWidth(line, fontSize));
-  const w = evenUnits(Math.max(224, Math.max(0, ...lineWidths) * 1.24 + 20));
-  const width = w * GRID;
-  const minHeight = Math.max(78, ...lineWidths.map((lineWidth, index) => {
-    // The diamond narrows from its center toward each tip. Reserve room for
-    // each line's glyphs and padding at its outermost vertical position.
-    const offset = Math.abs(index - (lines.length - 1) / 2) * lineHeight + fontSize / 2;
-    return 2 * offset * width / (width - lineWidth - 14);
-  }));
-  return { w, h: evenUnits(minHeight), lines };
+// Pick the most compact diamond that fits the text at every line, including
+// the optional actor. Long questions get more vertical space, not smaller type.
+function questionShape(label, actor) {
+  let best;
+  for (const width of [240, 272, 304, 336]) {
+    const actorLines = actor ? wrapText(actor, width * .44, 13) : [];
+    const lines = wrapText(label, width * .54, 15.6);
+    const rows = [...actorLines.map(line => textWidth(line, 13)), ...lines.map(line => textWidth(line, 15.6))];
+    if (rows.some(size=>size + 16 >= width)) continue;
+    const offsets = rows.map((_, i) => (i - (rows.length - 1) / 2) * 19);
+    const required = rows.map((size, i) => 2 * (Math.abs(offsets[i]) + 8) * width / (width - size - 13));
+    const h = evenUnits(Math.max(80, ...required, rows.length * 22 + 28));
+    const w = width / GRID;
+    const score = h + .72 * w;
+    if (!best || score < best.score) best = { w, h, lines, actorLines, score };
+  }
+  if (!best) throw Error('Cannot fit decision: ' + label);
+  return best;
 }
 
-function shapeRows(model, responsibilities) {
+function shapeRows(model, responsibilities, compact) {
   return model.nodes.map(([id, type, label], order) => {
     const role = responsibilities.get(id);
     if (!role) throw Error(model.id + ': no lane for ' + id);
     const node = { id, type, label: label || '', role, order };
-    if (type === 'decision') return { ...node, ...questionShape(label) };
-    const small = ['start','end','merge'].includes(type);
-    const lineWidth = Math.max(183, longestWordWidth(label, 14));
-    const w = small ? 4 : evenUnits(Math.max(224, lineWidth + 32));
-    const lines = small ? [] : wrapText(label, lineWidth, 14);
-    const h = small ? 4 : evenUnits(Math.max(54, 25 + 17 * lines.length));
-    return { ...node, w, h, lines };
+    const actor = compact && role !== FLOW ? role : '';
+    if (type === 'decision') return { ...node, ...questionShape(label, actor) };
+    if (['start','end','merge'].includes(type)) return { ...node, w:4, h:4, lines:[], actorLines:[] };
+    const lineWidth = Math.max(218, longestWordWidth(label, 16));
+    const w = evenUnits(Math.max(256, lineWidth + 36));
+    const lines = wrapText(label, lineWidth, 16);
+    const actorLines = actor ? wrapText(actor, w * GRID - 56, 13.5) : [];
+    const h = evenUnits(Math.max(60, 28 + 20 * lines.length + (actorLines.length ? 6 + 17 * actorLines.length : 0)));
+    return { ...node, w, h, lines, actorLines };
   });
 }
 
@@ -119,31 +123,33 @@ function activityRanks(nodes, edges) {
   return arrows;
 }
 
-function placeNodes(nodes, wide) {
-  const keys = [...new Set(nodes.slice().sort((a,b) => a.rank-b.rank || a.order-b.order).map(n => n.role))];
+function placeNodes(nodes, wide, compact) {
+  const top = compact ? 1 : LANE_TOP + HEADER;
+  const keys = compact ? [''] : [...new Set(nodes.slice().sort((a,b) => a.rank-b.rank || a.order-b.order).map(n => n.role))];
   const lanes = keys.map(label => ({ label, ranks: new Map() }));
   const byRole = new Map(lanes.map(lane => [lane.label, lane]));
   for (const n of nodes) {
-    const ranks = byRole.get(n.role).ranks;
+    const ranks = byRole.get(compact ? '' : n.role).ranks;
     if (!ranks.has(n.rank)) ranks.set(n.rank, []);
     ranks.get(n.rank).push(n);
   }
 
-  const colGap = wide ? 13 : 9;
-  const sideGutter = wide ? 15 : lanes.length === 1 ? 12 : 9;
+  const colGap = wide ? 8 + wide * 6 : compact ? 6 : 10;
+  const sideGutter = wide ? 6 + wide * 8 : compact ? 8 : 6;
   let x = MARGIN;
   for (const lane of lanes) {
     const groups = [...lane.ranks.values()];
-    lane.columns = Math.min(2, Math.max(...groups.map(group => group.length)));
-    lane.columnWidth = Math.max(28, ...groups.flat().map(n => n.w));
-    const width = lane.columns * lane.columnWidth + (lane.columns - 1) * colGap + 2 * sideGutter;
+    lane.columns = Math.min(compact ? 3 : 2, Math.max(...groups.map(group => group.length)));
+    const width = Math.max(...groups.map(group =>
+      group.map(n=>n.w).sort((a,b)=>b-a).slice(0,lane.columns).reduce((a,b)=>a+b) +
+      (Math.min(group.length,lane.columns) - 1) * colGap)) + 2 * sideGutter;
     lane.width = width;
     lane.x = x;
     x += width;
   }
 
   const maxRank = Math.max(...nodes.map(n => n.rank));
-  let y = BODY_TOP + (wide ? 8 : 6);
+  let y = top + (wide ? 7 : 4);
   for (let rank = 0; rank <= maxRank; rank++) {
     const active = lanes.filter(lane => lane.ranks.has(rank));
     const maxRows = Math.max(...active.map(lane => Math.ceil(lane.ranks.get(rank).length / lane.columns)));
@@ -156,18 +162,20 @@ function placeNodes(nodes, wide) {
       for (const lane of active) {
         const batch = lane.ranks.get(rank).slice(row * lane.columns, (row + 1) * lane.columns);
         const middle = Math.floor(lane.x + lane.width / 2);
-        const step = lane.columnWidth + colGap;
-        for (const [pos, n] of batch.entries()) {
-          n.gx = batch.length === 1 ? middle : middle - Math.floor(step / 2) + pos * step;
+        const rowWidth = batch.reduce((sum,n)=>sum+n.w,0) + (batch.length-1) * colGap;
+        let left = middle - rowWidth / 2;
+        for (const n of batch) {
+          n.gx = left + n.w / 2;
+          left += n.w + colGap;
           n.gy = y + rowHeight / 2;
         }
       }
       y += rowHeight + (row < maxRows - 1 ? (wide ? 8 : 6) : 0);
     }
-    y += wide ? 13 : hasDecision ? 10 : 7;
+    y += wide ? 11 + wide * 3 : hasDecision ? 12 : 7;
   }
   const bottom = y + 3;
-  return { lanes, right: x, bottom };
+  return { lanes, right: x, bottom, top };
 }
 
 class Heap {
@@ -235,7 +243,6 @@ function routeEdges(nodes, arrows, scene) {
     const values = [];
     for (const [side,[dx,dy]] of DIR.entries()) {
       const along = dx ? px : py;
-      const across = dx ? py : px;
       const outOfFlow = along * (dx || dy) < -1;
       const forward = !edge.back && (inbound ? side === 3 : side === 1);
       const before = !edge.back && (inbound ? py < -1 : py > 1);
@@ -248,7 +255,7 @@ function routeEdges(nodes, arrows, scene) {
         const p = { x: x + dx * 2, y: y + dy * 2 };
         const position = flat(p.x,p.y);
         if (occupied[position]) continue;
-        const nudge = offset ? (Math.sign(offset) === Math.sign(across) ? 2 : 5) : 0;
+        const nudge = offset ? 3 + Math.abs(offset) * 1.4 : 0;
         const cost = Number(outOfFlow) * 13 + Number(before && !forward) * 8 + nudge + portsUsed[flat(x,y)] * 500;
         const diamond = n.type === 'decision' || n.type === 'merge';
         const start = {
@@ -297,7 +304,7 @@ function routeEdges(nodes, arrows, scene) {
       for (const [side,[dx,dy]] of DIR.entries()) {
         if (side === (direction+2)%4) continue;
         const nextX = x+dx, nextY = y+dy;
-        if (nextX <= MARGIN || nextX >= scene.right || nextY <= BODY_TOP || nextY >= scene.bottom) continue;
+        if (nextX <= MARGIN || nextX >= scene.right || nextY <= scene.top || nextY >= scene.bottom) continue;
         const next = flat(nextX,nextY);
         if (occupied[next]) continue;
         const along = dx ? horizontal : vertical;
@@ -363,24 +370,26 @@ function reserveGuards(nodes, edges, scene) {
     return {x:x-5,y:y-5,w:right-x+10,h:bottom-y+10};
   });
 
-  function candidates(edge, lines, centered) {
-    const w = Math.ceil(Math.max(...lines.map(line => textWidth(line,11.8)))) + 12;
-    const h = lines.length * 15 + 7;
+  function candidates(edge, lines) {
+    const w = Math.ceil(Math.max(...lines.map(line => textWidth(line,14)))) + 20;
+    const h = lines.length * 17 + 10;
     let best;
     for (const segment of segments.filter(s=>s.e===edge)) {
       if (segment.length < 21) continue;
       const { a,b,h: horizontal,length,i } = segment;
-      for (const fraction of [.45,.32,.6,.16,.78,.9]) {
-        for (const direction of centered ? [1,-1,0] : [1,-1]) {
-          for (const gap of direction ? [7,15,28,44] : [0]) {
+      for (const fraction of [.5,.45,.32,.6,.16,.78,.9,.07,.24,.53,.69,.97]) {
+        for (const direction of [0,1,-1]) {
+          for (const gap of direction ? [7,15,28,44,60] : [0]) {
             const x = a.x+(b.x-a.x)*fraction + (horizontal ? 0 : direction*(w/2+gap));
             const y = a.y+(b.y-a.y)*fraction + (horizontal ? direction*(h/2+gap) : 0);
             const box = {x:x-w/2,y:y-h/2,w,h};
-            if (box.x < MARGIN*GRID+3 || box.x+w>scene.right*GRID-3 || box.y<BODY_TOP*GRID+3 || box.y+h>scene.bottom*GRID-3) continue;
+            if (box.x < MARGIN*GRID+3 || box.x+w>scene.right*GRID-3 || box.y<scene.top*GRID+3 || box.y+h>scene.bottom*GRID-3) continue;
             if (boxes.some(r=>rectIntersects(box,r))) continue;
-            if (segments.some(s=>!(centered && direction===0 && s===segment) && rectIntersects(box,s.rect))) continue;
-            const score = i*3 + Math.abs(.42-fraction)*13 + gap*.7 +
-              (horizontal ? 0 : 3) + Math.max(0,(horizontal?w:h)-length)*.33 + (direction===0 ? 20 : 0);
+            if (direction === 0 && Math.min(fraction,1-fraction)*length < (horizontal ? w : h)/2+12) continue;
+            if (segments.some(s=>!(direction===0 && s===segment) && rectIntersects(box,s.rect))) continue;
+            // Prefer a label along the vertical drop above the destination.
+            const score = i*2 + Math.abs(.5-fraction)*18 + gap*.8 +
+              (horizontal ? 4 : 0) + Math.max(0,(horizontal?w:h)-length)*.33;
             if (!best || score < best.score) best = {box,score};
           }
         }
@@ -389,58 +398,56 @@ function reserveGuards(nodes, edges, scene) {
     return best?.box;
   }
 
-  const guards = edges.filter(e=>tidy(e.guard)).sort((a,b)=>a.guard.length-b.guard.length);
-  const legend = [];
+  // Reserve long conditions first. Keep the complete wording on the arrow.
+  const guards = edges.filter(e=>tidy(e.guard)).sort((a,b)=>b.guard.length-a.guard.length);
   for (const edge of guards) {
-    const text = '[' + tidy(edge.guard).replace(/^\[([\s\S]*)\]$/u,'$1') + ']';
-    const widths = [180,144,210,120];
+    const text = tidy(edge.guard);
     let found;
-    for (const width of widths) {
-      const lines = wrapText(text,width,11.8);
-      const box = candidates(edge,lines,false);
+    for (const width of [190, 154, 230, 114, 88]) {
+      const lines = wrapText(text,width,14);
+      const box = candidates(edge,lines);
       if (box) { found = {lines,box}; break; }
     }
-    if (!found) {
-      // Keep tightly packed branch labels attached to the right arrows while
-      // leaving room to print the complete condition below the diagram.
-      const mark = '[' + (legend.length+1) + ']';
-      const box = candidates(edge,[mark],true);
-      if (!box) return null;
-      found = {lines:[mark],box};
-      legend.push({mark,guard:text});
-    }
+    if (!found) return false;
     edge.guardLines = found.lines;
     edge.labelRect = found.box;
-    boxes.push({x:found.box.x-3,y:found.box.y-3,w:found.box.w+6,h:found.box.h+6});
+    boxes.push({x:found.box.x-4,y:found.box.y-4,w:found.box.w+8,h:found.box.h+8});
   }
-  return legend;
+  return true;
 }
 
-function layoutSwimlanes(model, responsibilities) {
-  for (const wide of [false,true]) {
-    const nodes = shapeRows(model,responsibilities);
+function layoutSwimlanes(model, responsibilities, compact = false) {
+  for (const wide of [0,1,2]) {
+    const nodes = shapeRows(model,responsibilities,compact);
     const arrows = activityRanks(nodes,model.edges);
-    const scene = placeNodes(nodes,wide);
+    const scene = placeNodes(nodes,wide,compact);
     if (!routeEdges(nodes,arrows,scene)) continue;
-    const legend = reserveGuards(nodes,arrows,scene);
-    if (!legend) continue;
+    if (!reserveGuards(nodes,arrows,scene)) continue;
 
-    const width = (scene.right+MARGIN)*GRID;
+    let width = (scene.right+MARGIN)*GRID;
+    if (compact) {
+      // Remove only the unused routing gutters. A loop or a condition can
+      // extend beyond the widest row of actions.
+      const xs = nodes.flatMap(n=>[(n.gx-n.w/2)*GRID, (n.gx+n.w/2)*GRID]);
+      for (const edge of arrows) {
+        xs.push(...edge.points.map(p=>p.x));
+        if (edge.labelRect) xs.push(edge.labelRect.x,edge.labelRect.x+edge.labelRect.w);
+      }
+      const left = Math.floor(Math.min(...xs))-28;
+      width = Math.ceil(Math.max(...xs))-left+28;
+      for (const n of nodes) n.gx -= left / GRID;
+      for (const edge of arrows) {
+        edge.points.forEach(p=>p.x-=left);
+        if (edge.labelRect) edge.labelRect.x -= left;
+      }
+    }
     const frameHeight = scene.bottom*GRID;
-    let underneath = frameHeight+24;
-    const guardLegend = legend.map(({mark,guard}) => {
-      const lines = wrapText(mark + '  ' + guard,width-112,11.8);
-      const row = {mark,guard,lines,x:MARGIN*GRID+12,y:underneath,w:width-2*MARGIN*GRID-24,h:lines.length*15+10};
-      underneath += row.h+6;
-      return row;
-    });
     return {
-      width, height: guardLegend.length ? underneath+22 : frameHeight+MARGIN*GRID,
+      width, height: frameHeight+MARGIN*GRID, compact,
       headerHeight: HEADER*GRID,
       lanes:scene.lanes.map(l=>({label:l.label,x:l.x*GRID,y:LANE_TOP*GRID,width:l.width*GRID,height:frameHeight-LANE_TOP*GRID})),
-      nodes:nodes.map(n=>({id:n.id,type:n.type,label:n.label,role:n.role,x:(n.gx-n.w/2)*GRID,y:(n.gy-n.h/2)*GRID,w:n.w*GRID,h:n.h*GRID,lines:n.lines})),
-      edges:arrows.map(e=>({from:e.from,to:e.to,guard:e.guard,back:e.back,points:e.points,guardLines:e.guardLines,labelRect:e.labelRect})),
-      guardLegend
+      nodes:nodes.map(n=>({id:n.id,type:n.type,label:n.label,role:n.role,x:(n.gx-n.w/2)*GRID,y:(n.gy-n.h/2)*GRID,w:n.w*GRID,h:n.h*GRID,lines:n.lines,actorLines:n.actorLines})),
+      edges:arrows.map(e=>({from:e.from,to:e.to,guard:e.guard,back:e.back,points:e.points,guardLines:e.guardLines,labelRect:e.labelRect}))
     };
   }
   throw Error(model.id + ': failed to lay out all activity edges and guards');

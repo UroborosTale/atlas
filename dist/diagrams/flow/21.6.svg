@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1304" viewBox="0 0 920 1304" role="img" aria-labelledby="title">
+<title id="title">21.6 Расчёт, окно оспаривания и отмена рынка на Poly · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M460 72L460 128"/><path data-edge="0" data-from="s" data-to="request" class="flow" d="M460 72L460 128"><title>s → request</title></path>
+<path class="halo" d="M460 224L460 358Q460 368 450 368L436 368"/><path data-edge="1" data-from="request" data-to="void" class="flow" d="M460 224L460 358Q460 368 450 368L436 368"><title>команда отмены</title></path>
+<path class="halo" d="M308 416L308 438Q308 448 318 448L410 448Q420 448 420 458L420 472"/><path data-edge="2" data-from="void" data-to="voided" class="flow" d="M308 416L308 438Q308 448 318 448L410 448Q420 448 420 458L420 472"><title>void → voided</title></path>
+<path class="halo" d="M580 176L602 176Q612 176 612 186L612 320"/><path data-edge="3" data-from="request" data-to="open" class="flow" d="M580 176L602 176Q612 176 612 186L612 320"><title>результат рынка</title></path>
+<path class="halo" d="M612 416L612 438Q612 448 602 448L510 448Q500 448 500 458L500 472"/><path data-edge="4" data-from="open" data-to="pending" class="flow" d="M612 416L612 438Q612 448 602 448L510 448Q500 448 500 458L500 472"><title>open → pending</title></path>
+<path class="halo" d="M500 504L500 526Q500 536 490 536L470 536Q460 536 460 546L460 560"/><path data-edge="5" data-from="pending" data-to="event" class="flow" d="M500 504L500 526Q500 536 490 536L470 536Q460 536 460 546L460 560"><title>pending → event</title></path>
+<path class="halo" d="M340 616L166 616Q156 616 156 626L156 768"/><path data-edge="6" data-from="event" data-to="extend" class="flow" d="M340 616L166 616Q156 616 156 626L156 768"><title>команда продлить окно</title></path>
+<path class="halo" d="M140 768L140 530Q140 520 150 520L482 520Q492 520 492 510L492 496"/><path data-edge="7" data-from="extend" data-to="pending" class="flow back" d="M140 768L140 530Q140 520 150 520L482 520Q492 520 492 510L492 496"><title>extend → pending</title></path>
+<path class="halo" d="M460 672L460 768"/><path data-edge="8" data-from="event" data-to="revert" class="flow" d="M460 672L460 768"><title>команда отката до выплаты</title></path>
+<path class="halo" d="M460 864L460 886Q460 896 450 896L430 896Q420 896 420 906L420 920"/><path data-edge="9" data-from="revert" data-to="reverted" class="flow" d="M460 864L460 886Q460 896 450 896L430 896Q420 896 420 906L420 920"><title>revert → reverted</title></path>
+<path class="halo" d="M580 616L594 616Q604 616 604 626L604 886Q604 896 594 896L510 896Q500 896 500 906L500 920"/><path data-edge="10" data-from="event" data-to="close" class="flow" d="M580 616L594 616Q604 616 604 626L604 886Q604 896 594 896L510 896Q500 896 500 906L500 920"><title>срок окна истёк</title></path>
+<path class="halo" d="M545.71 600L754 600Q764 600 764 610L764 768"/><path data-edge="11" data-from="event" data-to="early" class="flow" d="M545.71 600L754 600Q764 600 764 610L764 768"><title>команда завершить окно досрочно</title></path>
+<path class="halo" d="M764 864L764 926Q764 936 754 936L516 936"/><path data-edge="12" data-from="early" data-to="close" class="flow" d="M764 864L764 926Q764 936 754 936L516 936"><title>early → close</title></path>
+<path class="halo" d="M492 944L492 1008"/><path data-edge="13" data-from="close" data-to="pay" class="flow" d="M492 944L492 1008"><title>close → pay</title></path>
+<path class="halo" d="M460 1104L460 1160"/><path data-edge="14" data-from="pay" data-to="paid" class="flow" d="M460 1104L460 1160"><title>pay → paid</title></path>
+<g data-guard="1"><rect x="390" y="282.5" width="140" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="460" y="296" dominant-baseline="central">команда отмены</text></g>
+<g data-guard="3"><rect x="537.5" y="234.5" width="149" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="612" y="248" dominant-baseline="central">результат рынка</text></g>
+<g data-guard="6"><rect x="163" y="678.5" width="192" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="259" y="692" dominant-baseline="central">команда продлить окно</text></g>
+<g data-guard="8"><rect x="392" y="698" width="136" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="460" y="711.5" dominant-baseline="central">команда отката</text><text class="guard condition" x="460" y="728.5" dominant-baseline="central">до выплаты</text></g>
+<g data-guard="10"><rect x="533.5" y="728.5" width="141" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="604" y="742" dominant-baseline="central">срок окна истёк</text></g>
+<g data-guard="11"><rect x="681" y="662" width="166" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="764" y="675.5" dominant-baseline="central">команда завершить</text><text class="guard condition" x="764" y="692.5" dominant-baseline="central">окно досрочно</text></g>
+<g data-node="s" data-responsibility="Poly"><title>Начало · Poly</title><circle cx="460" cy="56" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="request" data-responsibility="Poly"><title>Что получил Poly? · Poly</title><polygon class="decision" points="460,128 580,176 460,224 340,176"/><text class="actor check" x="460" y="157" dominant-baseline="central">Poly</text><text class="node-label question" x="460" y="176" dominant-baseline="central">Что получил</text><text class="node-label question" x="460" y="195" dominant-baseline="central">Poly?</text></g>
+<g data-node="void" data-responsibility="Poly"><title>Отменить рынок и вернуть ставки · Poly</title><rect class="action" x="180" y="320" width="256" height="96" rx="16"/><text class="actor" x="308" y="345" dominant-baseline="central">Poly</text><text class="node-label" x="308" y="369.5" dominant-baseline="central">Отменить рынок</text><text class="node-label" x="308" y="389.5" dominant-baseline="central">и вернуть ставки</text></g>
+<g data-node="voided" data-responsibility="Poly"><title>Конец · Poly</title><circle cx="420" cy="488" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="420" cy="488" r="10" fill="#363461"/></g>
+<g data-node="open" data-responsibility="Poly"><title>Открыть окно оспаривания результата · Poly</title><rect class="action" x="484" y="320" width="256" height="96" rx="16"/><text class="actor" x="612" y="345" dominant-baseline="central">Poly</text><text class="node-label" x="612" y="369.5" dominant-baseline="central">Открыть окно</text><text class="node-label" x="612" y="389.5" dominant-baseline="central">оспаривания результата</text></g>
+<g data-node="pending" data-responsibility="Poly"><title>Слияние · Poly</title><polygon class="merge" points="500,472 516,488 500,504 484,488"/></g>
+<g data-node="event" data-responsibility="Poly"><title>Какое событие наступило? · Poly</title><polygon class="decision" points="460,560 580,616 460,672 340,616"/><text class="actor check" x="460" y="597" dominant-baseline="central">Poly</text><text class="node-label question" x="460" y="616" dominant-baseline="central">Какое событие</text><text class="node-label question" x="460" y="635" dominant-baseline="central">наступило?</text></g>
+<g data-node="extend" data-responsibility="Poly"><title>Продлить окно оспаривания · Poly</title><rect class="action" x="28" y="768" width="256" height="96" rx="16"/><text class="actor" x="156" y="793" dominant-baseline="central">Poly</text><text class="node-label" x="156" y="817.5" dominant-baseline="central">Продлить окно</text><text class="node-label" x="156" y="837.5" dominant-baseline="central">оспаривания</text></g>
+<g data-node="revert" data-responsibility="Poly"><title>Откатить результат до выплаты · Poly</title><rect class="action" x="332" y="768" width="256" height="96" rx="16"/><text class="actor" x="460" y="793" dominant-baseline="central">Poly</text><text class="node-label" x="460" y="817.5" dominant-baseline="central">Откатить результат</text><text class="node-label" x="460" y="837.5" dominant-baseline="central">до выплаты</text></g>
+<g data-node="reverted" data-responsibility="Poly"><title>Конец · Poly</title><circle cx="420" cy="936" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="420" cy="936" r="10" fill="#363461"/></g>
+<g data-node="early" data-responsibility="Poly"><title>Завершить окно оспаривания досрочно · Poly</title><rect class="action" x="636" y="768" width="256" height="96" rx="16"/><text class="actor" x="764" y="793" dominant-baseline="central">Poly</text><text class="node-label" x="764" y="817.5" dominant-baseline="central">Завершить окно</text><text class="node-label" x="764" y="837.5" dominant-baseline="central">оспаривания досрочно</text></g>
+<g data-node="close" data-responsibility="Poly"><title>Слияние · Poly</title><polygon class="merge" points="500,920 516,936 500,952 484,936"/></g>
+<g data-node="pay" data-responsibility="Poly"><title>Завершить расчёт и зачислить выплаты · Poly</title><rect class="action" x="332" y="1008" width="256" height="96" rx="16"/><text class="actor" x="460" y="1033" dominant-baseline="central">Poly</text><text class="node-label" x="460" y="1057.5" dominant-baseline="central">Завершить расчёт</text><text class="node-label" x="460" y="1077.5" dominant-baseline="central">и зачислить выплаты</text></g>
+<g data-node="paid" data-responsibility="Poly"><title>Конец · Poly</title><circle cx="460" cy="1176" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="460" cy="1176" r="10" fill="#363461"/></g>
+</svg>

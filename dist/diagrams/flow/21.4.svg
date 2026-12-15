@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="453" height="1136" viewBox="0 0 453 1136" role="img" aria-labelledby="title">
+<title id="title">21.4 Приостановить торги и перевести работу на резерв · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M196 72L196 128"/><path data-edge="0" data-from="s" data-to="pause" class="flow" d="M196 72L196 128"><title>s → pause</title></path>
+<path class="halo" d="M196 208L196 264"/><path data-edge="1" data-from="pause" data-to="book" class="flow" d="M196 208L196 264"><title>pause → book</title></path>
+<path class="halo" d="M196 408L196 464"/><path data-edge="2" data-from="book" data-to="fault" class="flow" d="M196 408L196 464"><title>book → fault</title></path>
+<path class="halo" d="M196 592L196 654Q196 664 186 664L166 664Q156 664 156 674L156 688"/><path data-edge="3" data-from="fault" data-to="switch" class="flow" d="M196 592L196 654Q196 664 186 664L166 664Q156 664 156 674L156 688"><title>да</title></path>
+<path class="halo" d="M316 528L338 528Q348 528 348 538L348 720"/><path data-edge="4" data-from="fault" data-to="ep" class="flow" d="M316 528L338 528Q348 528 348 538L348 720"><title>нет, нажата аварийная кнопка</title></path>
+<path class="halo" d="M156 784L156 806Q156 816 166 816L186 816Q196 816 196 826L196 840"/><path data-edge="5" data-from="switch" data-to="input" class="flow" d="M156 784L156 806Q156 816 166 816L186 816Q196 816 196 826L196 840"><title>switch → input</title></path>
+<path class="halo" d="M196 936L196 992"/><path data-edge="6" data-from="input" data-to="e9" class="flow" d="M196 936L196 992"><title>input → e9</title></path>
+<g data-guard="3"><rect x="177" y="614.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="196" y="628" dominant-baseline="central">да</text></g>
+<g data-guard="4"><rect x="271.5" y="602" width="153" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="348" y="615.5" dominant-baseline="central">нет, нажата</text><text class="guard condition" x="348" y="632.5" dominant-baseline="central">аварийная кнопка</text></g>
+<g data-node="s" data-responsibility="Poly"><title>Начало · Poly</title><circle cx="196" cy="56" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="pause" data-responsibility="Poly"><title>Приостановить торги · Poly</title><rect class="action" x="68" y="128" width="256" height="80" rx="16"/><text class="actor" x="196" y="155" dominant-baseline="central">Poly</text><text class="node-label" x="196" y="179.5" dominant-baseline="central">Приостановить торги</text></g>
+<g data-node="book" data-responsibility="Poly"><title>Сохранить заявки в стакане, остановить исполнение и приём новых заявок · Poly</title><rect class="action" x="68" y="264" width="256" height="144" rx="16"/><text class="actor" x="196" y="293" dominant-baseline="central">Poly</text><text class="node-label" x="196" y="317.5" dominant-baseline="central">Сохранить заявки</text><text class="node-label" x="196" y="337.5" dominant-baseline="central">в стакане, остановить</text><text class="node-label" x="196" y="357.5" dominant-baseline="central">исполнение и приём</text><text class="node-label" x="196" y="377.5" dominant-baseline="central">новых заявок</text></g>
+<g data-node="fault" data-responsibility="Владелец"><title>Произошёл сбой парсера или ПК 8? · Владелец</title><polygon class="decision" points="196,464 316,528 196,592 76,528"/><text class="actor check" x="196" y="499.5" dominant-baseline="central">Владелец</text><text class="node-label question" x="196" y="518.5" dominant-baseline="central">Произошёл</text><text class="node-label question" x="196" y="537.5" dominant-baseline="central">сбой парсера</text><text class="node-label question" x="196" y="556.5" dominant-baseline="central">или ПК 8?</text></g>
+<g data-node="switch" data-responsibility="Владелец"><title>Переключить работу на ПК 9 · Владелец</title><rect class="action" x="28" y="688" width="256" height="96" rx="16"/><text class="actor" x="156" y="713" dominant-baseline="central">Владелец</text><text class="node-label" x="156" y="737.5" dominant-baseline="central">Переключить</text><text class="node-label" x="156" y="757.5" dominant-baseline="central">работу на ПК 9</text></g>
+<g data-node="input" data-responsibility="Оператор ПК 9"><title>Вводить данные турнира вручную · Оператор ПК 9</title><rect class="action" x="68" y="840" width="256" height="96" rx="16"/><text class="actor" x="196" y="865" dominant-baseline="central">Оператор ПК 9</text><text class="node-label" x="196" y="889.5" dominant-baseline="central">Вводить данные</text><text class="node-label" x="196" y="909.5" dominant-baseline="central">турнира вручную</text></g>
+<g data-node="e9" data-responsibility="Оператор ПК 9"><title>Конец · Оператор ПК 9</title><circle cx="196" cy="1008" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="196" cy="1008" r="10" fill="#363461"/></g>
+<g data-node="ep" data-responsibility="Владелец"><title>Конец · Владелец</title><circle cx="348" cy="736" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="348" cy="736" r="10" fill="#363461"/></g>
+</svg>
