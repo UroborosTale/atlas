@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="936" viewBox="0 0 752 936" role="img" aria-labelledby="title">
+<title id="title">14.5-status Статус рынка · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Биржа"><rect x="32" y="16" width="688" height="888" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Биржа</text></g>
+<path class="halo" d="M376 144L376 200"/><path data-edge="0" data-from="s" data-to="stage" class="flow" d="M376 144L376 200"><title>s → stage</title></path>
+<path class="halo" d="M376 296L376 406Q376 416 386 416L478 416Q488 416 488 426L488 440"/><path data-edge="1" data-from="stage" data-to="zero" class="flow" d="M376 296L376 406Q376 416 386 416L478 416Q488 416 488 426L488 440"><title>resolved</title></path>
+<path class="halo" d="M256 248L218 248Q208 248 208 258L208 552"/><path data-edge="2" data-from="stage" data-to="roll" class="flow" d="M256 248L218 248Q208 248 208 258L208 552"><title>final и получен откат с причиной</title></path>
+<path class="halo" d="M360 289.6L360 414Q360 424 350 424L274 424Q264 424 264 434L264 456"/><path data-edge="32" data-from="stage" data-to="merge-before-badCmd" class="flow" d="M360 289.6L360 414Q360 424 350 424L274 424Q264 424 264 434L264 456"><title>недопустимый статус или откат final без причины</title></path>
+<path class="halo" d="M264 488L264 526Q264 536 274 536L366 536Q376 536 376 546L376 672"/><path data-edge="34" data-from="merge-before-badCmd" data-to="badCmd" class="flow" d="M264 488L264 526Q264 536 274 536L366 536Q376 536 376 546L376 672"><title>merge-before-badCmd → badCmd</title></path>
+<path class="halo" d="M376 736L376 792"/><path data-edge="35" data-from="badCmd" data-to="badEnd" class="flow" d="M376 736L376 792"><title>badCmd → badEnd</title></path>
+<path class="halo" d="M496 248L622 248Q632 248 632 258L632 518Q632 528 622 528L554 528Q544 528 544 538L544 552"/><path data-edge="36" data-from="stage" data-to="budgetCheck" class="flow" d="M496 248L622 248Q632 248 632 258L632 518Q632 528 622 528L554 528Q544 528 544 538L544 552"><title>фоновая проверка final или void</title></path>
+<g data-guard="1"><rect x="389" y="402.5" width="85" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="431.5" y="414" dominant-baseline="central">resolved</text></g>
+<g data-guard="2"><rect x="99.25" y="274.64" width="150" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="174.25" y="286.14" dominant-baseline="central">final и получен</text><text class="guard condition" x="174.25" y="303.14" dominant-baseline="central">откат с причиной</text></g>
+<g data-guard="32"><rect x="215" y="326.3" width="155" height="61" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="292.5" y="337.8" dominant-baseline="central">недопустимый</text><text class="guard condition" x="292.5" y="354.8" dominant-baseline="central">статус или откат</text><text class="guard condition" x="292.5" y="371.8" dominant-baseline="central">final без причины</text></g>
+<g data-guard="36"><rect x="555.5" y="261" width="153" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="632" y="272.5" dominant-baseline="central">фоновая проверка</text><text class="guard condition" x="632" y="289.5" dominant-baseline="central">final или void</text></g>
+<g data-node="s" data-responsibility="Биржа"><title>Начало · Биржа</title><circle cx="376" cy="128" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="stage" data-responsibility="Биржа"><title>В каком статусе рынок? · Биржа</title><polygon class="decision" points="376,200 496,248 376,296 256,248"/><text class="node-label question" x="376" y="227" dominant-baseline="central">В каком</text><text class="node-label question" x="376" y="246" dominant-baseline="central">статусе</text><text class="node-label question" x="376" y="265" dominant-baseline="central">рынок?</text></g>
+<g data-node="merge-before-badCmd" data-responsibility="Биржа"><title>Слияние · Биржа</title><polygon class="merge" points="264,456 280,472 264,488 248,472"/></g>
+<g data-node="badCmd" data-responsibility="Биржа"><title>Вернуть ошибку команды · Биржа</title><rect class="action" x="248" y="672" width="256" height="64" rx="16"/><text class="node-label" x="376" y="702" dominant-baseline="central">Вернуть ошибку команды</text></g>
+<g data-node="badEnd" data-responsibility="Биржа"><title>Конец · Биржа</title><circle cx="376" cy="808" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="376" cy="808" r="10" fill="#363461"/></g>
+<g data-node="zero" data-portal="dispute" data-responsibility="Биржа"><title>Окно спора → Проверить срок окна</title><rect class="portal" x="360" y="440" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M582 460h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="480" y="458" style="fill:#225ca9" dominant-baseline="central">Окно спора</text><text class="node-label" x="488" y="481" dominant-baseline="central">Проверить срок окна</text></g>
+<g data-node="roll" data-portal="rollback" data-responsibility="Биржа"><title>Откат расчёта → Восстановить позиции</title><rect class="portal" x="80" y="552" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M302 572h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="200" y="570" style="fill:#225ca9" dominant-baseline="central">Откат расчёта</text><text class="node-label" x="208" y="593" dominant-baseline="central">Восстановить позиции</text></g>
+<g data-node="budgetCheck" data-portal="payout" data-responsibility="Биржа"><title>Выплата и бюджет → Проверить бюджет</title><rect class="portal" x="416" y="552" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M638 572h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="536" y="570" style="fill:#225ca9" dominant-baseline="central">Выплата и бюджет</text><text class="node-label" x="544" y="593" dominant-baseline="central">Проверить бюджет</text></g>
+</svg>

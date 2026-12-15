@@ -69,6 +69,7 @@ function url(view, id, options = {}) {
     if (id) params.set('id', id);
     if (view === 'process' && options.tab && options.tab !== 'overview') params.set('tab', options.tab);
     if (view === 'search' && options.query) params.set('q', options.query);
+    if (view === 'model' && options.part && options.part !== 'overview') params.set('part', options.part);
     if (view === 'model' && options.node) params.set('node', options.node);
   }
   if (view === 'atlas' || view === 'scenario') {
@@ -85,7 +86,7 @@ function currentUrl() {
     return url('scenario', state.scenario.routeId, { step: state.scenario.stepId, path: state.scenario.trail, section, process });
   }
   if (state.view === 'not-found') return location.pathname + location.search;
-  return url(state.view, state.id, { tab: state.tab, query: state.query, section, process, around: state.map.around, node:state.entry });
+  return url(state.view, state.id, { tab: state.tab, query: state.query, section, process, around: state.map.around, node:state.entry, part:state.entryPart });
 }
 
 function trailFor(route, stepId, requested) {
@@ -140,6 +141,12 @@ function fromUrl() {
   next.id = id;
   const entry = params.get('node');
   if (view === 'model' && index.model.get(id)?.nodes.some(([node])=>node===entry)) next.entry = entry;
+  if (view === 'model' && Object.hasOwn(AtlasParts.byModel,id)) {
+    const requested = params.get('part');
+    const part = AtlasParts.byModel[id].parts.find(p=>p.key === requested);
+    if (part && !part.ids.includes(next.entry)) next.entry = part.entry;
+    next.entryPart = requested === 'full' ? 'full' : part?.key;
+  }
   next.tab = ['overview', 'diagrams', 'io', 'relations'].includes(params.get('tab')) ? params.get('tab') : 'overview';
   next.query = params.get('q') || '';
   if (Object.hasOwn(index, view) && !index[view].has(id)) next.view = 'not-found';
@@ -167,6 +174,7 @@ function go(view, id = null, options = {}) {
   state.fromRoute = view === 'model' && state.view === 'atlas' ? currentRoute()?.id : null;
   if (!same) {
     state.reader = null;
+    state.entryPart = null;
     state.entry = view === 'model' ? options.node || currentStep()?.diagramNodes?.[id] || null : null;
   }
   // The previous history entry keeps the scenario and its branch for Back.
@@ -197,7 +205,8 @@ function back() {
 let copyTimer;
 function copy(view, id, options = {}) {
   if (view === 'model' && state.view === 'model' && state.id === id) {
-    options = { ...options, node: state.reader?.active || state.entry };
+    const guided = !!AtlasParts.byModel[id];
+    options = { ...options, part:state.entryPart, node:guided ? state.entry : state.reader?.active || state.entry };
   }
   const href = new URL(url(view, id, options), location.href).href;
   if (navigator.clipboard?.writeText) navigator.clipboard.writeText(href).then(() => {
@@ -848,8 +857,13 @@ const pageApi = {
   saveReader(snapshot) {
     if (state.view !== 'model' || state.id !== snapshot.modelId) return;
     state.reader = snapshot;
+    if (snapshot.part) {
+      state.entryPart = snapshot.part;
+      state.entry = snapshot.part === 'overview' ? null : snapshot.active;
+    }
     persist();
   },
+  entryPart() { return state.entryPart; },
   entryNode(modelId) { return state.id === modelId ? state.entry : null; },
   exploreConnections,
   go, back, showOnMap, copy, url, startScenario, filter,

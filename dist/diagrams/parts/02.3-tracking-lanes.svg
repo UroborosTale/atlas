@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="728" viewBox="0 0 752 728" role="img" aria-labelledby="title">
+<title id="title">02.3-tracking Слежение и лимит · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Оркестратор фермы"><rect x="32" y="16" width="688" height="680" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Оркестратор фермы</text></g>
+<path class="halo" d="M544 224L544 320"/><path data-edge="10" data-from="limit-mode" data-to="limit" class="flow" d="M544 224L544 320"><title>нет</title></path>
+<path class="halo" d="M424 168L402 168Q392 168 392 178L392 478Q392 488 402 488L416 488"/><path data-edge="11" data-from="limit-mode" data-to="unchanged-limit" class="flow" d="M424 168L402 168Q392 168 392 178L392 478Q392 488 402 488L416 488"><title>да</title></path>
+<path class="halo" d="M416 504L386 504Q376 504 376 514L376 584"/><path data-edge="12" data-from="unchanged-limit" data-to="activity-final-e-2" class="flow" d="M416 504L386 504Q376 504 376 514L376 584"><title>unchanged-limit → activity-final-e-2</title></path>
+<path class="halo" d="M216 208L216 344"/><path data-edge="27" data-from="workers" data-to="activity-final-e-1" class="flow" d="M216 208L216 344"><title>workers → activity-final-e-1</title></path>
+<path class="halo" d="M544 400L544 422Q544 432 554 432L678 432Q688 432 688 442L688 590Q688 600 678 600L392 600"/><path data-edge="28" data-from="limit" data-to="activity-final-e-2" class="flow" d="M544 400L544 422Q544 432 554 432L678 432Q688 432 688 442L688 590Q688 600 678 600L392 600"><title>limit → activity-final-e-2</title></path>
+<g data-guard="10"><rect x="521" y="258.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="544" y="270" dominant-baseline="central">нет</text></g>
+<g data-guard="11"><rect x="373" y="256.9" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="392" y="268.4" dominant-baseline="central">да</text></g>
+<g data-node="workers" data-responsibility="Оркестратор фермы"><title>Переключить рабочие процессы · Оркестратор фермы</title><rect class="action" x="88" y="128" width="256" height="80" rx="16"/><text class="node-label" x="216" y="156" dominant-baseline="central">Переключить</text><text class="node-label" x="216" y="176" dominant-baseline="central">рабочие процессы</text></g>
+<g data-node="limit" data-responsibility="Оркестратор фермы"><title>Сохранить изменившийся лимит не ниже нуля · Оркестратор фермы</title><rect class="action" x="416" y="320" width="256" height="80" rx="16"/><text class="node-label" x="544" y="348" dominant-baseline="central">Сохранить изменившийся</text><text class="node-label" x="544" y="368" dominant-baseline="central">лимит не ниже нуля</text></g>
+<g data-node="activity-final-e-1" data-responsibility="Оркестратор фермы"><title>Конец · Оркестратор фермы</title><circle cx="216" cy="360" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="216" cy="360" r="10" fill="#363461"/></g>
+<g data-node="activity-final-e-2" data-responsibility="Оркестратор фермы"><title>Конец · Оркестратор фермы</title><circle cx="376" cy="600" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="376" cy="600" r="10" fill="#363461"/></g>
+<g data-node="limit-mode" data-responsibility="Оркестратор фермы"><title>Действует режим одного игрока? · Оркестратор фермы</title><polygon class="decision" points="544,112 664,168 544,224 424,168"/><text class="node-label question" x="544" y="147" dominant-baseline="central">Действует</text><text class="node-label question" x="544" y="166" dominant-baseline="central">режим одного</text><text class="node-label question" x="544" y="185" dominant-baseline="central">игрока?</text></g>
+<g data-node="unchanged-limit" data-responsibility="Оркестратор фермы"><title>Оставить лимит без изменения · Оркестратор фермы</title><rect class="action" x="416" y="448" width="256" height="80" rx="16"/><text class="node-label" x="544" y="476" dominant-baseline="central">Оставить лимит</text><text class="node-label" x="544" y="496" dominant-baseline="central">без изменения</text></g>
+</svg>

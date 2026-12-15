@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1248" height="1384" viewBox="0 0 1248 1384" role="img" aria-labelledby="title">
+<title id="title">14.5-payout Выплата и бюджет · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Биржа"><rect x="32" y="16" width="352" height="1336" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Биржа</text></g>
+<g data-lane="Управление потоком"><rect x="384" y="16" width="160" height="1336" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="160" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="464" y="36.5" dominant-baseline="central">Управление</text><text class="lane-label" x="464" y="55.5" dominant-baseline="central">потоком</text></g>
+<g data-lane="Маркет-мейкер"><rect x="544" y="16" width="336" height="1336" fill="#fcfcff" stroke="#dfe2f1"/><rect x="544" y="16" width="336" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="712" y="46" dominant-baseline="central">Маркет-мейкер</text></g>
+<g data-lane="Сервер маркетов"><rect x="880" y="16" width="336" height="1336" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="880" y="16" width="336" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="1048" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<path class="halo" d="M208 144L208 200"/><path data-edge="16" data-from="f" data-to="pay" class="flow" d="M208 144L208 200"><title>f → pay</title></path>
+<path class="halo" d="M336 248L1038 248Q1048 248 1048 258L1048 352"/><path data-edge="17" data-from="pay" data-to="budgetCheck" class="flow" d="M336 248L1038 248Q1048 248 1048 258L1048 352"><title>pay → budgetCheck</title></path>
+<path class="halo" d="M1048 632L1048 790Q1048 800 1038 800L832 800"/><path data-edge="18" data-from="sweep" data-to="positive" class="flow" d="M1048 632L1048 790Q1048 800 1038 800L832 800"><title>да</title></path>
+<path class="halo" d="M1064 619.2L1064 1142Q1064 1152 1054 1152L496 1152"/><path data-edge="19" data-from="sweep" data-to="done" class="flow" d="M1064 619.2L1064 1142Q1064 1152 1054 1152L496 1152"><title>нет</title></path>
+<path class="halo" d="M618.67 784L218 784Q208 784 208 794L208 968"/><path data-edge="20" data-from="positive" data-to="budget" class="flow" d="M618.67 784L218 784Q208 784 208 794L208 968"><title>да</title></path>
+<path class="halo" d="M592 800L490 800Q480 800 480 810L480 1136"/><path data-edge="21" data-from="positive" data-to="done" class="flow" d="M592 800L490 800Q480 800 480 810L480 1136"><title>нет</title></path>
+<path class="halo" d="M336 1016L454 1016Q464 1016 464 1026L464 1120"/><path data-edge="22" data-from="budget" data-to="done" class="flow" d="M336 1016L454 1016Q464 1016 464 1026L464 1120"><title>budget → done</title></path>
+<path class="halo" d="M464 1184L464 1240"/><path data-edge="23" data-from="done" data-to="ef" class="flow" d="M464 1184L464 1240"><title>done → ef</title></path>
+<path class="halo" d="M1048 384L1048 440"/><path data-edge="37" data-from="budgetCheck" data-to="sweep" class="flow" d="M1048 384L1048 440"><title>budgetCheck → sweep</title></path>
+<g data-guard="18"><rect x="1020.45" y="702.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="1039.45" y="714" dominant-baseline="central">да</text></g>
+<g data-guard="19"><rect x="1041" y="845.46" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="1064" y="856.96" dominant-baseline="central">нет</text></g>
+<g data-guard="20"><rect x="414.87" y="770.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="433.87" y="782" dominant-baseline="central">да</text></g>
+<g data-guard="21"><rect x="457" y="813" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="480" y="824.5" dominant-baseline="central">нет</text></g>
+<text class="actor" x="208" y="94" dominant-baseline="central"><title>Окно спора · Команды администратора</title>Вход</text><g data-node="f" data-responsibility="Биржа"><title>Слияние · Биржа</title><polygon class="merge" points="208,112 224,128 208,144 192,128"/></g>
+<g data-node="pay" data-responsibility="Биржа"><title>Перевести ожидающие выплаты в доступные, присвоить final · Биржа</title><rect class="action" x="80" y="200" width="256" height="96" rx="16"/><text class="node-label" x="208" y="226" dominant-baseline="central">Перевести ожидающие</text><text class="node-label" x="208" y="246" dominant-baseline="central">выплаты в доступные,</text><text class="node-label" x="208" y="266" dominant-baseline="central">присвоить final</text></g>
+<g data-node="budgetCheck" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="1048,352 1064,368 1048,384 1032,368"/></g>
+<g data-node="sweep" data-responsibility="Сервер маркетов"><title>При фоновом проходе есть казначейство и счёт мейкера? · Сервер маркетов</title><polygon class="decision" points="1048,440 1168,536 1048,632 928,536"/><text class="node-label question" x="1048" y="505.5" dominant-baseline="central">При фоновом</text><text class="node-label question" x="1048" y="524.5" dominant-baseline="central">проходе есть</text><text class="node-label question" x="1048" y="543.5" dominant-baseline="central">казначейство и</text><text class="node-label question" x="1048" y="562.5" dominant-baseline="central">счёт мейкера?</text></g>
+<g data-node="positive" data-responsibility="Маркет-мейкер"><title>На счёте мейкера есть доступные средства? · Маркет-мейкер</title><polygon class="decision" points="712,728 832,800 712,872 592,800"/><text class="node-label question" x="712" y="769.5" dominant-baseline="central">На счёте</text><text class="node-label question" x="712" y="788.5" dominant-baseline="central">мейкера есть</text><text class="node-label question" x="712" y="807.5" dominant-baseline="central">доступные</text><text class="node-label question" x="712" y="826.5" dominant-baseline="central">средства?</text></g>
+<g data-node="budget" data-responsibility="Биржа"><title>Перечислить доступный остаток в казначейство по запросу мейкера · Биржа</title><rect class="action" x="80" y="968" width="256" height="96" rx="16"/><text class="node-label" x="208" y="994" dominant-baseline="central">Перечислить доступный</text><text class="node-label" x="208" y="1014" dominant-baseline="central">остаток в казначейство</text><text class="node-label" x="208" y="1034" dominant-baseline="central">по запросу мейкера</text></g>
+<g data-node="done" data-responsibility="Управление потоком"><title>Слияние · Управление потоком</title><polygon class="merge" points="464,1120 496,1152 464,1184 432,1152"/></g>
+<g data-node="ef" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="464" cy="1256" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="464" cy="1256" r="10" fill="#363461"/></g>
+</svg>

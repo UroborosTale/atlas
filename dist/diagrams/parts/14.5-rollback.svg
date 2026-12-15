@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="1256" viewBox="0 0 375 1256" role="img" aria-labelledby="title">
+<title id="title">14.5-rollback Откат расчёта · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M164 72L164 128"/><path data-edge="24" data-from="roll" data-to="restore" class="flow" d="M164 72L164 128"><title>roll → restore</title></path>
+<path class="halo" d="M164 240L164 296"/><path data-edge="25" data-from="restore" data-to="reopen" class="flow" d="M164 240L164 296"><title>restore → reopen</title></path>
+<path class="halo" d="M164 608L164 704"/><path data-edge="26" data-from="spent" data-to="debt" class="flow" d="M164 608L164 704"><title>да</title></path>
+<path class="halo" d="M300 536L314 536Q324 536 324 546L324 862Q324 872 314 872L180 872"/><path data-edge="27" data-from="spent" data-to="rm" class="flow" d="M300 536L314 536Q324 536 324 546L324 862Q324 872 314 872L180 872"><title>нет</title></path>
+<path class="halo" d="M164 800L164 856"/><path data-edge="28" data-from="debt" data-to="rm" class="flow" d="M164 800L164 856"><title>debt → rm</title></path>
+<path class="halo" d="M164 888L164 944"/><path data-edge="29" data-from="rm" data-to="retry" class="flow" d="M164 888L164 944"><title>rm → retry</title></path>
+<path class="halo" d="M164 408L164 464"/><path data-edge="30" data-from="reopen" data-to="spent" class="flow" d="M164 408L164 464"><title>reopen → spent</title></path>
+<path class="halo" d="M164 1056L164 1112"/><path data-edge="31" data-from="retry" data-to="er" class="flow" d="M164 1056L164 1112"><title>retry → er</title></path>
+<g data-guard="26"><rect x="145" y="642.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="164" y="654" dominant-baseline="central">да</text></g>
+<g data-guard="27"><rect x="301" y="630.02" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="324" y="641.52" dominant-baseline="central">нет</text></g>
+<text class="actor" x="164" y="22" dominant-baseline="central"><title>Статус рынка · Команды администратора</title>Вход</text><g data-node="roll" data-responsibility="Биржа"><title>Слияние · Биржа</title><polygon class="merge" points="164,40 180,56 164,72 148,56"/></g>
+<g data-node="restore" data-responsibility="Биржа"><title>Отменить проводки выплат и восстановить позиции · Биржа</title><rect class="action" x="36" y="128" width="256" height="112" rx="16"/><text class="actor" x="164" y="149" dominant-baseline="central">Биржа</text><text class="node-label" x="164" y="173.5" dominant-baseline="central">Отменить</text><text class="node-label" x="164" y="193.5" dominant-baseline="central">проводки выплат</text><text class="node-label" x="164" y="213.5" dominant-baseline="central">и восстановить позиции</text></g>
+<g data-node="spent" data-responsibility="Биржа"><title>После списания баланс ниже нуля? · Биржа</title><polygon class="decision" points="164,464 300,536 164,608 28,536"/><text class="actor check" x="164" y="505.5" dominant-baseline="central">Биржа</text><text class="node-label question" x="164" y="524.5" dominant-baseline="central">После списания</text><text class="node-label question" x="164" y="543.5" dominant-baseline="central">баланс</text><text class="node-label question" x="164" y="562.5" dominant-baseline="central">ниже нуля?</text></g>
+<g data-node="debt" data-responsibility="Интерфейс маркетов"><title>Показать задолженность при открытии сводки · Интерфейс маркетов</title><rect class="action" x="36" y="704" width="256" height="96" rx="16"/><text class="actor" x="164" y="727" dominant-baseline="central">Интерфейс маркетов</text><text class="node-label" x="164" y="751.5" dominant-baseline="central">Показать задолженность</text><text class="node-label" x="164" y="771.5" dominant-baseline="central">при открытии сводки</text></g>
+<g data-node="rm" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="164,856 180,872 164,888 148,872"/></g>
+<g data-node="reopen" data-responsibility="Биржа"><title>Вернуть рынок в closed и восстановить предложение · Биржа</title><rect class="action" x="36" y="296" width="256" height="112" rx="16"/><text class="actor" x="164" y="317" dominant-baseline="central">Биржа</text><text class="node-label" x="164" y="341.5" dominant-baseline="central">Вернуть рынок в closed</text><text class="node-label" x="164" y="361.5" dominant-baseline="central">и восстановить</text><text class="node-label" x="164" y="381.5" dominant-baseline="central">предложение</text></g>
+<g data-node="retry" data-responsibility="Сервер маркетов"><title>14.4 · Ожидать повторного подтверждения · Сервер маркетов</title><rect class="call" x="36" y="944" width="256" height="112" rx="16"/><path d="M266 1043h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="actor sub" x="164" y="965" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="164" y="989.5" dominant-baseline="central">14.4 · Ожидать</text><text class="node-label" x="164" y="1009.5" dominant-baseline="central">повторного</text><text class="node-label" x="164" y="1029.5" dominant-baseline="central">подтверждения</text></g>
+<g data-node="er" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="164" cy="1128" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="164" cy="1128" r="10" fill="#363461"/></g>
+</svg>

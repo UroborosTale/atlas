@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="696" height="792" viewBox="0 0 696 792" role="img" aria-labelledby="title">
+<title id="title">02.3-power Включение и выключение · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M228 144L54 144Q44 144 44 154L44 368"/><path data-edge="4" data-from="telegram-on" data-to="merge-before-set" class="flow" d="M228 144L54 144Q44 144 44 154L44 368"><title>клиент в лобби</title></path>
+<path class="halo" d="M44 400L44 446Q44 456 54 456L146 456Q156 456 156 466L156 480"/><path data-edge="5" data-from="merge-before-set" data-to="set" class="flow" d="M44 400L44 446Q44 456 54 456L146 456Q156 456 156 466L156 480"><title>merge-before-set → set</title></path>
+<path class="halo" d="M348 248L348 310Q348 320 338 320L246 320Q236 320 236 330L236 344"/><path data-edge="6" data-from="telegram-on" data-to="merge-before-check" class="flow" d="M348 248L348 310Q348 320 338 320L246 320Q236 320 236 330L236 344"><title>клиент есть, лобби недоступно</title></path>
+<path class="halo" d="M468 144L530 144Q540 144 540 154L540 344"/><path data-edge="7" data-from="telegram-on" data-to="m" class="flow" d="M468 144L530 144Q540 144 540 154L540 344"><title>клиент отсутствует</title></path>
+<path class="halo" d="M156 592L156 648"/><path data-edge="26" data-from="set" data-to="e" class="flow" d="M156 592L156 648"><title>set → e</title></path>
+<g data-guard="4"><rect x="70" y="130.5" width="132" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="136" y="142" dominant-baseline="central">клиент в лобби</text></g>
+<g data-guard="6"><rect x="271.5" y="262" width="153" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="348" y="273.5" dominant-baseline="central">клиент есть,</text><text class="guard condition" x="348" y="290.5" dominant-baseline="central">лобби недоступно</text></g>
+<g data-guard="7"><rect x="483" y="182" width="114" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="540" y="193.5" dominant-baseline="central">клиент</text><text class="guard condition" x="540" y="210.5" dominant-baseline="central">отсутствует</text></g>
+<g data-node="merge-before-set" data-responsibility="Оркестратор фермы"><title>Слияние · Оркестратор фермы</title><polygon class="merge" points="44,368 60,384 44,400 28,384"/></g>
+<g data-node="set" data-responsibility="Оркестратор фермы"><title>Сохранить «в работе» и сбросить аварию при включении · Оркестратор фермы</title><rect class="action" x="28" y="480" width="256" height="112" rx="16"/><text class="actor" x="156" y="501" dominant-baseline="central">Оркестратор фермы</text><text class="node-label" x="156" y="525.5" dominant-baseline="central">Сохранить «в работе»</text><text class="node-label" x="156" y="545.5" dominant-baseline="central">и сбросить аварию</text><text class="node-label" x="156" y="565.5" dominant-baseline="central">при включении</text></g>
+<g data-node="e" data-responsibility="Оркестратор фермы"><title>Конец · Оркестратор фермы</title><circle cx="156" cy="664" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="156" cy="664" r="10" fill="#363461"/></g>
+<g data-node="telegram-on" data-responsibility="Оркестратор фермы"><title>Клиент существует, экран и лобби готовы? · Оркестратор фермы</title><polygon class="decision" points="348,40 468,144 348,248 228,144"/><text class="actor check" x="348" y="94.5" dominant-baseline="central">Оркестратор</text><text class="actor check" x="348" y="113.5" dominant-baseline="central">фермы</text><text class="node-label question" x="348" y="132.5" dominant-baseline="central">Клиент</text><text class="node-label question" x="348" y="151.5" dominant-baseline="central">существует,</text><text class="node-label question" x="348" y="170.5" dominant-baseline="central">экран и лобби</text><text class="node-label question" x="348" y="189.5" dominant-baseline="central">готовы?</text></g>
+<g data-node="merge-before-check" data-portal="restart" data-responsibility="Оркестратор фермы"><title>Перезапуск и отказ → Проверить перезапуск</title><rect class="portal" x="108" y="344" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M330 372h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="228" y="370" style="fill:#225ca9" dominant-baseline="central">Перезапуск и отказ</text><text class="node-label" x="236" y="393" dominant-baseline="central">Проверить перезапуск</text></g>
+<g data-node="m" data-portal="restart" data-responsibility="Оркестратор фермы"><title>Перезапуск и отказ → Сообщить об отказе</title><rect class="portal" x="412" y="344" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M634 372h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="532" y="370" style="fill:#225ca9" dominant-baseline="central">Перезапуск и отказ</text><text class="node-label" x="540" y="393" dominant-baseline="central">Сообщить об отказе</text></g>
+</svg>

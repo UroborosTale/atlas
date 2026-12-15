@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="399" height="832" viewBox="0 0 399 832" role="img" aria-labelledby="title">
+<title id="title">02.3-restart Перезапуск и отказ · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M196 72L196 128"/><path data-edge="20" data-from="merge-before-check" data-to="check" class="flow" d="M196 72L196 128"><title>merge-before-check → check</title></path>
+<path class="halo" d="M196 272L196 334Q196 344 186 344L166 344Q156 344 156 354L156 368"/><path data-edge="23" data-from="check" data-to="restart" class="flow" d="M196 272L196 334Q196 344 186 344L166 344Q156 344 156 354L156 368"><title>да</title></path>
+<path class="halo" d="M316 200L338 200Q348 200 348 210L348 400"/><path data-edge="24" data-from="check" data-to="m" class="flow" d="M316 200L338 200Q348 200 348 210L348 400"><title>нет</title></path>
+<path class="halo" d="M348 432L348 486Q348 496 338 496L246 496Q236 496 236 506L236 520"/><path data-edge="25" data-from="m" data-to="deny" class="flow" d="M348 432L348 486Q348 496 338 496L246 496Q236 496 236 506L236 520"><title>m → deny</title></path>
+<path class="halo" d="M156 464L156 494Q156 504 146 504L54 504Q44 504 44 514L44 560"/><path data-edge="30" data-from="restart" data-to="activity-final-e-4" class="flow" d="M156 464L156 494Q156 504 146 504L54 504Q44 504 44 514L44 560"><title>restart → activity-final-e-4</title></path>
+<path class="halo" d="M236 632L236 688"/><path data-edge="31" data-from="deny" data-to="activity-final-e-5" class="flow" d="M236 632L236 688"><title>deny → activity-final-e-5</title></path>
+<g data-guard="23"><rect x="177" y="294.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="196" y="306" dominant-baseline="central">да</text></g>
+<g data-guard="24"><rect x="325" y="286.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="348" y="298" dominant-baseline="central">нет</text></g>
+<text class="actor" x="196" y="22" dominant-baseline="central"><title>Включение и выключение · Выбор команды</title>Вход</text><g data-node="merge-before-check" data-responsibility="Оркестратор фермы"><title>Слияние · Оркестратор фермы</title><polygon class="merge" points="196,40 212,56 196,72 180,56"/></g>
+<g data-node="check" data-responsibility="Оркестратор фермы"><title>Перезапуск допустим? · Оркестратор фермы</title><polygon class="decision" points="196,128 316,200 196,272 76,200"/><text class="actor check" x="196" y="169.5" dominant-baseline="central">Оркестратор</text><text class="actor check" x="196" y="188.5" dominant-baseline="central">фермы</text><text class="node-label question" x="196" y="207.5" dominant-baseline="central">Перезапуск</text><text class="node-label question" x="196" y="226.5" dominant-baseline="central">допустим?</text></g>
+<g data-node="restart" data-responsibility="Оркестратор фермы"><title>Добавить фоновый перезапуск в очередь · Оркестратор фермы</title><rect class="action" x="28" y="368" width="256" height="96" rx="16"/><text class="actor" x="156" y="391" dominant-baseline="central">Оркестратор фермы</text><text class="node-label" x="156" y="415.5" dominant-baseline="central">Добавить фоновый</text><text class="node-label" x="156" y="435.5" dominant-baseline="central">перезапуск в очередь</text></g>
+<g data-node="m" data-responsibility="Оркестратор фермы"><title>Слияние · Оркестратор фермы</title><polygon class="merge" points="348,400 364,416 348,432 332,416"/></g>
+<g data-node="deny" data-responsibility="Оркестратор фермы"><title>Вернуть причину отказа вызывающему интерфейсу · Оркестратор фермы</title><rect class="action" x="108" y="520" width="256" height="112" rx="16"/><text class="actor" x="236" y="541" dominant-baseline="central">Оркестратор фермы</text><text class="node-label" x="236" y="565.5" dominant-baseline="central">Вернуть причину</text><text class="node-label" x="236" y="585.5" dominant-baseline="central">отказа вызывающему</text><text class="node-label" x="236" y="605.5" dominant-baseline="central">интерфейсу</text></g>
+<g data-node="activity-final-e-4" data-responsibility="Оркестратор фермы"><title>Конец · Оркестратор фермы</title><circle cx="44" cy="576" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="44" cy="576" r="10" fill="#363461"/></g>
+<g data-node="activity-final-e-5" data-responsibility="Оркестратор фермы"><title>Конец · Оркестратор фермы</title><circle cx="236" cy="704" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="236" cy="704" r="10" fill="#363461"/></g>
+</svg>

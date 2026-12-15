@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="864" viewBox="0 0 752 864" role="img" aria-labelledby="title">
+<title id="title">02.3-power Включение и выключение · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Оркестратор фермы"><rect x="32" y="16" width="688" height="816" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Оркестратор фермы</text></g>
+<path class="halo" d="M360 231.47L360 294Q360 304 350 304L274 304Q264 304 264 314L264 352"/><path data-edge="4" data-from="telegram-on" data-to="merge-before-set" class="flow" d="M360 231.47L360 294Q360 304 350 304L274 304Q264 304 264 314L264 352"><title>клиент в лобби</title></path>
+<path class="halo" d="M264 384L264 422Q264 432 254 432L234 432Q224 432 224 442L224 606Q224 616 234 616L248 616"/><path data-edge="5" data-from="merge-before-set" data-to="set" class="flow" d="M264 384L264 422Q264 432 254 432L234 432Q224 432 224 442L224 606Q224 616 234 616L248 616"><title>merge-before-set → set</title></path>
+<path class="halo" d="M392 231.47L392 302Q392 312 402 312L478 312Q488 312 488 322L488 336"/><path data-edge="6" data-from="telegram-on" data-to="merge-before-check" class="flow" d="M392 231.47L392 302Q392 312 402 312L478 312Q488 312 488 322L488 336"><title>клиент есть, лобби недоступно</title></path>
+<path class="halo" d="M376 240L376 310Q376 320 366 320L354 320Q344 320 344 330L344 448"/><path data-edge="7" data-from="telegram-on" data-to="m" class="flow" d="M376 240L376 310Q376 320 366 320L354 320Q344 320 344 330L344 448"><title>клиент отсутствует</title></path>
+<path class="halo" d="M376 664L376 720"/><path data-edge="26" data-from="set" data-to="e" class="flow" d="M376 664L376 720"><title>set → e</title></path>
+<g data-guard="4"><rect x="238" y="254.23" width="132" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="304" y="265.73" dominant-baseline="central">клиент в лобби</text></g>
+<g data-guard="6"><rect x="382" y="249.73" width="153" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="458.5" y="261.23" dominant-baseline="central">клиент есть,</text><text class="guard condition" x="458.5" y="278.23" dominant-baseline="central">лобби недоступно</text></g>
+<g data-guard="7"><rect x="297.25" y="406.34" width="170" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="382.25" y="417.84" dominant-baseline="central">клиент отсутствует</text></g>
+<g data-node="merge-before-set" data-responsibility="Оркестратор фермы"><title>Слияние · Оркестратор фермы</title><polygon class="merge" points="264,352 280,368 264,384 248,368"/></g>
+<g data-node="set" data-responsibility="Оркестратор фермы"><title>Сохранить «в работе» и сбросить аварию при включении · Оркестратор фермы</title><rect class="action" x="248" y="568" width="256" height="96" rx="16"/><text class="node-label" x="376" y="594" dominant-baseline="central">Сохранить «в работе»</text><text class="node-label" x="376" y="614" dominant-baseline="central">и сбросить аварию</text><text class="node-label" x="376" y="634" dominant-baseline="central">при включении</text></g>
+<g data-node="e" data-responsibility="Оркестратор фермы"><title>Конец · Оркестратор фермы</title><circle cx="376" cy="736" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="376" cy="736" r="10" fill="#363461"/></g>
+<g data-node="telegram-on" data-responsibility="Оркестратор фермы"><title>Клиент существует, экран и лобби готовы? · Оркестратор фермы</title><polygon class="decision" points="376,112 496,176 376,240 256,176"/><text class="node-label question" x="376" y="145.5" dominant-baseline="central">Клиент</text><text class="node-label question" x="376" y="164.5" dominant-baseline="central">существует,</text><text class="node-label question" x="376" y="183.5" dominant-baseline="central">экран и лобби</text><text class="node-label question" x="376" y="202.5" dominant-baseline="central">готовы?</text></g>
+<g data-node="merge-before-check" data-portal="restart" data-responsibility="Оркестратор фермы"><title>Перезапуск и отказ → Проверить перезапуск</title><rect class="portal" x="360" y="336" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M582 356h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="480" y="354" style="fill:#225ca9" dominant-baseline="central">Перезапуск и отказ</text><text class="node-label" x="488" y="377" dominant-baseline="central">Проверить перезапуск</text></g>
+<g data-node="m" data-portal="restart" data-responsibility="Оркестратор фермы"><title>Перезапуск и отказ → Сообщить об отказе</title><rect class="portal" x="248" y="448" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 468h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="466" style="fill:#225ca9" dominant-baseline="central">Перезапуск и отказ</text><text class="node-label" x="376" y="489" dominant-baseline="central">Сообщить об отказе</text></g>
+</svg>

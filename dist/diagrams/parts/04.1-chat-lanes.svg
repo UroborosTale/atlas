@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="1104" viewBox="0 0 752 1104" role="img" aria-labelledby="title">
+<title id="title">04.1-chat Проверка чата · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Telegram-бот фермы"><rect x="32" y="16" width="688" height="1056" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Telegram-бот фермы</text></g>
+<path class="halo" d="M376 208L376 264"/><path data-edge="15" data-from="read" data-to="chat" class="flow" d="M376 208L376 264"><title>read → chat</title></path>
+<path class="halo" d="M256 312L218 312Q208 312 208 322L208 504"/><path data-edge="16" data-from="chat" data-to="link" class="flow" d="M256 312L218 312Q208 312 208 322L208 504"><title>новый чат, верный код</title></path>
+<path class="halo" d="M496 312L534 312Q544 312 544 322L544 504"/><path data-edge="17" data-from="chat" data-to="reject" class="flow" d="M496 312L534 312Q544 312 544 322L544 504"><title>новый чат, кнопка или неверный /start</title></path>
+<path class="halo" d="M296 296L74 296Q64 296 64 306L64 846Q64 856 74 856L360 856"/><path data-edge="18" data-from="chat" data-to="fold-chat" class="flow" d="M296 296L74 296Q64 296 64 306L64 846Q64 856 74 856L360 856"><title>нет текста или прочий текст нового чата</title></path>
+<path class="halo" d="M376 360L376 632"/><path data-edge="19" data-from="chat" data-to="cmd" class="flow" d="M376 360L376 632"><title>чат привязан</title></path>
+<path class="halo" d="M208 584L208 718Q208 728 218 728L366 728Q376 728 376 738L376 752"/><path data-edge="20" data-from="link" data-to="fold-link" class="flow" d="M208 584L208 718Q208 728 218 728L366 728Q376 728 376 738L376 752"><title>link → fold-link</title></path>
+<path class="halo" d="M544 584L544 758Q544 768 534 768L392 768"/><path data-edge="21" data-from="reject" data-to="fold-link" class="flow" d="M544 584L544 758Q544 768 534 768L392 768"><title>reject → fold-link</title></path>
+<path class="halo" d="M376 784L376 840"/><path data-edge="22" data-from="fold-link" data-to="fold-chat" class="flow" d="M376 784L376 840"><title>fold-link → fold-chat</title></path>
+<path class="halo" d="M376 872L376 928"/><path data-edge="34" data-from="fold-chat" data-to="fold-response" class="flow" d="M376 872L376 928"><title>fold-chat → fold-response</title></path>
+<g data-guard="16"><rect x="111.5" y="384.9" width="193" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="208" y="396.4" dominant-baseline="central">новый чат, верный код</text></g>
+<g data-guard="17"><rect x="454.5" y="376.4" width="179" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="544" y="387.9" dominant-baseline="central">новый чат, кнопка</text><text class="guard condition" x="544" y="404.9" dominant-baseline="central">или неверный /start</text></g>
+<g data-guard="18"><rect x="84.92" y="248.5" width="102" height="95" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="135.92" y="260" dominant-baseline="central">нет текста</text><text class="guard condition" x="135.92" y="277" dominant-baseline="central">или прочий</text><text class="guard condition" x="135.92" y="294" dominant-baseline="central">текст</text><text class="guard condition" x="135.92" y="311" dominant-baseline="central">нового</text><text class="guard condition" x="135.92" y="328" dominant-baseline="central">чата</text></g>
+<g data-guard="19"><rect x="316.5" y="468.9" width="119" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="376" y="480.4" dominant-baseline="central">чат привязан</text></g>
+<g data-node="read" data-responsibility="Telegram-бот фермы"><title>Обновить позицию опроса и попытаться сохранить её · Telegram-бот фермы</title><rect class="action" x="248" y="112" width="256" height="96" rx="16"/><text class="node-label" x="376" y="138" dominant-baseline="central">Обновить позицию</text><text class="node-label" x="376" y="158" dominant-baseline="central">опроса и попытаться</text><text class="node-label" x="376" y="178" dominant-baseline="central">сохранить её</text></g>
+<g data-node="chat" data-responsibility="Telegram-бот фермы"><title>Кто отправил обновление? · Telegram-бот фермы</title><polygon class="decision" points="376,264 496,312 376,360 256,312"/><text class="node-label question" x="376" y="300.5" dominant-baseline="central">Кто отправил</text><text class="node-label question" x="376" y="319.5" dominant-baseline="central">обновление?</text></g>
+<g data-node="link" data-responsibility="Telegram-бот фермы"><title>Привязать чат, заменить код и показать меню · Telegram-бот фермы</title><rect class="action" x="80" y="504" width="256" height="80" rx="16"/><text class="node-label" x="208" y="532" dominant-baseline="central">Привязать чат, заменить</text><text class="node-label" x="208" y="552" dominant-baseline="central">код и показать меню</text></g>
+<g data-node="reject" data-responsibility="Telegram-бот фермы"><title>Ответить подсказкой или «нет доступа» · Telegram-бот фермы</title><rect class="action" x="416" y="504" width="256" height="80" rx="16"/><text class="node-label" x="544" y="532" dominant-baseline="central">Ответить подсказкой</text><text class="node-label" x="544" y="552" dominant-baseline="central">или «нет доступа»</text></g>
+<g data-node="fold-link" data-responsibility="Telegram-бот фермы"><title>Слияние · Telegram-бот фермы</title><polygon class="merge" points="376,752 392,768 376,784 360,768"/></g>
+<g data-node="fold-chat" data-responsibility="Telegram-бот фермы"><title>Слияние · Telegram-бот фермы</title><polygon class="merge" points="376,840 392,856 376,872 360,856"/></g>
+<g data-node="cmd" data-portal="command" data-responsibility="Telegram-бот фермы"><title>Обработка команды → Разобрать команду</title><rect class="portal" x="248" y="632" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 652h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="650" style="fill:#225ca9" dominant-baseline="central">Обработка команды</text><text class="node-label" x="376" y="673" dominant-baseline="central">Разобрать команду</text></g>
+<g data-node="fold-response" data-portal="poll" data-responsibility="Telegram-бот фермы"><title>Опрос Telegram → Следующий запрос</title><rect class="portal" x="248" y="928" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 948h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="946" style="fill:#225ca9" dominant-baseline="central">Опрос Telegram</text><text class="node-label" x="376" y="969" dominant-baseline="central">Следующий запрос</text></g>
+</svg>

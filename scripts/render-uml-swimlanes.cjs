@@ -7,9 +7,6 @@ const assign = require('./uml-responsibilities.cjs');
 const layout = require('./layout-uml-swimlanes.cjs');
 
 const dist = path.resolve(__dirname, '../dist');
-global.window = {};
-require(path.join(dist, 'catalog.js'));
-require(path.join(dist, 'registry.js'));
 
 const { drawEdge, drawGuard, marker, textLines, xml, sty } = require('./uml-svg.cjs');
 
@@ -65,7 +62,7 @@ function drawNode(node) {
     xml(name + ' · ' + role) + '</title>' + shape + '</g>';
 }
 
-function render(model, box) {
+function render(model, box, { edgeIds, paintNode = drawNode } = {}) {
   const {width, height, lanes, nodes, edges, headerHeight, compact} = box;
   assert.equal(nodes.length, model.nodes.length, model.id + ': layout nodes');
   assert.equal(edges.length, model.edges.length, model.id + ': layout edges');
@@ -78,30 +75,37 @@ function render(model, box) {
     '<defs>' + marker('arrow','#7d86a5') + marker('return','#7664c8') + '</defs>',
     '<rect width="100%" height="100%" fill="#fafbff"/>',
     ...(compact ? [] : lanes.map((lane, i) => drawLane(lane, headerHeight, i))),
-    ...edges.map(drawEdge),
-    ...edges.map(drawGuard).filter(Boolean),
-    ...nodes.map(drawNode),
+    ...edges.map((edge, i) => drawEdge(edge, edgeIds?.[i] ?? i)),
+    ...edges.map((edge, i) => drawGuard(edge, edgeIds?.[i] ?? i)).filter(Boolean),
+    ...nodes.map(paintNode),
     '</svg>',
     ''
   ].join('\n');
 }
 
-const checkOnly = process.argv.includes('--check');
-const mismatches = [];
-const activity = window.ATLAS_DATA.models.filter(model => model.kind !== 'state');
-for (const model of activity) {
-  const roles = assign(model);
-  for (const compact of [false, true]) {
-    const file = path.join(dist, compact ? model.flowDiagram : model.diagram);
-    assert.ok(path.dirname(file).startsWith(path.join(dist, 'diagrams') + path.sep));
-    const result = render(model, layout(model, roles, compact));
-    if (checkOnly) {
-      if (fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') !== result) mismatches.push(file);
-    } else {
-      fs.mkdirSync(path.dirname(file), {recursive: true});
-      fs.writeFileSync(file, result, 'utf8');
+module.exports = { render, drawNode };
+
+if (require.main === module) {
+  global.window = {};
+  require(path.join(dist, 'catalog.js'));
+  require(path.join(dist, 'registry.js'));
+  const checkOnly = process.argv.includes('--check');
+  const mismatches = [];
+  const activity = window.ATLAS_DATA.models.filter(model => model.kind !== 'state');
+  for (const model of activity) {
+    const roles = assign(model);
+    for (const compact of [false, true]) {
+      const file = path.join(dist, compact ? model.flowDiagram : model.diagram);
+      assert.ok(path.dirname(file).startsWith(path.join(dist, 'diagrams') + path.sep));
+      const result = render(model, layout(model, roles, compact));
+      if (checkOnly) {
+        if (fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') !== result) mismatches.push(file);
+      } else {
+        fs.mkdirSync(path.dirname(file), {recursive: true});
+        fs.writeFileSync(file, result, 'utf8');
+      }
     }
   }
+  if (mismatches.length) throw Error('Расхождение UML-схем: ' + mismatches.join(', '));
+  console.log(JSON.stringify({swimlaneModels:activity.length,flowModels:activity.length,mode:checkOnly?'check':'write'}));
 }
-if (mismatches.length) throw Error('Расхождение UML-схем: ' + mismatches.join(', '));
-console.log(JSON.stringify({swimlaneModels:activity.length,flowModels:activity.length,mode:checkOnly?'check':'write'}));

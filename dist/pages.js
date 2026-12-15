@@ -733,11 +733,14 @@
       }
       if (transforms.length) mark.setAttribute('transform',transforms.join(' '));
       const title = document.createElementNS(ns, 'title');
-      title.textContent = nodeLabel(nodes.get(id)) + ' · Открыть шаг';
+      const portal = source.dataset.portal;
+      if (portal) mark.dataset.portal = portal;
+      title.textContent = portal ? source.querySelector('title').textContent :
+        nodeLabel(nodes.get(id)) + ' · Открыть шаг';
       mark.append(title);
       mark.dataset.id = id;
       mark.classList.add('reader-mark');
-      mark.addEventListener('click', () => choose(id));
+      mark.addEventListener('click', () => choose(portal ? forward(id) : id));
       marks.set(id,mark);
       layer.append(mark);
     }
@@ -824,10 +827,17 @@
     }
     const start = model.nodes.find(node => node[1] === 'start')?.[0] || model.nodes[0][0];
     const first = out(start).length === 1 && !out(start)[0][2] ? forward(out(start)[0][1]) : start;
+    const outline = window.AtlasParts.byModel[model.id];
+    const byBlock = new Map(outline?.parts.flatMap(part=>part.ids.map(id=>[id,part])));
     const saved = api.getReader?.();
     const restored = saved?.modelId === model.id && nodes.has(saved.active);
     const entry = api.entryNode?.(model.id);
     let active = restored ? saved.active : nodes.has(entry) ? entry : first;
+    const initialPart = restored ? saved.part : api.entryPart?.();
+    let mode = !outline ? null : initialPart === 'full' ? 'full' :
+      initialPart === 'overview' || (!restored && !entry) ? 'overview' : byBlock.get(active).key;
+    let navigation;
+    const currentPart = () => outline?.parts.find(part=>part.key === mode);
     let lanes = Boolean(model.flowDiagram && restored && saved.lanes);
     let focused = Boolean(restored && saved.focus);
     let mini;
@@ -845,7 +855,7 @@
     const compact = window.matchMedia('(max-width: 820px)');
     panel.hidden = restored ? !saved.stepsOpen : compact.matches && !nodes.has(entry) && out(active).length < 2;
     function save() {
-      api.saveReader?.({modelId:model.id,active,lanes,focus:focused,stepsOpen:!panel.hidden,trail:trail.slice()});
+      api.saveReader?.({modelId:model.id,active,part:mode,lanes,focus:focused,stepsOpen:!panel.hidden,trail:trail.slice()});
     }
     // If the hovered segment leaves a merge, include the incoming branch
     // from the active step only when that identifies a single real choice.
@@ -1062,12 +1072,37 @@
           button.addEventListener('blur',()=>highlight());
           const text = group('reader-option-label');
           if (guard) text.append(guardBadge(guard));
+          if (currentPart() && byBlock.get(id).key !== mode) {
+            text.append(el('small','part-destination','→ ' + byBlock.get(id).title));
+          }
           text.append(el('span','',nodeLabel(next)));
           if (next[3] && next[3] !== 'Управление потоком') text.append(el('small','',next[3]));
           button.append(text,readerIcon('next'));
           options.append(button);
         }
         details.append(options);
+      }
+      const part = currentPart();
+      if (part) {
+        const entrances = new Map();
+        for (const [from,to] of model.edges) {
+          if (byBlock.get(from)===part || byBlock.get(to)!==part) continue;
+          const destination = forward(to);
+          if (!entrances.has(destination)) entrances.set(destination,outline.portals[to] || nodeLabel(nodes.get(destination)));
+        }
+        // Some parts contain independent branches, e.g. a web deletion
+        // and a Telegram deletion. List the other entry points explicitly.
+        if (entrances.size > 1) {
+          const other = el('details','part-other');
+          other.append(el('summary','','Другие входы в подпроцесс'));
+          for (const [id,label] of entrances) {
+            if (id === active) continue;
+            const button = action(label,()=>select(id),'part-jump');
+            button.dataset.nodeId = id;
+            other.append(button);
+          }
+          details.append(other);
+        }
       }
     }
     function showSteps(open) {
@@ -1087,13 +1122,58 @@
       trail.push({id:from,edge:index});
       select(forward(to),false);
     }
-    function select(id,remember = true) {
+    function switchPart(next, restart = false) {
+      if (next === mode && !restart) return;
+      if (restart) {
+        trail.length = 0;
+        select(first,false,byBlock.get(first).key);
+        return;
+      }
+      if (next === 'overview' || next === 'full') {
+        mode = next;
+        syncView();
+        save();
+        if (mode === 'full') {
+          zoom = 'readable';
+          load();
+          paint();
+        }
+        else navigation.focus(active);
+      } else {
+        const part = outline.parts.find(item=>item.key === next);
+        if (!part) return;
+        const remember = mode !== 'overview' || trail.length > 0;
+        select(part.ids.includes(active) ? active : part.entry,remember,next);
+      }
+    }
+    function syncView() {
+      if (!navigation) return;
+      const overview = mode === 'overview';
+      toolbar.hidden = stage.hidden = tip.hidden = overview;
+      navigation.update(mode,active);
+      legend();
+      frame.dataset.part = mode;
+      if (overview) {
+        sheet.querySelector('.reader-overlay')?.remove();
+        marks = new Map();
+        trace = null;
+        loaded = false;
+      }
+    }
+    function select(id,remember = true, explicitPart) {
       if (!nodes.has(id)) return;
       if (remember && id !== active) {
         const options = out(active).filter(([,to])=>to === id || forward(to) === id);
         trail.push({id:active,edge:options.length === 1 ? model.edges.indexOf(options[0]) : null});
       }
+      const previousMode = mode;
+      if (outline) mode = explicitPart || (mode === 'full' ? 'full' : byBlock.get(id).key);
       active = id;
+      syncView();
+      if (mode !== previousMode) {
+        zoom = 'readable';
+        load();
+      }
       path.open = false;
       showSteps(true);
       paint();
@@ -1102,7 +1182,9 @@
       focusBlock();
       panel.scrollTop = 0;
       details.querySelector('h3').focus({preventScroll:true});
-      if (compact.matches) frame.scrollIntoView({block:'start'});
+      if (compact.matches || (previousMode==='overview' && frame.getBoundingClientRect().top < 0)) {
+        frame.scrollIntoView({block:'start'});
+      }
     }
     function load(retry = false) {
       loaded = false;
@@ -1115,7 +1197,11 @@
       laneHeader.hidden = true;
       status.hidden = false;
       status.textContent = 'Загружается схема…';
-      const url = new URL(lanes || !model.flowDiagram ? model.diagram : model.flowDiagram, document.baseURI);
+      const part = currentPart();
+      const file = part ? 'diagrams/parts/' + model.id + '-' + part.key + (lanes ? '-lanes' : '') + '.svg' :
+        lanes || !model.flowDiagram ? model.diagram : model.flowDiagram;
+      picture.alt = 'UML-схема «' + model.title + (part ? ' · ' + part.title : '') + '»';
+      const url = new URL(file, document.baseURI);
       url.searchParams.set('v', data().source.version.id);
       if (retry) url.searchParams.set('retry', String(Date.now()));
       picture.src = url.href;
@@ -1123,7 +1209,7 @@
         if (!response.ok) throw Error('SVG unavailable');
         return response.text();
       }).then(xml => {
-        if (picture.src !== url.href) return;
+        if (mode === 'overview' || picture.src !== url.href) return;
         const overlay = nodeLayer(xml,nodes,select,follow,highlight,forward);
         marks = overlay.marks;
         trace = overlay.trace;
@@ -1134,6 +1220,7 @@
       }).catch(() => { /* Keep the native image and text navigation available offline. */ });
     }
     picture.addEventListener('load', () => {
+      if (mode === 'overview') return;
       loaded = true;
       picture.hidden = false;
       if (lanes) laneHeader.style.backgroundImage = 'url("' + picture.src + '")';
@@ -1170,7 +1257,7 @@
     picture.draggable = false;
     const minus = readerButton('minus','Уменьшить',() => setZoom(scale() / 1.25),'reader-square uml-zoom-button');
     const plus = readerButton('plus','Увеличить',() => setZoom(scale() * 1.25),'reader-square uml-zoom-button');
-    const fit = readerButton('fit','Вся схема',() => {
+    const fit = readerButton('fit',outline ? 'Вписать' : 'Вся схема',() => {
       if (zoom === 'fit') focusBlock();
       else {zoom = 'fit'; size(); viewport.scrollTo(0,0);}
     },'reader-fit');
@@ -1239,16 +1326,36 @@
     const keyItems = model.flowDiagram
       ? [['action','Действие'],['decision','Условие'],['call','Подпроцесс'],['merge','Слияние']]
       : [['action','Состояние'],['decision','Условие']];
-    for (const [key, text] of keyItems) {
-      if (!model.nodes.some(([,type])=>type === key || (key === 'action' && type === 'state'))) continue;
-      const entry = el('span','reader-key');
-      entry.append(el('i','key-'+key),text);
-      tip.append(entry);
+    function legend() {
+      const part = currentPart();
+      const items = part ? model.nodes.filter(node=>part.ids.includes(node[0])) : model.nodes;
+      tip.replaceChildren();
+      for (const [key, text] of keyItems) {
+        if (!items.some(([,type])=>type === key || (key === 'action' && type === 'state'))) continue;
+        const entry = el('span','reader-key');
+        entry.append(el('i','key-'+key),text);
+        tip.append(entry);
+      }
+      if (part && model.edges.some(([a,b])=>byBlock.get(a)===part && byBlock.get(b)!==part)) {
+        const jump = el('span','reader-key');
+        jump.append(el('i','key-portal'),'Другой подпроцесс');
+        tip.append(jump);
+      }
+      const hint = el('span','reader-key hint');
+      hint.append(readerIcon('select'),'Выберите блок, стрелку или условие');
+      tip.append(hint);
     }
-    const hint = el('span','reader-key hint');
-    hint.append(readerIcon('select'),'Выберите блок, стрелку или условие');
-    tip.append(hint);
+    if (!outline) legend();
     viewport.append(status,sheet);
+    if (outline) {
+      navigation = window.AtlasBreakdown.create(model,outline,switchPart,index=>{
+        if (!trail.length) active = model.edges[index][0];
+        follow(index);
+      });
+      frame.classList.add('part-viewer');
+      frame.append(navigation.bar,navigation.overview);
+      syncView();
+    }
     frame.append(toolbar,stage,tip);
     mini = window.AtlasMiniMap.create({viewport,stage,sheet,toolbar,frame,picture,getActive:()=>active,getMarks:()=>marks});
     showSteps(!panel.hidden);
@@ -1259,7 +1366,7 @@
       if (anchor && !panel.hidden && !drag && zoom !== 'fit') center();
     });
     observer.observe(viewport);
-    load();
+    if (mode !== 'overview') load();
     return {frame, first: active, locate(id) {
       select(id,id !== active);
       frame.scrollIntoView({block:'start'});

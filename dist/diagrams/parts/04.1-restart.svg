@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="896" viewBox="0 0 632 896" role="img" aria-labelledby="title">
+<title id="title">04.1-restart Массовый перезапуск · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M52 112L38 112Q28 112 28 122L28 622Q28 632 38 632L164 632"/><path data-edge="25" data-from="confirm" data-to="fold-restart" class="flow" d="M52 112L38 112Q28 112 28 122L28 622Q28 632 38 632L164 632"><title>confirm → fold-restart</title></path>
+<path class="halo" d="M356 112L334 112Q324 112 324 122L324 326Q324 336 314 336L300 336"/><path data-edge="27" data-from="yes" data-to="queue" class="flow" d="M356 112L334 112Q324 112 324 122L324 326Q324 336 314 336L300 336"><title>подтверждение</title></path>
+<path class="halo" d="M476 184L476 296"/><path data-edge="28" data-from="yes" data-to="cancel" class="flow" d="M476 184L476 296"><title>отмена</title></path>
+<path class="halo" d="M476 376L476 622Q476 632 466 632L196 632"/><path data-edge="29" data-from="cancel" data-to="fold-restart" class="flow" d="M476 376L476 622Q476 632 466 632L196 632"><title>cancel → fold-restart</title></path>
+<path class="halo" d="M180 560L180 616"/><path data-edge="30" data-from="all" data-to="fold-restart" class="flow" d="M180 560L180 616"><title>all → fold-restart</title></path>
+<path class="halo" d="M180 648L180 704"/><path data-edge="31" data-from="fold-restart" data-to="fold-command" class="flow" d="M180 648L180 704"><title>fold-restart → fold-command</title></path>
+<path class="halo" d="M172 392L172 448"/><path data-edge="39" data-from="queue" data-to="all" class="flow" d="M172 392L172 448"><title>queue → all</title></path>
+<g data-guard="27"><rect x="256" y="199.3" width="136" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="324" y="210.8" dominant-baseline="central">подтверждение</text></g>
+<g data-guard="28"><rect x="440" y="226.5" width="72" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="476" y="238" dominant-baseline="central">отмена</text></g>
+<g data-node="confirm" data-responsibility="Telegram-бот фермы"><title>Запросить подтверждение перезапуска всех клиентов · Telegram-бот фермы</title><rect class="action" x="52" y="40" width="256" height="144" rx="16"/><text class="actor" x="180" y="67" dominant-baseline="central">Telegram-бот фермы</text><text class="node-label" x="180" y="91.5" dominant-baseline="central">Запросить</text><text class="node-label" x="180" y="111.5" dominant-baseline="central">подтверждение</text><text class="node-label" x="180" y="131.5" dominant-baseline="central">перезапуска</text><text class="node-label" x="180" y="151.5" dominant-baseline="central">всех клиентов</text></g>
+<g data-node="yes" data-responsibility="Оператор"><title>Какой ответ выбрал оператор? · Оператор</title><polygon class="decision" points="476,40 596,112 476,184 356,112"/><text class="actor check" x="476" y="81.5" dominant-baseline="central">Оператор</text><text class="node-label question" x="476" y="100.5" dominant-baseline="central">Какой ответ</text><text class="node-label question" x="476" y="119.5" dominant-baseline="central">выбрал</text><text class="node-label question" x="476" y="138.5" dominant-baseline="central">оператор?</text></g>
+<g data-node="queue" data-responsibility="Оркестратор фермы"><title>Проверить клиентов и поставить допустимые перезапуски в очередь · Оркестратор фермы</title><rect class="action" x="44" y="280" width="256" height="112" rx="16"/><text class="actor" x="172" y="301" dominant-baseline="central">Оркестратор фермы</text><text class="node-label" x="172" y="325.5" dominant-baseline="central">Проверить клиентов</text><text class="node-label" x="172" y="345.5" dominant-baseline="central">и поставить допустимые</text><text class="node-label" x="172" y="365.5" dominant-baseline="central">перезапуски в очередь</text></g>
+<g data-node="all" data-responsibility="Telegram-бот фермы"><title>Отметить принятые заявки на перезапуск и сообщить количество · Telegram-бот фермы</title><rect class="action" x="44" y="448" width="256" height="112" rx="16"/><text class="actor" x="172" y="469" dominant-baseline="central">Telegram-бот фермы</text><text class="node-label" x="172" y="493.5" dominant-baseline="central">Отметить принятые</text><text class="node-label" x="172" y="513.5" dominant-baseline="central">заявки на перезапуск</text><text class="node-label" x="172" y="533.5" dominant-baseline="central">и сообщить количество</text></g>
+<g data-node="fold-restart" data-responsibility="Telegram-бот фермы"><title>Слияние · Telegram-бот фермы</title><polygon class="merge" points="180,616 196,632 180,648 164,632"/></g>
+<g data-node="cancel" data-responsibility="Telegram-бот фермы"><title>Ответить «отменено» · Telegram-бот фермы</title><rect class="action" x="348" y="296" width="256" height="80" rx="16"/><text class="actor" x="476" y="321" dominant-baseline="central">Telegram-бот фермы</text><text class="node-label" x="476" y="345.5" dominant-baseline="central">Ответить «отменено»</text></g>
+<g data-node="fold-command" data-portal="poll" data-responsibility="Telegram-бот фермы"><title>Опрос Telegram → Вернуться к опросу</title><rect class="portal" x="52" y="704" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M274 732h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="172" y="730" style="fill:#225ca9" dominant-baseline="central">Опрос Telegram</text><text class="node-label" x="180" y="753" dominant-baseline="central">Вернуться к опросу</text></g>
+</svg>

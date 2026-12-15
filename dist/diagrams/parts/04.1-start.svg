@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="1168" viewBox="0 0 616 1168" role="img" aria-labelledby="title">
+<title id="title">04.1-start Запуск бота · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M308 72L308 128"/><path data-edge="0" data-from="s" data-to="init-bot" class="flow" d="M308 72L308 128"><title>s → init-bot</title></path>
+<path class="halo" d="M308 408L308 550Q308 560 298 560L284 560"/><path data-edge="1" data-from="enabled" data-to="off" class="flow" d="M308 408L308 550Q308 560 298 560L284 560"><title>нет</title></path>
+<path class="halo" d="M156 608L156 704"/><path data-edge="2" data-from="off" data-to="e" class="flow" d="M156 608L156 704"><title>off → e</title></path>
+<path class="halo" d="M324 401.9L324 470Q324 480 334 480L450 480Q460 480 460 490L460 504"/><path data-edge="3" data-from="enabled" data-to="init" class="flow" d="M324 401.9L324 470Q324 480 334 480L450 480Q460 480 460 490L460 504"><title>да</title></path>
+<path class="halo" d="M460 616L460 672"/><path data-edge="4" data-from="init" data-to="monitor" class="flow" d="M460 616L460 672"><title>init → monitor</title></path>
+<path class="halo" d="M460 768L460 824"/><path data-edge="5" data-from="monitor" data-to="announce" class="flow" d="M460 768L460 824"><title>monitor → announce</title></path>
+<path class="halo" d="M460 920L460 976"/><path data-edge="6" data-from="announce" data-to="loop" class="flow" d="M460 920L460 976"><title>announce → loop</title></path>
+<path class="halo" d="M308 224L308 280"/><path data-edge="37" data-from="init-bot" data-to="enabled" class="flow" d="M308 224L308 280"><title>init-bot → enabled</title></path>
+<g data-guard="1"><rect x="274.65" y="470.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="297.65" y="482" dominant-baseline="central">нет</text></g>
+<g data-guard="3"><rect x="362" y="466.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="381" y="478" dominant-baseline="central">да</text></g>
+<g data-node="s" data-responsibility="Оркестратор фермы"><title>Начало · Оркестратор фермы</title><circle cx="308" cy="56" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="init-bot" data-responsibility="Оркестратор фермы"><title>Вызвать запуск Telegram-бота · Оркестратор фермы</title><rect class="action" x="180" y="128" width="256" height="96" rx="16"/><text class="actor" x="308" y="151" dominant-baseline="central">Оркестратор фермы</text><text class="node-label" x="308" y="175.5" dominant-baseline="central">Вызвать запуск</text><text class="node-label" x="308" y="195.5" dominant-baseline="central">Telegram-бота</text></g>
+<g data-node="enabled" data-responsibility="Telegram-бот фермы"><title>Есть токен и бот включён? · Telegram-бот фермы</title><polygon class="decision" points="308,280 476,344 308,408 140,344"/><text class="actor check" x="308" y="323" dominant-baseline="central">Telegram-бот фермы</text><text class="node-label question" x="308" y="342" dominant-baseline="central">Есть токен</text><text class="node-label question" x="308" y="361" dominant-baseline="central">и бот включён?</text></g>
+<g data-node="off" data-responsibility="Telegram-бот фермы"><title>Записать, что бот выключен · Telegram-бот фермы</title><rect class="action" x="28" y="512" width="256" height="96" rx="16"/><text class="actor" x="156" y="535" dominant-baseline="central">Telegram-бот фермы</text><text class="node-label" x="156" y="559.5" dominant-baseline="central">Записать, что</text><text class="node-label" x="156" y="579.5" dominant-baseline="central">бот выключен</text></g>
+<g data-node="init" data-responsibility="Telegram-бот фермы"><title>Загрузить чаты, при необходимости создать код, установить меню · Telegram-бот фермы</title><rect class="action" x="332" y="504" width="256" height="112" rx="16"/><text class="actor" x="460" y="525" dominant-baseline="central">Telegram-бот фермы</text><text class="node-label" x="460" y="549.5" dominant-baseline="central">Загрузить чаты, при</text><text class="node-label" x="460" y="569.5" dominant-baseline="central">необходимости создать</text><text class="node-label" x="460" y="589.5" dominant-baseline="central">код, установить меню</text></g>
+<g data-node="monitor" data-responsibility="Telegram-бот фермы"><title>Запустить потоки опроса и мониторинга (04.2) · Telegram-бот фермы</title><rect class="call" x="332" y="672" width="256" height="96" rx="16"/><path d="M562 755h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="actor sub" x="460" y="695" dominant-baseline="central">Telegram-бот фермы</text><text class="node-label" x="460" y="719.5" dominant-baseline="central">Запустить потоки опроса</text><text class="node-label" x="460" y="739.5" dominant-baseline="central">и мониторинга (04.2)</text></g>
+<g data-node="e" data-responsibility="Telegram-бот фермы"><title>Конец · Telegram-бот фермы</title><circle cx="156" cy="720" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="156" cy="720" r="10" fill="#363461"/></g>
+<g data-node="announce" data-responsibility="Telegram-бот фермы"><title>Оповестить привязанные чаты о запуске · Telegram-бот фермы</title><rect class="action" x="332" y="824" width="256" height="96" rx="16"/><text class="actor" x="460" y="847" dominant-baseline="central">Telegram-бот фермы</text><text class="node-label" x="460" y="871.5" dominant-baseline="central">Оповестить привязанные</text><text class="node-label" x="460" y="891.5" dominant-baseline="central">чаты о запуске</text></g>
+<g data-node="loop" data-portal="poll" data-responsibility="Telegram-бот фермы"><title>Опрос Telegram → Начать опрос</title><rect class="portal" x="332" y="976" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M554 1004h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="452" y="1002" style="fill:#225ca9" dominant-baseline="central">Опрос Telegram</text><text class="node-label" x="460" y="1025" dominant-baseline="central">Начать опрос</text></g>
+</svg>

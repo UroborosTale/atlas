@@ -8,6 +8,8 @@ const responsibilities = require('./uml-responsibilities.cjs');
 global.window = {};
 require('../dist/catalog.js');
 require('../dist/registry.js');
+require('../dist/parts.js');
+require('../dist/part-view.js');
 
 const atlas = window.ATLAS_DATA;
 const canonical = window.PROCESS_CATALOG;
@@ -66,11 +68,15 @@ assert.deepEqual(reviewedDiagrams,
 const xmlEscapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' };
 const escapeXml = text => String(text).replace(/[&<>"']/g, char => xmlEscapes[char]);
 
-function verifyTransitions(model, xml) {
+function verifyTransitions(model, xml, indices = null, portals = new Map()) {
+  // A subprocess retains the edge numbers of its parent for history and
+  // branch selection. Its indices can be non-consecutive.
+  const ordinal = i => indices ? indices[i] : i;
   const transitions = [...xml.matchAll(/data-edge="(\d+)" data-from="([^"]+)" data-to="([^"]+)"[^>]*><title>([^<]*)<\/title>/g)]
-    .map(match => match.slice(1)).sort((a, b) => Number(a[0]) - Number(b[0]));
-  assert.deepEqual(transitions, model.edges.map(([from, to, guard], ordinal) =>
-    [String(ordinal), escapeXml(from), escapeXml(to), escapeXml(guard || (from + ' → ' + to))]),
+    .map(match => match.slice(1));
+  if (!indices) transitions.sort((a, b) => Number(a[0]) - Number(b[0]));
+  assert.deepEqual(transitions, model.edges.map(([from, to, guard], i) =>
+    [String(ordinal(i)), escapeXml(from), escapeXml(to), escapeXml(guard || (from + ' → ' + to))]),
   model.id + ': переходы и условия на SVG-схеме');
   // The generated orthogonal paths start with M and finish with L. Endpoints
   // must be distinct, with enough space for each 12px arrowhead.
@@ -94,10 +100,27 @@ function verifyTransitions(model, xml) {
     .map(match => match[1]).join(''));
   const guards = [...xml.matchAll(/<g data-guard="(\d+)">([\s\S]*?)<\/g>/g)];
   assert.deepEqual(guards.map(m => [Number(m[1]), visible(m[2])]),
-    model.edges.flatMap(([, , guard], i) => guard ? [[i, normalize(escapeXml(guard))]] : []),
+    model.edges.flatMap(([, , guard], i) => guard ? [[ordinal(i), normalize(escapeXml(guard))]] : []),
     model.id + ': полные подписи условий');
-  const captions = [...xml.matchAll(/<g data-node="([^"]+)"[^>]*>([\s\S]*?)<\/g>/g)];
-  assert.deepEqual(new Map(captions.map(m => [m[1], visible(m[2])])),
+  const captions = [...xml.matchAll(/<g data-node="([^"]+)"([^>]*)>([\s\S]*?)<\/g>/g)];
+  assert.equal(captions.length, model.nodes.length + portals.size, model.id + ': число блоков и переходов к другим частям');
+  const labels = new Map();
+  const seen = new Set();
+  const exits = new Set();
+  for (const [,id,attrs,content] of captions) {
+    assert.ok(!seen.has(id), model.id + ': повторяющийся блок ' + id);
+    seen.add(id);
+    const target = portals.get(id);
+    assert.equal(attrs.match(/data-portal="([^"]*)"/)?.[1], target?.key, model.id + ': ссылка из блока ' + id);
+    if (target) {
+      const caption = visible(content);
+      assert.ok(caption && caption.includes(normalize(escapeXml(target.label))), model.id + ': подпись ссылки ' + id);
+      const exit = target.key + '/' + caption.toLowerCase();
+      assert.ok(!exits.has(exit), model.id + ': неразличимые выходы в ' + target.key);
+      exits.add(exit);
+    } else labels.set(id, visible(content));
+  }
+  assert.deepEqual(labels,
     new Map(model.nodes.map(([id,,name]) => [escapeXml(id), normalize(escapeXml(name || ''))])),
     model.id + ': подписи блоков');
 }
@@ -162,6 +185,94 @@ for (const [index, model] of atlas.models.entries()) {
   const owners = atlas.processes.filter(process => process.modelIds.includes(model.id));
   assert.deepEqual(model.processIds, owners.map(process => process.id), model.id + ': реестр процессов');
 }
+
+// A transition lives in the part containing its source, even for returns
+// and jumps to a merge in another part. Derive the expected set from the
+// full model independently of the SVG generator.
+const partFiles = new Set();
+const plans = window.AtlasParts.byModel;
+function verifyOverview(model, parts, owners) {
+  const {id} = model;
+  const plan = window.AtlasBreakdown.blueprints[id];
+  assert.ok(plan && [plan.positions,plan.hints,plan.icons].every(items => items.length === parts.length),
+    id + ': комплект карточек обзора');
+  const links = new Set();
+  for (const [from,to] of model.edges) {
+    const a = parts.indexOf(owners.get(from)), b = parts.indexOf(owners.get(to));
+    if (a !== b) links.add('' + a + b);
+  }
+  assert.deepEqual(new Set(Object.keys(plan.paths)), links, id + ': связи на обзоре');
+  // Coordinates use the same 1000-unit canvas and 266 × 148 cards as parts.css.
+  const boxes = plan.positions.map(([x,y])=>[x-133,y-74,x+133,y+74]);
+  const segments = [];
+  for (const [key,points] of Object.entries(plan.paths)) {
+    const name = id + ' / ' + key;
+    assert.ok(points.length >= 4 && points.length % 2 === 0 && points.every(Number.isFinite), name);
+    for (const [index, [x,y]] of [[key[0],points], [key[1],points.slice(-2)]]) {
+      const [l,t,r,b] = boxes[index];
+      assert.ok(l<=x && x<=r && t<=y && y<=b && (x===l || x===r || y===t || y===b),
+        name + ': линия должна начинаться и заканчиваться на границах карточек');
+    }
+    for (let i=0; i<points.length-2; i+=2) {
+      const [x,y,u,v] = points.slice(i,i+4);
+      assert.notEqual(x===u, y===v, name + ': ожидается вертикаль или горизонталь');
+      const l=Math.min(x,u), t=Math.min(y,v), r=Math.max(x,u), b=Math.max(y,v);
+      assert.ok(boxes.every(([x,y,u,v])=>r<=x || b<=y || l>=u || t>=v), name + ': линия внутри карточки');
+      for (const [other,x,y,u,v] of segments) {
+        assert.ok(key===other || r<x || b<y || l>u || t>v, name + ': пересечение со связью ' + other);
+      }
+      segments.push([key,l,t,r,b]);
+    }
+  }
+}
+for (const id of ['02.3','03.2','04.1','14.5']) assert.ok(plans[id], id + ': отсутствуют части модели');
+for (const [id, {parts, portals: captions = {}}] of Object.entries(plans)) {
+  const model = indexes.models.get(id);
+  assert.ok(model?.kind === 'activity' && parts.length > 1, id + ': разбиение диаграммы деятельности');
+  const owners = new Map();
+  for (const part of parts) {
+    assert.match(part.key, /^[a-z][a-z0-9-]*$/, id + ': ключ части');
+    const name = id + '/' + part.key;
+    assert.ok(part.title?.trim() && part.summary?.trim(), name + ': заголовок и описание');
+    assert.ok(part.ids.includes(part.entry) && model.nodes.some(([key, type]) =>
+      key === part.entry && ['action','call','decision'].includes(type)), name + ': точка входа');
+    for (const node of part.ids) {
+      assert.ok(!owners.has(node), name + ': повторный блок ' + node);
+      owners.set(node, part);
+    }
+  }
+  assert.deepEqual(new Set(owners.keys()), new Set(model.nodes.map(([key]) => key)), id + ': полнота разбиения');
+  verifyOverview(model,parts,owners);
+  const assigned = responsibilities(model);
+  for (const part of parts) {
+    const nodes = model.nodes.filter(([key]) => owners.get(key) === part);
+    const roles = new Map(nodes.map(([key]) => [escapeXml(key), escapeXml(assigned.get(key))]));
+    const indices = model.edges.flatMap(([from], i) => owners.get(from) === part ? [i] : []);
+    const edges = indices.map(i => model.edges[i]);
+    const portals = new Map();
+    for (const [,to] of edges) {
+      const target = owners.get(to);
+      if (target !== part) portals.set(escapeXml(to), {key:target.key, label:captions[to] || target.title});
+    }
+    for (const lanes of [false, true]) {
+      const file = 'diagrams/parts/' + id + '-' + part.key + (lanes ? '-lanes' : '') + '.svg';
+      assert.ok(!partFiles.has(file), file + ': совпадение имён');
+      partFiles.add(file);
+      assert.ok(diagrams.has(file), file + ': отсутствует схема');
+      const xml = readFileSync(resolve(__dirname, '../dist', file), 'utf8');
+      assert.match(xml, /<svg [^>]+viewBox=/, file);
+      assert.doesNotMatch(xml, /<script|<iframe|<foreignObject/i, file);
+      verifyTransitions({id:file, nodes, edges}, xml, indices, portals);
+      const rendered = [...xml.matchAll(/data-node="([^"]+)" data-responsibility="([^"]+)"/g)];
+      assert.deepEqual(new Map(rendered.map(m => [m[1], m[2]])), roles, file + ': исполнители');
+      const labels = [...xml.matchAll(/data-lane="([^"]+)"/g)].map(m => m[1]);
+      assert.deepEqual(new Set(labels), new Set(lanes ? roles.values() : []), file + ': дорожки');
+      assert.equal(labels.length, new Set(labels).size, file + ': повторы дорожек');
+    }
+  }
+}
+assert.deepEqual(new Set([...diagrams].filter(path => path.startsWith('diagrams/parts/'))),
+  partFiles, 'Комплект схем подпроцессов');
 
 function validateRelations(relations, objects) {
   for (const edge of relations) {
@@ -249,5 +360,5 @@ for (const section of atlas.sections) {
 console.log(JSON.stringify({
   version: atlas.version.id, sections: atlas.sections.length, processes: atlas.processes.length,
   models: atlas.models.length, routes: atlas.routes.length, steps: globalSteps.size, relations: atlas.relations.length,
-  routeTransitions: atlas.routeTransitions.length
+  routeTransitions: atlas.routeTransitions.length, parts: partFiles.size / 2
 }));
