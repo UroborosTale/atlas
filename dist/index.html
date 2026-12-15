@@ -10,42 +10,58 @@
   <link rel="stylesheet" href="map.css">
   <link rel="stylesheet" href="page-blocks.css">
   <link rel="stylesheet" href="scenario-blocks.css">
+  <link rel="stylesheet" href="portal.css?v=1">
+  <link rel="stylesheet" href="reader.css?v=1">
   <script defer src="catalog.js"></script>
   <script defer src="registry.js"></script>
-  <script defer src="map.js"></script>
-  <script defer src="pages.js"></script>
+  <script defer src="map.js?v=29"></script>
+  <script defer src="pages.js?v=29"></script>
   <script defer src="scenario.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="portal.js?v=1"></script>
+  <script defer src="app.js?v=29"></script>
 </head>
 <body>
   <a class="skip-link" href="#screen">К содержимому</a>
   <header class="topbar">
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">Меню</button>
-    <a class="brand" href="./" data-view="atlas"><span class="brand-icon" aria-hidden="true">♠</span> Атлас процессов</a>
-    <div class="breadcrumb" id="breadcrumb" aria-label="Текущее расположение"></div>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Меню" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
+    <a class="brand" href="./" data-view="atlas"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 3C11 9 4.5 11 4.5 17.2a6.1 6.1 0 0 0 10.1 4.7c-.2 2.7-1.6 5-3.1 6.6h9c-1.6-1.6-3-3.9-3.1-6.6a6.1 6.1 0 0 0 10.1-4.7C27.5 11 21 9 16 3Z"/><path d="M16 10v5l-5 3m5-3 5 3" fill="none" stroke="#086759" stroke-width="1.5"/><g fill="#086759"><circle cx="16" cy="10" r="1.9"/><circle cx="11" cy="18" r="1.9"/><circle cx="21" cy="18" r="1.9"/></g></svg></span> Атлас процессов</a>
+    <div class="trail-bar">
+      <button class="tool-plain" type="button" id="collapse" aria-label="Свернуть меню" aria-controls="sidebar" aria-expanded="true" data-icon="panel"></button>
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Текущее расположение"></nav>
+    </div>
     <form class="top-search" id="top-search" role="search">
       <label class="sr-only" for="top-query">Поиск по всем материалам</label>
-      <input type="search" id="top-query" placeholder="По всем материалам" autocomplete="off">
-      <button type="submit">Найти</button>
+      <button class="search-icon" type="submit" aria-label="Найти" data-icon="search"></button>
+      <input type="search" id="top-query" placeholder="Поиск по атласу" autocomplete="off" role="combobox" aria-controls="suggestions" aria-expanded="false" aria-autocomplete="list">
+      <kbd>Ctrl K</kbd>
+      <div id="suggestions" role="listbox" aria-label="Быстрый переход" hidden></div>
     </form>
+    <button id="phone-search" class="tool-plain" type="button" data-icon="search" aria-label="Поиск по атласу" aria-controls="top-search" aria-expanded="false"></button>
     <details class="user-menu">
-      <summary aria-label="О сайте и версии">О сайте</summary>
+      <summary aria-label="Справка и версия" title="Справка и версия" data-icon="help"></summary>
       <div class="user-popover">
+        <strong>Как читать атлас</strong>
+        <p>Откройте раздел, затем выберите процесс. Если схема одна, она откроется сразу.</p>
+        <p>Наведите курсор на блок, чтобы выделить связи. Нажмите на стрелку, чтобы узнать, что передаётся между процессами.</p>
+        <p>В режиме «Карточки» видны описания. Для поиска модели введите её номер или название.</p>
         <p id="publication"></p>
       </div>
     </details>
   </header>
+  <div id="menu-shade" aria-hidden="true"></div>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="Навигация по атласу">
       <nav class="main-nav" aria-label="Основное меню">
-        <a class="nav-link" href="./" data-view="atlas"><span aria-hidden="true">⌘</span> Карта атласа</a>
-        <a class="nav-link" href="?view=processes" data-view="processes"><span aria-hidden="true">▤</span> Процессы</a>
-        <a class="nav-link" href="?view=models" data-view="models"><span aria-hidden="true">◇</span> Модели</a>
-        <a class="nav-link" href="?view=scenarios" data-view="scenarios"><span aria-hidden="true">⇥</span> Сквозные сценарии</a>
-        <a class="nav-link" href="?view=search" data-view="search"><span aria-hidden="true">⌕</span> Поиск</a>
+        <a class="nav-link" href="./" data-view="atlas" data-icon="map">Общая карта</a>
+        <a class="nav-link" href="?view=processes" data-view="processes" data-icon="layers">Процессы</a>
+        <a class="nav-link" href="?view=models" data-view="models" data-icon="diagram">UML-модели</a>
+        <a class="nav-link" href="?view=scenarios" data-view="scenarios" data-icon="route">Сквозные сценарии</a>
+        <a class="nav-link" href="?view=search" data-view="search" data-icon="search">Поиск</a>
       </nav>
       <div class="side-label">Разделы</div>
       <nav id="section-nav" aria-label="Разделы атласа"></nav>
+      <div id="recent" hidden></div>
+      <div class="build-info" id="build-info"></div>
     </aside>
     <div class="workspace">
       <div class="status update-notice" id="update-notice" hidden>

@@ -240,7 +240,8 @@
     for (const item of processes.values()) add('process', item, sectionName(item.sectionId),
       [item.goal, item.trigger, item.inputs, item.outputs, item.participants, item.actions, item.outcomes]);
     for (const item of models.values()) add('model', item, [sectionName(item.sectionId), labels[item.kind]].filter(Boolean).join(' · '),
-      [item.trigger, item.inputs, item.outputs, item.notes, item.nodes?.map(node => node[2]), item.edges?.map(edge => edge[2])]);
+      [item.trigger, item.inputs, item.outputs, item.notes, item.nodes?.map(node => node[2]), item.edges?.map(edge => edge[2]),
+        [...new Set(item.nodes?.map(node => node[3]).filter(Boolean))]]);
     for (const item of scenarios.values()) add('scenario', item, labels[item.scope],
       [item.goal, item.start, item.outcome, item.steps?.flatMap(step => [step.title, step.description, step.condition, step.result])]);
     return results;
@@ -264,17 +265,13 @@
     renderSearchResults(results, state, api);
   }
 
-  function renderSearchResults(root, state, api) {
-    root.replaceChildren();
-    const query = normalize(state.query);
+  function search(value) {
+    const query = normalize(value);
     const terms = query.split(/\s+/).filter(Boolean);
-    if (!terms.length) {
-      root.append(empty('Найдите материал', 'Введите название, номер или слово из описания.'));
-      return;
-    }
+    if (!terms.length) return [];
     const cachedData = data();
     cachedData.search ??= buildSearchIndex();
-    const ranked = cachedData.search.filter(entry => terms.every(term => entry.corpus.includes(term))).map(entry => {
+    return cachedData.search.filter(entry => terms.every(term => entry.corpus.includes(term))).map(entry => {
       const title = normalize(entry.item.title);
       const id = normalize(entry.item.id);
       const rank = Number(id === query) * 1000 + Number(title === query) * 900 +
@@ -282,6 +279,17 @@
         terms.filter(term => title.includes(term)).length * 10;
       return {...entry, rank};
     }).sort((a, b) => b.rank - a.rank || a.item.title.localeCompare(b.item.title, 'ru'));
+  }
+
+  function renderSearchResults(root, state, api) {
+    root.replaceChildren();
+    const query = normalize(state.query);
+    const terms = query.split(/\s+/).filter(Boolean);
+    if (!terms.length) {
+      root.append(empty('Найдите материал', 'Введите название, номер схемы, роль или слово из описания.'));
+      return;
+    }
+    const ranked = search(query);
     root.append(el('p', 'status', 'Найдено: ' + ranked.length));
     if (!ranked.length) {
       root.append(empty('Ничего не найдено', 'Измените запрос или вернитесь к общей карте.',
@@ -437,7 +445,7 @@
     return grid;
   }
 
-  function transitionBlocks(model) {
+  function transitionBlocks(model, display) {
     const items = model.nodes;
     if (!items.length) return el('p', 'status', unrecorded);
     const nodes = new Map(items.map(node => [node[0], node]));
@@ -448,7 +456,8 @@
     navigation.setAttribute('aria-label', 'Блоки UML-модели');
     const menu = new Map();
     const scrollKey = 'atlas-focus-' + model.id;
-    let active = items.find(node => node[1] === 'start')?.[0] || items[0][0];
+    let active = display.first;
+    display.frame.addEventListener('reader-select', event => select(event.detail));
     let activeTitle;
 
     function select(id, move = false) {
@@ -481,10 +490,12 @@
       activeTitle = el('h3', '', nodeLabel(node));
       activeTitle.id = scrollKey;
       activeTitle.tabIndex = -1;
-      middle.append(el('small', 'atlas-node-kicker', nodeKinds[node[1]] || 'Блок'), activeTitle);
+      if (node[2]) middle.append(el('small', 'atlas-node-kicker', nodeKinds[node[1]] || 'Блок'));
+      middle.append(activeTitle);
       if (node[3]) middle.append(el('p', 'atlas-node-role', node[3]));
       const countLabel = count(outgoing.length, {one:'переход', few:'перехода', many:'переходов', other:'переходов'});
       if (outgoing.length) middle.append(tag(countLabel));
+      middle.append(readerButton('target','Показать на схеме',() => display.locate(active)));
       function side(caption, edges, incoming) {
         const stack = el('section', 'atlas-edge-column');
         stack.dataset.direction = incoming ? 'incoming' : 'outgoing';
@@ -541,55 +552,261 @@
     return group('table-scroll', table);
   }
 
-  function viewer(model, fullscreen = false) {
+  const symbols = {
+    back: 'M20 12H4m7-7-7 7 7 7',
+    next: 'M4 12h16m-7-7 7 7-7 7',
+    map: 'M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3z M9 2v17 M15 5v17',
+    link: 'M10 14l4-4M7 11l-2 2a4.2 4.2 0 0 0 6 6l2-2M11 7l2-2a4.2 4.2 0 0 1 6 6l-2 2',
+    minus: 'M5 12h14', plus: 'M5 12h14M12 5v14',
+    fit: 'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M7 8h10v8H7z',
+    full: 'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7',
+    close: 'M5 5l14 14M19 5 5 19',
+    steps: 'M4 4h5v5H4zM15 15h5v5h-5zM9 6.5h8.5V12M15 10l2.5 2.5L20 10M4 17h7',
+    owner: 'M8.5 7a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0M5 20v-1a7 5 0 0 1 14 0v1z',
+    reset: 'M3 4v6h6M3 10a9 9 0 1 1 1 7',
+    target: 'M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0M2 12h5m10 0h5M12 2v5m0 10v5',
+    drag: 'M2 12h20m-3-3 3 3-3 3M5 9l-3 3 3 3M12 2v20M9 5l3-3 3 3M9 19l3 3 3-3',
+    select: 'M4 3l16 8-7 2-2 7zM14 14l6 6',
+    branch: 'M12 2l10 10-10 10L2 12z'
+  };
+  function readerIcon(name) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const line = document.createElementNS(svg.namespaceURI, 'path');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'reader-icon');
+    svg.setAttribute('aria-hidden', 'true');
+    line.setAttribute('d', symbols[name]);
+    svg.append(line);
+    return svg;
+  }
+  function readerButton(symbol, title, handle, css = '') {
+    const button = action('', handle, 'reader-btn ' + css);
+    button.title = title;
+    button.setAttribute('aria-label', title);
+    button.append(readerIcon(symbol), el('span', '', title));
+    return button;
+  }
+
+  // Read only geometric data. The original, unmodified SVG stays visible as an image.
+  // Never inject fetched markup or styles into the document.
+  function nodeLayer(xml, nodes, choose) {
+    const root = new DOMParser().parseFromString(xml, 'image/svg+xml').documentElement;
+    const ns = 'http://www.w3.org/2000/svg';
+    const layer = document.createElementNS(ns, 'svg');
+    layer.setAttribute('viewBox', root.getAttribute('viewBox'));
+    layer.setAttribute('class', 'reader-overlay');
+    layer.setAttribute('aria-hidden', 'true');
+    const marks = new Map();
+    for (const source of root.querySelectorAll('g[data-node]')) {
+      const id = source.dataset.node;
+      if (!nodes.has(id)) continue;
+      const shape = source.querySelector('rect,circle,ellipse,polygon,path');
+      if (!shape) continue;
+      const mark = document.createElementNS(ns, shape.localName);
+      for (const key of ['x','y','width','height','rx','ry','r','cx','cy','points','d']) {
+        if (shape.hasAttribute(key)) mark.setAttribute(key,shape.getAttribute(key));
+      }
+      const transforms = [];
+      for (let group = source; group && group !== root; group = group.parentElement) {
+        if (group.hasAttribute('transform')) transforms.unshift(group.getAttribute('transform'));
+      }
+      if (transforms.length) mark.setAttribute('transform',transforms.join(' '));
+      const title = document.createElementNS(ns, 'title');
+      title.textContent = nodeLabel(nodes.get(id)) + ' · Открыть шаг';
+      mark.append(title);
+      mark.dataset.id = id;
+      mark.addEventListener('click', () => choose(id));
+      marks.set(id,mark);
+      layer.append(mark);
+    }
+    return {layer,marks};
+  }
+
+  function viewer(model) {
     const frame = el('section', 'panel uml-panel uml-direct-viewer');
     frame.setAttribute('aria-label', 'Просмотр UML-модели');
     const viewport = el('div', 'uml-viewport');
     viewport.tabIndex = 0;
-    viewport.setAttribute('aria-label', 'UML-схема. Для прокрутки используйте клавиши со стрелками.');
+    viewport.setAttribute('aria-label', 'UML-схема. Перемещайтесь стрелками или мышью. В режиме «По шагам» можно выбрать любой блок.');
     const picture = el('img');
     picture.alt = 'UML-схема «' + model.title + '»';
     picture.decoding = 'async';
-    const sheet = el('div', 'uml-sheet');
     const laneHeader = el('div', 'uml-lane-header');
     laneHeader.setAttribute('aria-hidden', 'true');
     laneHeader.hidden = true;
-    sheet.append(picture, laneHeader);
+    const sheet = group('uml-sheet', picture, laneHeader);
     const status = el('p', 'status', 'Загружается схема…');
     status.setAttribute('role', 'status');
-    let zoom = 'readable';
-    let readableZoom = 1;
-    let fittedZoom = 1;
+    const nodes = new Map(model.nodes.map(node => [node[0],node]));
+    const out = id => model.edges.filter(edge => edge[0] === id);
+    // A diamond with one exit and no condition joins paths. Keep it on the diagram
+    // and in the full transition table, skip it when reading a sequence of actions.
+    function forward(id) {
+      const seen = new Set();
+      while (nodes.get(id)?.[1] === 'merge' && !seen.has(id)) {
+        seen.add(id);
+        const edges = out(id);
+        if (edges.length !== 1 || edges[0][2]) break;
+        id = edges[0][1];
+      }
+      return id;
+    }
+    const start = model.nodes.find(node => node[1] === 'start')?.[0] || model.nodes[0][0];
+    const first = out(start).length === 1 && !out(start)[0][2] ? forward(out(start)[0][1]) : start;
+    let active = first;
+    let marks = new Map();
     let loaded = false;
+    let zoom = 'readable', readableZoom = 1, fittedZoom = 1;
+    const trail = [];
+    const panel = el('section', 'reader-panel');
+    panel.id = 'reader-steps';
+    panel.setAttribute('aria-label', 'Пошаговое чтение схемы');
+    const compact = window.matchMedia('(max-width: 820px)');
+    panel.hidden = compact.matches;
+    const stage = group('reader-stage',viewport,panel);
     const value = el('output', 'uml-scale', '—');
     value.setAttribute('aria-live', 'polite');
     const scale = () => zoom === 'readable' ? readableZoom : zoom === 'fit' ? fittedZoom : zoom;
     function size() {
       if (!loaded || !viewport.clientWidth || !viewport.clientHeight) return;
-      const availableWidth = Math.max(viewport.clientWidth - 20, 1);
-      const availableHeight = Math.max(viewport.clientHeight - 20, 1);
-      const width = picture.naturalWidth || availableWidth;
-      const height = picture.naturalHeight || availableHeight;
-      const widthZoom = Math.min(1, availableWidth / width);
-      fittedZoom = Math.min(widthZoom, availableHeight / height);
-      const minimum = availableWidth < 600 ? .6 : .78;
-      readableZoom = model.kind === 'state' ? Math.min(widthZoom, Math.max(fittedZoom, .75)) :
-        Math.max(fittedZoom, minimum);
-      sheet.style.width = width * scale() + 'px';
-      // Mirror the SVG header at its original scale, including horizontal scrolling.
+      const width = picture.naturalWidth;
+      const height = picture.naturalHeight;
+      const availableWidth = Math.max(viewport.clientWidth - 4, 1);
+      const availableHeight = Math.max(viewport.clientHeight - 4, 1);
+      fittedZoom = Math.min(1, availableWidth / width, availableHeight / height);
+      const box = marks.get(active)?.getBBox();
+      const safeRatio = box ? Math.min((availableWidth - 14) / box.width, (availableHeight - 14) / box.height) : 1.25;
+      readableZoom = Math.max(.35, Math.min(model.kind === 'state' ? 1.24 : 1.08, availableWidth / 275, safeRatio));
+      const ratio = scale();
+      sheet.style.width = width * ratio + 'px';
       if (model.kind === 'activity') {
-        const top = 72 * scale();
-        const rowHeight = 64 * scale();
-        laneHeader.hidden = height * scale() <= availableHeight || rowHeight > availableHeight / 3;
+        const top = 72 * ratio;
+        const rowHeight = 64 * ratio;
+        laneHeader.hidden = height * ratio <= availableHeight || rowHeight > availableHeight / 3 ||
+          rowHeight + (box?.height || 0) * ratio + 14 > availableHeight;
         laneHeader.style.marginTop = top + 'px';
         laneHeader.style.height = rowHeight + 'px';
         laneHeader.style.backgroundPositionY = -top + 'px';
       }
-      value.textContent = Math.round(scale() * 100) + '%';
+      value.textContent = Math.round(ratio * 100) + '%';
+      minus.disabled = ratio <= Math.min(.1,fittedZoom);
+      plus.disabled = ratio >= 4;
+      fit.setAttribute('aria-pressed',String(zoom === 'fit'));
+    }
+    function center() {
+      const mark = marks.get(active);
+      if (!loaded || !mark || zoom === 'fit') return;
+      const box = mark.getBoundingClientRect();
+      const bounds = viewport.getBoundingClientRect();
+      const header = laneHeader.offsetHeight;
+      viewport.scrollLeft += box.left + box.width/2 - bounds.left - viewport.clientWidth/2;
+      const available = viewport.clientHeight - header;
+      const offset = Math.min(available / 2,Math.max(available * .42,box.height / 2 + 8));
+      viewport.scrollTop += box.top + box.height/2 - bounds.top - header - offset;
+    }
+    function focusBlock() {
+      const block = marks.get(active)?.getBBox();
+      if (zoom === 'fit' || scale() < .9 || scale() > 1.5 ||
+          (block && (block.width * scale() > viewport.clientWidth - 18 || block.height * scale() > viewport.clientHeight - 18))) zoom = 'readable';
+      size();
+      center();
     }
     function setZoom(next) {
-      zoom = Math.min(Math.max(next, Math.min(.1, fittedZoom)), 5);
+      const base = viewport.getBoundingClientRect();
+      const image = picture.getBoundingClientRect();
+      const x = image.width <= viewport.clientWidth ? .5 : (base.left + viewport.clientWidth/2 - image.left) / image.width;
+      const y = image.height <= viewport.clientHeight ? .5 : (base.top + viewport.clientHeight/2 - image.top) / image.height;
+      zoom = Math.min(Math.max(next, Math.min(.1, fittedZoom)), 4);
       size();
+      const after = picture.getBoundingClientRect();
+      viewport.scrollLeft += x * after.width + after.left - base.left - viewport.clientWidth/2;
+      viewport.scrollTop += y * after.height + after.top - base.top - viewport.clientHeight/2;
+    }
+    const back = readerButton('back', 'Назад', () => {
+      if (trail.length) select(trail.pop(), false);
+    });
+    const restart = readerButton('reset', 'В начало', () => {
+      trail.length = 0;
+      select(first,false);
+    });
+    const blockPick = el('select', 'reader-picker');
+    blockPick.setAttribute('aria-label', 'Перейти к блоку');
+    const placeholder = el('option', '', 'Перейти к блоку…');
+    placeholder.value = '';
+    placeholder.disabled = true;
+    blockPick.append(placeholder);
+    for (const [id,type] of model.nodes) {
+      if (['start','merge','end','stop'].includes(type)) continue;
+      const node = nodes.get(id);
+      const opt = el('option', '', [nodeLabel(node),node[3]].filter(Boolean).join(' · '));
+      opt.value = id;
+      blockPick.append(opt);
+    }
+    blockPick.value = '';
+    blockPick.addEventListener('change', () => select(blockPick.value));
+    const details = el('div', 'reader-details');
+    const close = readerButton('close', 'Скрыть шаги', () => {
+      showSteps(false);
+      steps.focus({preventScroll:true});
+    },'reader-square');
+    panel.append(group('reader-history',back,restart,close),details,group('reader-index',blockPick));
+    function paint() {
+      const node = nodes.get(active);
+      for (const [id,mark] of marks) mark.classList.toggle('is-chosen',id === active);
+      const edges = out(active);
+      back.disabled = !trail.length;
+      restart.disabled = active === first && !trail.length;
+      blockPick.value = '';
+      const label = el('span','reader-kind',nodeKinds[node[1]] || 'Блок');
+      if (node[1] === 'decision') label.prepend(readerIcon('branch'));
+      const locate = readerButton('target','Показать на схеме',focusBlock,'reader-square');
+      locate.hidden = !marks.has(active);
+      const name = el('h3', '', nodeLabel(node));
+      name.tabIndex = -1;
+      const current = group('reader-current',group('reader-kicker',label,locate),name);
+      current.dataset.nodeId = active;
+      if (node[3] && node[3] !== 'Управление потоком') {
+        current.append(group('reader-role', readerIcon('owner'),el('span','',node[3])));
+      }
+      if (node[1] === 'start' && model.trigger) current.append(el('p','',model.trigger));
+      details.replaceChildren(current);
+      if (!edges.length) {
+        details.append(readerButton('reset','Пройти ещё раз',() => restart.click(),'reader-repeat'));
+      } else {
+        const options = group('reader-options');
+        options.append(el('h4','',edges.length > 1 ? 'Выберите переход' : 'Следующий шаг'));
+        for (const [,to,guard] of edges) {
+          const id = forward(to);
+          const next = nodes.get(id);
+          const button = action('',() => select(id),'reader-option');
+          button.dataset.nodeId = id;
+          const text = group('reader-option-label');
+          if (guard) text.append(el('strong','reader-guard',guard));
+          text.append(el('span','',nodeLabel(next)));
+          if (next[3] && next[3] !== 'Управление потоком') text.append(el('small','',next[3]));
+          button.append(text,readerIcon('next'));
+          options.append(button);
+        }
+        details.append(options);
+      }
+    }
+    function showSteps(open) {
+      panel.hidden = !open;
+      steps.setAttribute('aria-expanded', String(open));
+      stage.classList.toggle('is-reading',open);
+      size();
+    }
+    function select(id,remember = true) {
+      if (!nodes.has(id)) return;
+      if (remember) trail.push(active);
+      active = id;
+      showSteps(true);
+      paint();
+      frame.dispatchEvent(new CustomEvent('reader-select',{detail:id}));
+      focusBlock();
+      panel.scrollTop = 0;
+      details.querySelector('h3').focus({preventScroll:true});
+      if (compact.matches) frame.scrollIntoView({block:'start'});
     }
     function load(retry = false) {
       loaded = false;
@@ -600,6 +817,18 @@
       const url = new URL(model.diagram, document.baseURI);
       if (retry) url.searchParams.set('retry', String(Date.now()));
       picture.src = url.href;
+      fetch(url).then(response => {
+        if (!response.ok) throw Error('SVG unavailable');
+        return response.text();
+      }).then(xml => {
+        if (picture.src !== url.href) return;
+        const overlay = nodeLayer(xml,nodes,select);
+        sheet.querySelector('.reader-overlay')?.remove();
+        marks = overlay.marks;
+        sheet.append(overlay.layer);
+        paint();
+        if (loaded && !viewport.scrollLeft && !viewport.scrollTop) { size(); center(); }
+      }).catch(() => { /* Keep the native image and text navigation available offline. */ });
     }
     picture.addEventListener('load', () => {
       loaded = true;
@@ -607,6 +836,7 @@
       if (model.kind === 'activity') laneHeader.style.backgroundImage = 'url("' + picture.src + '")';
       status.hidden = true;
       size();
+      center();
     });
     picture.addEventListener('error', () => {
       loaded = false;
@@ -615,53 +845,96 @@
       status.replaceChildren(document.createTextNode('Не удалось загрузить схему. '),
         action('Попробовать ещё раз', () => load(true)));
     });
-    const plus = action('+', () => setZoom(scale() * 1.25), 'uml-zoom-button');
-    const minus = action('−', () => setZoom(scale() / 1.25), 'uml-zoom-button');
-    for (const [button, label] of [[plus, 'Увеличить'], [minus, 'Уменьшить']]) {
-      button.setAttribute('aria-label', label);
-      button.title = label;
-    }
-    const fit = action('Вписать', () => { zoom = 'fit'; size(); viewport.scrollTo(0, 0); });
-    const toolbar = group('uml-toolbar actions', minus, value, plus, fit);
-    if (!fullscreen) {
-      toolbar.append(action('На весь экран', event => {
-        const opener = event.currentTarget;
-        const dialog = el('dialog', 'uml-dialog');
-        dialog.setAttribute('aria-label', model.title);
-        const inside = viewer(model, true);
-        inside.toolbar.append(action('Закрыть', () => dialog.close()));
-        dialog.append(group('uml-dialog-content', el('h2', '', model.title), inside.frame));
-        document.body.append(dialog);
-        dialog.addEventListener('close', () => { dialog.remove(); opener.focus(); }, {once:true});
-        dialog.showModal();
-        inside.resize();
-      }));
-    }
-    viewport.append(status, sheet);
-    frame.append(toolbar, viewport);
+    // Touch scrolling stays native, including browser pinch zoom.
+    let drag;
+    viewport.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || !loaded || zoom === 'fit') return;
+      if (e.offsetX >= viewport.clientWidth && e.target === viewport) return;
+      drag = {x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
+    });
+    viewport.addEventListener('pointermove', e => {
+      if (!drag || !(e.buttons & 1)) return;
+      const dx = drag.x - e.clientX, dy = drag.y - e.clientY;
+      if (!viewport.hasPointerCapture(e.pointerId)) {
+        if (Math.hypot(dx,dy) < 4) return;
+        viewport.setPointerCapture(e.pointerId);
+        viewport.classList.add('reader-dragging');
+      }
+      viewport.scrollTo(drag.left + dx,drag.top + dy);
+    });
+    const release = () => {drag = null; viewport.classList.remove('reader-dragging');};
+    for (const event of ['pointerup','pointercancel','lostpointercapture']) viewport.addEventListener(event,release);
+    picture.draggable = false;
+    const minus = readerButton('minus','Уменьшить',() => setZoom(scale() / 1.25),'reader-square uml-zoom-button');
+    const plus = readerButton('plus','Увеличить',() => setZoom(scale() * 1.25),'reader-square uml-zoom-button');
+    const fit = readerButton('fit','Вся схема',() => {
+      if (zoom === 'fit') focusBlock();
+      else {zoom = 'fit'; size(); viewport.scrollTo(0,0);}
+    },'reader-fit');
+    const full = readerButton('full','На весь экран',() => {
+      const dialog = el('dialog','uml-dialog');
+      dialog.setAttribute('aria-label',model.title);
+      const placeholder = document.createComment('viewer');
+      frame.before(placeholder);
+      const done = readerButton('close','Закрыть',() => dialog.close());
+      const head = group('reader-dialog-head',el('h2','',model.title),done);
+      full.hidden = true;
+      dialog.append(head,frame);
+      document.body.append(dialog);
+      dialog.addEventListener('close',() => {
+        placeholder.replaceWith(frame);
+        full.hidden = false;
+        dialog.remove();
+        size();
+        center();
+        full.focus({preventScroll:true});
+      },{once:true});
+      dialog.showModal();
+      size();
+      center();
+    },'reader-full');
+    const steps = readerButton('steps','По шагам',() => {
+      showSteps(panel.hidden);
+      if (!panel.hidden) {
+        focusBlock();
+        if (compact.matches) frame.scrollIntoView({block:'start'});
+      }
+    },'reader-toggle');
+    steps.setAttribute('aria-controls',panel.id);
+    const toolbar = group('uml-toolbar actions',group('reader-zoom',minus,value,plus),fit,full,steps);
+    const tip = group('reader-help',readerIcon('drag'),el('span','','Перетащите схему для перемещения'),
+      readerIcon('select'),el('span','','Выберите блок, чтобы увидеть его связи'));
+    viewport.append(status,sheet);
+    frame.append(toolbar,stage,tip);
+    showSteps(!panel.hidden);
+    paint();
     const observer = new ResizeObserver(() => {
       if (!frame.isConnected) { observer.disconnect(); return; }
       size();
     });
     observer.observe(viewport);
     load();
-    return {frame, toolbar, resize:size};
+    return {frame, first, locate(id) {
+      select(id,id !== active);
+      frame.scrollIntoView({block:'start'});
+    }};
   }
 
   function modelPage(root, item, api) {
     root.classList.add('uml-page');
-    root.append(group('uml-page-header',
-      heading(item.title, '', action('Вернуться', () => api.back()),
-        action('Показать на карте', () => api.showOnMap('model', item.id)),
-        action('Копировать ссылку', () => api.copy('model', item.id))),
-      group('meta', tag(item.id), tag(labels[item.kind]), tag(sectionName(item.sectionId)), tag(labels[item.scope]),
-        item.kind !== 'state' ? tag('Дорожки ответственности') : null)),
-      viewer(item).frame);
+    const display = viewer(item);
+    const back = readerButton('back','Назад',() => api.back(),'reader-back');
+    const onMap = readerButton('map','На карте',() => api.showOnMap('model',item.id));
+    const copy = readerButton('link','Копировать ссылку',() => api.copy('model',item.id),'reader-copy');
+    const info = group('reader-info',el('span','reader-code',item.id),el('span','',labels[item.kind]),
+      el('span','reader-section',sectionName(item.sectionId)),el('span','reader-scope',labels[item.scope]));
+    root.append(group('uml-page-header',group('reader-nav',back,info,onMap,copy),
+      item.scope === 'poly' ? el('span','reader-proposal','Целевой контур Poly') : null,el('h1','',item.title)),display.frame);
     const raw = el('details', 'atlas-raw-transitions');
     raw.append(el('summary', '', 'Таблица переходов'), transitions(item));
     root.append(blockGroup('Описание модели',
       facts([['Запуск', item.trigger], ['Входные данные', item.inputs], ['Результат', item.outputs]])),
-      blockGroup('Блоки и переходы', transitionBlocks(item), raw));
+      blockGroup('Блоки и переходы', transitionBlocks(item,display), raw));
     if (item.notes?.length) root.append(blockGroup('Пояснения', textBlocks(item.notes, 'Примечание', 'note')));
     if (item.processIds.length) {
       root.append(blockGroup('Связанные процессы',
@@ -708,5 +981,5 @@
     }
     root.replaceChildren(panel);
   }
-  window.AtlasPages = { render };
+  window.AtlasPages = { render, search };
 })();

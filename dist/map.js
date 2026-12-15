@@ -7,12 +7,12 @@
   const lane = { inset: 20, separation: 102, gap: 20, cardHeight: 110, heading: 52 };
   const sectionOrder = ['collection', 'analytics', 'exchange', 'simulation', 'overview', 'poly'];
   const accent = {
-    overview: ['#eaf2ff', '#1d4ed8', '#b5caf4', 'M4 5h16M4 12h16M4 19h16M8 3v4m8 3v4m-8 3v4'],
-    collection: ['#e8f7f3', '#0f766e', '#addbd0', 'M4 17v3h16v-3M12 4v11m-4-4 4 4 4-4'],
-    analytics: ['#f1ecff', '#6d28d9', '#d2c2f0', 'M4 19h16M8 15v-3m4 3V8m4 7V5'],
-    exchange: ['#fff5de', '#92400e', '#edd29b', 'M5 8h14l-3-3m3 3-3 3M19 16H5l3-3m-3 3 3 3'],
-    simulation: ['#fcecf3', '#a21c59', '#efbad3', 'M4 12h4l2-5 4 10 2-5h4'],
-    poly: ['#edf1f5', '#334155', '#c4cedc', 'M5 5h5v5H5zM14 14h5v5h-5zM10 7.5h6v6.5'],
+    overview: ['#e8efff', '#3c63b3', '#b5caf4', 'M8 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM21 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9'],
+    collection: ['#dcf5ed', '#087967', '#addbd0', 'M4 5.5a8 3.2 0 1 0 16 0 8 3.2 0 1 0-16 0ZM4 5.5v13c0 4.2 16 4.2 16 0v-13M4 12c0 4.2 16 4.2 16 0'],
+    analytics: ['#eee9ff', '#7354bf', '#d2c2f0', 'M3 20h18M5 16v-4h3v4zm6 0V8h3v8zm6 0V4h3v12z'],
+    exchange: ['#fff0d6', '#ad6117', '#edd29b', 'M3 8h17l-4.5-4.5M21 16H4l4.5 4.5'],
+    simulation: ['#fce6ed', '#b04468', '#efbad3', 'M2 12h5l3-9 4.5 18 3-9H22'],
+    poly: ['#e5f1f8', '#2d708b', '#c4cedc', 'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4'],
     scenario: ['#f3edff', '#6b35a9', '#d2bff0', 'M4 5h6v5H4zM14 14h6v5h-6zM10 7.5h4v9h-4']
   };
   const typeNames = {
@@ -175,6 +175,8 @@
   }
 
   class AtlasMap {
+    static icon(key) { return icon(key); }
+    static color(key) { return accent[key] || accent.overview; }
     constructor(container, options = {}) {
       this.container = typeof container === 'string' ? document.querySelector(container) : container;
       this.options = options;
@@ -227,7 +229,7 @@
       };
       this.outButton = control('Уменьшить карту', '−', () => this.zoomBy(1 / 1.24));
       this.inButton = control('Увеличить карту', '+', () => this.zoomBy(1.24));
-      const fit = control('Показать всё', 'Показать всё', () => this.fit(), 'graph-fit');
+      const fit = control('Показать всё', 'Показать всё', () => this.fit(true), 'graph-fit');
       const zoom = div('graph-tool-group');
       zoom.append(this.outButton, this.zoomLabel, this.inButton, fit);
       const pan = div('graph-tool-group graph-pan-tools');
@@ -263,41 +265,63 @@
           ArrowLeft: () => this.panBy(58, 0), ArrowRight: () => this.panBy(-58, 0),
           ArrowUp: () => this.panBy(0, 58), ArrowDown: () => this.panBy(0, -58),
           '+': () => this.zoomBy(1.24), '=': () => this.zoomBy(1.24), '-': () => this.zoomBy(1 / 1.24),
-          Home: () => this.fit()
+          Home: () => this.fit(true)
         };
         if (keys[event.key]) { event.preventDefault(); keys[event.key](); }
       });
       this.clip.addEventListener('wheel', event => {
         if (event.target.closest('.graph-tools')) return;
+        if (!event.ctrlKey && !event.metaKey && !this.clip.closest('.is-expanded') &&
+          document.documentElement.scrollHeight > innerHeight + 3) return;
         event.preventDefault();
         const rect = this.clip.getBoundingClientRect();
         const delta = event.deltaY * (event.deltaMode === 1 ? 14 : 1);
         this.zoomBy(Math.exp(clamp(-delta * .002, -.36, .36)), event.clientX - rect.left, event.clientY - rect.top);
       }, { passive: false });
+      const points = new Map();
+      const gesture = () => {
+        const [a,b=a] = points.values();
+        const box = this.clip.getBoundingClientRect();
+        return { x:(a.x+b.x)/2-box.left, y:(a.y+b.y)/2-box.top,
+          distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)), camera:this.camera };
+      };
+      let suppress = false;
+      this.clip.addEventListener('click', event => {
+        if (suppress && event.detail) { event.preventDefault(); event.stopPropagation(); }
+        suppress = false;
+      },true);
       this.clip.addEventListener('pointerdown', event => {
-        if (event.button !== 0 || event.target.closest('[data-map-interactive]') || event.target.closest('.graph-tools')) return;
-        this.drag = { id: event.pointerId, x: event.clientX, y: event.clientY, camera: this.camera, moved: false };
-        this.clip.setPointerCapture(event.pointerId);
+        if (!points.size) suppress = false;
+        if (event.button !== 0 || event.target.closest('.graph-tools') || points.size >= 2) return;
+        points.set(event.pointerId, {x:event.clientX,y:event.clientY});
+        const target = event.target.closest('[data-map-interactive]');
+        this.drag = {...gesture(), interactive:!!target, moved:points.size > 1};
+        if (this.drag.moved) suppress = true;
+        (target || this.clip).setPointerCapture(event.pointerId);
       });
       this.clip.addEventListener('pointermove', event => {
-        if (this.drag?.id !== event.pointerId) return;
-        const dx = event.clientX - this.drag.x, dy = event.clientY - this.drag.y;
-        if (!this.drag.moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+        if (!points.has(event.pointerId)) return;
+        points.set(event.pointerId,{x:event.clientX,y:event.clientY});
+        const now = gesture();
+        if (!this.drag.moved && Math.abs(now.x-this.drag.x) + Math.abs(now.y-this.drag.y) < 6) return;
+        suppress = true;
         this.drag.moved = true;
         this.clip.classList.add('is-moving');
-        const { x, y, scale } = this.drag.camera;
-        this.setCamera({ x: x + dx, y: y + dy, scale });
+        const base = this.drag.camera;
+        const scale = clamp(base.scale * now.distance / this.drag.distance,.16,2.2);
+        this.setCamera({x:now.x-(this.drag.x-base.x)*scale/base.scale,y:now.y-(this.drag.y-base.y)*scale/base.scale,scale});
       });
       const endDrag = event => {
-        if (this.drag?.id !== event.pointerId) return;
-        const moved = this.drag.moved;
+        if (!points.delete(event.pointerId)) return;
+        if (points.size) { this.drag={...gesture(),moved:true}; return; }
+        const background = !this.drag.moved && !this.drag.interactive;
         this.drag = null;
         this.clip.classList.remove('is-moving');
-        if (this.clip.hasPointerCapture(event.pointerId)) this.clip.releasePointerCapture(event.pointerId);
-        if (!moved && event.type === 'pointerup') this.options.onBackground?.();
+        if (background && event.type === 'pointerup') this.options.onBackground?.();
       };
       this.clip.addEventListener('pointerup', endDrag);
       this.clip.addEventListener('pointercancel', endDrag);
+      this.clip.addEventListener('lostpointercapture', endDrag);
       this.observer = new ResizeObserver(() => this.resize());
       this.observer.observe(this.clip);
     }
@@ -323,23 +347,30 @@
       this.isFitted = fitted;
       this.scene.style.transform = 'translate(' + camera.x + 'px, ' + camera.y + 'px) scale(' + camera.scale + ')';
       this.zoomLabel.value = Math.round(camera.scale * 100) + '%';
-      this.outButton.disabled = camera.scale <= .34;
+      this.outButton.disabled = camera.scale <= .16;
       this.inButton.disabled = camera.scale >= 2.2;
       if (this.level !== undefined) this.cameras.set(this.level, this.camera);
       this.options.onCamera?.(this.camera);
     }
 
-    fit() {
+    fit(showAll = false) {
       const width = this.clip.clientWidth, height = this.clip.clientHeight;
       if (!width || !height) { this.needsFit = true; return; }
       this.needsFit = false;
       this.viewSize = { width, height };
-      const scale = clamp(Math.min((width - 18) / this.worldWidth, (height - 67) / this.worldHeight), .19, 1.23);
+      const scale = clamp(Math.min((width - 12) / this.worldWidth, (height - 58) / this.worldHeight), .16, 1.25);
+      if (!showAll && width < 720 && scale < .8 && this.items.size) {
+        const node = [...this.items.values()].find(entry=>entry.element.classList.contains('is-current')) || this.items.values().next().value;
+        const r = node.rect;
+        const k = Math.min(1,(width-32)/r.w);
+        this.setCamera({ x:Math.min(50,(width-r.w*k)/2)-r.x*k, y:Math.min(55,(height-60-r.h*k)/2)-r.y*k, scale:k });
+        return;
+      }
       this.setCamera({ x: (width - this.worldWidth * scale) / 2, y: Math.max(0, (height - 49 - this.worldHeight * scale) / 2), scale }, true);
     }
 
     zoomBy(factor, x = this.clip.clientWidth / 2, y = this.clip.clientHeight / 2) {
-      const old = this.camera, scale = clamp(old.scale * factor, Math.min(.34, old.scale), 2.2);
+      const old = this.camera, scale = clamp(old.scale * factor, .16, 2.2);
       this.setCamera({ x: x - (x - old.x) * scale / old.scale, y: y - (y - old.y) * scale / old.scale, scale });
     }
 
@@ -353,7 +384,7 @@
       const node = this.findItem(type, id);
       if (!node) return false;
       const { x, y, w, h } = node.rect;
-      const scale = Math.max(this.camera.scale, Math.min(.84, (this.clip.clientWidth - 40) / w));
+      const scale = Math.max(this.camera.scale, Math.min(1, (this.clip.clientWidth - 40) / w));
       this.setCamera({
         x: this.clip.clientWidth / 2 - (x + w / 2) * scale,
         y: (this.clip.clientHeight - 49) / 2 - (y + h / 2) * scale,
@@ -406,16 +437,19 @@
       const items = this.levelItems;
       const localRoutes = this.levelType === 'process' ? this.state.sectionRoutes || [] : [];
       const { columns } = world;
-      const { width: w, height: h } = card;
+      const overview = this.levelType === 'section';
+      const w = overview ? 248 : card.width, h = overview ? 146 : card.height;
+      this.clip.dataset.level = this.levelType;
       const modelLevel = this.levelType === 'model';
       const columnGap = modelLevel ? 42 : card.columnGap;
-      const nodeWidth = modelLevel ? world.modelWidth : world.width;
+      const nodeWidth = modelLevel ? Math.min(items.length, columns) * (w + columnGap) - columnGap + 70 :
+        overview ? 3*w + 2*columnGap + 74 : world.width;
       const laneWidth = localRoutes.length ? w + lane.separation : 0;
       const laneHeight = lane.heading + localRoutes.length * (lane.cardHeight + lane.gap);
       const rows = Math.max(1, Math.ceil(items.length / columns));
       const compact = rows > 2;
-      const top = compact ? 36 : world.top;
-      const bottom = compact ? 40 : world.bottom;
+      const top = compact || overview ? 36 : world.top;
+      const bottom = compact || overview ? 40 : world.bottom;
       const rowHeight = h + (compact ? 62 : card.rowGap);
       const contentHeight = top + (rows - 1) * rowHeight + h + bottom;
       this.worldHeight = Math.max(world.minHeight, contentHeight, laneHeight + lane.inset * 2);
@@ -473,8 +507,7 @@
         const members = new Set((item.related || []).map(relation => relation.to));
         label = processCount(members.size) + ' в разделе';
       } else if (type === 'model') {
-        const kind = item.kind === 'state' ? 'Диаграмма состояний' : 'Диаграмма деятельности';
-        label = item.id + ' · ' + kind;
+        label = item.id + ' · ' + (item.kind === 'state' ? 'Состояния' : 'Деятельность');
       } else {
         const models = modelCount(item.modelIds.length);
         label = type === 'process' ? models : item.processIds.length
@@ -485,16 +518,43 @@
       const badge = make('span', 'graph-node-badge');
       badge.hidden = true;
       node.append(title, description, meta, badge);
-      node.title = item.title;
+      node.title = [item.title, description.textContent].filter(Boolean).join('\n');
+      const highlight = () => this.trace(item.id);
+      node.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') highlight(); });
+      node.addEventListener('pointerleave', () => this.trace());
+      node.addEventListener('blur', () => this.trace());
       node.setAttribute('aria-label', item.title + '. ' + label);
       node.addEventListener('click', () => this.options.onSelect?.(type, item.id));
       node.addEventListener('focus', () => {
         if (!node.matches(':focus-visible')) return;
+        highlight();
         const box = node.getBoundingClientRect(), clip = this.clip.getBoundingClientRect();
         if (box.left < clip.left || box.right > clip.right || box.top < clip.top || box.bottom > clip.bottom - 49) this.focus(type, item.id);
       });
       this.nodeLayer.append(node);
       this.items.set(item.id, { item, type, element: node, badge, rect });
+    }
+
+    trace(id, connection) {
+      const neighbours = new Set();
+      const active = Boolean(id || connection) && this.edges.size > 0;
+      for (const [key, edge] of this.edges) {
+        const match = active && (connection ? key === connection : id === edge.from || id === edge.to);
+        if (match) { neighbours.add(edge.from); neighbours.add(edge.to); }
+        for (const el of [edge.path, edge.badge, edge.halo]) {
+          el.classList.toggle('on-path', match);
+          el.classList.toggle('off-path', active && !match);
+        }
+        if (!edge.membership) {
+          const color = match || edge.path.classList.contains('is-active') ? 'active' : 'edge';
+          edge.path.setAttribute('marker-end', 'url(#atlas-' + this.instance + '-' + color + ')');
+        }
+      }
+      for (const [key, entry] of this.items) {
+        entry.element.classList.toggle('on-path', neighbours.has(key));
+      }
+      const edge = this.edges.get(connection);
+      this.options.onTrace?.(edge ? [edge.from, edge.to].map(k => this.items.get(k).item.title).join(edge.membership ? ' · ' : ' → ') : '');
     }
 
     makeConnections(localRoutes) {
@@ -564,6 +624,12 @@
           if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); show(); }
         });
         hit.addEventListener('click', show);
+        for (const el of [badge, hit]) {
+          el.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') this.trace(null, key); });
+          el.addEventListener('pointerleave', () => this.trace());
+        }
+        badge.addEventListener('focus', () => this.trace(null, key));
+        badge.addEventListener('blur', () => this.trace());
         if (membership) membershipLayer.append(hit, path);
         else layer.append(halo, hit, path);
         labels.append(badge);
@@ -573,6 +639,7 @@
     }
 
     decorate() {
+      this.trace();
       const state = this.state;
       const modelLevel = this.levelType === 'model';
       const locate = id => this.level ? id : this.processes.get(id)?.sectionId;

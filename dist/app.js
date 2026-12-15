@@ -11,7 +11,7 @@ if (!registry || !window.AtlasMap || !window.AtlasPages || !window.AtlasScenario
 const { sections, models, processes, routes, relations, sectionRoutes, routeTransitions, version } = registry;
 const byId = items => new Map(items.map(item => [item.id, item]));
 const index = { section: byId(sections), model: byId(models), process: byId(processes), scenario: byId(routes) };
-const titles = { atlas: 'Карта атласа', processes: 'Процессы', models: 'Модели', scenarios: 'Сквозные сценарии', search: 'Поиск', 'not-found': 'Страница не найдена' };
+const titles = { atlas: 'Карта процессов', processes: 'Процессы', models: 'UML-модели', scenarios: 'Сквозные сценарии', search: 'Поиск', 'not-found': 'Страница не найдена' };
 const blankFilters = () => ({ section: '', scope: '', kind: '', status: '' });
 const baseMap = () => ({ sectionId: null, processId: null, camera: null, selected: null, showRelations: false });
 const base = () => ({ view: 'atlas', id: null, tab: 'overview', query: '', filters: blankFilters(), map: baseMap(), free: null, scenario: null });
@@ -143,6 +143,7 @@ function persist(method = 'replaceState') {
 
 function closeMenu() {
   document.body.classList.remove('menu-open');
+  portal.hideSearch();
   $('menu-toggle').setAttribute('aria-expanded', 'false');
 }
 
@@ -164,7 +165,12 @@ function go(view, id = null, options = {}) {
 
 function back() {
   if (previousViews > 0) history.back();
-  else go('atlas');
+  else {
+    const model = state.view === 'model' && index.model.get(state.id);
+    const parent = model && index.process.get(model.processIds[0]);
+    setLevel(model?.sectionId || index.process.get(state.id)?.sectionId || null,
+      parent?.modelIds.length > 1 ? parent.id : null);
+  }
 }
 
 function copy(view, id, options = {}) {
@@ -184,16 +190,16 @@ function activeMatches() {
 
 function updateChrome() {
   const path = index[state.view]?.get(state.id)?.title || titles[state.view];
-  const context = [index.section.get(state.map.sectionId)?.title, index.process.get(state.map.processId)?.title, currentRoute()?.title].filter(Boolean).join(' / ');
-  $('breadcrumb').textContent = state.view === 'atlas' && context ? 'Карта атласа / ' + context : path || 'Атлас процессов';
-  document.title = (path || 'Карта атласа') + ' · Атлас процессов';
+  const sectionId = portal.navigation(path);
   document.querySelectorAll('.nav-link').forEach(node => {
-    const active = node.dataset.view === state.view || (node.dataset.view === 'processes' && state.view === 'process') || (node.dataset.view === 'models' && state.view === 'model');
+    const active = (node.dataset.view === 'atlas' ? state.view === 'atlas' && !state.scenario && !sectionId : node.dataset.view === state.view) ||
+      (node.dataset.view === 'scenarios' && state.view === 'atlas' && state.scenario) ||
+      (node.dataset.view === 'processes' && state.view === 'process') || (node.dataset.view === 'models' && state.view === 'model');
     if (active) node.setAttribute('aria-current', 'page');
     else node.removeAttribute('aria-current');
   });
   document.querySelectorAll('.section-link').forEach(node => {
-    if (node.dataset.section === (state.view === 'section' ? state.id : state.map.sectionId)) node.setAttribute('aria-current', 'page');
+    if (node.dataset.section === sectionId) node.setAttribute('aria-current', 'page');
     else node.removeAttribute('aria-current');
   });
 }
@@ -215,6 +221,7 @@ function buildMapPage() {
   });
   map = new window.AtlasMap($('map-host'), {
     onSelect: openAtlasNode,
+    onTrace: portal.trace,
     onBackground() { closeInspector(false); },
     onRelations(items, connection) {
       relationPick = { items, connection };
@@ -225,6 +232,7 @@ function buildMapPage() {
   });
   listKey = '';
   buildFilters();
+  portal.setupMap();
 }
 
 function buildSelect(label, choices, value, callback) {
@@ -242,7 +250,7 @@ function buildSelect(label, choices, value, callback) {
 
 function buildFilters() {
   const panel = $('map-filters');
-  panel.append(buildSelect('Сценарий', [['', 'Свободный просмотр'], ...routes.map(route => [route.id, route.title])], state.scenario?.routeId, id => id ? startScenario(id) : closeScenario()));
+  panel.append(buildSelect('Сценарий', [['', 'Выбрать сценарий'], ...routes.map(route => [route.id, route.title])], state.scenario?.routeId, id => id ? startScenario(id) : closeScenario()));
   const disclosure = element('details', 'filter-popover');
   disclosure.id = 'filter-popover';
   disclosure.append(element('summary', '', 'Фильтры'));
@@ -299,7 +307,7 @@ function renderMapPage() {
       (!kind || model.kind === kind) && (!scope || model.scope === scope) &&
       (!status || model.documentationStatus === status);
   });
-  $('atlas-heading').textContent = process?.title || section?.title || 'Карта атласа';
+  $('atlas-heading').textContent = process?.title || section?.title || titles.atlas;
   $('atlas-level').hidden = !section;
   $('atlas-level').textContent = process ? 'Назад к разделу' : 'Назад к атласу';
   const description = $('atlas-description');
@@ -308,8 +316,9 @@ function renderMapPage() {
     description.textContent = process ? 'О процессе' : 'О разделе';
     description.href = url(process ? 'process' : 'section', process?.id || section.id);
   }
-  $('map-summary').textContent = process ? process.goal + ' · ' + schemeCount(process.modelIds.length) :
-    section ? section.description : numberLabel(sections.length, 'раздел', 'раздела', 'разделов') + ' · ' + numberLabel(processes.length, 'процесс', 'процесса', 'процессов') + ' · ' + schemeCount(models.length);
+  $('map-summary').textContent = process ? schemeCount(modelIds.length) + ' · Выберите схему, чтобы открыть её' :
+    section ? (section.processIds.length ? numberLabel(section.processIds.length, 'процесс', 'процесса', 'процессов') + ' · ' : '') + schemeCount(section.modelIds.length)
+    : numberLabel(sections.length, 'раздел', 'раздела', 'разделов') + ' · ' + numberLabel(processes.length, 'процесс', 'процесса', 'процессов') + ' · ' + schemeCount(models.length);
   $('map-filters').querySelector('select').value = route?.id || '';
   $('scenario-steps-jump').hidden = !route;
   const filters = $('map-filter-fields');
@@ -339,6 +348,7 @@ function renderMapPage() {
   renderInspector();
   renderSectionHandoffs(section, modelIds ? [] : confirmed);
   window.AtlasScenario.render($('scenario-panel'), state.scenario || {}, scenarioApi);
+  portal.refreshMap();
 }
 
 function renderObjectList(section, process, modelIds, modelMatches, matches, localRoutes) {
@@ -352,11 +362,11 @@ function renderObjectList(section, process, modelIds, modelMatches, matches, loc
     type === 'process' ? section.processIds.filter(id => !matches || matches.includes(id)).map(id => index.process.get(id)) :
       sections.filter(s => !matches || s.processIds.some(id => matches.includes(id)) || (state.filters.section === s.id && !s.processIds.length));
   if (!items.length && !localRoutes.length) target.append(element('p', 'empty', 'По выбранным условиям объектов нет.'));
-  for (const item of items) {
-    target.append(control(type === 'model' ? item.id + ' · ' + item.title : item.title,
-      () => openAtlasNode(type, item.id), 'secondary atlas-child-card'));
+  for (const item of items) target.append(portal.card(type, item));
+  if (localRoutes.length) {
+    target.append(element('h2', '', 'Сквозные сценарии раздела'));
+    for (const route of localRoutes) target.append(portal.card('scenario', route));
   }
-  for (const route of localRoutes) target.append(control('Сценарий · ' + route.title, () => startScenario(route.id), 'secondary atlas-child-card'));
 }
 
 function renderSectionHandoffs(section, transitions) {
@@ -584,6 +594,7 @@ function showOnMap(type, id) {
   relationPick = null;
   closeMenu();
   render();
+  portal.showGraph();
   map.fit();
   map.focus(type, id);
   renderInspector(true);
@@ -594,7 +605,11 @@ function showOnMap(type, id) {
 function startScenario(id, sectionId) {
   const route = index.scenario.get(id);
   if (!route) return;
-  const changeSection = sectionId && (state.map.sectionId !== sectionId || state.map.processId);
+  closeMenu();
+  if (!sectionId && (state.map.processId || !(sectionRoutes[state.map.sectionId] || []).some(r => r.id === id))) {
+    sectionId = null;
+  } else if (!sectionId) sectionId = state.map.sectionId;
+  const changeSection = state.map.sectionId !== sectionId || state.map.processId;
   if (state.view === 'atlas' && state.scenario?.routeId === id && !changeSection) return;
   persist();
   if (!state.scenario) state.free = duplicate(state.map);
@@ -607,6 +622,7 @@ function startScenario(id, sectionId) {
   render();
   persist('pushState');
   announce('Выбран сценарий ' + route.title);
+  portal.revealScenario();
 }
 
 function closeScenario() {
@@ -620,6 +636,7 @@ function closeScenario() {
   render();
   persist('pushState');
   $('map-filters')?.querySelector('select')?.focus({ preventScroll: true });
+  window.scrollTo(0,0);
 }
 
 function focusStep() {
@@ -694,12 +711,14 @@ const pageApi = {
 };
 
 function render(focus = false) {
+  portal.exitExpanded();
   updateChrome();
   const key = state.view + ':' + (state.id || '');
   if (state.view === 'atlas') renderMapPage();
   else {
     if (map) { map.destroy(); map = null; }
     window.AtlasPages.render(screen, state, pageApi);
+    portal.styleRecords();
   }
   if (focus && key !== lastViewKey) {
     window.scrollTo(0, 0);
@@ -719,7 +738,7 @@ for (const section of sections) {
 document.querySelectorAll('[data-view]').forEach(node => node.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
   event.preventDefault();
-  if (node.dataset.view === 'atlas') setLevel(null);
+  if (node.dataset.view === 'atlas') portal.home();
   else go(node.dataset.view);
 }));
 $('menu-toggle').addEventListener('click', () => {
@@ -727,9 +746,10 @@ $('menu-toggle').addEventListener('click', () => {
   $('menu-toggle').setAttribute('aria-expanded', String(open));
 });
 document.addEventListener('keydown', event => {
+  if (event.defaultPrevented) return;
   if (event.key === 'Escape' && document.body.classList.contains('menu-open')) closeMenu();
   else if (event.key === 'Escape' && state.view === 'atlas' && !document.querySelector('dialog[open]')) closeInspector();
-  else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); $('top-query').focus(); }
+  else if ((event.ctrlKey || event.metaKey) && event.code === 'KeyK') { event.preventDefault(); portal.focusSearch(); }
 });
 $('top-search').addEventListener('submit', event => { event.preventDefault(); go('search', null, { query: $('top-query').value.trim() }); });
 $('publication').textContent = 'Материалы · ' + (version.id || version);
@@ -762,6 +782,7 @@ function restore(saved) {
 }
 
 window.addEventListener('popstate', event => restore(event.state));
+portal.init();
 restore(originalState);
 if (state.scenario?.stepId && !originalState?.atlasState) focusStep();
 persist();
