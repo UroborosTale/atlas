@@ -11,7 +11,7 @@ if (!registry || !window.AtlasMap || !window.AtlasPages || !window.AtlasScenario
 const { sections, models, processes, routes, relations, sectionRoutes, routeTransitions, version } = registry;
 const byId = items => new Map(items.map(item => [item.id, item]));
 const index = { section: byId(sections), model: byId(models), process: byId(processes), scenario: byId(routes) };
-const titles = { atlas: 'Карта процессов', processes: 'Процессы', models: 'UML-модели', scenarios: 'Сквозные сценарии', search: 'Поиск', 'not-found': 'Страница не найдена' };
+const titles = { home: 'Обзор', atlas: 'Карта процессов', processes: 'Процессы', models: 'UML-модели', scenarios: 'Сквозные сценарии', search: 'Поиск', 'not-found': 'Страница не найдена' };
 const blankFilters = () => ({ section: '', scope: '', kind: '', status: '' });
 const baseMap = () => ({ sectionId: null, processId: null, camera: null, selected: null, showRelations: false });
 const base = () => ({ view: 'atlas', id: null, tab: 'overview', query: '', filters: blankFilters(), map: baseMap(), free: null, scenario: null });
@@ -65,7 +65,7 @@ function url(view, id, options = {}) {
     if (options.step) params.set('step', options.step);
     if (options.path?.length) params.set('path', options.path.join(','));
   } else {
-    if (view !== 'atlas') params.set('view', view);
+    if (view !== 'home' && !(view === 'atlas' && (options.section || options.process))) params.set('view', view);
     if (id) params.set('id', id);
     if (view === 'process' && options.tab && options.tab !== 'overview') params.set('tab', options.tab);
     if (view === 'search' && options.query) params.set('q', options.query);
@@ -105,7 +105,8 @@ function fromUrl() {
   const next = base();
   const params = new URLSearchParams(location.search);
   const legacyModel = params.get('model');
-  const view = params.get('view') || (legacyModel ? 'model' : 'atlas');
+  const mapLink = ['section', 'process', 'scenario', 'route'].some(key => params.has(key));
+  const view = params.get('view') || (legacyModel ? 'model' : mapLink ? 'atlas' : 'home');
   const id = params.get('id') || legacyModel;
   const routeId = params.get('scenario') || (!legacyModel && params.get('route'));
   if (view === 'atlas') {
@@ -128,11 +129,11 @@ function fromUrl() {
     next.scenario = { routeId, stepId, trail, follow: true, complete: false };
     return next;
   }
-  next.view = titles[view] || index[view] ? view : 'not-found';
+  next.view = Object.hasOwn(titles, view) || Object.hasOwn(index, view) ? view : 'not-found';
   next.id = id;
   next.tab = ['overview', 'diagrams', 'io', 'relations'].includes(params.get('tab')) ? params.get('tab') : 'overview';
   next.query = params.get('q') || '';
-  if (index[view] && !index[view].has(id)) next.view = 'not-found';
+  if (Object.hasOwn(index, view) && !index[view].has(id)) next.view = 'not-found';
   return next;
 }
 
@@ -143,6 +144,7 @@ function persist(method = 'replaceState') {
 
 function closeMenu() {
   document.body.classList.remove('menu-open');
+  document.querySelector('.workspace').inert = false;
   portal.hideSearch();
   $('menu-toggle').setAttribute('aria-expanded', 'false');
 }
@@ -150,8 +152,13 @@ function closeMenu() {
 function go(view, id = null, options = {}) {
   if (view === 'scenario') return startScenario(id);
   if (view === 'atlas' && options.section) return setLevel(options.section, options.process || null);
+  if (view === 'home' || view === 'atlas') return portal.openRoot(view);
   const same = state.view === view && state.id === id;
   persist();
+  // The previous history entry keeps the scenario and its branch for Back.
+  state.scenario = null;
+  state.free = null;
+  if (state.view !== view && ['processes', 'models'].includes(view)) state.filters = blankFilters();
   state.view = index[view] && !index[view].has(id) ? 'not-found' : view;
   state.id = id;
   state.query = options.query ?? (view === 'search' ? state.query : '');
@@ -173,9 +180,16 @@ function back() {
   }
 }
 
+let copyTimer;
 function copy(view, id, options = {}) {
   const href = new URL(url(view, id, options), location.href).href;
-  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(href).then(() => announce('Ссылка скопирована')).catch(() => window.prompt('Скопируйте ссылку', href));
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(href).then(() => {
+    const message = $('copy-notice');
+    message.hidden = false;
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { message.hidden = true; }, 2200);
+    announce('Ссылка скопирована');
+  }).catch(() => window.prompt('Скопируйте ссылку', href));
   else window.prompt('Скопируйте ссылку', href);
 }
 
@@ -191,8 +205,9 @@ function activeMatches() {
 function updateChrome() {
   const path = index[state.view]?.get(state.id)?.title || titles[state.view];
   const sectionId = portal.navigation(path);
-  document.querySelectorAll('.nav-link').forEach(node => {
-    const active = (node.dataset.view === 'atlas' ? state.view === 'atlas' && !state.scenario && !sectionId : node.dataset.view === state.view) ||
+  document.querySelectorAll('.nav-link,.top-nav a').forEach(node => {
+    const active = (node.dataset.view === 'atlas' ? state.view === 'atlas' && !state.scenario : node.dataset.view === state.view) ||
+      (node.dataset.view === 'home' && state.view === 'section') ||
       (node.dataset.view === 'scenarios' && state.view === 'atlas' && state.scenario) ||
       (node.dataset.view === 'processes' && state.view === 'process') || (node.dataset.view === 'models' && state.view === 'model');
     if (active) node.setAttribute('aria-current', 'page');
@@ -206,13 +221,14 @@ function updateChrome() {
 
 function buildMapPage() {
   screen.innerHTML = '<div class="screen-header"><div><button type="button" id="atlas-level" class="button secondary atlas-back" hidden></button><h1 id="atlas-heading">Карта атласа</h1><p class="lead" id="map-summary"></p></div><div class="actions"><a id="atlas-description" class="button secondary" hidden></a></div></div>' +
-    '<div class="atlas-toolbar" aria-label="Управление картой"><div class="filter-row" id="map-filters"></div><details class="legend"><summary>Легенда</summary><div class="legend-body"><p><strong>Стрелка</strong> показывает направление связи. Нажмите на линию или счётчик, чтобы открыть подробности.</p><p><strong>Фиолетовый пунктир</strong> соединяет сквозной сценарий с процессами, которые в него входят.</p><p><strong>Синяя стрелка</strong> выделяет подтверждённый переход в выбранном сценарии. Метка «Шаг» показывает текущую позицию.</p></div></details></div>' +
+    '<div class="atlas-toolbar" aria-label="Управление картой"><div class="filter-row" id="map-filters"></div><details class="legend"><summary>Легенда</summary><div class="legend-body"></div></details></div>' +
     '<div class="atlas-layout"><section class="map-workspace" aria-label="Область карты"><div id="map-host"></div><details id="accessible-map-list"><summary>Список объектов карты</summary><div id="map-object-list"></div></details></section><aside class="inspector" id="inspector" aria-label="Сведения об объекте" hidden></aside></div>' +
     '<section id="section-handoffs" class="section-handoffs" aria-label="Переходы сценария между разделами" hidden></section>' +
     '<section class="scenario-panel" id="scenario-panel" aria-label="Сквозной сценарий" hidden></section>';
   $('atlas-level').addEventListener('click', () => {
     setLevel(state.map.processId ? state.map.sectionId : null, null, { fit: false });
   });
+  screen.prepend($('scenario-panel'));
   $('atlas-description').addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -307,9 +323,15 @@ function renderMapPage() {
       (!kind || model.kind === kind) && (!scope || model.scope === scope) &&
       (!status || model.documentationStatus === status);
   });
+  const level = route ? 'h2' : 'h1';
+  if ($('atlas-heading').localName !== level) {
+    const heading = element(level);
+    heading.id = 'atlas-heading';
+    $('atlas-heading').replaceWith(heading);
+  }
   $('atlas-heading').textContent = process?.title || section?.title || titles.atlas;
   $('atlas-level').hidden = !section;
-  $('atlas-level').textContent = process ? 'Назад к разделу' : 'Назад к атласу';
+  $('atlas-level').textContent = process ? 'К разделу' : 'К общей карте';
   const description = $('atlas-description');
   description.hidden = !section;
   if (section) {
@@ -597,6 +619,7 @@ function showOnMap(type, id) {
   portal.showGraph();
   map.fit();
   map.focus(type, id);
+  window.scrollTo(0, 0);
   renderInspector(true);
   $('inspector').querySelector('h2')?.focus({ preventScroll: true });
   persist('pushState');
@@ -606,17 +629,18 @@ function startScenario(id, sectionId) {
   const route = index.scenario.get(id);
   if (!route) return;
   closeMenu();
-  if (!sectionId && (state.map.processId || !(sectionRoutes[state.map.sectionId] || []).some(r => r.id === id))) {
+  if (!sectionId && (state.view !== 'atlas' || state.map.processId || !(sectionRoutes[state.map.sectionId] || []).some(r => r.id === id))) {
     sectionId = null;
   } else if (!sectionId) sectionId = state.map.sectionId;
   const changeSection = state.map.sectionId !== sectionId || state.map.processId;
   if (state.view === 'atlas' && state.scenario?.routeId === id && !changeSection) return;
   persist();
+  const returnTo = state.view === 'atlas' ? state.scenario?.returnTo : {view: state.view, id: state.id, tab: state.tab};
   if (!state.scenario) state.free = duplicate(state.map);
   if (changeSection) state.map = { ...baseMap(), sectionId };
   state.view = 'atlas';
   state.id = null;
-  state.scenario = { routeId: id, stepId: null, trail: [], follow: state.scenario?.follow ?? true, complete: false };
+  state.scenario = { routeId: id, stepId: null, trail: [], follow: state.scenario?.follow ?? true, complete: false, returnTo };
   relationPick = null;
   previousViews += 1;
   render();
@@ -628,12 +652,14 @@ function startScenario(id, sectionId) {
 function closeScenario() {
   if (!state.scenario) return;
   persist();
+  const returnTo = state.scenario.returnTo;
   state.scenario = null;
   state.map = duplicate(state.free) || baseMap();
   state.free = null;
+  if (returnTo) Object.assign(state, returnTo);
   relationPick = null;
   previousViews += 1;
-  render();
+  render(true);
   persist('pushState');
   $('map-filters')?.querySelector('select')?.focus({ preventScroll: true });
   window.scrollTo(0,0);
@@ -695,12 +721,20 @@ const scenarioApi = {
   step: setStep, previous: () => setStep(null, true), closeScenario,
   openProcess: id => go('process', id), openModel: id => go('model', id),
   follow(value) { state.scenario.follow = value; renderMapPage(); if (value) focusStep(); persist(); },
-  focusStep,
+  focusStep() {
+    portal.showGraph();
+    focusStep();
+    const heading = $('atlas-heading');
+    heading.scrollIntoView({ block: 'start' });
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  },
   finish() { state.scenario.complete = true; renderMapPage(); persist(); },
   copyStep() { const s = state.scenario; copy('scenario', s.routeId, { step: s.stepId, path: s.trail }); }
 };
 
 const pageApi = {
+  icon: portal.icon,
   go, back, showOnMap, copy, url, startScenario, filter,
   query(value) {
     state.query = value;
@@ -712,13 +746,17 @@ const pageApi = {
 
 function render(focus = false) {
   portal.exitExpanded();
+  document.body.dataset.view = state.view;
   updateChrome();
   const key = state.view + ':' + (state.id || '');
   if (state.view === 'atlas') renderMapPage();
   else {
     if (map) { map.destroy(); map = null; }
-    window.AtlasPages.render(screen, state, pageApi);
-    portal.styleRecords();
+    if (state.view === 'home') renderOverview();
+    else {
+      window.AtlasPages.render(screen, state, pageApi);
+      portal.styleRecords();
+    }
   }
   if (focus && key !== lastViewKey) {
     window.scrollTo(0, 0);
@@ -730,24 +768,29 @@ function render(focus = false) {
 }
 
 for (const section of sections) {
-  const item = anchor('atlas', null, section.title, { section: section.id, className: 'section-link' });
+  const item = anchor('section', section.id, section.title, { className: 'section-link' });
   item.dataset.section = section.id;
   $('section-nav').append(item);
 }
 
-document.querySelectorAll('[data-view]').forEach(node => node.addEventListener('click', event => {
+for (const item of [...document.querySelectorAll('.top-nav a')].reverse()) {
+  const link = item.cloneNode(true);
+  link.className = 'nav-link';
+  document.querySelector('.main-nav').prepend(link);
+}
+document.querySelectorAll('a[data-view]').forEach(node => node.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
   event.preventDefault();
-  if (node.dataset.view === 'atlas') portal.home();
-  else go(node.dataset.view);
+  go(node.dataset.view);
 }));
 $('menu-toggle').addEventListener('click', () => {
   const open = document.body.classList.toggle('menu-open');
+  document.querySelector('.workspace').inert = open;
   $('menu-toggle').setAttribute('aria-expanded', String(open));
 });
 document.addEventListener('keydown', event => {
   if (event.defaultPrevented) return;
-  if (event.key === 'Escape' && document.body.classList.contains('menu-open')) closeMenu();
+  if (event.key === 'Escape' && document.body.classList.contains('menu-open')) { closeMenu(); $('menu-toggle').focus(); }
   else if (event.key === 'Escape' && state.view === 'atlas' && !document.querySelector('dialog[open]')) closeInspector();
   else if ((event.ctrlKey || event.metaKey) && event.code === 'KeyK') { event.preventDefault(); portal.focusSearch(); }
 });
@@ -767,6 +810,7 @@ window.addEventListener('focus', checkVersion);
 window.setInterval(checkVersion, 120000);
 
 function restore(saved) {
+  closeMenu();
   state = saved?.atlasState || fromUrl();
   state.filters = { ...blankFilters(), ...state.filters };
   state.map = { ...baseMap(), ...state.map };

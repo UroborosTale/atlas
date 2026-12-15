@@ -117,7 +117,8 @@
     const box = el('div', 'filter-row');
     const filters = state.filters || {};
     const choices = [
-      ['section', 'Раздел', [...data().sections].map(([id, value]) => [id, value.title])],
+      ['section', 'Раздел', [...data().sections].filter(([, value]) => view === 'models' || value.processIds.length)
+        .map(([id, value]) => [id, value.title])],
       ['scope', 'Контур', [['current', labels.current], ['poly', labels.poly]]]
     ];
     if (view === 'models') choices.push(['kind', 'Тип модели', [['activity', labels.activity], ['state', labels.state]]]);
@@ -163,17 +164,30 @@
   function processRecord(item, api) {
     return record(api, {
       view: 'process', id: item.id, title: item.title, summary: textValue(item.goal)[0],
-      meta: [item.id, sectionName(item.sectionId), modelsCount(item.modelIds.length)],
+      meta: [sectionName(item.sectionId), modelsCount(item.modelIds.length)],
       actions: [action('Показать на карте', () => api.showOnMap('process', item.id))]
     });
   }
 
-  function modelRecord(item, api, showMap = false) {
-    return record(api, {
-      view: 'model', id: item.id, title: item.title, summary: item.trigger,
-      meta: [item.id, labels[item.kind], sectionName(item.sectionId), labels[item.scope]],
-      actions: showMap ? [action('Показать на карте', () => api.showOnMap('model', item.id))] : []
-    });
+  function directory(entries, isModels, api) {
+    const list = el('div', 'directory');
+    const view = isModels ? 'model' : 'process';
+    for (const item of entries) {
+      const row = el('div', 'entry');
+      const read = link(api, '', view, item.id);
+      const copy = el('span', 'entry-copy');
+      copy.append(el('strong', '', item.title), el('span', '', isModels ? item.trigger : textValue(item.goal)[0]));
+      if (isModels) read.append(el('span', 'entry-code', item.id));
+      read.append(copy, el('span', 'entry-meta', isModels ? labels[item.kind] : modelsCount(item.modelIds.length)));
+      const locate = action('', () => api.showOnMap(view, item.id), 'entry-locate');
+      locate.title = 'Показать на карте';
+      locate.setAttribute('aria-label', 'Показать на карте — ' + item.title);
+      locate.append(api.icon('map'));
+      read.append(api.icon('next'));
+      row.append(read, locate);
+      list.append(row);
+    }
+    return list;
   }
 
   function catalog(root, state, api) {
@@ -183,21 +197,32 @@
       (!filters.section || item.sectionId === filters.section) &&
       (!filters.scope || item.scope === filters.scope) &&
       (!isModels || !filters.kind || item.kind === filters.kind));
-    root.append(heading(isModels ? 'Модели' : 'Процессы'), catalogHeader(state.view, state, api),
+    root.append(heading(isModels ? 'UML-модели' : 'Процессы', isModels
+      ? 'Выберите схему, чтобы изучить действия участников и переходы между ними.'
+      : 'Кто участвует в процессе, с чего он начинается и чем заканчивается.'), catalogHeader(state.view, state, api),
       el('p', 'status', isModels ? modelsCount(entries.length) : processesCount(entries.length)));
-    const build = isModels ? item => modelRecord(item, api, true) : item => processRecord(item, api);
-    if (entries.length) root.append(group('cards', ...entries.map(build)));
-    else root.append(empty('Нет совпадений', 'Измените раздел, контур или тип модели.'));
+    if (!entries.length) root.append(empty('Нет совпадений', 'Измените раздел, контур или тип модели.'));
+    for (const section of data().sections.values()) {
+      const members = entries.filter(entry => entry.sectionId === section.id);
+      if (!members.length) continue;
+      const group = blockGroup(section.title, directory(members, isModels, api));
+      const icon = window.AtlasMap.icon(section.id);
+      icon.style.color = window.AtlasMap.color(section.id)[1];
+      group.querySelector('h2').prepend(icon);
+      root.append(group);
+    }
   }
 
   function sectionPage(root, item, api) {
     root.append(heading(item.title, item.description,
       action('Показать на карте', () => api.showOnMap('section', item.id)),
       action('Копировать ссылку', () => api.copy('section', item.id))));
-    root.append(facts([['Контур', labels[item.scope]], ['Процессы', String(item.processIds.length)], ['UML-модели', String(item.modelIds.length)]]));
+    const stats = [labels[item.scope], modelsCount(item.modelIds.length)];
+    if (item.processIds.length) stats.splice(1, 0, processesCount(item.processIds.length));
+    root.append(el('p', 'meta section-summary', stats.join('  ·  ')));
     if (item.processIds.length) {
       root.append(blockGroup('Процессы раздела',
-        group('cards', ...item.processIds.map(id => processRecord(data().processes.get(id), api)))));
+        directory(item.processIds.map(id => data().processes.get(id)), false, api)));
     }
     const localRoutes = data().source.sectionRoutes[item.id];
     if (localRoutes.length) {
@@ -206,24 +231,26 @@
         const localProcesses = [...new Set(route.steps.map(step => step.processId))];
         info.append(el('h3', '', route.title), list(route.summary),
           el('p', 'meta', localProcesses.map(id => data().processes.get(id).title).join(' · ')),
-          group('actions', action('Открыть на карте раздела', () => api.startScenario(route.id, item.id), 'primary')));
+          group('actions', action('Открыть сценарий', () => api.startScenario(route.id, item.id), 'secondary')));
         return info;
       });
       root.append(blockGroup('Сквозные сценарии раздела', group('cards', ...cards)));
     }
     root.append(blockGroup('UML-модели раздела',
-      group('cards', ...item.modelIds.map(id => modelRecord(data().models.get(id), api)))));
+      directory(item.modelIds.map(id => data().models.get(id)), true, api)));
   }
 
   function scenariosPage(root, api) {
-    root.append(heading('Сквозные сценарии'));
-    const cards = el('div', 'cards');
+    root.append(heading('Сквозные сценарии', 'Пройдите путь от первого события до результата и посмотрите, как связаны процессы разных разделов.'));
+    const cards = el('div', 'cards route-catalog');
     for (const route of data().scenarios.values()) {
       const info = el('article', 'record');
-      info.append(group('meta', tag(labels[route.scope]), tag(route.mode === 'overview' ? 'Требует уточнения' : '')),
-        el('h2', '', route.title), list(route.goal), facts([['Начало', route.start], ['Результат', route.outcome]]),
+      const more = el('details');
+      more.append(el('summary', '', 'Начало и результат'), facts([['Начало', route.start], ['Результат', route.outcome]]));
+      info.append(group('meta', api.icon('route'), tag(labels[route.scope]), route.mode === 'overview' ? tag('Требует уточнения') : null),
+        el('h2', '', route.title), list(route.goal), more,
         group('actions',
-          action(route.mode === 'overview' ? 'Открыть обзор' : 'Пройти по шагам', () => api.startScenario(route.id), 'primary')));
+          link(api, 'Открыть сценарий', 'scenario', route.id)));
       cards.append(info);
     }
     root.append(cards);
@@ -308,7 +335,7 @@
         ? action('Открыть сценарий', () => api.startScenario(item.id))
         : action('Показать на карте', () => api.showOnMap(view, item.id));
       const card = record(api, {
-        view, id: item.id, title: item.title, meta: [labels[view], item.id, context],
+        view, id: item.id, title: item.title, meta: view === 'model' ? [item.id, context] : [context],
         summary: snippet, actions: [open]
       });
       if (view === 'scenario') {
@@ -328,11 +355,10 @@
   function processPage(root, item, state, api) {
     const tabs = [['overview', 'Обзор'], ['diagrams', 'Схемы'], ['io', 'Входы и выходы'], ['relations', 'Сценарии и связи']];
     const active = tabs.some(([id]) => id === state.tab) ? state.tab : 'overview';
-    root.append(group('actions page-return', action('Вернуться', () => api.back())),
-      heading(item.title, textValue(item.goal)[0],
+    root.append(heading(item.title, textValue(item.goal)[0],
         action('Показать на карте', () => api.showOnMap('process', item.id)),
         action('Копировать ссылку', () => api.copy('process', item.id))),
-      group('meta', tag(item.id), tag(sectionName(item.sectionId)), tag(labels[item.scope])));
+      group('meta', tag(labels[item.scope])));
     const nav = el('nav', 'tabs');
     nav.setAttribute('aria-label', 'Разделы страницы процесса');
     for (const [id, label] of tabs) {
@@ -346,13 +372,15 @@
     panel.setAttribute('aria-labelledby', 'process-tab-' + active);
     root.append(panel);
     if (active === 'overview') {
-      panel.append(
-        blockGroup('Паспорт процесса', facts([['Назначение', item.goal], ['Область применения', sectionName(item.sectionId)],
-          ['Запускающее событие', item.trigger], ['Участники', item.participants]])),
-        blockGroup('Действия процесса', processBlocks(item, api)),
-        blockGroup('Конечные состояния', textBlocks(item.outcomes, 'Исход', 'outcome')));
+      panel.classList.add('process-overview');
+      const context = blockGroup('Как устроен процесс',
+        facts([['Запуск', item.trigger], ['Участники', item.participants], ['Результат', item.outputs]]));
+      const outcomes = el('details', 'process-outcomes');
+      outcomes.append(el('summary', '', 'Конечные состояния'), list(item.outcomes));
+      context.append(outcomes);
+      panel.append(context, blockGroup('Действия процесса', processBlocks(item, api)));
     } else if (active === 'diagrams') {
-      panel.append(blockGroup('UML-модели', group('cards', ...item.modelIds.map(id => modelRecord(data().models.get(id), api)))));
+      panel.append(blockGroup('UML-модели', directory(item.modelIds.map(id => data().models.get(id)), true, api)));
     } else if (active === 'io') {
       panel.append(facts([['Запускающее событие', item.trigger], ['Входные данные', item.inputs],
         ['Источники входных данных', item.inputSources], ['Выходные данные', item.outputs],
@@ -418,13 +446,13 @@
       nodes: new Map(model.nodes.map(node => [node[0], node]))
     }));
     const grid = el('ol', 'atlas-text-blocks');
-    for (const [index, title] of actions.entries()) {
+    for (const title of actions) {
       const matches = modelsWithNodes.flatMap(({ model, nodes }) =>
         model.nodes.filter(node => nodeLabel(node) === title).map(node => ({ model, node, nodes })));
       const card = el('li', 'record atlas-text-block');
       const type = matches[0]?.node[1] || 'action';
       card.dataset.kind = type;
-      card.append(el('small', 'atlas-node-kicker', String(index + 1).padStart(2, '0') + ' · ' + (nodeKinds[type] || 'Элемент')),
+      card.append(el('small', 'atlas-node-kicker', nodeKinds[type] || 'Элемент'),
         el('h3', '', title));
       for (const { model, node, nodes } of matches) {
         const next = model.edges.filter(([from]) => from === node[0]);

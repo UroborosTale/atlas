@@ -7,12 +7,12 @@
   const lane = { inset: 20, separation: 102, gap: 20, cardHeight: 110, heading: 52 };
   const sectionOrder = ['collection', 'analytics', 'exchange', 'simulation', 'overview', 'poly'];
   const accent = {
-    overview: ['#e8efff', '#3c63b3', '#b5caf4', 'M8 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM21 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9'],
-    collection: ['#dcf5ed', '#087967', '#addbd0', 'M4 5.5a8 3.2 0 1 0 16 0 8 3.2 0 1 0-16 0ZM4 5.5v13c0 4.2 16 4.2 16 0v-13M4 12c0 4.2 16 4.2 16 0'],
-    analytics: ['#eee9ff', '#7354bf', '#d2c2f0', 'M3 20h18M5 16v-4h3v4zm6 0V8h3v8zm6 0V4h3v12z'],
-    exchange: ['#fff0d6', '#ad6117', '#edd29b', 'M3 8h17l-4.5-4.5M21 16H4l4.5 4.5'],
-    simulation: ['#fce6ed', '#b04468', '#efbad3', 'M2 12h5l3-9 4.5 18 3-9H22'],
-    poly: ['#e5f1f8', '#2d708b', '#c4cedc', 'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4'],
+    overview: ['#efebff', '#7055e9', '#b5caf4', 'M8 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM21 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9'],
+    collection: ['#e3f1ff', '#327ced', '#addbd0', 'M4 5.5a8 3.2 0 1 0 16 0 8 3.2 0 1 0-16 0ZM4 5.5v13c0 4.2 16 4.2 16 0v-13M4 12c0 4.2 16 4.2 16 0'],
+    analytics: ['#ddf8f1', '#099a80', '#d2c2f0', 'M3 3v17h18M6 14l5-5 3.5 3.5L21 6m-5 0h5v5'],
+    exchange: ['#fff0dd', '#eb842b', '#edd29b', 'M3 8h17l-4.5-4.5M21 16H4l4.5 4.5'],
+    simulation: ['#ffe9ef', '#db4e7e', '#efbad3', 'M2 12h5l3-9 4.5 18 3-9H22'],
+    poly: ['#e5f5ff', '#1686b6', '#c4cedc', 'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4'],
     scenario: ['#f3edff', '#6b35a9', '#d2bff0', 'M4 5h6v5H4zM14 14h6v5h-6zM10 7.5h4v9h-4']
   };
   const typeNames = {

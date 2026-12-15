@@ -2,7 +2,8 @@
 const portal = (() => {
   const paths = {
     menu:'M3 6h18M3 12h18M3 18h18',
-    panel:'M4 3.5h16a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1ZM9 4v16',
+    list:'M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2',
+    clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2',
     help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 0 1 6 0c0 2.5-3 2-3 5M12 17v.1',
     search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5',
     route:'M8 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM21 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9',
@@ -29,12 +30,11 @@ const portal = (() => {
     return svg;
   }
   const compact = matchMedia('(max-width: 860px)');
-  const narrowMenu = matchMedia('(max-width: 1279px)');
+  const narrowMenu = matchMedia('(max-width: 959px)');
   const mem = {
     get(k) { try { return sessionStorage.getItem('atlas-'+k); } catch { return null; } },
     put(k,v) { try { sessionStorage.setItem('atlas-'+k,v); } catch { /* Private mode. */ } }
   };
-  let mode = '';
   let selected = -1;
   let previousFocus;
   const labels = {section:'Раздел',scenario:'Сценарий',model:'UML',process:'Процесс'};
@@ -72,7 +72,7 @@ const portal = (() => {
       box.append(link);
     };
     for (const {view,item} of matches.slice(0,6)) {
-      const row = view === 'section' ? anchor('atlas',null,'',{section:item.id}) : anchor(view,item.id,'');
+      const row = anchor(view,item.id,'');
       row.append(element('span','result-type',view === 'model' ? 'UML '+item.id : labels[view]),element('span','',item.title));
       add(row);
     }
@@ -96,17 +96,19 @@ const portal = (() => {
     $('top-query').setAttribute('aria-activedescendant',items[selected].id);
     items[selected].scrollIntoView({block:'nearest'});
   }
-  function home() {
-    if (state.scenario || state.view !== 'atlas' || state.map.sectionId || activeMatches() || state.map.selected) {
+  function openRoot(view) {
+    closeMenu();
+    if (state.scenario || state.view !== view || state.map.sectionId || activeMatches() || state.map.selected) {
       persist();
       previousViews++;
-      state = base();
+      state = { ...base(), layout: state.layout };
+      state.view = view;
       relationPick = null;
       $('top-query').value = '';
       render(true);
       persist('pushState');
     }
-    closeMenu();
+    if (view === 'atlas' && isList()) switchView('map');
     if (relationPick) closeInspector(false);
     map?.fit();
     window.scrollTo(0,0);
@@ -136,19 +138,18 @@ const portal = (() => {
     const section = index.section.get(onMap ? state.map.sectionId : state.view === 'section' ? state.id : process?.sectionId || item?.sectionId);
     const nav = $('breadcrumb');
     nav.replaceChildren();
-    const crumbs = [];
-    const root = element('a','','Карта');
-    root.href = './';
-    root.addEventListener('click',e => {if (!(e.metaKey || e.ctrlKey || e.shiftKey)) {e.preventDefault();home();}});
-    if (section) {
-      crumbs.push(root);
-      if (process || model || state.view === 'section') crumbs.push(anchor('atlas',null,section.title,{section:section.id}));
+    nav.hidden = !['section','process'].includes(state.view);
+    if (!nav.hidden) {
+      nav.append(anchor('home',null,'Обзор'), icon('next'));
+      if (process && section) {
+        const crumb = anchor('section',section.id,section.title);
+        crumb.title = section.title;
+        nav.append(crumb,icon('next'));
+      }
+      nav.append(element('span','',path));
     }
-    if (model && process?.modelIds.length > 1) crumbs.push(anchor('atlas',null,process.title,{section:process.sectionId,process:process.id}));
-    const title = onMap ? process?.title || section?.title || (state.scenario ? currentRoute()?.title : 'Общая карта') : path;
-    for (const c of crumbs) { c.title = c.textContent; nav.append(c,icon('next')); }
-    nav.append(element('span','',model ? 'UML '+model.id : title));
-    document.title = title+' · Атлас процессов';
+    const title = onMap ? currentRoute()?.title || process?.title || section?.title || 'Карта процессов' : path;
+    document.title = state.view === 'home' ? 'Атлас процессов' : title+' · Атлас процессов';
     recentModels();
     return section?.id;
   }
@@ -168,10 +169,10 @@ const portal = (() => {
     node.append(AtlasMap.icon(key),copy,icon('next'));
     return node;
   }
-  const isList = () => mode ? mode === 'list' : compact.matches;
+  const isList = () => state.mapMode ? state.mapMode === 'list' : compact.matches && !!(state.map.sectionId || state.scenario);
   function switchView(choice) {
-    mode = choice;
     if (!map) return;
+    state.mapMode = choice;
     refreshMap();
     if (!isList()) map.fit();
   }
@@ -208,7 +209,7 @@ const portal = (() => {
     views.setAttribute('role','group');
     views.setAttribute('aria-label','Вид раздела');
     for (const [k,name,key] of [['map','Карта','map'],['list','Карточки','cards']]) {
-      const b = control(name,()=>switchView(k),'view-switch');
+      const b = control(name,()=>{ switchView(k); persist(); },'view-switch');
       b.id = 'switch-'+k;
       b.prepend(icon(key));
       views.append(b);
@@ -222,7 +223,7 @@ const portal = (() => {
     legend.querySelector('.legend-body').replaceChildren(...[
       'Стрелка показывает направление связи. Нажмите на линию или число, чтобы изучить переходы.',
       'Число на линии показывает, сколько связей соединяет блоки. Кружок обозначает одну связь.',
-      'Фиолетовый пунктир связывает сценарий с его процессами. Зелёным выделен выбранный маршрут.'
+      'Пунктир связывает сценарий с его процессами. Выбранный маршрут выделен фиолетовым.'
     ].map(t=>element('p','',t)));
     const region = $('accessible-map-list');
     const cards = element('div','card-view');
@@ -324,16 +325,6 @@ const portal = (() => {
       a.prepend(AtlasMap.icon(a.dataset.section));
     }
     $('build-info').append(element('span','','Версия '+version.id),element('span','',version.date?.split('-').reverse().join('.')));
-    const collapse = folded => {
-      document.body.classList.toggle('folded',folded);
-      const b=$('collapse');
-      b.title=folded?'Показать меню':'Свернуть меню';
-      b.setAttribute('aria-label',b.title);
-      b.setAttribute('aria-expanded',String(!folded));
-      mem.put('fold',folded?'1':'0');
-    };
-    collapse(mem.get('fold')==='1');
-    $('collapse').addEventListener('click',()=>collapse(!document.body.classList.contains('folded')));
     compact.addEventListener('change',()=>switchView(''));
     narrowMenu.addEventListener('change',closeMenu);
     $('menu-shade').addEventListener('click',closeMenu);
@@ -357,6 +348,6 @@ const portal = (() => {
       e.preventDefault();
     },true);
   }
-  return {init,hideSearch,focusSearch,home,navigation,card,setupMap,refreshMap,trace,exitExpanded,revealScenario,styleRecords,
+  return {icon,init,hideSearch,focusSearch,openRoot,navigation,card,setupMap,refreshMap,trace,exitExpanded,revealScenario,styleRecords,
     showGraph() { if (isList()) switchView('map'); }};
 })();

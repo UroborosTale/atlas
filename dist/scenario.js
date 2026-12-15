@@ -8,12 +8,27 @@
     return node;
   }
 
-  function button(key, label, action, { primary = false, disabled = false } = {}) {
+  function button(key, label, action, { primary = false } = {}) {
     const node = element('button', primary ? 'primary' : 'secondary', label);
     node.type = 'button';
     node.dataset.scenarioControl = key;
-    node.disabled = disabled;
     node.addEventListener('click', action);
+    return node;
+  }
+
+  function stepButton(key, label, action, options) {
+    return button(key, label, event => {
+      // Changing a step redraws the panel, including the button that received the click.
+      const panel = event.currentTarget.closest('.scenario-panel');
+      action();
+      panel.scrollIntoView({ block: 'start' });
+      panel.querySelector('[data-scenario-control="current-title"]')?.focus({ preventScroll: true });
+    }, options);
+  }
+
+  function symbol(value) {
+    const node = element('span', 'scenario-symbol', value);
+    node.setAttribute('aria-hidden', 'true');
     return node;
   }
 
@@ -78,11 +93,14 @@
     return list;
   }
 
-  function stepList(route, state, api, isOverviewOnly, processes) {
-    const nav = element('nav', 'scenario-flow');
-    nav.setAttribute('aria-label', 'Схема сценария');
-    nav.append(element('h3', '', 'Схема сценария'));
-    const list = element('ol', 'scenario-step-list scenario-flow-grid');
+  function stepList(route, state, api, isOverviewOnly, processes, models) {
+    const nav = element('details', 'scenario-flow');
+    const summary = element('summary', '', 'Все шаги сценария');
+    summary.dataset.scenarioControl = 'show-steps';
+    summary.append(element('span', 'scenario-count', String(route.steps.length)));
+    nav.append(summary);
+    if (route.context) nav.append(element('p', 'scenario-context', route.context));
+    const list = element('ol', 'scenario-step-list');
     const visited = new Set(state.trail || []);
     const stepIndex = orderedSteps(route);
     for (const { item, number } of stepIndex.values()) {
@@ -93,7 +111,7 @@
       node.classList.toggle('is-visited', wasVisited);
       const title = isOverviewOnly
         ? element('div', 'scenario-flow-card')
-        : button('step-' + item.id, '', () => api.step(item.id));
+        : stepButton('step-' + item.id, '', () => api.step(item.id));
       title.classList.add('scenario-flow-card');
       if (current) title.setAttribute('aria-current', 'step');
       const top = element('span', 'scenario-flow-card-top');
@@ -109,23 +127,26 @@
       list.append(node);
     }
     nav.append(list);
+    const references = modelReferences(route, models, api);
+    if (references) nav.append(references);
     return nav;
   }
 
   function overview(route, begin, isOverviewOnly, api) {
     const content = element('div', 'scenario-overview');
-    const details = element('dl', 'facts scenario-fields');
-    textField(details, 'Цель', route.goal);
-    textField(details, 'Начало', route.start);
-    textField(details, 'Ожидаемый результат', route.outcome);
-    content.append(details);
-    const actions = element('div', 'actions');
+    const intro = element('div', 'scenario-intro');
+    intro.append(element('p', 'scenario-goal', route.goal));
     if (isOverviewOnly) {
-      actions.append(element('p', 'status', 'Требует уточнения порядок прохождения шагов.'));
+      intro.append(element('p', 'status', 'Порядок шагов требует уточнения.'));
     } else {
-      actions.append(button('start', 'Пройти по шагам', () => api.step(begin.id), { primary: true }));
+      const start = stepButton('start', 'Пройти по шагам', () => api.step(begin.id), { primary: true });
+      start.append(symbol('→'));
+      intro.append(start);
     }
-    content.append(actions);
+    const fields = element('dl', 'scenario-fields');
+    textField(fields, 'С чего всё начинается', route.start);
+    textField(fields, 'Возможный результат', route.outcome);
+    content.append(intro, fields);
     return content;
   }
 
@@ -135,51 +156,52 @@
     review: 'Продолжение просмотра'
   };
 
-  function transitionGroup(type, transitions, steps, api) {
-    const group = element('div', 'branch-options');
-    group.append(element('strong', '', transitionNames[type] || 'Следующие шаги'));
+  function transitionGroup(type, transitions, steps, step, api) {
+    const group = element('div', 'scenario-branches');
+    group.append(element('h3', '', transitionNames[type] || 'Следующие шаги'));
     if (type === 'parallel') {
       group.append(element('p', 'meta', 'Эти действия можно посмотреть в любом порядке.'));
     }
-    const actions = element('div', 'actions');
     for (const transition of transitions) {
       const target = steps.get(transition.stepId);
-      const label = transition.label && type !== 'review'
-        ? transition.label + ' · ' + target.title
-        : transition.label || target.title;
-      actions.append(button('next-' + target.id, label, () => api.step(target.id)));
+      const choice = stepButton('next-' + target.id, '', () => api.step(target.id));
+      const text = element('span', 'scenario-choice');
+      if (transition.label && type !== 'review') text.append(element('span', '', transition.label));
+      text.append(element('strong', '', type === 'review' && transition.label ? transition.label : target.title));
+      choice.append(text, symbol(target.id === step.id ? '↶' : '→'));
+      group.append(choice);
     }
-    group.append(actions);
     return group;
   }
 
-  function navigation(step, steps, state, api) {
+  function navigation(step, steps, state, api, initialStepId) {
     const wrapper = element('div', 'scenario-navigation');
-    const actions = element('div', 'actions');
-    actions.append(button('previous', 'Назад', api.previous, { disabled: !(state.trail?.length > 1) }));
     const transitions = (step.next || []).filter(edge => steps.has(edge.stepId));
-    if (step.isFinal || state.complete) {
-      if (!state.complete) {
-        actions.append(button('finish', 'Завершить просмотр', api.finish, { primary: true }));
-      }
+    if (state.complete) {
+      wrapper.append(element('h3', '', 'Просмотр завершён'),
+        stepButton('restart', 'Пройти ещё раз', () => api.step(initialStepId), { primary: true }));
+    } else if (step.isFinal) {
+      wrapper.append(element('h3', '', 'Последний шаг этой ветви'),
+        stepButton('finish', 'Завершить просмотр', api.finish, { primary: true }));
     } else if (transitions.length === 1 && (!transitions[0].type || transitions[0].type === 'sequence')) {
-      actions.append(button('next', 'Далее', () => api.step(transitions[0].stepId), { primary: true }));
-    }
-    if (step.processId) actions.append(button('open-process', 'Открыть процесс', () => api.openProcess(step.processId)));
-    if (step.modelId) actions.append(button('open-model', 'Открыть UML-модель', () => api.openModel(step.modelId)));
-    actions.append(button('copy-step', 'Копировать ссылку на шаг', api.copyStep));
-    wrapper.append(actions);
-    if (state.complete) return wrapper;
-    if (!step.isFinal && !transitions.length) {
+      const next = stepButton('next', 'Далее', () => api.step(transitions[0].stepId), { primary: true });
+      next.append(symbol('→'));
+      wrapper.append(element('h3', '', 'Следующий шаг'), element('p', '', steps.get(transitions[0].stepId).title), next);
+    } else if (!transitions.length) {
       wrapper.append(element('p', 'status', 'Продолжение требует уточнения.'));
-    } else if (transitions.length && (transitions.length > 1 || !actions.querySelector('[data-scenario-control="next"]'))) {
+    } else {
       const byType = new Map();
       for (const transition of transitions) {
         const type = transition.type || 'sequence';
         if (!byType.has(type)) byType.set(type, []);
         byType.get(type).push(transition);
       }
-      for (const [type, group] of byType) wrapper.append(transitionGroup(type, group, steps, api));
+      for (const [type, group] of byType) wrapper.append(transitionGroup(type, group, steps, step, api));
+    }
+    if (state.trail?.length > 1 || state.complete) {
+      const previous = stepButton('previous', 'Назад', api.previous);
+      previous.prepend(symbol('←'));
+      wrapper.append(previous);
     }
     return wrapper;
   }
@@ -187,25 +209,30 @@
   function details(step, route, steps, processes, state, api) {
     const main = element('div', 'scenario-step');
     const stepNumber = route.steps.indexOf(step) + 1;
-    const title = element('h3', '', 'Шаг ' + stepNumber + ' · ' + step.title);
+    const article = element('div', 'scenario-article');
+    const title = element('h2', '', step.title);
     title.tabIndex = -1;
     title.dataset.scenarioControl = 'current-title';
     const process = processes.get(step.processId);
-    const current = process ? element('p', 'meta', process.title) : null;
-    const summary = element('p', 'status');
-    summary.setAttribute('role', 'status');
-    summary.textContent = state.complete ? 'Просмотр завершён' : 'Шаг ' + stepNumber + ' из ' + route.steps.length;
-    main.append(summary, title);
-    if (current) main.append(current);
-    if (step.description) main.append(element('p', 'scenario-description', step.description));
+    const summary = element('div', 'scenario-current');
+    const repeated = state.trail?.at(-2) === step.id;
+    summary.append(element('span', 'scenario-number', 'Шаг ' + stepNumber + (repeated ? ' · Повтор' : '')));
+    if (process) summary.append(element('span', '', process.title));
+    article.append(summary, title);
+    if (step.description) article.append(element('p', 'scenario-description', step.description));
 
-    const fields = element('dl', 'facts scenario-fields');
+    const fields = element('dl', 'scenario-fields');
     textField(fields, 'Условие перехода', step.condition);
     textField(fields, 'Результат', step.result);
     if (step.next?.length === 1 && step.next[0].type === 'sequence' && step.next[0].label) {
       textField(fields, 'Продолжение', step.next[0].label);
     }
-    main.append(fields, navigation(step, steps, state, api));
+    const actions = element('div', 'actions scenario-links');
+    if (step.processId) actions.append(button('open-process', 'Открыть процесс', () => api.openProcess(step.processId)));
+    if (step.modelId) actions.append(button('open-model', 'UML-модель ' + step.modelId, () => api.openModel(step.modelId)));
+    actions.append(button('copy-step', 'Копировать ссылку на шаг', api.copyStep));
+    article.append(fields);
+    main.append(article, navigation(step, steps, state, api, route.initialStepId), actions);
     return main;
   }
 
@@ -215,6 +242,8 @@
       : null;
     const { routes, models, processes } = window.ATLAS_DATA;
     const route = routes.find(item => item.id === state.routeId);
+    const wasOpen = root.dataset.route === route?.id && root.querySelector('.scenario-flow')?.open;
+    root.dataset.route = route?.id || '';
     root.replaceChildren();
     root.hidden = !route;
     if (!route) return;
@@ -223,37 +252,48 @@
     const processesById = new Map(processes.map(item => [item.id, item]));
     const steps = new Map(route.steps.map(step => [step.id, step]));
     const begin = steps.get(route.initialStepId);
-    const overviewOnly = route.mode === 'overview' || !begin;
+    const overviewOnly = route.mode === 'overview' || route.mode === 'survey' || !begin;
     const current = !overviewOnly ? steps.get(state.stepId) : null;
     const header = element('div', 'scenario-header');
     const heading = element('div', 'scenario-heading');
-    const h = element('h2', '', route.title);
+    const kicker = element('div', 'scenario-kicker', route.scope === 'poly'
+      ? 'Сквозной сценарий · Планируемая интеграция' : 'Сквозной сценарий');
+    kicker.prepend(window.AtlasMap.icon('overview'));
+    const h = element('h1', '', route.title);
     h.dataset.scenarioControl = 'route-title';
     h.tabIndex = -1;
-    heading.append(h);
-    if (route.context) heading.append(element('p', 'meta', route.context));
-    const controls = element('div', 'actions scenario-controls');
-
-    const followLabel = element('label', 'follow-control');
-    const follow = element('input');
-    follow.type = 'checkbox';
-    follow.checked = Boolean(state.follow);
-    follow.disabled = overviewOnly;
-    follow.dataset.scenarioControl = 'follow';
-    follow.addEventListener('change', () => api.follow(follow.checked));
-    followLabel.append(follow, document.createTextNode(' Следовать за шагом'));
-    controls.append(followLabel);
-    if (current) controls.append(button('focus-step', 'Показать текущий шаг', api.focusStep));
-    controls.append(button('close-scenario', 'Закрыть сценарий', api.closeScenario));
-    header.append(heading, controls);
+    heading.append(kicker, h);
+    const close = button('close-scenario', '', api.closeScenario);
+    close.setAttribute('aria-label', 'Закрыть сценарий');
+    close.title = 'Закрыть сценарий';
+    close.append(element('span', '', 'Закрыть сценарий'), symbol('×'));
+    header.append(heading, close);
     root.append(header);
 
-    root.append(current
+    const sheet = element('div', 'scenario-sheet');
+    sheet.append(current
       ? details(current, route, steps, processesById, state, api)
       : overview(route, begin, overviewOnly, api));
-    if (route.steps.length) root.append(stepList(route, state, api, overviewOnly, processesById));
-    const references = modelReferences(route, modelsById, api);
-    if (references) root.append(references);
+    if (route.steps.length) {
+      const flow = stepList(route, state, api, overviewOnly, processesById, modelsById);
+      flow.open = wasOpen || overviewOnly;
+      sheet.append(flow);
+    }
+    root.append(sheet);
+
+    if (!overviewOnly) {
+      const controls = element('div', 'actions scenario-controls');
+      const followLabel = element('label', 'follow-control');
+      const follow = element('input');
+      follow.type = 'checkbox';
+      follow.checked = Boolean(state.follow);
+      follow.dataset.scenarioControl = 'follow';
+      follow.addEventListener('change', () => api.follow(follow.checked));
+      followLabel.append(follow, document.createTextNode('Следовать за шагом на карте'));
+      controls.append(followLabel);
+      if (current?.processId) controls.append(button('focus-step', 'Показать шаг на карте', api.focusStep));
+      root.append(controls);
+    }
 
     if (previousFocus) {
       const controls = [...root.querySelectorAll('[data-scenario-control]')];
