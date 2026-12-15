@@ -622,7 +622,7 @@
 
   // Read only geometric data. The original, unmodified SVG stays visible as an image.
   // Never inject fetched markup or styles into the document.
-  function nodeLayer(xml, nodes, choose, follow) {
+  function nodeLayer(xml, nodes, choose, follow, highlight, forward) {
     const root = new DOMParser().parseFromString(xml, 'image/svg+xml').documentElement;
     const ns = 'http://www.w3.org/2000/svg';
     const layer = document.createElementNS(ns, 'svg');
@@ -659,6 +659,9 @@
       return copy;
     }
     const routes = add(layer, 'g', {class:'reader-lines',mask:'url(#trace-labels)'});
+    // Keep the hit targets below labels and nodes. The visible path stays
+    // thin and the minimap still sees only one stroke per transition.
+    const hits = add(layer,'g',{class:'reader-hits'});
     const guards = new Map();
     for (const rect of root.querySelectorAll('g[data-guard] > rect')) {
       const attrs = {};
@@ -671,13 +674,48 @@
     const links = Array.from(root.querySelectorAll('path[data-edge]'), path => ({
       index: Number(path.dataset.edge),
       from: path.dataset.from, to: path.dataset.to, guard: guards.get(path.dataset.edge),
+      label: path.querySelector('title')?.textContent,
       line: add(routes,'path',{d:path.getAttribute('d'),class:path.classList.contains('back') ? 'return' : 'forward'})
     }));
+    let hover;
     for (const link of links) {
-      if (!link.guard || !nodes.has(link.to)) continue;
-      const title = add(link.guard, 'title', {});
-      title.textContent = 'Перейти к блоку «' + nodeLabel(nodes.get(link.to)) + '»';
-      link.guard.addEventListener('click', () => follow(link.index));
+      if (!nodes.has(link.from) || !nodes.has(link.to)) continue;
+      const hit = add(hits,'path',{d:link.line.getAttribute('d'),'data-edge':link.index});
+      const source = nodeLabel(nodes.get(link.from));
+      const target = nodeLabel(nodes.get(forward(link.to)));
+      const caption = [source,link.guard && link.label,target].filter(Boolean).join(' → ');
+      for (const part of [hit,link.guard].filter(Boolean)) {
+        add(part,'title',{}).textContent = caption;
+        // A stationary pointer can land on a new edge when a step centres.
+        // Preview only after real mouse movement, never during a drag.
+        part.addEventListener('pointermove',event => {
+          if (event.pointerType !== 'mouse' || event.buttons || hover === part) return;
+          hover = part;
+          highlight(link.index);
+        });
+        part.addEventListener('pointerleave',() => {
+          if (hover !== part) return;
+          hover = null;
+          highlight();
+        });
+      }
+      if (link.guard) {
+        link.guard.dataset.from = link.from;
+        link.guard.addEventListener('click', () => follow(link.index));
+      }
+      // Tiny overview strokes are useful for tracing only. Touch scrolling
+      // and the narrow gaps between blocks must not start a new step.
+      let press;
+      hit.addEventListener('pointerdown',event => {
+        press = event.pointerType === 'mouse' && event.button === 0 ? {x:event.clientX,y:event.clientY} : null;
+      });
+      hit.addEventListener('click',event => {
+        const start = press;
+        press = null;
+        if (!start || event.detail !== 1 || layer.closest('.reader-dense') ||
+            Math.hypot(event.clientX - start.x,event.clientY - start.y) >= 4) return;
+        follow(link.index);
+      });
     }
     const marks = new Map();
     for (const source of root.querySelectorAll('g[data-node]')) {
@@ -730,7 +768,8 @@
       return {edges,targets};
     }
     function trace(id, option, focused) {
-      const outgoing = adjacent(id,false,option);
+      const source = option == null ? id : links.find(link=>link.index === option)?.from ?? id;
+      const outgoing = adjacent(source,false,option);
       const incoming = focused ? adjacent(id,true) : null;
       veil.classList.toggle('is-on',focused);
       for (const link of links) {
@@ -744,7 +783,8 @@
         }
       }
       for (const [key, mark] of marks) {
-        const near = focused && (key === id || outgoing.targets.has(key) || incoming.targets.has(key));
+        const near = focused && (key === id || key === source || outgoing.targets.has(key) || incoming.targets.has(key));
+        mark.classList.toggle('is-source',option != null && key === source);
         mark.classList.toggle('is-next',option != null && outgoing.targets.has(key));
         mark.classList.toggle('is-near',near);
         if (focused) holes.get(key).style.display = near ? '' : 'none';
@@ -772,9 +812,9 @@
     const out = id => model.edges.filter(edge => edge[0] === id);
     // A diamond with one exit and no condition joins paths. Keep it on the diagram
     // and in the full transition table, skip it when reading a sequence of actions.
-    function forward(id) {
+    function forward(id, stop) {
       const seen = new Set();
-      while (nodes.get(id)?.[1] === 'merge' && !seen.has(id)) {
+      while (id !== stop && nodes.get(id)?.[1] === 'merge' && !seen.has(id)) {
         seen.add(id);
         const edges = out(id);
         if (edges.length !== 1 || edges[0][2]) break;
@@ -807,8 +847,20 @@
     function save() {
       api.saveReader?.({modelId:model.id,active,lanes,focus:focused,stepsOpen:!panel.hidden,trail:trail.slice()});
     }
-    function highlight(option) {
+    // If the hovered segment leaves a merge, include the incoming branch
+    // from the active step only when that identifies a single real choice.
+    function branch(index) {
+      const from = model.edges[index]?.[0];
+      if (from === active || nodes.get(from)?.[1] !== 'merge') return index;
+      const choices = out(active).filter(([,to])=>forward(to,from) === from);
+      return choices.length === 1 ? model.edges.indexOf(choices[0]) : index;
+    }
+    function highlight(index) {
+      const option = index == null ? null : branch(index);
       trace?.(active,option,focused);
+      for (const button of panel.querySelectorAll('.reader-option')) {
+        button.classList.toggle('is-preview',Number(button.dataset.edge) === option);
+      }
     }
     const stage = group('reader-stage',viewport,panel);
     const value = el('output', 'uml-scale', '—');
@@ -820,7 +872,8 @@
       // Include nearby branch labels when a small shift or zoom is enough.
       // A distant return path must never shrink the whole diagram.
       let left = box.x, right = box.x + box.width;
-      for (const label of sheet.querySelectorAll('.reader-condition.is-lit')) {
+      for (const label of sheet.querySelectorAll('.reader-condition')) {
+        if (label.dataset.from !== active) continue;
         const bounds = label.getBBox();
         if (Math.abs(bounds.y - box.y) > 280) continue;
         left = Math.min(left,bounds.x);
@@ -841,6 +894,7 @@
       const readingScale = lanes ? 1 : Math.max(compact.matches ? .97 : .85, Math.min(1.05, availableWidth / width));
       readableZoom = Math.max(.35, Math.min(readingScale, availableWidth / 265, safeRatio));
       const ratio = scale();
+      sheet.classList.toggle('reader-dense',ratio < .5);
       sheet.style.width = width * ratio + 'px';
       if (lanes) {
         const top = 16 * ratio;
@@ -857,6 +911,7 @@
       fit.setAttribute('aria-pressed',String(zoom === 'fit'));
       mini?.update();
     }
+    let anchor;
     function center() {
       const mark = marks.get(active);
       if (!loaded || !mark || zoom === 'fit') return;
@@ -870,7 +925,15 @@
       const offset = Math.min(available / 2,Math.max(available * .34,box.height / 2 + 14));
       viewport.scrollTop += box.top + box.height/2 - bounds.top - header - offset;
       if (active === first && viewport.scrollTop < 80 * scale()) viewport.scrollTop = 0;
+      anchor = {left:viewport.scrollLeft,top:viewport.scrollTop,width:viewport.clientWidth,height:viewport.clientHeight};
     }
+    // Keep an automatically located block in view across breakpoints.
+    // Scrolling by hand or via the minimap releases that anchor. A resize
+    // may itself clamp scrollLeft/Top, so compare only at the same size.
+    viewport.addEventListener('scroll',() => {
+      if (anchor && anchor.width === viewport.clientWidth && anchor.height === viewport.clientHeight &&
+          (anchor.left !== viewport.scrollLeft || anchor.top !== viewport.scrollTop)) anchor = null;
+    },{passive:true});
     function focusBlock() {
       const block = marks.get(active)?.getBBox();
       if (zoom === 'fit' || scale() < .9 || scale() > 1.5 ||
@@ -879,6 +942,7 @@
       center();
     }
     function setZoom(next) {
+      anchor = null;
       const base = viewport.getBoundingClientRect();
       const image = picture.getBoundingClientRect();
       const x = image.width <= viewport.clientWidth ? .5 : (base.left + viewport.clientWidth/2 - image.left) / image.width;
@@ -990,6 +1054,7 @@
           const index = model.edges.indexOf(edge);
           const button = action('',() => follow(index),'reader-option');
           button.dataset.nodeId = id;
+          button.dataset.edge = index;
           const preview = () => highlight(index);
           button.addEventListener('pointerenter',preview);
           button.addEventListener('focus',preview);
@@ -1011,7 +1076,8 @@
       stage.classList.toggle('is-reading',open);
       size();
     }
-    function follow(index) {
+    function follow(segment) {
+      const index = branch(segment);
       const edge = model.edges[index];
       if (!edge) return;
       const [from,to] = edge;
@@ -1058,7 +1124,7 @@
         return response.text();
       }).then(xml => {
         if (picture.src !== url.href) return;
-        const overlay = nodeLayer(xml,nodes,select,follow);
+        const overlay = nodeLayer(xml,nodes,select,follow,highlight,forward);
         marks = overlay.marks;
         trace = overlay.trace;
         focus.disabled = !marks.size;
@@ -1180,7 +1246,7 @@
       tip.append(entry);
     }
     const hint = el('span','reader-key hint');
-    hint.append(readerIcon('select'),'Нажмите на блок или условие перехода');
+    hint.append(readerIcon('select'),'Выберите блок, стрелку или условие');
     tip.append(hint);
     viewport.append(status,sheet);
     frame.append(toolbar,stage,tip);
@@ -1190,6 +1256,7 @@
     const observer = new ResizeObserver(() => {
       if (!frame.isConnected) { observer.disconnect(); return; }
       size();
+      if (anchor && !panel.hidden && !drag && zoom !== 'fit') center();
     });
     observer.observe(viewport);
     load();

@@ -6,6 +6,20 @@
   const card = { width: 222, height: 124, columnGap: 92, rowGap: 82 };
   const lane = { inset: 20, separation: 102, gap: 20, cardHeight: 110, heading: 52 };
   const sectionOrder = ['collection', 'analytics', 'exchange', 'simulation', 'overview', 'poly'];
+  // Neighbours share short orthogonal paths. Keep the catalogue and scenario
+  // step order unchanged and append any new processes after the known ones.
+  const mapRows = {
+    collection: ['pokercraft','data-collection','lite',
+      'tracking','farm','parser-tools',
+      'desktop','telegram','legacy'],
+    analytics: ['market-server','rating','probability',
+      'live-markets','quoting'],
+    exchange: ['demo','orders','participant-api',
+      'settlement','manual-tournament','accounts',
+      'market-management'],
+    poly: ['poly-opening','poly-trading','poly-dispatch',
+      'poly-evidence','poly-settlement','poly-fallback']
+  };
   const shortTitles = {
     collection:'Сбор данных', analytics:'Рейтинг и рынки', exchange:'Биржа и турниры',
     simulation:'Симуляции', overview:'Сквозные процессы', poly:'Интеграция с Poly'
@@ -120,6 +134,8 @@
     let best = null, bestScore = Infinity;
     const sides = ['top', 'right', 'bottom', 'left'];
     for (const portOffset of [offset, offset - 15, offset + 15]) {
+      // Avoid landing on the rounded corners, where a line appears detached.
+      if (Math.abs(portOffset) > Math.min(from.h,to.h)/2 - 12) continue;
       for (const fromSide of sides) {
         for (const toSide of sides) {
           const a = port(from, fromSide, portOffset), b = port(to, toSide, portOffset);
@@ -172,10 +188,10 @@
 
   function lineLabel(points, used, rects, counted) {
     const segments = points.slice(1).map((b, i) => ({ a: points[i], b, length: pathLength(points[i], b) }));
-    const candidates = segments.flatMap(({a, b, length}) => [.5, .35, .65].flatMap(portion => {
+    const candidates = segments.flatMap(({a, b, length}) => (length < 60 ? [.38] : [.5, .35, .65]).flatMap(portion => {
       const horizontal = a.y === b.y;
       const side = Math.sign(horizontal ? a.x - b.x : b.y - a.y);
-      return (counted ? [side, -side] : [0]).map(offset => {
+      return (counted && length < 48 ? [side, -side] : [0]).map(offset => {
         const x = a.x + (b.x - a.x) * portion + (horizontal ? 0 : offset * 16);
         const y = a.y + (b.y - a.y) * portion + (horizontal ? offset * 13 : 0);
         const distance = used.reduce((d, p) => Math.min(d, Math.hypot(p.x - x, p.y - y)), Infinity);
@@ -413,7 +429,7 @@
       const size = { width: this.clip.clientWidth, height: this.clip.clientHeight };
       const previous = this.viewSize;
       this.viewSize = size;
-      if (this.layout !== this.layoutMode()) {
+      if (this.layout !== this.layoutMode() || this.narrow !== this.narrowRoot()) {
         this.buildLevel();
         this.decorate();
         this.fit();
@@ -458,7 +474,7 @@
       this.needsFit = false;
       this.viewSize = { width, height };
       const scale = clamp(Math.min((width - 12) / this.worldWidth, (height - 58) / this.worldHeight), .16, 1.25);
-      if (!showAll && !this.layout && width < 720 && scale < .8 && this.items.size) {
+      if (!showAll && !this.layout && !this.narrow && width < 720 && scale < .8 && this.items.size) {
         const node = [...this.items.values()].find(entry=>entry.element.classList.contains('is-current')) || this.items.values().next().value;
         const r = node.rect;
         const k = Math.min(1,(width-32)/r.w);
@@ -530,11 +546,16 @@
         ? this.route.groups.keys().next().value : null;
       if (this.stepSection) this.route = projectRoute(state.route, state, step => step.id, true);
       const routeChanged = !next && oldRoute !== state.route?.id;
-      if (changed || routeChanged || this.layout !== this.layoutMode()) {
+      if (changed || routeChanged || this.layout !== this.layoutMode() || this.narrow !== this.narrowRoot()) {
         this.level = next;
         this.levelItems = this.levelType === 'model' ? (process || section).modelIds.map(id => this.models.get(id)).filter(Boolean)
           : section ? this.data.processes.filter(item => item.sectionId === section.id)
             : [...this.data.sections].sort((a, b) => sectionOrder.indexOf(a.id) - sectionOrder.indexOf(b.id));
+        const order = mapRows[section?.id];
+        if (order && this.levelType === 'process') {
+          const positions = new Map(order.map((id,i)=>[id,i]));
+          this.levelItems.sort((a,b)=>(positions.get(a.id) ?? order.length) - (positions.get(b.id) ?? order.length));
+        }
         this.buildLevel();
         if (this.layout) this.fit();
         else if (state.camera) this.restoreCamera(state.camera);
@@ -552,6 +573,20 @@
       if (!this.route || this.levelType !== 'section') return '';
       const width = this.clip.clientWidth || innerWidth;
       return width < 560 ? 'stack' : width < 880 ? 'compact' : 'wide';
+    }
+
+    narrowRoot() {
+      return !this.route && this.levelType === 'section' && (this.clip.clientWidth || innerWidth) < 720;
+    }
+
+    freeSections() {
+      const w = 126, h = 88, gap = 48;
+      const rows = Math.ceil(this.levelItems.length/2);
+      this.worldWidth = 2*w + gap + 36;
+      this.worldHeight = rows*h + (rows-1)*gap + 38;
+      for (const [i,item] of this.levelItems.entries()) {
+        this.addItem(item,{x:18+Math.floor(i/rows)*(w+gap), y:19+(i%rows)*(h+gap), w, h});
+      }
     }
 
     routeSteps() {
@@ -602,6 +637,8 @@
       for (const group of this.edgeLayer.querySelectorAll('g')) group.remove();
       const items = this.levelItems;
       this.layout = this.layoutMode();
+      this.narrow = this.narrowRoot();
+      this.clip.classList.toggle('is-narrow-root',this.narrow);
       this.clip.dataset.layout = this.layout;
       const localRoutes = this.levelType === 'process' ? this.state.sectionRoutes || [] : [];
       const { columns } = world;
@@ -623,8 +660,10 @@
       this.worldHeight = Math.max(world.minHeight, contentHeight, laneHeight + lane.inset * 2);
       this.worldWidth = nodeWidth + laneWidth;
       const firstRow = top + (this.worldHeight - contentHeight) / 2;
+      this.laneHeading = null;
       this.clip.classList.toggle('has-steps',!!this.stepSection);
-      if (this.stepSection) this.routeSteps();
+      if (this.narrow) this.freeSections();
+      else if (this.stepSection) this.routeSteps();
       else if (this.layout) this.routeSections();
       this.scene.style.width = this.worldWidth + 'px';
       this.scene.style.height = this.worldHeight + 'px';
@@ -636,7 +675,7 @@
       if (!items.length) {
         this.empty.append(make('strong', '', 'Связанных блоков пока нет'));
       }
-      if (!this.layout) items.forEach((item, index) => {
+      if (!this.layout && !this.narrow) items.forEach((item, index) => {
         const row = Math.floor(index / columns), column = index % columns;
         const inRow = Math.min(columns, items.length - row * columns);
         const groupWidth = inRow * w + (inRow - 1) * columnGap;
@@ -646,6 +685,7 @@
       });
       if (laneWidth) {
         const center = (this.worldHeight - laneHeight) / 2;
+        this.laneHeading = {x:lane.inset/2, y:center, w:w+lane.inset, h:lane.heading-18};
         Object.assign(this.lane.style, {
           left: (lane.inset / 2) + 'px', top: center + 'px',
           width: (w + lane.inset) + 'px', height: laneHeight + 'px'
@@ -776,6 +816,7 @@
         }
       }
       const rects = [...this.items.values()].map(item => item.rect);
+      if (this.laneHeading) rects.push(this.laneHeading);
       const isMembership = group => group.relations[0].type === 'membership';
       const distance = ({ from, to }) => pathLength(this.items.get(from).rect, this.items.get(to).rect);
       const order = [...grouped].sort(([keyA, a], [keyB, b]) =>
@@ -789,7 +830,11 @@
         const a = this.items.get(group.from), b = this.items.get(group.to);
         const membership = isMembership(group);
         const reciprocal = grouped.has(pairKey(group.to, group.from));
-        const offset = reciprocal ? (group.from < group.to ? -18 : 18) : this.layout ? 0 : (i % 5 - 2) * 10;
+        const fan = membership && localRoutes.length === 1 && a.item.related.length > 3;
+        const column = this.levelItems.indexOf(b.item) % world.columns;
+        const offset = fan ? Math.sign(b.rect.y-a.rect.y)*[15,18,40][column] :
+          reciprocal ? (group.from < group.to ? -18 : 18) :
+          this.narrow && group.from === 'simulation' ? -9 : this.levelType === 'section' ? 0 : (i % 5 - 2) * 10;
         const points = routeLine(a.rect, b.rect, rects, offset, reserved);
         if (!points) return;
         reserved.push(...segmentsOf(points));

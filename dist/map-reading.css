@@ -1,6 +1,8 @@
 /* Semantic zoom changes the detail in the existing boxes, not the graph geometry. */
 .graph-short-title { display: none; }
 .graph-node .graph-node-title strong { font-family: var(--display); font-weight: 750; }
+.graph-node:is(.graph-process,.graph-scenario,.graph-model) .graph-node-title strong { padding-block:2px; margin-block:-2px; }
+.graph-node.graph-process { padding-block:11px; }
 .graph-node .graph-node-meta { font-variant-numeric: tabular-nums; }
 .graph-viewport[data-detail="overview"] .graph-full-title,
 .graph-viewport[data-detail="detail"] .graph-full-title,
@@ -31,6 +33,34 @@
 .graph-node.graph-scenario { color: var(--text); }
 .graph-node .graph-node-badge { border-radius: 8px; padding: 4px 8px; }
 .graph-node.is-visited .graph-node-badge { color: var(--accent-strong); background: #e6e3fc; }
+
+/* Preserve the entire free map at phone width, with full names still
+   available via focus, hover and the Cards tab. */
+.graph-viewport.is-narrow-root .graph-section {
+  justify-content:center;
+  padding:6px;
+  border-radius:11px;
+}
+.graph-viewport.is-narrow-root:not(.has-scenario) .graph-section .graph-node-title {
+  display:grid;
+  justify-items:center;
+  text-align:center;
+  gap:5px;
+}
+.graph-viewport.is-narrow-root:not(.has-scenario) .graph-section .graph-node-title svg {
+  width:29px;
+  height:29px;
+  padding:5px;
+  border-radius:8px;
+}
+.graph-viewport.is-narrow-root:not(.has-scenario) .graph-section .graph-node-title strong {
+  font-size:15px;
+  line-height:1.13;
+}
+.graph-viewport.is-narrow-root:not(.has-scenario) .graph-section :is(.graph-full-title,.graph-node-desc,.graph-node-meta) { display:none; }
+.graph-viewport.is-narrow-root .graph-section .graph-short-title { display:inline; }
+.graph-viewport .graph-edge.edge-membership:not(.on-path,.is-active) { stroke:#a99aca; }
+.graph-viewport .graph-edge:not(.edge-membership,.is-active,.on-path) { stroke:#727fa5; }
 
 /* Route highlighting. Solid connections are either in the chosen path
    or unavoidable. Dashes indicate alternative branches or membership. */

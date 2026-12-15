@@ -128,6 +128,15 @@
 .reader-veil { display: none; pointer-events: none; fill: #fafbff; opacity: .8; }
 .reader-veil.is-on { display: block; }
 .reader-lines path, .reader-condition { display: none; pointer-events: none; fill: none; }
+.reader-hits path {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 10px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.reader-dense .reader-hits path { stroke-width: 4px; cursor: default; }
 .reader-overlay .reader-condition { display: block; cursor: pointer; pointer-events: all; }
 .reader-overlay .reader-condition:hover { fill: #5b50de14; stroke: var(--accent); stroke-width: 2; }
 .reader-lines path.is-lit { display: block; stroke: var(--accent); stroke-width: 2.7; marker-end: url(#trace-arrow); }
@@ -141,9 +150,9 @@
   stroke-width: 6;
   vector-effect: non-scaling-stroke;
 }
-.reader-overlay > .reader-mark:is(:hover, .is-next) { stroke: var(--accent); fill: #5b50de0b; stroke-width: 2; }
+.reader-overlay > .reader-mark:is(:hover, .is-next, .is-source) { stroke: var(--accent); fill: #5b50de0b; stroke-width: 2; }
 .reader-overlay > .reader-mark.is-chosen { stroke: var(--accent); stroke-width: 2.7; filter: drop-shadow(0 1px 4px #5b50de40); }
-.reader-stage .reader-dragging, .reader-dragging .reader-overlay > * { cursor: grabbing !important; }
+.reader-stage .reader-dragging, .reader-dragging .reader-overlay * { cursor: grabbing !important; }
 .reader-stage .status { padding: 16px; }
 
 /* Step-by-step reading. Keep history reachable when a decision has many options. */
@@ -273,7 +282,7 @@
   font-weight: 550;
 }
 .reader-option-label { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
-.reader-option:hover { border-color: var(--accent); color: var(--accent-strong); }
+.reader-option:is(:hover, .is-preview) { border-color: var(--accent); color: var(--accent-strong); }
 .reader-option svg { color: var(--accent); }
 .reader-guard { color: var(--warning); background: var(--warning-wash); font-size: .86rem; padding: 3px 8px; border-radius: 6px; }
 .reader-guard[data-answer="да"] { background: #e2f8f0; color: #08624e; }

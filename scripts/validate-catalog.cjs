@@ -72,6 +72,21 @@ function verifyTransitions(model, xml) {
   assert.deepEqual(transitions, model.edges.map(([from, to, guard], ordinal) =>
     [String(ordinal), escapeXml(from), escapeXml(to), escapeXml(guard || (from + ' → ' + to))]),
   model.id + ': переходы и условия на SVG-схеме');
+  // The generated orthogonal paths start with M and finish with L. Endpoints
+  // must be distinct, with enough space for each 12px arrowhead.
+  const ports = new Set(), tips = [];
+  for (const [,i,d] of xml.matchAll(/<path data-edge="(\d+)"[^>]* d="([^"]+)"/g)) {
+    const coords = d.match(/^M([\d.]+ [\d.]+).*L([\d.]+ [\d.]+)$/);
+    assert.ok(coords, model.id + ': геометрия перехода ' + i);
+    for (const p of coords.slice(1)) {
+      assert.ok(!ports.has(p), model.id + ': общая точка крепления ' + p);
+      ports.add(p);
+    }
+    const [x,y] = coords[2].split(' ').map(Number);
+    assert.ok(tips.every(p=>Math.hypot(p.x-x,p.y-y)>=14), model.id + ': наложение наконечников у перехода ' + i);
+    tips.push({x,y});
+  }
+  assert.equal(tips.length, model.edges.length, model.id + ': количество стрелок');
   // Compare visible labels too. A complete <title> alone is not sufficient
   // if a diagram dropped part of the wording when breaking lines.
   const normalize = value => value.replace(/\s+/gu, '');

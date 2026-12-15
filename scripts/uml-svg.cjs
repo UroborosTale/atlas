@@ -22,7 +22,8 @@ const sty = [
 ].join('\n');
 
 function textLines(lines, x, cy, lineHeight, className) {
-  const y = cy - (lines.length - 1) * lineHeight / 2;
+  // Optical centre of Segoe UI and Arial with the central baseline.
+  const y = cy - 2 - (lines.length - 1) * lineHeight / 2;
   return lines.map((line, i) => '<text class="' + className + '" x="' + round(x) + '" y="' +
     round(y + i * lineHeight) + '" dominant-baseline="central">' + xml(line) + '</text>').join('');
 }

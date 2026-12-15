@@ -333,6 +333,6 @@
 
   window.ATLAS_DATA = {
     sections, processes, models, routes, relations, sectionRelations, routeTransitions, sectionRoutes,
-    version: {id: '3.2', date: '2026-12-15', description: 'Маршруты и связи процессов, фокус, история шагов и мини-карта UML'}
+    version: {id: '3.3', date: '2026-12-15', description: 'Обновлённая раскладка UML, подсветка переходов и связи на карте'}
   };
 }());

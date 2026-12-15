@@ -15,36 +15,37 @@ require('../dist/registry.js');
 // Label coordinates are [cx, cy, width, optional line length]. A trailing true marks a return.
 const layouts = {
   '14.S1': {
-    width: 1400, height: 1080,
+    width: 1240, height: 1032,
     centers: {
-      i: [660, 40], draft: [660, 144], f: [44, 126],
-      open: [231, 372], paused: [660, 372], closed: [1089, 372],
-      void: [231, 826], pending: [660, 826], paid: [1089, 826]
+      i: [636, 28], draft: [636, 122], f: [42, 100],
+      open: [218, 427], paused: [636, 427], closed: [1054, 427],
+      void: [218, 805], pending: [636, 805], paid: [1054, 805]
     },
     routes: {
-      'i draft': [[[660, 56], [660, 106]]],
-      'draft f': [[[545, 126], [59, 126]], [290, 102, 158]],
-      'draft open': [[[575, 182], [575, 251], [231, 251], [231, 334]], [405, 228, 276]],
-      'draft paused': [[[660, 182], [660, 334]], [748, 284, 138]],
-      'draft closed': [[[745, 182], [745, 251], [1089, 251], [1089, 334]], [917, 228, 170]],
-      'open paused': [[[346, 352], [545, 352]], [445, 319, 178, 22]],
-      'paused open': [[[545, 392], [346, 392]], [445, 425, 184, 22], true],
-      'open closed': [[[270, 410], [270, 507], [1050, 507], [1050, 410]], [430, 477, 236, 26]],
-      'closed open': [[[1085, 410], [1085, 575], [235, 575], [235, 410]], [414, 552, 276], true],
-      'paused closed': [[[775, 352], [974, 352]], [874, 329, 168]],
-      'closed paused': [[[974, 392], [775, 392]], [874, 415, 138], true],
-      'open pending': [[[116, 384], [95, 384], [95, 922], [568, 922], [568, 864]], [369, 898, 212]],
-      'paused pending': [[[660, 410], [660, 788]], [788, 541, 240, 29]],
-      'closed pending': [[[1118, 410], [1118, 743], [839, 743], [839, 807], [775, 807]], [972, 710, 240, 29]],
-      'draft void': [[[545, 164], [69, 164], [69, 810], [116, 810]], [222, 187, 225]],
-      'open void': [[[151, 410], [151, 788]], [232, 706, 148, 16]],
-      'paused void': [[[593, 410], [593, 673], [314, 673], [314, 788]], [454, 632, 242, 31]],
-      'closed void': [[[1204, 351], [1370, 351], [1370, 1044], [231, 1044], [231, 864]], [754, 1021, 508]],
-      'pending pending': [[[619, 864], [619, 943], [701, 943], [701, 864]], [660, 966, 364], true],
-      'pending paid': [[[775, 839], [974, 839]], [874, 882, 186, 21]],
-      'pending closed': [[[715, 788], [715, 664], [1148, 664], [1148, 410]], [920, 631, 250, 28], true],
-      'paid closed': [[[1177, 788], [1177, 410]], [1274, 595, 174, 19], true],
-      'void f': [[[116, 842], [44, 842], [44, 141]]]
+      'i draft': [[[636, 44], [636, 84]]],
+      'draft f': [[[521, 100], [57, 100]], [285, 100, 158]],
+      'draft open': [[[552, 160], [552, 223], [150, 223], [150, 389]], [351, 223, 276]],
+      'draft paused': [[[636, 160], [636, 389]], [636, 208, 138]],
+      'draft closed': [[[720, 160], [720, 223], [1122, 223], [1122, 389]], [921, 223, 170]],
+      'open paused': [[[333, 407], [521, 407]], [427, 374, 174, 22]],
+      'paused open': [[[521, 447], [333, 447]], [427, 480, 178, 22], true],
+      // Cross only the pause command, keeping the settlement paths below clear.
+      'open closed': [[[214, 389], [214, 285], [1058, 285], [1058, 389]], [414, 285, 236, 26]],
+      'closed open': [[[1010, 389], [1010, 330], [262, 330], [262, 389]], [824, 330, 276], true],
+      'paused closed': [[[751, 407], [939, 407]], [845, 383, 160]],
+      'closed paused': [[[939, 447], [751, 447]], [845, 471, 138], true],
+      'open pending': [[[302, 465], [302, 630], [440, 630], [440, 797], [521, 797]], [440, 697, 210]],
+      'paused pending': [[[636, 465], [636, 767]], [636, 642, 158, 17]],
+      'closed pending': [[[1010, 465], [1010, 658], [872, 658], [872, 798], [751, 798]], [872, 711, 240, 29]],
+      'draft void': [[[521, 142], [66, 142], [66, 794], [103, 794]], [255, 142, 225]],
+      'open void': [[[150, 465], [150, 767]], [150, 654, 148, 16]],
+      'paused void': [[[549, 465], [549, 562], [236, 562], [236, 767]], [419, 562, 194, 25]],
+      'closed void': [[[1169, 408], [1218, 408], [1218, 998], [218, 998], [218, 843]], [636, 998, 508]],
+      'pending pending': [[[595, 843], [595, 912], [677, 912], [677, 843]], [636, 936, 364], true],
+      'pending paid': [[[751, 827], [939, 827]], [845, 872, 174, 19]],
+      'pending closed': [[[723, 767], [723, 579], [988, 579], [988, 465]], [855, 579, 230, 28], true],
+      'paid closed': [[[1104, 767], [1104, 465]], [1104, 596, 170, 19], true],
+      'void f': [[[103, 828], [42, 828], [42, 115]]]
     }
   },
   '14.S2': {
@@ -136,7 +137,7 @@ function checkLayout(nodes, edges) {
   for (const [i, box] of boxes.entries()) {
     assert.ok(boxes.slice(i+1).every(other => separated(box, other)), 'Overlapping state or caption ' + i);
   }
-  for (const { from, to, points } of edges) {
+  for (const { from, to, points, labelRect } of edges) {
     const key = from + ' → ' + to;
     for (const [id, p] of [[from, points[0]], [to, points.at(-1)]]) {
       const {x, y, w, h} = bounds.get(id);
@@ -147,7 +148,13 @@ function checkLayout(nodes, edges) {
       assert.ok(a.x === b.x || a.y === b.y, key);
       const segment = { x: Math.min(a.x,b.x), y: Math.min(a.y,b.y), w: Math.abs(a.x-b.x), h: Math.abs(a.y-b.y) };
       for (const box of boxes) {
-        if (box !== bounds.get(from) && box !== bounds.get(to)) assert.ok(separated(box, segment), key);
+        if (box === bounds.get(from) || box === bounds.get(to) || separated(box, segment)) continue;
+        // An inline label can interrupt its own straight segment. Keep a
+        // gap for the arrowhead and bends, and forbid all other overlaps.
+        const inline = segment.w
+          ? segment.y === box.y+box.h/2 && segment.x+14 <= box.x && box.x+box.w+14 <= segment.x+segment.w
+          : segment.x === box.x+box.w/2 && segment.y+14 <= box.y && box.y+box.h+14 <= segment.y+segment.h;
+        assert.ok(box === labelRect && inline, key + ': caption or state across connector');
       }
     }
   }
