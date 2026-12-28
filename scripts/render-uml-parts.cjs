@@ -64,7 +64,66 @@ const orderHints = {
   '04.1-poll': ['read','poll'],
   '04.1-poll-lanes': ['poll','loop']
 };
+// Keep the three shared outcomes between the gateways. Each outcome is
+// reached from above during trading and from below during a pause.
+function trading(sub, lanes, compact) {
+  const box = layout(sub, lanes, compact);
+  const nodes = Object.fromEntries(box.nodes.map(n => [n.id,n]));
+  const links = new Map(box.edges.map(e => [e.from+'>'+e.to,e]));
+  function place(id,x,y) {
+    const n = nodes[id];
+    n.x = x - n.w/2;
+    n.y = y - n.h/2;
+  }
+  function route(id,points,label) {
+    const e = links.get(id);
+    e.points = points.map(([x,y])=>({x,y}));
+    if (e.labelRect) {
+      e.labelRect.x = label[0] - e.labelRect.w/2;
+      e.labelRect.y = label[1] - e.labelRect.h/2;
+    }
+  }
+  const x = compact ? 784 : 1112, top = compact ? 360 : 176;
+  const mid = top+320, bottom = top+640;
+  const {open,quotes,openEvent,pauseEvent,paused} = nodes;
+  place('open',compact?x:224,compact?72:top);
+  place('quotes',compact?x:532,compact?204:top);
+  place('openEvent',x,top);
+  place('paused',224,mid);
+  place('pauseEvent',x,bottom);
+  box.width = x+440;
+  box.height = bottom+196;
+  if (!compact) {
+    box.lanes = [[open,32,356],[quotes,388,288],[openEvent,676,844]]
+      .map(([n,l,w])=>({label:n.role,x:l,width:w,y:16,height:box.height-48}));
+    route('open>quotes',[[open.x+open.w,top],[quotes.x,top]]);
+    route('quotes>openEvent',[[quotes.x+quotes.w,top],[openEvent.x,top]]);
+  } else {
+    route('open>quotes',[[x,open.y+open.h],[x,quotes.y]]);
+    route('quotes>openEvent',[[x,quotes.y+quotes.h],[x,openEvent.y]]);
+  }
+  const start = compact ? [openEvent.x,top] : [x-3*openEvent.w/8,top+openEvent.h/8];
+  const bend = compact ? [] : [[start[0],top+88]];
+  const y = compact ? top : top+88;
+  route('openEvent>paused',[start,...bend,[224,y],[224,paused.y]],[520,y]);
+  route('paused>pauseEvent',[[224,paused.y+paused.h],[224,bottom],[pauseEvent.x,bottom]]);
+  const returnY = bottom+116, entry = open.y+open.h/2;
+  route('pauseEvent>open',[[x,pauseEvent.y+pauseEvent.h],[x,returnY],[56,returnY],[56,entry],[open.x,entry]],[520,returnY]);
+  for (const [id,i] of [['closed',-1],['resolve',0],['void',1]]) {
+    const col = x+i*280;
+    place(id,col,mid);
+    for (const [hub,cy,dir] of [[openEvent,top,1],[pauseEvent,bottom,-1]]) {
+      const points = [[x+i*hub.w/4,cy+dir*hub.h*(i?0.25:0.5)]];
+      if (i) points.push([points[0][0],cy+dir*128],[col,cy+dir*128]);
+      points.push([col,mid-dir*nodes[id].h/2]);
+      route(hub.id+'>'+id,points,[col,cy+dir*200]);
+    }
+  }
+  return box;
+}
+
 function place(sub, lanes, compact) {
+  if (sub.id === '14.S1-trading') return trading(sub, lanes, compact);
   const hint = orderHints[sub.id + (compact ? '' : '-lanes')];
   if (!compact && sub.id === '04.1-restart') {
     // Keep cancellation on the bot's side of the response from the orchestrator.

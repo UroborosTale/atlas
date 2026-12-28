@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1048" height="1192" viewBox="0 0 1048 1192" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 14.S1-draft Черновик рынка · Компактный вид</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M524 96L524 208"/><path data-edge="0" data-from="i" data-to="draft" class="flow" d="M524 96L524 208"><title>i → draft</title></path>
+<path class="halo" d="M524 304L524 416"/><path data-edge="1" data-from="draft" data-to="draftEvent" class="flow" d="M524 304L524 416"><title>draft → draftEvent</title></path>
+<path class="halo" d="M422 464L166 464Q156 464 156 474L156 656"/><path data-edge="2" data-from="draftEvent" data-to="delete" class="flow" d="M422 464L166 464Q156 464 156 474L156 656"><title>Удалить черновик</title></path>
+<path class="halo" d="M156 736L156 992"/><path data-edge="3" data-from="delete" data-to="f" class="flow" d="M156 736L156 992"><title>delete → f</title></path>
+<path class="halo" d="M524 544L524 656"/><path data-edge="4" data-from="draftEvent" data-to="open" class="flow" d="M524 544L524 656"><title>Открыть / пересчитать котировки</title></path>
+<path class="halo" d="M626 464L882 464Q892 464 892 474L892 656"/><path data-edge="5" data-from="draftEvent" data-to="paused" class="flow" d="M626 464L882 464Q892 464 892 474L892 656"><title>Команда паузы</title></path>
+<path class="halo" d="M388 480L350 480Q340 480 340 490L340 800"/><path data-edge="6" data-from="draftEvent" data-to="closed" class="flow" d="M388 480L350 480Q340 480 340 490L340 800"><title>Команда закрытия</title></path>
+<path class="halo" d="M660 480L698 480Q708 480 708 490L708 800"/><path data-edge="21" data-from="draftEvent" data-to="void" class="flow" d="M660 480L698 480Q708 480 708 490L708 800"><title>Отмена [указана причина]</title></path>
+<g data-guard="2"><rect x="244.5" y="442" width="89" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="289" y="453.5" dominant-baseline="central">Удалить</text><text class="guard condition" x="289" y="470.5" dominant-baseline="central">черновик</text></g>
+<g data-guard="4"><rect x="426" y="578" width="196" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="524" y="589.5" dominant-baseline="central">Открыть /</text><text class="guard condition" x="524" y="606.5" dominant-baseline="central">пересчитать котировки</text></g>
+<g data-guard="5"><rect x="719.1" y="450.5" width="133" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="785.6" y="462" dominant-baseline="central">Команда паузы</text></g>
+<g data-guard="6"><rect x="260.5" y="568.9" width="159" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="340" y="580.4" dominant-baseline="central">Команда закрытия</text></g>
+<g data-guard="21"><rect x="635" y="560.4" width="146" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="708" y="571.9" dominant-baseline="central">Отмена [указана</text><text class="guard condition" x="708" y="588.9" dominant-baseline="central">причина]</text></g>
+<g data-node="i" data-responsibility="Биржа" data-bpmn="startEvent"><title>Начало · Биржа</title><circle cx="524" cy="80" r="16" fill="#e7f9f2" stroke="#088060" stroke-width="2"/></g>
+<g data-node="draft" data-responsibility="Биржа" data-bpmn="serviceTask"><title>Создать черновик рынка (draft) · Биржа</title><rect class="action" x="396" y="208" width="256" height="96" rx="12"/><path data-symbol="serviceTask" transform="translate(403 214) scale(.86)" d="M6.6 1h2.8l.4 2 1.1.5 1.7-1.1 2 2-1.1 1.7.5 1.1 2 .4v2.8l-2 .4-.5 1.1 1.1 1.7-2 2-1.7-1.1-1.1.5-.4 2H6.6l-.4-2-1.1-.5-1.7 1.1-2-2 1.1-1.7-.5-1.1-2-.4V7.6l2-.4.5-1.1-1.1-1.7 2-2 1.7 1.1 1.1-.5Z M10.7 9a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="actor" x="524" y="231" dominant-baseline="central">Биржа</text><text class="node-label" x="524" y="255.5" dominant-baseline="central">Создать черновик</text><text class="node-label" x="524" y="275.5" dominant-baseline="central">рынка (draft)</text></g>
+<g data-node="draftEvent" data-responsibility="Сервер маркетов" data-bpmn="exclusiveGateway"><title>Как обработать черновик? · Сервер маркетов</title><polygon class="decision" points="524,416 660,480 524,544 388,480"/><path data-symbol="xor" d="M518.5 430l11 11m0 -11l-11 11" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/><text class="actor check" x="524" y="463" dominant-baseline="central">Сервер маркетов</text><text class="node-label question" x="524" y="481" dominant-baseline="central">Как обработать</text><text class="node-label question" x="524" y="499" dominant-baseline="central">черновик?</text></g>
+<g data-node="delete" data-responsibility="Биржа" data-bpmn="serviceTask"><title>Удалить черновик · Биржа</title><rect class="action" x="28" y="656" width="256" height="80" rx="12"/><path data-symbol="serviceTask" transform="translate(35 662) scale(.86)" d="M6.6 1h2.8l.4 2 1.1.5 1.7-1.1 2 2-1.1 1.7.5 1.1 2 .4v2.8l-2 .4-.5 1.1 1.1 1.7-2 2-1.7-1.1-1.1.5-.4 2H6.6l-.4-2-1.1-.5-1.7 1.1-2-2 1.1-1.7-.5-1.1-2-.4V7.6l2-.4.5-1.1-1.1-1.7 2-2 1.7 1.1 1.1-.5Z M10.7 9a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="actor" x="156" y="681" dominant-baseline="central">Биржа</text><text class="node-label" x="156" y="705.5" dominant-baseline="central">Удалить черновик</text></g>
+<g data-node="f" data-responsibility="Биржа" data-bpmn="endEvent"><title>Конец · Биржа</title><circle cx="156" cy="1008" r="16" fill="#fff1f3" stroke="#b83858" stroke-width="4.5"/></g>
+<g data-node="open" data-portal="trading" data-responsibility="Сервер маркетов"><title>Торги и пауза → Открыть торги</title><rect class="portal" x="396" y="656" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M618 684h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="516" y="682" style="fill:#225ca9" dominant-baseline="central">Торги и пауза</text><text class="node-label" x="524" y="705" dominant-baseline="central">Открыть торги</text></g>
+<g data-node="paused" data-portal="trading" data-responsibility="Сервер маркетов"><title>Торги и пауза → Приостановить торги</title><rect class="portal" x="764" y="656" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M986 684h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="884" y="682" style="fill:#225ca9" dominant-baseline="central">Торги и пауза</text><text class="node-label" x="892" y="705" dominant-baseline="central">Приостановить торги</text></g>
+<g data-node="closed" data-portal="closed" data-responsibility="Сервер маркетов"><title>Закрытие торгов → Закрыть торги</title><rect class="portal" x="212" y="800" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M434 828h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="332" y="826" style="fill:#225ca9" dominant-baseline="central">Закрытие торгов</text><text class="node-label" x="340" y="849" dominant-baseline="central">Закрыть торги</text></g>
+<g data-node="void" data-portal="refund" data-responsibility="Сервер маркетов"><title>Возврат ставок → Вернуть ставки</title><rect class="portal" x="580" y="800" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M802 828h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="700" y="826" style="fill:#225ca9" dominant-baseline="central">Возврат ставок</text><text class="node-label" x="708" y="849" dominant-baseline="central">Вернуть ставки</text></g>
+</svg>

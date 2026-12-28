@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="736" viewBox="0 0 920 736" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 14.S1-closed Закрытие торгов · Компактный вид</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M460 120L460 176"/><path data-edge="13" data-from="closed" data-to="closeEvent" class="flow" d="M460 120L460 176"><title>closed → closeEvent</title></path>
+<path class="halo" d="M354.22 232L166 232Q156 232 156 242L156 416"/><path data-edge="14" data-from="closeEvent" data-to="open" class="flow" d="M354.22 232L166 232Q156 232 156 242L156 416"><title>Открыть / пересчитать котировки</title></path>
+<path class="halo" d="M460 320L460 416"/><path data-edge="16" data-from="closeEvent" data-to="paused" class="flow" d="M460 320L460 416"><title>Команда паузы</title></path>
+<path class="halo" d="M596 248L754 248Q764 248 764 258L764 416"/><path data-edge="20" data-from="closeEvent" data-to="resolve" class="flow" d="M596 248L754 248Q764 248 764 258L764 416"><title>Подтверждение выплаты или авторасчёт по предложению</title></path>
+<path class="halo" d="M324 248L310 248Q300 248 300 258L300 574Q300 584 310 584L332 584"/><path data-edge="24" data-from="closeEvent" data-to="void" class="flow" d="M324 248L310 248Q300 248 300 258L300 574Q300 584 310 584L332 584"><title>Отмена с причиной, подтверждённый или автоматический возврат</title></path>
+<g data-guard="14"><rect x="178.29" y="201.5" width="114" height="61" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="235.29" y="213" dominant-baseline="central">Открыть /</text><text class="guard condition" x="235.29" y="230" dominant-baseline="central">пересчитать</text><text class="guard condition" x="235.29" y="247" dominant-baseline="central">котировки</text></g>
+<g data-guard="16"><rect x="419.5" y="346" width="81" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="460" y="357.5" dominant-baseline="central">Команда</text><text class="guard condition" x="460" y="374.5" dominant-baseline="central">паузы</text></g>
+<g data-guard="20"><rect x="644" y="261" width="240" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="764" y="272.5" dominant-baseline="central">Подтверждение выплаты или</text><text class="guard condition" x="764" y="289.5" dominant-baseline="central">авторасчёт по предложению</text></g>
+<g data-guard="24"><rect x="197.5" y="325.02" width="205" height="61" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="300" y="336.52" dominant-baseline="central">Отмена с причиной,</text><text class="guard condition" x="300" y="353.52" dominant-baseline="central">подтверждённый или</text><text class="guard condition" x="300" y="370.52" dominant-baseline="central">автоматический возврат</text></g>
+<g data-node="closed" data-responsibility="Биржа" data-bpmn="serviceTask"><title>Закрыть торги (closed) · Биржа</title><rect class="action" x="332" y="40" width="256" height="80" rx="12"/><path data-symbol="serviceTask" transform="translate(339 46) scale(.86)" d="M6.6 1h2.8l.4 2 1.1.5 1.7-1.1 2 2-1.1 1.7.5 1.1 2 .4v2.8l-2 .4-.5 1.1 1.1 1.7-2 2-1.7-1.1-1.1.5-.4 2H6.6l-.4-2-1.1-.5-1.7 1.1-2-2 1.1-1.7-.5-1.1-2-.4V7.6l2-.4.5-1.1-1.1-1.7 2-2 1.7 1.1 1.1-.5Z M10.7 9a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="actor" x="460" y="65" dominant-baseline="central">Биржа</text><text class="node-label" x="460" y="89.5" dominant-baseline="central">Закрыть торги (closed)</text></g>
+<g data-node="closeEvent" data-responsibility="Сервер маркетов" data-bpmn="exclusiveGateway"><title>Что произошло после закрытия? · Сервер маркетов</title><polygon class="decision" points="460,176 596,248 460,320 324,248"/><path data-symbol="xor" d="M454.5 194l11 11m0 -11l-11 11" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/><text class="actor check" x="460" y="231" dominant-baseline="central">Сервер маркетов</text><text class="node-label question" x="460" y="249" dominant-baseline="central">Что произошло</text><text class="node-label question" x="460" y="267" dominant-baseline="central">после закрытия?</text></g>
+<g data-node="open" data-portal="trading" data-responsibility="Сервер маркетов"><title>Торги и пауза → Открыть торги</title><rect class="portal" x="28" y="416" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M250 444h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="148" y="442" style="fill:#225ca9" dominant-baseline="central">Торги и пауза</text><text class="node-label" x="156" y="465" dominant-baseline="central">Открыть торги</text></g>
+<g data-node="paused" data-portal="trading" data-responsibility="Сервер маркетов"><title>Торги и пауза → Приостановить торги</title><rect class="portal" x="332" y="416" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M554 444h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="452" y="442" style="fill:#225ca9" dominant-baseline="central">Торги и пауза</text><text class="node-label" x="460" y="465" dominant-baseline="central">Приостановить торги</text></g>
+<g data-node="resolve" data-portal="settlement" data-responsibility="Сервер маркетов"><title>Расчёт и выплата → Рассчитать выплаты</title><rect class="portal" x="636" y="416" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M858 444h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="756" y="442" style="fill:#225ca9" dominant-baseline="central">Расчёт и выплата</text><text class="node-label" x="764" y="465" dominant-baseline="central">Рассчитать выплаты</text></g>
+<g data-node="void" data-portal="refund" data-responsibility="Сервер маркетов"><title>Возврат ставок → Вернуть ставки</title><rect class="portal" x="332" y="544" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M554 572h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="452" y="570" style="fill:#225ca9" dominant-baseline="central">Возврат ставок</text><text class="node-label" x="460" y="593" dominant-baseline="central">Вернуть ставки</text></g>
+</svg>

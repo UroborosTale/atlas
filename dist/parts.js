@@ -1,4 +1,4 @@
-// Reading groups for large activities. The catalogue still owns every block,
+// Reading groups for large processes. The model still owns every block,
 // guard and transition. A group never implies that its siblings run in order.
 window.AtlasParts = (() => {
   'use strict';
@@ -486,6 +486,26 @@ window.AtlasParts = (() => {
           'restore','roll restore reopen spent debt rm retry er','Позиции, баланс и новый расчёт','restart')
       ]
     },
+    '14.S1': {
+      // The same exit can be reached from two distinct trading states.
+      origins: {openEvent:'Во время торгов', pauseEvent:'Во время паузы'},
+      portals: {
+        open:'Открыть торги', paused:'Приостановить торги', closed:'Закрыть торги',
+        resolve:'Рассчитать выплаты', void:'Вернуть ставки'
+      },
+      parts: [
+        part('draft','Черновик рынка','Черновик можно удалить. Если рынок создан, торги можно открыть, сразу приостановить или закрыть. Отмена рынка требует причины.',
+          'draft','i draft draftEvent delete','Выбор начального статуса','window'),
+        part('trading','Торги и пауза','При открытии рынка маркет-мейкер обновляет котировки. Торги можно приостановить и возобновить. Из обоих состояний доступны закрытие, расчёт и возврат.',
+          'open','open quotes openEvent paused pauseEvent','Котировки и контроль риска','pulse'),
+        part('closed','Закрытие торгов','После закрытия рынок можно снова открыть, поставить на паузу, рассчитать или отменить. Сюда же рынок возвращается после отката.',
+          'closed','closed closeEvent','Открытие, пауза, расчёт или отмена','controls'),
+        part('settlement','Расчёт и выплата','Биржа рассчитывает выплаты и устанавливает срок спора. Срок можно продлить. Откат до или после выплаты возвращает рынок в закрытое состояние.',
+          'resolve','resolve pending windowEvent extend paid paidEvent rollback finishPaid','Срок спора и откат выплаты','clock'),
+        part('refund','Возврат ставок','При отмене рынка биржа отменяет сделки, возвращает ставки и комиссию. Рынок получает статус void.',
+          'void','void f','Отмена сделок и возврат комиссии','wallet')
+      ]
+    },
     '14.6': {
       portals: {
         amount:'Проверить сумму', block:'Заблокировать счёт', unblock:'Снять блокировку',
@@ -660,6 +680,17 @@ window.AtlasParts = (() => {
   for (const model of window.ATLAS_DATA.models) {
     const guide = byModel[model.id];
     if (!guide) continue;
+    // The lifecycle conversion keeps the original state IDs on its tasks.
+    // Show the actual status codes on the overview without a second registry.
+    if (model.kind === 'state') {
+      const source = window.PROCESS_CATALOG.models.find(item => item.id === model.id);
+      for (const part of guide.parts) {
+        part.statuses = source.nodes.flatMap(([id, type, label]) => {
+          if (type !== 'state' || !part.ids.includes(id)) return [];
+          return [label.match(/\(([^()]+)\)$/)?.[1] || label];
+        });
+      }
+    }
     const ends = new Set(model.nodes.filter(([,type])=>type==='end').map(([id])=>id));
     const finish = new Map([...ends].map(id=>[id,[id]]));
     for (const [id,type] of model.nodes) {

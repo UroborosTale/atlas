@@ -586,6 +586,8 @@ const reviewed = {
     '08-reset': {order:'aligned', priority:'guards', decisionGap:26},
     '09.2-operation': {order:'aligned', priority:'direct', wide:1},
     '14.3-command': {order:'centered', priority:'guards', wide:1},
+    '14.S1-draft': {order:'aligned', priority:'direct', wide:1, decisionGap:16},
+    '14.S1-settlement': {order:'aligned', priority:'direct', decisionGap:22},
     '00.2': {order:'alternate', priority:'direct'},
     '03.2': {order:'centered', priority:'direct', decisionGap:16},
     '14.3': {order:'centered', priority:'direct', smallMerge:false},

@@ -80,6 +80,7 @@
 .part-route { width:100%; margin-top:10px; text-align:left; background:#fafaff; border:1px solid var(--stroke); padding:12px 14px; border-radius:12px; }
 .part-route:hover { border-color:var(--accent); color:var(--accent-strong); }
 .part-route strong,.part-route small { display:block; line-height:1.4; }
+.part-origin { display:block; margin-bottom:5px; color:var(--accent-strong); font-size:.84rem; font-weight:650; }
 .part-route small { color:#62481c; margin-bottom:5px; font-size:.86rem; font-weight:500; }
 .part-route svg { width:20px; height:20px; flex:none; color:var(--accent); }
 .part-viewer .reader-key i.key-portal { border-color:#77a9eb; background:#eef6ff; }

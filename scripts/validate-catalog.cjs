@@ -257,7 +257,28 @@ assert.deepEqual(new Set(Object.keys(plans)), new Set(Object.keys(window.AtlasBr
   'Комплект обзоров и подпроцессов');
 for (const [id, {parts, portals: captions = {}}] of Object.entries(plans)) {
   const model = indexes.models.get(id);
-  assert.ok(model?.kind === 'activity' && parts.length > 1, id + ': разбиение диаграммы деятельности');
+  assert.ok(model?.notation === 'BPMN' && parts.length > 1, id + ': разбиение процесса BPMN');
+  if (model.kind === 'state') {
+    const source = canonical.models.find(item => item.id === id);
+    const states = source.nodes.filter(([,type]) => type === 'state');
+    for (const part of parts) {
+      const local = states.filter(([key]) => part.ids.includes(key));
+      assert.equal(part.statuses.length, local.length, id + ': статусы ' + part.key);
+      for (const [i, [, , label]] of local.entries()) {
+        assert.ok(label.includes(part.statuses[i]), id + ': статус ' + label);
+      }
+    }
+    const origins = plans[id].origins;
+    for (const part of parts) {
+      const exits = model.edges.filter(([a,b]) => part.ids.includes(a) && !part.visible.includes(b));
+      for (const target of new Set(exits.map(([,to])=>to))) {
+        const from = new Set(exits.filter(([,to])=>to===target).map(([a])=>a));
+        if (from.size < 2) continue;
+        const names = new Set([...from].map(key=>origins?.[key]?.trim()).filter(Boolean));
+        assert.equal(names.size,from.size,id + ': отличимые варианты перехода в ' + target);
+      }
+    }
+  }
   const owners = new Map();
   for (const part of parts) {
     assert.match(part.key, /^[a-z][a-z0-9-]*$/, id + ': ключ части');

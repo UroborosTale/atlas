@@ -83,6 +83,17 @@ window.AtlasBreakdown = (() => {
         '03':[170,324,170,470,830,470,830,434], '12':[500,176,500,140,697,140],
         '13':[560,324,560,341,697,341], '31':[697,389,460,389,460,324]}
     },
+    // Shared exits run into the centre. Reopening and rollback have their
+    // own return paths alongside the forward connections.
+    '14.S1':{
+      height:600, positions:[[160,300],[544,96],[544,504],[840,300],[467,300]],
+      paths:{
+        '01':[160,226,160,96,411,96], '02':[160,374,160,504,411,504], '04':[293,300,334,300],
+        '12':[624,170,624,430], '21':[654,430,654,170],
+        '14':[467,170,467,226], '24':[467,430,467,374],
+        '13':[677,96,840,96,840,226], '23':[677,480,810,480,810,374], '32':[870,374,870,528,677,528]
+      }
+    },
     '14.6':choice,
     '15.1':row,
     '15.2':branch,
@@ -250,6 +261,7 @@ window.AtlasBreakdown = (() => {
       const note=edge.indices.length>1 ? 'Выберите переход' : 'Переход между подпроцессами';
       dialog.append(el('p','',note));
       const names = new Map(model.nodes.map(([id,,name])=>[id,name]));
+      const sources = new Set(edge.indices.map(index=>model.edges[index][0]));
       for(const index of edge.indices) {
         const [from,to,guard]=model.edges[index];
         const option=button('','part-route',()=>{
@@ -260,6 +272,7 @@ window.AtlasBreakdown = (() => {
         const caption = guard || names.get(from);
         const dest = guide.portals[to] || names.get(to);
         const body = el('span','');
+        if (sources.size > 1 && guide.origins?.[from]) body.append(el('span','part-origin',guide.origins[from]));
         if (caption && caption !== dest) body.append(el('small','',caption));
         body.append(el('strong','',dest));
         option.append(body,icon('next'));
@@ -294,7 +307,9 @@ window.AtlasBreakdown = (() => {
       const kind=el('span','part-kind');
       const count=model.nodes.filter(([key,type])=>part.ids.includes(key)&&['action','decision','call'].includes(type)).length;
       const word = count===1 ? 'блок' : count<5 ? 'блока' : 'блоков';
-      kind.append(glyph,el('span','',i===0?'Начало':count+' '+word),icon('next'));
+      const status = part.statuses?.join(' / ');
+      const tag = status ? (i===0 ? 'Начало · ' : '') + status : (i===0 ? 'Начало' : count+' '+word);
+      kind.append(glyph,el('span','',tag),icon('next'));
       const title=el('strong','',part.title);
       const caption=el('span','part-hint',part.hint);
       const mobile=el('span','part-summary',part.summary);
@@ -315,7 +330,7 @@ window.AtlasBreakdown = (() => {
         }
         unit.append(links);
       }
-      card.setAttribute('aria-label','Открыть подпроцесс «'+part.title+'». '+part.summary);
+      card.setAttribute('aria-label','Открыть подпроцесс «'+part.title+'». '+(status ? tag+'. ' : '')+part.summary);
       card.title=part.summary;
       card.addEventListener('focus',()=>trace(i));
       card.addEventListener('pointerenter',()=>trace(i));
