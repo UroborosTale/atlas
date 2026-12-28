@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_21.4" targetNamespace="https://uroborostale.github.io/atlas/bpmn/21.4" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_21.4">
+    <bpmn:participant id="Participant_21.4" name="21.4 · Приостановить торги и перевести работу на резерв" processRef="Process_21.4"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_21.4" name="21.4 · Приостановить торги и перевести работу на резерв" isExecutable="false">
+    <bpmn:documentation>Сбой парсера или ПК 8 либо нажатие аварийной кнопки.
+
+Сведения о сбое или аварийная команда, рынки Poly и уже выставленные заявки.
+
+Торги на паузе, выставленные заявки сохранены. При сбое владелец переключает работу на ПК 9, оператор вводит данные вручную.
+
+Схема описывает проектное взаимодействие по ТЗ Poly 1.1. Версия кода, с которой сверяли атлас, содержит реализацию внутренней биржи.
+
+На паузе Poly сохраняет выставленные заявки в стакане, прекращает их исполнение и отклоняет новые заявки.
+
+При сбое парсера или ПК 8 владелец вручную переключает работу на ПК 9.
+
+Основание — решения владельца в ответах 2–3 и 8, правила паузы из раздела 5 ТЗ Poly 1.1.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_21.4">
+      <bpmn:lane id="Lane_21.4_0" name="Poly">
+        <bpmn:flowNodeRef>Node_21.4_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.4_pause</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.4_book</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_21.4_1" name="Владелец">
+        <bpmn:flowNodeRef>Node_21.4_fault</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.4_switch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.4_ep</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_21.4_2" name="Оператор ПК 9">
+        <bpmn:flowNodeRef>Node_21.4_input</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.4_e9</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_21.4_s">
+      <bpmn:outgoing>Flow_21.4_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Node_21.4_pause" name="Приостановить торги">
+      <bpmn:incoming>Flow_21.4_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.4_1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_21.4_book" name="Сохранить заявки в стакане, остановить исполнение и приём новых заявок">
+      <bpmn:incoming>Flow_21.4_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.4_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_21.4_fault" name="Произошёл сбой парсера или ПК 8?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_21.4_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.4_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_21.4_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="Node_21.4_switch" name="Переключить работу на ПК 9">
+      <bpmn:incoming>Flow_21.4_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.4_5</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:userTask id="Node_21.4_input" name="Вводить данные турнира вручную">
+      <bpmn:incoming>Flow_21.4_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.4_6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Node_21.4_e9">
+      <bpmn:incoming>Flow_21.4_6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Node_21.4_ep">
+      <bpmn:incoming>Flow_21.4_4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_21.4_0" sourceRef="Node_21.4_s" targetRef="Node_21.4_pause"/>
+    <bpmn:sequenceFlow id="Flow_21.4_1" sourceRef="Node_21.4_pause" targetRef="Node_21.4_book"/>
+    <bpmn:sequenceFlow id="Flow_21.4_2" sourceRef="Node_21.4_book" targetRef="Node_21.4_fault"/>
+    <bpmn:sequenceFlow id="Flow_21.4_3" sourceRef="Node_21.4_fault" targetRef="Node_21.4_switch" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_21.4_4" sourceRef="Node_21.4_fault" targetRef="Node_21.4_ep" name="нет, нажата аварийная кнопка">
+      <bpmn:conditionExpression>нет, нажата аварийная кнопка</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_21.4_5" sourceRef="Node_21.4_switch" targetRef="Node_21.4_input"/>
+    <bpmn:sequenceFlow id="Flow_21.4_6" sourceRef="Node_21.4_input" targetRef="Node_21.4_e9"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_21.4" name="21.4 · Приостановить торги и перевести работу на резерв">
+    <bpmndi:BPMNPlane id="Plane_21.4" bpmnElement="Collaboration_21.4">
+      <bpmndi:BPMNShape id="DI_Participant_21.4" bpmnElement="Participant_21.4" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="1168" height="1094"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_21.4_0" bpmnElement="Lane_21.4_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="352" height="1064"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_21.4_1" bpmnElement="Lane_21.4_1" isHorizontal="false">
+        <dc:Bounds x="384" y="46" width="464" height="1064"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_21.4_2" bpmnElement="Lane_21.4_2" isHorizontal="false">
+        <dc:Bounds x="848" y="46" width="352" height="1064"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.4_s" bpmnElement="Node_21.4_s">
+        <dc:Bounds x="192" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.4_pause" bpmnElement="Node_21.4_pause">
+        <dc:Bounds x="80" y="230" width="256" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.4_book" bpmnElement="Node_21.4_book">
+        <dc:Bounds x="80" y="350" width="256" height="112"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.4_fault" bpmnElement="Node_21.4_fault" isMarkerVisible="false">
+        <dc:Bounds x="496" y="518" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="539.2" y="550" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.4_switch" bpmnElement="Node_21.4_switch">
+        <dc:Bounds x="432" y="726" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.4_input" bpmnElement="Node_21.4_input">
+        <dc:Bounds x="896" y="862" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.4_e9" bpmnElement="Node_21.4_e9">
+        <dc:Bounds x="1008" y="998" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.4_ep" bpmnElement="Node_21.4_ep">
+        <dc:Bounds x="768" y="750" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_21.4_0" bpmnElement="Flow_21.4_0">
+        <di:waypoint x="208" y="174"/>
+        <di:waypoint x="208" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.4_1" bpmnElement="Flow_21.4_1">
+        <di:waypoint x="208" y="294"/>
+        <di:waypoint x="208" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.4_2" bpmnElement="Flow_21.4_2">
+        <di:waypoint x="336" y="406"/>
+        <di:waypoint x="616" y="406"/>
+        <di:waypoint x="616" y="518"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.4_3" bpmnElement="Flow_21.4_3">
+        <di:waypoint x="616" y="630"/>
+        <di:waypoint x="616" y="726"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="622" y="664.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.4_4" bpmnElement="Flow_21.4_4">
+        <di:waypoint x="736" y="574"/>
+        <di:waypoint x="784" y="574"/>
+        <di:waypoint x="784" y="750"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="682" y="636.5" width="96" height="51"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.4_5" bpmnElement="Flow_21.4_5">
+        <di:waypoint x="560" y="806"/>
+        <di:waypoint x="560" y="902"/>
+        <di:waypoint x="896" y="902"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.4_6" bpmnElement="Flow_21.4_6">
+        <di:waypoint x="1024" y="942"/>
+        <di:waypoint x="1024" y="998"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

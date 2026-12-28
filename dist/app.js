@@ -11,7 +11,7 @@ if (!registry || !window.AtlasMap || !window.AtlasPages || !window.AtlasScenario
 const { sections, models, processes, routes, relations, sectionRoutes, routeTransitions, version } = registry;
 const byId = items => new Map(items.map(item => [item.id, item]));
 const index = { section: byId(sections), model: byId(models), process: byId(processes), scenario: byId(routes) };
-const titles = { home: 'Обзор', atlas: 'Карта процессов', processes: 'Процессы', models: 'UML-модели', scenarios: 'Сквозные сценарии', search: 'Поиск', 'not-found': 'Страница не найдена' };
+const titles = { home: 'Обзор', atlas: 'Карта процессов', processes: 'Процессы', models: 'BPMN-модели', scenarios: 'Сквозные сценарии', search: 'Поиск', 'not-found': 'Страница не найдена' };
 const blankFilters = () => ({ section: '', scope: '', kind: '', status: '' });
 const baseMap = () => ({ sectionId: null, processId: null, camera: null, selected: null, showRelations: false, around: null });
 const base = () => ({ view: 'atlas', id: null, tab: 'overview', query: '', filters: blankFilters(), map: baseMap(), free: null, scenario: null });
@@ -56,7 +56,7 @@ const currentStep = () => currentRoute()?.steps.find(step => step.id === state.s
 const readable = value => value || 'Не указано в исходных материалах';
 const plurals = new Intl.PluralRules('ru');
 const numberLabel = (count, one, few, many) => count + ' ' + ({ one, few, many, other: many })[plurals.select(count)];
-const schemeCount = count => numberLabel(count, 'UML-модель', 'UML-модели', 'UML-моделей');
+const schemeCount = count => numberLabel(count, 'BPMN-модель', 'BPMN-модели', 'BPMN-моделей');
 
 function url(view, id, options = {}) {
   const params = new URLSearchParams();
@@ -308,7 +308,7 @@ function buildFilters() {
   fieldset.append(
     buildSelect('Раздел', [['', 'Все разделы'], ...sections.map(section => [section.id, section.title])], state.filters.section, value => filter('section', value)),
     buildSelect('Происхождение', [['', 'Все материалы'], ['current', 'Текущая система'], ['poly', 'Интеграция Poly']], state.filters.scope, value => filter('scope', value)),
-    buildSelect('Тип UML', [['', 'Все типы'], ['activity', 'Диаграмма деятельности'], ['state', 'Диаграмма состояний']], state.filters.kind, value => filter('kind', value))
+    buildSelect('Тип BPMN', [['', 'Все типы'], ['activity', 'Процесс'], ['state', 'Жизненный цикл']], state.filters.kind, value => filter('kind', value))
   );
   if (processes.some(p => p.documentationStatus) || models.some(m => m.documentationStatus)) {
     fieldset.append(buildSelect('Документация', [['', 'Любое состояние'], ['needs-clarification', 'Требует уточнения']], state.filters.status, value => filter('status', value)));
@@ -574,7 +574,7 @@ function childCard(type, item, detail) {
   return card;
 }
 
-const modelKind = model => model.kind === 'state' ? 'Диаграмма состояний' : 'Диаграмма деятельности';
+const modelKind = model => model.kind === 'state' ? 'Жизненный цикл' : 'Процесс';
 
 function renderInspector(focus = false) {
   const root = $('inspector');
@@ -615,7 +615,7 @@ function renderInspector(focus = false) {
   } else if (selected.type === 'model') {
     root.append(element('p', 'meta', item.id + ' · ' + modelKind(item)));
     const actions = element('div', 'actions');
-    actions.append(anchor('model', item.id, 'Открыть UML-схему', { className: 'button primary' }), control('Копировать ссылку', () => copy('model', item.id), 'secondary'));
+    actions.append(anchor('model', item.id, 'Открыть BPMN-схему', { className: 'button primary' }), control('Копировать ссылку', () => copy('model', item.id), 'secondary'));
     root.append(actions);
     const facts = element('dl', 'facts');
     fact(facts, 'Запуск', item.trigger);
@@ -632,7 +632,7 @@ function renderInspector(focus = false) {
     root.append(element('p', 'meta', item.id + ' · ' + section.title), element('p', 'lead', item.goal));
     if (item.documentationStatus === 'needs-clarification') root.append(element('p', 'status', 'Требует уточнения'));
     const actions = element('div', 'actions');
-    actions.append(control(item.modelIds.length === 1 ? 'Открыть UML-схему' : 'Модели на карте', () => openAtlasNode('process', item.id), 'primary'),
+    actions.append(control(item.modelIds.length === 1 ? 'Открыть BPMN-схему' : 'Модели на карте', () => openAtlasNode('process', item.id), 'primary'),
       anchor('process', item.id, 'Открыть процесс', { className: 'button secondary' }),
       control('Копировать ссылку', () => copy('process', item.id), 'secondary'));
     const related = control(state.map.showRelations ? 'Скрыть связи' : 'Показать связи', () => {
@@ -654,7 +654,7 @@ function renderInspector(focus = false) {
       return childCard('model', model, modelKind(model));
     });
     const routeCards = routes.filter(r => r.steps.some(s => s.processId === item.id)).map(r => anchor('scenario', r.id, r.title, { className: 'atlas-child-card' }));
-    for (const [label, cards] of [['UML-модели', modelCards], ['Сквозные сценарии', routeCards]]) {
+    for (const [label, cards] of [['BPMN-модели', modelCards], ['Сквозные сценарии', routeCards]]) {
       if (!cards.length) continue;
       const grid = element('div', 'atlas-child-grid');
       grid.append(...cards);
@@ -689,7 +689,7 @@ function appendRelations(root, items = []) {
       const steps = route.steps.filter(step => stepIds.has(step.id)).map(step => step.title);
       if (steps.length) row.append(element('p', 'meta', steps.join(' · ')));
     }
-    if (index.model.has(item.modelId)) row.append(anchor('model', item.modelId, 'UML-модель ' + item.modelId));
+    if (index.model.has(item.modelId)) row.append(anchor('model', item.modelId, 'BPMN-модель ' + item.modelId));
     else if (item.source) row.append(element('p', 'meta', item.source));
     list.append(row);
   }

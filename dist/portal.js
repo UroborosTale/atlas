@@ -37,7 +37,7 @@ const portal = (() => {
   };
   let selected = -1;
   let previousFocus;
-  const labels = {section:'Раздел',scenario:'Сценарий',model:'UML',process:'Процесс'};
+  const labels = {section:'Раздел',scenario:'Сценарий',model:'BPMN',process:'Процесс'};
   function clearSuggestions() {
     selected = -1;
     $('top-query').removeAttribute('aria-activedescendant');
@@ -73,7 +73,7 @@ const portal = (() => {
     };
     for (const {view,item} of matches.slice(0,6)) {
       const row = anchor(view,item.id,'');
-      row.append(element('span','result-type',view === 'model' ? 'UML '+item.id : labels[view]),element('span','',item.title));
+      row.append(element('span','result-type',view === 'model' ? 'BPMN '+item.id : labels[view]),element('span','',item.title));
       add(row);
     }
     add(anchor('search',null,matches.length ? 'Все результаты ('+matches.length+')' : 'Совпадений нет. Перейти к поиску', {query:q,className:'all-results'}));
@@ -282,7 +282,7 @@ const portal = (() => {
       const id = route.referenceModelIds[0] || currentStep()?.modelId || route.steps[0].modelId;
       diagram.dataset.model = id;
       diagram.title = 'Открыть схему «' + index.model.get(id).title + '»';
-      diagram.replaceChildren(icon('diagram'), 'UML ' + id);
+      diagram.replaceChildren(icon('diagram'), 'BPMN ' + id);
     }
     $('map-filters').hidden = around;
     const note = $('map-hint');
@@ -341,7 +341,7 @@ const portal = (() => {
       }
       const actions = record.querySelector('.actions');
       if (actions && !record.classList.contains('record-scenario')) {
-        const shortcut = control(record.classList.contains('record-model')?'Открыть UML':'Открыть',()=>link.click(),'open-record');
+        const shortcut = control(record.classList.contains('record-model')?'Открыть BPMN':'Открыть',()=>link.click(),'open-record');
         shortcut.append(icon('right'));
         actions.prepend(shortcut);
       }

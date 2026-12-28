@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_03.0" targetNamespace="https://uroborostale.github.io/atlas/bpmn/03.0" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_03.0">
+    <bpmn:participant id="Participant_03.0" name="03.0 · Сбор данных" processRef="Process_03.0"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_03.0" name="03.0 · Сбор данных" isExecutable="false">
+    <bpmn:documentation>Оператор запускает слежение из настольного приложения или вручную. В серверном lite-режиме запуск выполняет systemd.
+
+Список отслеживаемых игроков, лобби и окна турниров ПОКЕРОК.
+
+В базе SQLite парсера сохранены доступные снимки турнира и игроков, сведения о входах и зафиксированные результаты.
+
+Показан один успешный цикл наблюдения. При запуске фермы без рабочих открываются клиенты для подготовки. Сбор начинается после запуска слежения. В режиме lite службу запускает systemd.
+
+Поиск окна турнира, чтение состояния и обработка входов и вылетов раскрыты в моделях 03.1–03.4.
+
+Результат сбора доступен для чтения из SQLite. Применение готовых данных показано на отдельной схеме 00.1.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_03.0">
+      <bpmn:lane id="Lane_03.0_0" name="Логика процесса">
+        <bpmn:flowNodeRef>Node_03.0_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.0_source</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.0_mode</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.0_farm</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_03.0_1" name="Оператор">
+        <bpmn:flowNodeRef>Node_03.0_operator</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.0_shell</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_03.0_2" name="Настольное приложение">
+        <bpmn:flowNodeRef>Node_03.0_desktop</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_03.0_3" name="systemd">
+        <bpmn:flowNodeRef>Node_03.0_service</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_03.0_4" name="Оркестратор фермы">
+        <bpmn:flowNodeRef>Node_03.0_startFarm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.0_assign</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_03.0_5" name="Рабочий парсера">
+        <bpmn:flowNodeRef>Node_03.0_readList</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.0_single</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.0_ready</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.0_read</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_03.0_6" name="Модуль хранения парсера">
+        <bpmn:flowNodeRef>Node_03.0_save</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.0_z</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_03.0_s">
+      <bpmn:outgoing>Flow_03.0_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Node_03.0_source" name="Как запущен сбор?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_03.0_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.0_1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_03.0_2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_03.0_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Node_03.0_operator" name="Выбрать сценарий наблюдения">
+      <bpmn:incoming>Flow_03.0_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.0_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:task id="Node_03.0_desktop" name="Запустить выбранный сценарий (01)">
+      <bpmn:incoming>Flow_03.0_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.0_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:userTask id="Node_03.0_shell" name="Запустить команду наблюдения">
+      <bpmn:incoming>Flow_03.0_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.0_6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Node_03.0_service" name="Запустить службу фермы с рабочими (05)">
+      <bpmn:incoming>Flow_03.0_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.0_9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_03.0_mode" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_03.0_5</bpmn:incoming>
+      <bpmn:incoming>Flow_03.0_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.0_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_03.0_farm" name="Запущена ферма?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_03.0_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.0_8</bpmn:outgoing>
+      <bpmn:outgoing>Flow_03.0_13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_03.0_startFarm" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_03.0_8</bpmn:incoming>
+      <bpmn:incoming>Flow_03.0_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.0_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Node_03.0_assign" name="Запустить рабочих и распределить задания (02)">
+      <bpmn:incoming>Flow_03.0_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.0_11</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:serviceTask id="Node_03.0_readList" name="Прочитать назначенные ники">
+      <bpmn:incoming>Flow_03.0_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.0_12</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_03.0_single" name="Получить ники из параметров запуска или списка игроков">
+      <bpmn:incoming>Flow_03.0_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.0_14</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_03.0_ready" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_03.0_12</bpmn:incoming>
+      <bpmn:incoming>Flow_03.0_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.0_15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Node_03.0_read" name="Найти турнир и считать данные (03.1–03.4)">
+      <bpmn:incoming>Flow_03.0_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.0_16</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:serviceTask id="Node_03.0_save" name="Записать полученные данные в SQLite">
+      <bpmn:incoming>Flow_03.0_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.0_17</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Node_03.0_z">
+      <bpmn:incoming>Flow_03.0_17</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_03.0_0" sourceRef="Node_03.0_s" targetRef="Node_03.0_source"/>
+    <bpmn:sequenceFlow id="Flow_03.0_1" sourceRef="Node_03.0_source" targetRef="Node_03.0_operator" name="настольное приложение">
+      <bpmn:conditionExpression>настольное приложение</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.0_2" sourceRef="Node_03.0_source" targetRef="Node_03.0_shell" name="командная строка">
+      <bpmn:conditionExpression>командная строка</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.0_3" sourceRef="Node_03.0_source" targetRef="Node_03.0_service" name="служба lite">
+      <bpmn:conditionExpression>служба lite</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.0_4" sourceRef="Node_03.0_operator" targetRef="Node_03.0_desktop"/>
+    <bpmn:sequenceFlow id="Flow_03.0_5" sourceRef="Node_03.0_desktop" targetRef="Node_03.0_mode"/>
+    <bpmn:sequenceFlow id="Flow_03.0_6" sourceRef="Node_03.0_shell" targetRef="Node_03.0_mode"/>
+    <bpmn:sequenceFlow id="Flow_03.0_7" sourceRef="Node_03.0_mode" targetRef="Node_03.0_farm"/>
+    <bpmn:sequenceFlow id="Flow_03.0_8" sourceRef="Node_03.0_farm" targetRef="Node_03.0_startFarm" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.0_9" sourceRef="Node_03.0_service" targetRef="Node_03.0_startFarm"/>
+    <bpmn:sequenceFlow id="Flow_03.0_10" sourceRef="Node_03.0_startFarm" targetRef="Node_03.0_assign"/>
+    <bpmn:sequenceFlow id="Flow_03.0_11" sourceRef="Node_03.0_assign" targetRef="Node_03.0_readList"/>
+    <bpmn:sequenceFlow id="Flow_03.0_12" sourceRef="Node_03.0_readList" targetRef="Node_03.0_ready"/>
+    <bpmn:sequenceFlow id="Flow_03.0_13" sourceRef="Node_03.0_farm" targetRef="Node_03.0_single" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.0_14" sourceRef="Node_03.0_single" targetRef="Node_03.0_ready"/>
+    <bpmn:sequenceFlow id="Flow_03.0_15" sourceRef="Node_03.0_ready" targetRef="Node_03.0_read"/>
+    <bpmn:sequenceFlow id="Flow_03.0_16" sourceRef="Node_03.0_read" targetRef="Node_03.0_save"/>
+    <bpmn:sequenceFlow id="Flow_03.0_17" sourceRef="Node_03.0_save" targetRef="Node_03.0_z"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_03.0" name="03.0 · Сбор данных">
+    <bpmndi:BPMNPlane id="Plane_03.0" bpmnElement="Collaboration_03.0">
+      <bpmndi:BPMNShape id="DI_Participant_03.0" bpmnElement="Participant_03.0" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="2784" height="1854"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_03.0_0" bpmnElement="Lane_03.0_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="336" height="1824"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_03.0_1" bpmnElement="Lane_03.0_1" isHorizontal="false">
+        <dc:Bounds x="368" y="46" width="688" height="1824"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_03.0_2" bpmnElement="Lane_03.0_2" isHorizontal="false">
+        <dc:Bounds x="1056" y="46" width="352" height="1824"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_03.0_3" bpmnElement="Lane_03.0_3" isHorizontal="false">
+        <dc:Bounds x="1408" y="46" width="352" height="1824"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_03.0_4" bpmnElement="Lane_03.0_4" isHorizontal="false">
+        <dc:Bounds x="1760" y="46" width="352" height="1824"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_03.0_5" bpmnElement="Lane_03.0_5" isHorizontal="false">
+        <dc:Bounds x="2112" y="46" width="352" height="1824"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_03.0_6" bpmnElement="Lane_03.0_6" isHorizontal="false">
+        <dc:Bounds x="2464" y="46" width="352" height="1824"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_s" bpmnElement="Node_03.0_s">
+        <dc:Bounds x="184" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_source" bpmnElement="Node_03.0_source" isMarkerVisible="false">
+        <dc:Bounds x="80" y="230" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="123.2" y="262" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_operator" bpmnElement="Node_03.0_operator">
+        <dc:Bounds x="416" y="422" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_desktop" bpmnElement="Node_03.0_desktop">
+        <dc:Bounds x="1104" y="558" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_shell" bpmnElement="Node_03.0_shell">
+        <dc:Bounds x="752" y="422" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_service" bpmnElement="Node_03.0_service">
+        <dc:Bounds x="1456" y="422" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_mode" bpmnElement="Node_03.0_mode" isMarkerVisible="false">
+        <dc:Bounds x="184" y="694" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_farm" bpmnElement="Node_03.0_farm" isMarkerVisible="false">
+        <dc:Bounds x="80" y="782" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="123.2" y="806" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_startFarm" bpmnElement="Node_03.0_startFarm" isMarkerVisible="false">
+        <dc:Bounds x="1920" y="990" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_assign" bpmnElement="Node_03.0_assign">
+        <dc:Bounds x="1808" y="1110" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_readList" bpmnElement="Node_03.0_readList">
+        <dc:Bounds x="2160" y="1262" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_single" bpmnElement="Node_03.0_single">
+        <dc:Bounds x="2160" y="958" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_ready" bpmnElement="Node_03.0_ready" isMarkerVisible="false">
+        <dc:Bounds x="2272" y="1398" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_read" bpmnElement="Node_03.0_read">
+        <dc:Bounds x="2160" y="1486" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_save" bpmnElement="Node_03.0_save">
+        <dc:Bounds x="2512" y="1622" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.0_z" bpmnElement="Node_03.0_z">
+        <dc:Bounds x="2624" y="1758" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_0" bpmnElement="Flow_03.0_0">
+        <di:waypoint x="200" y="174"/>
+        <di:waypoint x="200" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_1" bpmnElement="Flow_03.0_1">
+        <di:waypoint x="200" y="326"/>
+        <di:waypoint x="200" y="462"/>
+        <di:waypoint x="416" y="462"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="108" y="468" width="200" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_2" bpmnElement="Flow_03.0_2">
+        <di:waypoint x="320" y="278"/>
+        <di:waypoint x="880" y="278"/>
+        <di:waypoint x="880" y="422"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="371.5" y="284" width="153" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_3" bpmnElement="Flow_03.0_3">
+        <di:waypoint x="280" y="262"/>
+        <di:waypoint x="1584" y="262"/>
+        <di:waypoint x="1584" y="422"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="538.5" y="229" width="107" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_4" bpmnElement="Flow_03.0_4">
+        <di:waypoint x="544" y="502"/>
+        <di:waypoint x="544" y="598"/>
+        <di:waypoint x="1104" y="598"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_5" bpmnElement="Flow_03.0_5">
+        <di:waypoint x="1232" y="638"/>
+        <di:waypoint x="1232" y="710"/>
+        <di:waypoint x="216" y="710"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_6" bpmnElement="Flow_03.0_6">
+        <di:waypoint x="880" y="502"/>
+        <di:waypoint x="880" y="670"/>
+        <di:waypoint x="200" y="670"/>
+        <di:waypoint x="200" y="694"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_7" bpmnElement="Flow_03.0_7">
+        <di:waypoint x="200" y="726"/>
+        <di:waypoint x="200" y="782"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_8" bpmnElement="Flow_03.0_8">
+        <di:waypoint x="200" y="862"/>
+        <di:waypoint x="200" y="1006"/>
+        <di:waypoint x="1920" y="1006"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="206" y="920.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_9" bpmnElement="Flow_03.0_9">
+        <di:waypoint x="1712" y="462"/>
+        <di:waypoint x="1936" y="462"/>
+        <di:waypoint x="1936" y="990"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_10" bpmnElement="Flow_03.0_10">
+        <di:waypoint x="1936" y="1022"/>
+        <di:waypoint x="1936" y="1110"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_11" bpmnElement="Flow_03.0_11">
+        <di:waypoint x="1936" y="1206"/>
+        <di:waypoint x="1936" y="1302"/>
+        <di:waypoint x="2160" y="1302"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_12" bpmnElement="Flow_03.0_12">
+        <di:waypoint x="2288" y="1342"/>
+        <di:waypoint x="2288" y="1398"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_13" bpmnElement="Flow_03.0_13">
+        <di:waypoint x="320" y="822"/>
+        <di:waypoint x="2288" y="822"/>
+        <di:waypoint x="2288" y="958"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="369" y="828" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_14" bpmnElement="Flow_03.0_14">
+        <di:waypoint x="2416" y="1006"/>
+        <di:waypoint x="2440" y="1006"/>
+        <di:waypoint x="2440" y="1414"/>
+        <di:waypoint x="2304" y="1414"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_15" bpmnElement="Flow_03.0_15">
+        <di:waypoint x="2288" y="1430"/>
+        <di:waypoint x="2288" y="1486"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_16" bpmnElement="Flow_03.0_16">
+        <di:waypoint x="2288" y="1566"/>
+        <di:waypoint x="2288" y="1662"/>
+        <di:waypoint x="2512" y="1662"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.0_17" bpmnElement="Flow_03.0_17">
+        <di:waypoint x="2640" y="1702"/>
+        <di:waypoint x="2640" y="1758"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

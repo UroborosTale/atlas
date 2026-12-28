@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_21.2" targetNamespace="https://uroborostale.github.io/atlas/bpmn/21.2" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_21.2">
+    <bpmn:participant id="Participant_21.2" name="21.2 · Получить и открыть рынок Poly" processRef="Process_21.2"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_21.2" name="21.2 · Получить и открыть рынок Poly" isExecutable="false">
+    <bpmn:documentation>Администратор создаёт рынок для турнира в админке Poly.
+
+Уведомление Poly о рынке, статус поздней регистрации и число призовых мест турнира.
+
+Рынок принят на ПК 8. Торги на Poly доступны после выполнения условий открытия либо рынок ожидает их выполнения.
+
+Схема описывает проектное взаимодействие по ТЗ Poly 1.1. Версия кода, с которой сверяли атлас, содержит реализацию внутренней биржи.
+
+Целевой процесс по ответам владельца и ТЗ интеграции Poly 1.1, § 3. Рынок создаётся вручную в админке Poly и поступает на ПК 8 уведомлением.
+
+Владелец утвердил правило для всех рынков. Открытие допустимо после окончания поздней регистрации, к этому моменту число призовых мест известно.
+
+В ТЗ Poly предусмотрено время открытия opensAt. На схеме показано утверждённое условие допуска к торгам и котированию.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_21.2">
+      <bpmn:lane id="Lane_21.2_0" name="Администратор">
+        <bpmn:flowNodeRef>Node_21.2_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.2_create</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_21.2_1" name="Poly">
+        <bpmn:flowNodeRef>Node_21.2_notify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.2_open</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_21.2_2" name="Логика процесса">
+        <bpmn:flowNodeRef>Node_21.2_e</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_21.2_3" name="Poly и ПК 8">
+        <bpmn:flowNodeRef>Node_21.2_ready</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.2_hold</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_21.2_4" name="ПК 8">
+        <bpmn:flowNodeRef>Node_21.2_receive</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_21.2_s">
+      <bpmn:outgoing>Flow_21.2_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Node_21.2_create" name="Создать рынок в админке Poly">
+      <bpmn:incoming>Flow_21.2_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.2_1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:task id="Node_21.2_notify" name="Отправить уведомление о рынке">
+      <bpmn:incoming>Flow_21.2_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.2_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_21.2_receive" name="Принять рынок для турнира">
+      <bpmn:incoming>Flow_21.2_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.2_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_21.2_ready" name="Регистрация завершена и число призовых мест известно?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_21.2_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.2_4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_21.2_5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_21.2_hold" name="Оставить рынок в ожидании открытия">
+      <bpmn:incoming>Flow_21.2_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.2_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_21.2_open" name="Открыть торги по рынку">
+      <bpmn:incoming>Flow_21.2_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.2_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Node_21.2_e">
+      <bpmn:incoming>Flow_21.2_6</bpmn:incoming>
+      <bpmn:incoming>Flow_21.2_7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_21.2_0" sourceRef="Node_21.2_s" targetRef="Node_21.2_create"/>
+    <bpmn:sequenceFlow id="Flow_21.2_1" sourceRef="Node_21.2_create" targetRef="Node_21.2_notify"/>
+    <bpmn:sequenceFlow id="Flow_21.2_2" sourceRef="Node_21.2_notify" targetRef="Node_21.2_receive"/>
+    <bpmn:sequenceFlow id="Flow_21.2_3" sourceRef="Node_21.2_receive" targetRef="Node_21.2_ready"/>
+    <bpmn:sequenceFlow id="Flow_21.2_4" sourceRef="Node_21.2_ready" targetRef="Node_21.2_open" name="оба условия выполнены">
+      <bpmn:conditionExpression>оба условия выполнены</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_21.2_5" sourceRef="Node_21.2_ready" targetRef="Node_21.2_hold" name="условия пока не выполнены">
+      <bpmn:conditionExpression>условия пока не выполнены</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_21.2_6" sourceRef="Node_21.2_hold" targetRef="Node_21.2_e"/>
+    <bpmn:sequenceFlow id="Flow_21.2_7" sourceRef="Node_21.2_open" targetRef="Node_21.2_e"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_21.2" name="21.2 · Получить и открыть рынок Poly">
+    <bpmndi:BPMNPlane id="Plane_21.2" bpmnElement="Collaboration_21.2">
+      <bpmndi:BPMNShape id="DI_Participant_21.2" bpmnElement="Participant_21.2" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="1552" height="1142"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_21.2_0" bpmnElement="Lane_21.2_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="352" height="1112"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_21.2_1" bpmnElement="Lane_21.2_1" isHorizontal="false">
+        <dc:Bounds x="384" y="46" width="352" height="1112"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_21.2_2" bpmnElement="Lane_21.2_2" isHorizontal="false">
+        <dc:Bounds x="736" y="46" width="128" height="1112"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_21.2_3" bpmnElement="Lane_21.2_3" isHorizontal="false">
+        <dc:Bounds x="864" y="46" width="368" height="1112"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_21.2_4" bpmnElement="Lane_21.2_4" isHorizontal="false">
+        <dc:Bounds x="1232" y="46" width="352" height="1112"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.2_s" bpmnElement="Node_21.2_s">
+        <dc:Bounds x="192" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.2_create" bpmnElement="Node_21.2_create">
+        <dc:Bounds x="80" y="230" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.2_notify" bpmnElement="Node_21.2_notify">
+        <dc:Bounds x="432" y="366" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.2_receive" bpmnElement="Node_21.2_receive">
+        <dc:Bounds x="1280" y="502" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.2_ready" bpmnElement="Node_21.2_ready" isMarkerVisible="false">
+        <dc:Bounds x="912" y="638" width="272" height="176"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="960.96" y="694" width="174.08" height="64"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.2_hold" bpmnElement="Node_21.2_hold">
+        <dc:Bounds x="920" y="910" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.2_open" bpmnElement="Node_21.2_open">
+        <dc:Bounds x="432" y="918" width="256" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.2_e" bpmnElement="Node_21.2_e">
+        <dc:Bounds x="784" y="1046" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_21.2_0" bpmnElement="Flow_21.2_0">
+        <di:waypoint x="208" y="174"/>
+        <di:waypoint x="208" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.2_1" bpmnElement="Flow_21.2_1">
+        <di:waypoint x="208" y="310"/>
+        <di:waypoint x="208" y="406"/>
+        <di:waypoint x="432" y="406"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.2_2" bpmnElement="Flow_21.2_2">
+        <di:waypoint x="688" y="406"/>
+        <di:waypoint x="1408" y="406"/>
+        <di:waypoint x="1408" y="502"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.2_3" bpmnElement="Flow_21.2_3">
+        <di:waypoint x="1280" y="542"/>
+        <di:waypoint x="1048" y="542"/>
+        <di:waypoint x="1048" y="638"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.2_4" bpmnElement="Flow_21.2_4">
+        <di:waypoint x="912" y="726"/>
+        <di:waypoint x="560" y="726"/>
+        <di:waypoint x="560" y="918"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="699.5" y="732" width="201" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.2_5" bpmnElement="Flow_21.2_5">
+        <di:waypoint x="1048" y="814"/>
+        <di:waypoint x="1048" y="910"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1054" y="840" width="128" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.2_6" bpmnElement="Flow_21.2_6">
+        <di:waypoint x="1048" y="990"/>
+        <di:waypoint x="1048" y="1062"/>
+        <di:waypoint x="816" y="1062"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.2_7" bpmnElement="Flow_21.2_7">
+        <di:waypoint x="688" y="950"/>
+        <di:waypoint x="800" y="950"/>
+        <di:waypoint x="800" y="1046"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

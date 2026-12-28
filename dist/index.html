@@ -12,26 +12,28 @@
   <link rel="stylesheet" href="styles.css?v=3">
   <link rel="stylesheet" href="map.css">
   <link rel="stylesheet" href="page-blocks.css">
-  <link rel="stylesheet" href="portal.css?v=35">
-  <link rel="stylesheet" href="map-reading.css?v=35">
-  <link rel="stylesheet" href="connections.css?v=35">
+  <link rel="stylesheet" href="portal.css?v=40">
+  <link rel="stylesheet" href="map-reading.css?v=40">
+  <link rel="stylesheet" href="connections.css?v=40">
   <link rel="stylesheet" href="overview.css?v=3">
-  <link rel="stylesheet" href="scenario-blocks.css?v=35">
-  <link rel="stylesheet" href="reader.css?v=35">
-  <link rel="stylesheet" href="minimap.css?v=35">
-  <link rel="stylesheet" href="parts.css?v=35">
+  <link rel="stylesheet" href="scenario-blocks.css?v=40">
+  <link rel="stylesheet" href="reader.css?v=40">
+  <link rel="stylesheet" href="minimap.css?v=40">
+  <link rel="stylesheet" href="parts.css?v=40">
   <script defer src="catalog.js"></script>
-  <script defer src="registry.js?v=35"></script>
-  <script defer src="map.js?v=35"></script>
-  <script defer src="connections.js?v=35"></script>
-  <script defer src="minimap.js?v=35"></script>
-  <script defer src="parts.js?v=35"></script>
-  <script defer src="part-view.js?v=35"></script>
-  <script defer src="pages.js?v=35"></script>
-  <script defer src="scenario.js?v=35"></script>
-  <script defer src="portal.js?v=35"></script>
+  <script defer src="lifecycle.js?v=40"></script>
+  <script defer src="responsibilities.js?v=40"></script>
+  <script defer src="registry.js?v=40"></script>
+  <script defer src="map.js?v=40"></script>
+  <script defer src="connections.js?v=40"></script>
+  <script defer src="minimap.js?v=40"></script>
+  <script defer src="parts.js?v=40"></script>
+  <script defer src="part-view.js?v=40"></script>
+  <script defer src="pages.js?v=40"></script>
+  <script defer src="scenario.js?v=40"></script>
+  <script defer src="portal.js?v=40"></script>
   <script defer src="overview.js?v=3"></script>
-  <script defer src="app.js?v=35"></script>
+  <script defer src="app.js?v=40"></script>
 </head>
 <body>
   <a class="skip-link" href="#screen">К содержимому</a>
@@ -43,7 +45,7 @@
         <a href="./" data-view="home" data-icon="cards">Обзор</a>
         <a href="?view=atlas" data-view="atlas" data-icon="map">Карта</a>
         <a href="?view=processes" data-view="processes" data-icon="layers">Процессы</a>
-        <a href="?view=models" data-view="models" data-icon="diagram">UML-модели</a>
+        <a href="?view=models" data-view="models" data-icon="diagram">BPMN-модели</a>
         <a href="?view=scenarios" data-view="scenarios" data-icon="route">Сценарии</a>
       </nav>
       <form class="top-search" id="top-search" role="search">
@@ -60,7 +62,8 @@
           <strong>Как читать атлас</strong>
           <p>Начните со сценария «От вылета до выплаты» или откройте нужный раздел в обзоре. На странице процесса можно изучить действия, входы, результаты и схемы.</p>
           <p>На карте выберите «Связи», чтобы увидеть, откуда поступают данные и куда они передаются. В сценарии нажмите на выделенный раздел для перехода к его шагам.</p>
-          <p>В UML наведите мышь на стрелку, чтобы проследить её путь. «Фокус» выделяет ближайшие переходы. Чтобы выбрать другую ветвь, вернитесь к развилке через историю шагов.</p>
+          <p>Дорожка показывает, кто выполняет задачу. Нажмите на роль над схемой и выберите нужный шаг. Человек в углу блока обозначает работу в интерфейсе, рука — ручную задачу, шестерёнка — автоматическую.</p>
+          <p>Ромб с крестом обозначает выбор одной ветви или слияние. Наведите мышь на стрелку, чтобы проследить переход. «Фокус» выделяет ближайшие переходы. Чтобы выбрать другую ветвь, вернитесь к развилке через историю шагов.</p>
           <p id="publication"></p>
         </div>
       </details>

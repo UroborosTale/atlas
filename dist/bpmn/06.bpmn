@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_06" targetNamespace="https://uroborostale.github.io/atlas/bpmn/06" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_06">
+    <bpmn:participant id="Participant_06" name="06 · Импорт сохранённых страниц PokerCraft" processRef="Process_06"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_06" name="06 · Импорт сохранённых страниц PokerCraft" isExecutable="false">
+    <bpmn:documentation>Пользователь выбирает сохранённые файлы и запускает импорт.
+
+HTML или JSON PokerCraft, список ников, год и параметры импорта.
+
+Турниры и результаты в pokercraft.db, сводка об импорте.
+
+Источник § 6.1–6.4. Ники по умолчанию читаются из data/name_pars.xlsx. JSON берёт поле blocks и преобразует его в таблицу.
+
+Год задаётся параметром --year, по умолчанию используется текущий. Новая карточка сохраняется даже без вкладки «Игроки». Существующая карточка обновляется только при наличии этой вкладки. С --all записываются все доступные оплаченные результаты, без него — результаты выбранных игроков.
+
+Сводка показывает число турниров в файлах, турниров с вкладкой «Игроки», результатов выбранных игроков и ников в списке.
+
+Импорт сохраняет записи в pokercraft.db, выводит сводку и результаты выбранных ников. При неполных вкладках дополнительно выводится предупреждение об отсутствии данных об игроках.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_06">
+      <bpmn:lane id="Lane_06_0" name="Оператор">
+        <bpmn:flowNodeRef>Node_06_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_select</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_06_1" name="Импорт PokerCraft">
+        <bpmn:flowNodeRef>Node_06_nicks</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_file</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_type</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_blocks</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_html</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_parse</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_more</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_summary</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_e</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_06_2" name="Хранилище PokerCraft">
+        <bpmn:flowNodeRef>Node_06_all</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_paid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_tracked</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_next</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_tour-left</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_commit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_save-tour</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_players-tab</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_06_update-card</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_06_s">
+      <bpmn:outgoing>Flow_06_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Node_06_select" name="Сохранить файлы и запустить импорт">
+      <bpmn:incoming>Flow_06_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:task id="Node_06_nicks" name="Загрузить ники и параметры">
+      <bpmn:incoming>Flow_06_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_06_file" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_06_2</bpmn:incoming>
+      <bpmn:incoming>Flow_06_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_06_type" name="Какой формат текущего файла?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_06_22</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_06_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_06_blocks" name="Преобразовать blocks из JSON в таблицу">
+      <bpmn:incoming>Flow_06_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_06_html" name="Прочитать таблицу HTML">
+      <bpmn:incoming>Flow_06_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_06_merge" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_06_5</bpmn:incoming>
+      <bpmn:incoming>Flow_06_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_06_parse" name="Разобрать карточки турниров и таблицы результатов">
+      <bpmn:incoming>Flow_06_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_06_more" name="Остались файлы?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_06_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_13</bpmn:outgoing>
+      <bpmn:outgoing>Flow_06_14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_06_all" name="Выбраны все оплаченные результаты?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_06_23</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_9</bpmn:outgoing>
+      <bpmn:outgoing>Flow_06_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_06_paid" name="Сохранить все оплаченные результаты">
+      <bpmn:incoming>Flow_06_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_06_tracked" name="Сохранить результаты выбранных игроков">
+      <bpmn:incoming>Flow_06_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_06_next" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_06_11</bpmn:incoming>
+      <bpmn:incoming>Flow_06_12</bpmn:incoming>
+      <bpmn:incoming>Flow_06_14</bpmn:incoming>
+      <bpmn:incoming>Flow_06_19</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_06_summary" name="Вывести сводку, свои результаты и при необходимости предупреждение">
+      <bpmn:incoming>Flow_06_24</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_21</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Node_06_e">
+      <bpmn:incoming>Flow_06_21</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Node_06_tour-left" name="Остались разобранные турниры?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_06_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_16</bpmn:outgoing>
+      <bpmn:outgoing>Flow_06_20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_06_commit" name="Зафиксировать изменения в базе PokerCraft">
+      <bpmn:incoming>Flow_06_20</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_24</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_06_save-tour" name="Найти турнир по названию, старту и году или создать карточку">
+      <bpmn:incoming>Flow_06_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_17</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_06_players-tab" name="Вкладка «Игроки» открыта?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_06_17</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_18</bpmn:outgoing>
+      <bpmn:outgoing>Flow_06_19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_06_update-card" name="Уточнить данные карточки по вкладке «Игроки»">
+      <bpmn:incoming>Flow_06_18</bpmn:incoming>
+      <bpmn:outgoing>Flow_06_23</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Flow_06_0" sourceRef="Node_06_s" targetRef="Node_06_select"/>
+    <bpmn:sequenceFlow id="Flow_06_1" sourceRef="Node_06_select" targetRef="Node_06_nicks"/>
+    <bpmn:sequenceFlow id="Flow_06_2" sourceRef="Node_06_nicks" targetRef="Node_06_file"/>
+    <bpmn:sequenceFlow id="Flow_06_3" sourceRef="Node_06_type" targetRef="Node_06_blocks" name="JSON">
+      <bpmn:conditionExpression>JSON</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_06_4" sourceRef="Node_06_type" targetRef="Node_06_html" name="HTML">
+      <bpmn:conditionExpression>HTML</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_06_5" sourceRef="Node_06_blocks" targetRef="Node_06_merge"/>
+    <bpmn:sequenceFlow id="Flow_06_6" sourceRef="Node_06_html" targetRef="Node_06_merge"/>
+    <bpmn:sequenceFlow id="Flow_06_7" sourceRef="Node_06_merge" targetRef="Node_06_parse"/>
+    <bpmn:sequenceFlow id="Flow_06_8" sourceRef="Node_06_parse" targetRef="Node_06_more"/>
+    <bpmn:sequenceFlow id="Flow_06_9" sourceRef="Node_06_all" targetRef="Node_06_paid" name="да, --all">
+      <bpmn:conditionExpression>да, --all</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_06_10" sourceRef="Node_06_all" targetRef="Node_06_tracked" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_06_11" sourceRef="Node_06_paid" targetRef="Node_06_next"/>
+    <bpmn:sequenceFlow id="Flow_06_12" sourceRef="Node_06_tracked" targetRef="Node_06_next"/>
+    <bpmn:sequenceFlow id="Flow_06_13" sourceRef="Node_06_more" targetRef="Node_06_file" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_06_14" sourceRef="Node_06_more" targetRef="Node_06_next" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_06_15" sourceRef="Node_06_next" targetRef="Node_06_tour-left"/>
+    <bpmn:sequenceFlow id="Flow_06_16" sourceRef="Node_06_tour-left" targetRef="Node_06_save-tour" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_06_17" sourceRef="Node_06_save-tour" targetRef="Node_06_players-tab"/>
+    <bpmn:sequenceFlow id="Flow_06_18" sourceRef="Node_06_players-tab" targetRef="Node_06_update-card" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_06_19" sourceRef="Node_06_players-tab" targetRef="Node_06_next" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_06_20" sourceRef="Node_06_tour-left" targetRef="Node_06_commit" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_06_21" sourceRef="Node_06_summary" targetRef="Node_06_e"/>
+    <bpmn:sequenceFlow id="Flow_06_22" sourceRef="Node_06_file" targetRef="Node_06_type"/>
+    <bpmn:sequenceFlow id="Flow_06_23" sourceRef="Node_06_update-card" targetRef="Node_06_all"/>
+    <bpmn:sequenceFlow id="Flow_06_24" sourceRef="Node_06_commit" targetRef="Node_06_summary"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_06" name="06 · Импорт сохранённых страниц PokerCraft">
+    <bpmndi:BPMNPlane id="Plane_06" bpmnElement="Collaboration_06">
+      <bpmndi:BPMNShape id="DI_Participant_06" bpmnElement="Participant_06" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="1728" height="2574"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_06_0" bpmnElement="Lane_06_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="352" height="2544"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_06_1" bpmnElement="Lane_06_1" isHorizontal="false">
+        <dc:Bounds x="384" y="46" width="688" height="2544"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_06_2" bpmnElement="Lane_06_2" isHorizontal="false">
+        <dc:Bounds x="1072" y="46" width="688" height="2544"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_s" bpmnElement="Node_06_s">
+        <dc:Bounds x="192" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_select" bpmnElement="Node_06_select">
+        <dc:Bounds x="80" y="230" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_nicks" bpmnElement="Node_06_nicks">
+        <dc:Bounds x="600" y="366" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_file" bpmnElement="Node_06_file" isMarkerVisible="false">
+        <dc:Bounds x="712" y="502" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_type" bpmnElement="Node_06_type" isMarkerVisible="false">
+        <dc:Bounds x="608" y="590" width="240" height="128"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="651.2" y="630" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_blocks" bpmnElement="Node_06_blocks">
+        <dc:Bounds x="432" y="814" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_html" bpmnElement="Node_06_html">
+        <dc:Bounds x="768" y="822" width="256" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_merge" bpmnElement="Node_06_merge" isMarkerVisible="false">
+        <dc:Bounds x="712" y="950" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_parse" bpmnElement="Node_06_parse">
+        <dc:Bounds x="600" y="1038" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_more" bpmnElement="Node_06_more" isMarkerVisible="false">
+        <dc:Bounds x="608" y="1190" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="651.2" y="1214" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_all" bpmnElement="Node_06_all" isMarkerVisible="false">
+        <dc:Bounds x="1296" y="2206" width="240" height="128"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1339.2" y="2246" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_paid" bpmnElement="Node_06_paid">
+        <dc:Bounds x="1120" y="2430" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_tracked" bpmnElement="Node_06_tracked">
+        <dc:Bounds x="1456" y="2430" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_next" bpmnElement="Node_06_next" isMarkerVisible="false">
+        <dc:Bounds x="1384" y="1366" width="64" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_summary" bpmnElement="Node_06_summary">
+        <dc:Bounds x="600" y="1846" width="256" height="112"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_e" bpmnElement="Node_06_e">
+        <dc:Bounds x="712" y="2086" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_tour-left" bpmnElement="Node_06_tour-left" isMarkerVisible="false">
+        <dc:Bounds x="1296" y="1486" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1339.2" y="1518" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_commit" bpmnElement="Node_06_commit">
+        <dc:Bounds x="1120" y="1694" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_save-tour" bpmnElement="Node_06_save-tour">
+        <dc:Bounds x="1456" y="1694" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_players-tab" bpmnElement="Node_06_players-tab" isMarkerVisible="false">
+        <dc:Bounds x="1296" y="1846" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1339.2" y="1878" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_06_update-card" bpmnElement="Node_06_update-card">
+        <dc:Bounds x="1288" y="2054" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_06_0" bpmnElement="Flow_06_0">
+        <di:waypoint x="208" y="174"/>
+        <di:waypoint x="208" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_1" bpmnElement="Flow_06_1">
+        <di:waypoint x="208" y="310"/>
+        <di:waypoint x="208" y="406"/>
+        <di:waypoint x="600" y="406"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_2" bpmnElement="Flow_06_2">
+        <di:waypoint x="728" y="446"/>
+        <di:waypoint x="728" y="502"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_3" bpmnElement="Flow_06_3">
+        <di:waypoint x="728" y="718"/>
+        <di:waypoint x="728" y="838"/>
+        <di:waypoint x="688" y="838"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="663" y="760.5" width="59" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_4" bpmnElement="Flow_06_4">
+        <di:waypoint x="744" y="709.47"/>
+        <di:waypoint x="744" y="854"/>
+        <di:waypoint x="768" y="854"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="750" y="727.97" width="62" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_5" bpmnElement="Flow_06_5">
+        <di:waypoint x="688" y="854"/>
+        <di:waypoint x="728" y="854"/>
+        <di:waypoint x="728" y="950"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_6" bpmnElement="Flow_06_6">
+        <di:waypoint x="896" y="886"/>
+        <di:waypoint x="896" y="966"/>
+        <di:waypoint x="744" y="966"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_7" bpmnElement="Flow_06_7">
+        <di:waypoint x="728" y="982"/>
+        <di:waypoint x="728" y="1038"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_8" bpmnElement="Flow_06_8">
+        <di:waypoint x="728" y="1134"/>
+        <di:waypoint x="728" y="1190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_9" bpmnElement="Flow_06_9">
+        <di:waypoint x="1416" y="2334"/>
+        <di:waypoint x="1416" y="2470"/>
+        <di:waypoint x="1376" y="2470"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1328" y="2384.5" width="82" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_10" bpmnElement="Flow_06_10">
+        <di:waypoint x="1432" y="2325.47"/>
+        <di:waypoint x="1432" y="2470"/>
+        <di:waypoint x="1456" y="2470"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1438" y="2343.97" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_11" bpmnElement="Flow_06_11">
+        <di:waypoint x="1248" y="2430"/>
+        <di:waypoint x="1248" y="1806"/>
+        <di:waypoint x="1104" y="1806"/>
+        <di:waypoint x="1104" y="1398"/>
+        <di:waypoint x="1384" y="1398"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_12" bpmnElement="Flow_06_12">
+        <di:waypoint x="1584" y="2430"/>
+        <di:waypoint x="1584" y="1918"/>
+        <di:waypoint x="1744" y="1918"/>
+        <di:waypoint x="1744" y="1342"/>
+        <di:waypoint x="1432" y="1342"/>
+        <di:waypoint x="1432" y="1382"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_13" bpmnElement="Flow_06_13">
+        <di:waypoint x="608" y="1230"/>
+        <di:waypoint x="416" y="1230"/>
+        <di:waypoint x="416" y="518"/>
+        <di:waypoint x="712" y="518"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="493" y="1236" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_14" bpmnElement="Flow_06_14">
+        <di:waypoint x="848" y="1230"/>
+        <di:waypoint x="1416" y="1230"/>
+        <di:waypoint x="1416" y="1366"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="961" y="1236" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_15" bpmnElement="Flow_06_15">
+        <di:waypoint x="1416" y="1430"/>
+        <di:waypoint x="1416" y="1486"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_16" bpmnElement="Flow_06_16">
+        <di:waypoint x="1536" y="1542"/>
+        <di:waypoint x="1584" y="1542"/>
+        <di:waypoint x="1584" y="1694"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1590" y="1600.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_17" bpmnElement="Flow_06_17">
+        <di:waypoint x="1456" y="1742"/>
+        <di:waypoint x="1416" y="1742"/>
+        <di:waypoint x="1416" y="1846"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_18" bpmnElement="Flow_06_18">
+        <di:waypoint x="1416" y="1958"/>
+        <di:waypoint x="1416" y="2054"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1422" y="1992.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_19" bpmnElement="Flow_06_19">
+        <di:waypoint x="1536" y="1902"/>
+        <di:waypoint x="1728" y="1902"/>
+        <di:waypoint x="1728" y="1398"/>
+        <di:waypoint x="1448" y="1398"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1609" y="1869" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_20" bpmnElement="Flow_06_20">
+        <di:waypoint x="1296" y="1542"/>
+        <di:waypoint x="1248" y="1542"/>
+        <di:waypoint x="1248" y="1694"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1196" y="1600.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_21" bpmnElement="Flow_06_21">
+        <di:waypoint x="728" y="1958"/>
+        <di:waypoint x="728" y="2086"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_22" bpmnElement="Flow_06_22">
+        <di:waypoint x="728" y="534"/>
+        <di:waypoint x="728" y="590"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_23" bpmnElement="Flow_06_23">
+        <di:waypoint x="1416" y="2150"/>
+        <di:waypoint x="1416" y="2206"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_06_24" bpmnElement="Flow_06_24">
+        <di:waypoint x="1120" y="1742"/>
+        <di:waypoint x="728" y="1742"/>
+        <di:waypoint x="728" y="1846"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

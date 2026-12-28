@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="816" viewBox="0 0 920 816" role="img" aria-labelledby="title">
-<title id="title">21.5 Передача результата рынка и доказательств · Ход процесса</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="816" viewBox="0 0 920 816" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 21.5 Передача результата рынка и доказательств · Компактный вид</title>
 <style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
 .lane-label{font-size:16px;font-weight:650}
 .node-label{font-size:16px;font-weight:600}
@@ -14,8 +14,17 @@
 .action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
 .call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
 .decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
-.merge{fill:#edeaff;stroke:#8b7ee0}</style>
-<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
 <rect width="100%" height="100%" fill="#fafbff"/>
 <path class="halo" d="M460 72L460 128"/><path data-edge="0" data-from="s" data-to="event" class="flow" d="M460 72L460 128"><title>s → event</title></path>
 <path class="halo" d="M340 184L166 184Q156 184 156 194L156 344"/><path data-edge="1" data-from="event" data-to="store" class="flow" d="M340 184L166 184Q156 184 156 194L156 344"><title>получен скриншот</title></path>
@@ -28,13 +37,13 @@
 <g data-guard="1"><rect x="169" y="170.5" width="158" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="248" y="182" dominant-baseline="central">получен скриншот</text></g>
 <g data-guard="3"><rect x="362" y="274.5" width="196" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="460" y="286" dominant-baseline="central">подготовлен результат</text></g>
 <g data-guard="5"><rect x="599.5" y="162" width="145" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="672" y="173.5" dominant-baseline="central">поступил запрос</text><text class="guard condition" x="672" y="190.5" dominant-baseline="central">пользователя</text></g>
-<g data-node="s" data-responsibility="Управление потоком"><title>Начало · Управление потоком</title><circle cx="460" cy="56" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
-<g data-node="event" data-responsibility="Управление потоком"><title>Какое событие поступило? · Управление потоком</title><polygon class="decision" points="460,128 580,184 460,240 340,184"/><text class="node-label question" x="460" y="172.5" dominant-baseline="central">Какое событие</text><text class="node-label question" x="460" y="191.5" dominant-baseline="central">поступило?</text></g>
-<g data-node="store" data-responsibility="Админка"><title>Сохранить скриншот вылета · Админка</title><rect class="action" x="28" y="344" width="256" height="96" rx="16"/><text class="actor" x="156" y="367" dominant-baseline="central">Админка</text><text class="node-label" x="156" y="391.5" dominant-baseline="central">Сохранить</text><text class="node-label" x="156" y="411.5" dominant-baseline="central">скриншот вылета</text></g>
-<g data-node="stored" data-responsibility="Админка"><title>Конец · Админка</title><circle cx="156" cy="560" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="156" cy="560" r="10" fill="#363461"/></g>
-<g data-node="publish" data-responsibility="ПК 8"><title>Передать результат рынка и скриншоты в Poly · ПК 8</title><rect class="action" x="332" y="336" width="256" height="112" rx="16"/><text class="actor" x="460" y="357" dominant-baseline="central">ПК 8</text><text class="node-label" x="460" y="381.5" dominant-baseline="central">Передать</text><text class="node-label" x="460" y="401.5" dominant-baseline="central">результат рынка</text><text class="node-label" x="460" y="421.5" dominant-baseline="central">и скриншоты в Poly</text></g>
-<g data-node="published" data-responsibility="ПК 8"><title>Конец · ПК 8</title><circle cx="460" cy="560" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="460" cy="560" r="10" fill="#363461"/></g>
-<g data-node="find" data-responsibility="Админка"><title>Открыть сохранённый скриншот вылета · Админка</title><rect class="action" x="636" y="344" width="256" height="96" rx="16"/><text class="actor" x="764" y="367" dominant-baseline="central">Админка</text><text class="node-label" x="764" y="391.5" dominant-baseline="central">Открыть сохранённый</text><text class="node-label" x="764" y="411.5" dominant-baseline="central">скриншот вылета</text></g>
-<g data-node="provide" data-responsibility="Админка"><title>Выдать скриншот пользователю по запросу · Админка</title><rect class="action" x="636" y="504" width="256" height="112" rx="16"/><text class="actor" x="764" y="525" dominant-baseline="central">Админка</text><text class="node-label" x="764" y="549.5" dominant-baseline="central">Выдать скриншот</text><text class="node-label" x="764" y="569.5" dominant-baseline="central">пользователю</text><text class="node-label" x="764" y="589.5" dominant-baseline="central">по запросу</text></g>
-<g data-node="provided" data-responsibility="Админка"><title>Конец · Админка</title><circle cx="764" cy="688" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="764" cy="688" r="10" fill="#363461"/></g>
+<g data-node="s" data-responsibility="Управление потоком" data-bpmn="startEvent"><title>Начало · Логика процесса</title><circle cx="460" cy="56" r="16" fill="#e7f9f2" stroke="#088060" stroke-width="2"/></g>
+<g data-node="event" data-responsibility="Управление потоком" data-bpmn="exclusiveGateway"><title>Какое событие поступило? · Логика процесса</title><polygon class="decision" points="460,128 580,184 460,240 340,184"/><path data-symbol="xor" d="M454.5 142.5l11 11m0 -11l-11 11" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/><text class="node-label question" x="460" y="176" dominant-baseline="central">Какое событие</text><text class="node-label question" x="460" y="194" dominant-baseline="central">поступило?</text></g>
+<g data-node="store" data-responsibility="Админка" data-bpmn="task"><title>Сохранить скриншот вылета · Админка</title><rect class="action" x="28" y="344" width="256" height="96" rx="12"/><text class="actor" x="156" y="367" dominant-baseline="central">Админка</text><text class="node-label" x="156" y="391.5" dominant-baseline="central">Сохранить</text><text class="node-label" x="156" y="411.5" dominant-baseline="central">скриншот вылета</text></g>
+<g data-node="stored" data-responsibility="Админка" data-bpmn="endEvent"><title>Конец · Админка</title><circle cx="156" cy="560" r="16" fill="#fff1f3" stroke="#b83858" stroke-width="4.5"/></g>
+<g data-node="publish" data-responsibility="ПК 8" data-bpmn="task"><title>Передать результат рынка и скриншоты в Poly · ПК 8</title><rect class="action" x="332" y="336" width="256" height="112" rx="12"/><text class="actor" x="460" y="357" dominant-baseline="central">ПК 8</text><text class="node-label" x="460" y="381.5" dominant-baseline="central">Передать</text><text class="node-label" x="460" y="401.5" dominant-baseline="central">результат рынка</text><text class="node-label" x="460" y="421.5" dominant-baseline="central">и скриншоты в Poly</text></g>
+<g data-node="published" data-responsibility="ПК 8" data-bpmn="endEvent"><title>Конец · ПК 8</title><circle cx="460" cy="560" r="16" fill="#fff1f3" stroke="#b83858" stroke-width="4.5"/></g>
+<g data-node="find" data-responsibility="Админка" data-bpmn="task"><title>Открыть сохранённый скриншот вылета · Админка</title><rect class="action" x="636" y="344" width="256" height="96" rx="12"/><text class="actor" x="764" y="367" dominant-baseline="central">Админка</text><text class="node-label" x="764" y="391.5" dominant-baseline="central">Открыть сохранённый</text><text class="node-label" x="764" y="411.5" dominant-baseline="central">скриншот вылета</text></g>
+<g data-node="provide" data-responsibility="Админка" data-bpmn="task"><title>Выдать скриншот пользователю по запросу · Админка</title><rect class="action" x="636" y="504" width="256" height="112" rx="12"/><text class="actor" x="764" y="525" dominant-baseline="central">Админка</text><text class="node-label" x="764" y="549.5" dominant-baseline="central">Выдать скриншот</text><text class="node-label" x="764" y="569.5" dominant-baseline="central">пользователю</text><text class="node-label" x="764" y="589.5" dominant-baseline="central">по запросу</text></g>
+<g data-node="provided" data-responsibility="Админка" data-bpmn="endEvent"><title>Конец · Админка</title><circle cx="764" cy="688" r="16" fill="#fff1f3" stroke="#b83858" stroke-width="4.5"/></g>
 </svg>

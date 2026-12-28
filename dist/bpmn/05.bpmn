@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_05" targetNamespace="https://uroborostale.github.io/atlas/bpmn/05" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_05">
+    <bpmn:participant id="Participant_05" name="05 · Облегчённый сбор данных и выгрузка для рейтинга" processRef="Process_05"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_05" name="05 · Облегчённый сбор данных и выгрузка для рейтинга" isExecutable="false">
+    <bpmn:documentation>Установка lite, запуск службы сбора, таймер или команда экспорта.
+
+Ники, клиенты с входом в аккаунты, профиль lite и действующая БД.
+
+rating_data.db, ежедневный архив, возможность пересчитать рейтинг из копии.
+
+Источник § 5.1–5.4. Сбор и расписание экспорта — самостоятельные операции systemd. Ферма продолжает работу во время ежедневной выгрузки.
+
+В профиле круг по окнам задан не чаще одного раза в 5 с. Для подтверждения вылета обычно нужны два цикла, а при пустом списке — один в предусмотренном кодом случае. Скрипт установки — scripts/lite/install.sh.
+
+Снимки и скриншоты отключены. Записываются игроки, турниры, входы и итоги. Место игрока вне призов приблизительно в пределах числа вылетов за 5 с.
+
+После потери входа оркестратор снимает отметку «в работе». Оператор входит в аккаунт и снова включает клиента. Остальные готовые клиенты продолжают наблюдение. Схема показывает один цикл службы, полный цикл управления описан в 02.1.
+
+Таймер запускает экспорт в 04:30. Служба сохраняет сжатую копию rating_ГГГГММДД_ЧЧММ.db.gz и удаляет старые архивы только после успешной выгрузки. Ручная команда export выполняет выгрузку без ротации.
+
+Lite — вариант развёртывания. Рабочий сбор ведётся фермой на ПК 7.
+
+Готовый архив копируют и распаковывают вручную, затем запускают расчёт рейтинга. Сбой экспорта виден в журнале systemd. Без импорта рейтинг сохраняет предыдущий результат.
+
+Установка готовит префиксы и включает службы при наличии базового префикса Wine. Без него установщик сообщает о недостающем префиксе. Немедленный запуск служб зависит от режима установки.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_05">
+      <bpmn:lane id="Lane_05_0" name="Логика процесса">
+        <bpmn:flowNodeRef>Node_05_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_cause</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_export-kind</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_05_1" name="Модуль экспорта">
+        <bpmn:flowNodeRef>Node_05_export</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_export-ok</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_export-error</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_end-export-error</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_05_2" name="Администратор">
+        <bpmn:flowNodeRef>Node_05_setup</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_05_3" name="Оператор">
+        <bpmn:flowNodeRef>Node_05_merge-before-rank</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_rank</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_end-rank</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_05_4" name="systemd">
+        <bpmn:flowNodeRef>Node_05_init</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_profile</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_rotate</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_05_5" name="Установщик">
+        <bpmn:flowNodeRef>Node_05_prefix</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_enable</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_start-now</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_missing-prefix</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_end-start-now</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_end-missing-prefix</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_05_6" name="Оркестратор фермы">
+        <bpmn:flowNodeRef>Node_05_start-clients</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_login</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_wait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_avail</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_ready</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_idle</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_end-idle</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_05_7" name="Рабочий парсера">
+        <bpmn:flowNodeRef>Node_05_collect</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_05_e</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_05_s">
+      <bpmn:outgoing>Flow_05_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Node_05_cause" name="Событие lite" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_05_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_05_9</bpmn:outgoing>
+      <bpmn:outgoing>Flow_05_15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Node_05_setup" name="Запустить установку пакета">
+      <bpmn:incoming>Flow_05_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Node_05_init" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_05_5</bpmn:incoming>
+      <bpmn:incoming>Flow_05_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_25</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_05_profile" name="Запустить службу фермы с профилем lite">
+      <bpmn:incoming>Flow_05_25</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:callActivity id="Node_05_start-clients" name="Запустить клиентов и проверить их состояние (02.1)">
+      <bpmn:incoming>Flow_05_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_27</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="Node_05_login" name="Есть клиенты без входа?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_05_27</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_11</bpmn:outgoing>
+      <bpmn:outgoing>Flow_05_13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_05_wait" name="Отключить клиентов с подтверждённой потерей входа">
+      <bpmn:incoming>Flow_05_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_12</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_05_avail" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_05_12</bpmn:incoming>
+      <bpmn:incoming>Flow_05_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_26</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_05_ready" name="Есть готовые клиенты?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_05_26</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_28</bpmn:outgoing>
+      <bpmn:outgoing>Flow_05_29</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Node_05_collect" name="Собирать данные готовых клиентов в rating_data.db (03.1)">
+      <bpmn:incoming>Flow_05_28</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_14</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="Node_05_export" name="Создать сжатую копию базы (08)">
+      <bpmn:incoming>Flow_05_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_16</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:serviceTask id="Node_05_rotate" name="Удалить старые архивы по правилу хранения 14 дней">
+      <bpmn:incoming>Flow_05_20</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_22</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_05_merge-before-rank" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_05_21</bpmn:incoming>
+      <bpmn:incoming>Flow_05_22</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_23</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Node_05_rank" name="Получить и распаковать архив для рейтинга (09)">
+      <bpmn:incoming>Flow_05_23</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_24</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="Node_05_e">
+      <bpmn:incoming>Flow_05_14</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Node_05_prefix" name="Базовый префикс доступен?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_05_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_05_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_05_enable" name="Подготовить префиксы и включить службы">
+      <bpmn:incoming>Flow_05_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_05_start-now" name="Нужен немедленный запуск?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_05_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_5</bpmn:outgoing>
+      <bpmn:outgoing>Flow_05_6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_05_missing-prefix" name="Сообщить о недостающем префиксе">
+      <bpmn:incoming>Flow_05_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_05_export-ok" name="Архив создан?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_05_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_17</bpmn:outgoing>
+      <bpmn:outgoing>Flow_05_18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_05_export-kind" name="Экспорт выполнен службой?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_05_17</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_20</bpmn:outgoing>
+      <bpmn:outgoing>Flow_05_21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_05_export-error" name="Завершить экспорт с ошибкой">
+      <bpmn:incoming>Flow_05_18</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_19</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_05_idle" name="Ожидать включения клиентов и следующего цикла">
+      <bpmn:incoming>Flow_05_29</bpmn:incoming>
+      <bpmn:outgoing>Flow_05_30</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Node_05_end-start-now">
+      <bpmn:incoming>Flow_05_6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Node_05_end-missing-prefix">
+      <bpmn:incoming>Flow_05_8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Node_05_end-export-error">
+      <bpmn:incoming>Flow_05_19</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Node_05_end-rank">
+      <bpmn:incoming>Flow_05_24</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Node_05_end-idle">
+      <bpmn:incoming>Flow_05_30</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_05_0" sourceRef="Node_05_s" targetRef="Node_05_cause"/>
+    <bpmn:sequenceFlow id="Flow_05_1" sourceRef="Node_05_cause" targetRef="Node_05_setup" name="установка">
+      <bpmn:conditionExpression>установка</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_2" sourceRef="Node_05_setup" targetRef="Node_05_prefix"/>
+    <bpmn:sequenceFlow id="Flow_05_3" sourceRef="Node_05_prefix" targetRef="Node_05_enable" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_4" sourceRef="Node_05_enable" targetRef="Node_05_start-now"/>
+    <bpmn:sequenceFlow id="Flow_05_5" sourceRef="Node_05_start-now" targetRef="Node_05_init" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_6" sourceRef="Node_05_start-now" targetRef="Node_05_end-start-now" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_7" sourceRef="Node_05_prefix" targetRef="Node_05_missing-prefix" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_8" sourceRef="Node_05_missing-prefix" targetRef="Node_05_end-missing-prefix"/>
+    <bpmn:sequenceFlow id="Flow_05_9" sourceRef="Node_05_cause" targetRef="Node_05_init" name="запуск службы">
+      <bpmn:conditionExpression>запуск службы</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_10" sourceRef="Node_05_profile" targetRef="Node_05_start-clients"/>
+    <bpmn:sequenceFlow id="Flow_05_11" sourceRef="Node_05_login" targetRef="Node_05_wait" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_12" sourceRef="Node_05_wait" targetRef="Node_05_avail"/>
+    <bpmn:sequenceFlow id="Flow_05_13" sourceRef="Node_05_login" targetRef="Node_05_avail" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_14" sourceRef="Node_05_collect" targetRef="Node_05_e"/>
+    <bpmn:sequenceFlow id="Flow_05_15" sourceRef="Node_05_cause" targetRef="Node_05_export" name="таймер 04:30 или команда export">
+      <bpmn:conditionExpression>таймер 04:30 или команда export</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_16" sourceRef="Node_05_export" targetRef="Node_05_export-ok"/>
+    <bpmn:sequenceFlow id="Flow_05_17" sourceRef="Node_05_export-ok" targetRef="Node_05_export-kind" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_18" sourceRef="Node_05_export-ok" targetRef="Node_05_export-error" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_19" sourceRef="Node_05_export-error" targetRef="Node_05_end-export-error"/>
+    <bpmn:sequenceFlow id="Flow_05_20" sourceRef="Node_05_export-kind" targetRef="Node_05_rotate" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_21" sourceRef="Node_05_export-kind" targetRef="Node_05_merge-before-rank" name="нет, команда export">
+      <bpmn:conditionExpression>нет, команда export</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_22" sourceRef="Node_05_rotate" targetRef="Node_05_merge-before-rank"/>
+    <bpmn:sequenceFlow id="Flow_05_23" sourceRef="Node_05_merge-before-rank" targetRef="Node_05_rank"/>
+    <bpmn:sequenceFlow id="Flow_05_24" sourceRef="Node_05_rank" targetRef="Node_05_end-rank"/>
+    <bpmn:sequenceFlow id="Flow_05_25" sourceRef="Node_05_init" targetRef="Node_05_profile"/>
+    <bpmn:sequenceFlow id="Flow_05_26" sourceRef="Node_05_avail" targetRef="Node_05_ready"/>
+    <bpmn:sequenceFlow id="Flow_05_27" sourceRef="Node_05_start-clients" targetRef="Node_05_login"/>
+    <bpmn:sequenceFlow id="Flow_05_28" sourceRef="Node_05_ready" targetRef="Node_05_collect" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_29" sourceRef="Node_05_ready" targetRef="Node_05_idle" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_05_30" sourceRef="Node_05_idle" targetRef="Node_05_end-idle"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_05" name="05 · Облегчённый сбор данных и выгрузка для рейтинга">
+    <bpmndi:BPMNPlane id="Plane_05" bpmnElement="Collaboration_05">
+      <bpmndi:BPMNShape id="DI_Participant_05" bpmnElement="Participant_05" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="3136" height="2398"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_05_0" bpmnElement="Lane_05_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="336" height="2368"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_05_1" bpmnElement="Lane_05_1" isHorizontal="false">
+        <dc:Bounds x="368" y="46" width="352" height="2368"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_05_2" bpmnElement="Lane_05_2" isHorizontal="false">
+        <dc:Bounds x="720" y="46" width="352" height="2368"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_05_3" bpmnElement="Lane_05_3" isHorizontal="false">
+        <dc:Bounds x="1072" y="46" width="352" height="2368"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_05_4" bpmnElement="Lane_05_4" isHorizontal="false">
+        <dc:Bounds x="1424" y="46" width="352" height="2368"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_05_5" bpmnElement="Lane_05_5" isHorizontal="false">
+        <dc:Bounds x="1776" y="46" width="688" height="2368"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_05_6" bpmnElement="Lane_05_6" isHorizontal="false">
+        <dc:Bounds x="2464" y="46" width="352" height="2368"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_05_7" bpmnElement="Lane_05_7" isHorizontal="false">
+        <dc:Bounds x="2816" y="46" width="352" height="2368"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_s" bpmnElement="Node_05_s">
+        <dc:Bounds x="184" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_cause" bpmnElement="Node_05_cause" isMarkerVisible="false">
+        <dc:Bounds x="80" y="230" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="123.2" y="262" width="153.6" height="16"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_setup" bpmnElement="Node_05_setup">
+        <dc:Bounds x="768" y="406" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_init" bpmnElement="Node_05_init" isMarkerVisible="false">
+        <dc:Bounds x="1584" y="1150" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_profile" bpmnElement="Node_05_profile">
+        <dc:Bounds x="1472" y="1238" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_start-clients" bpmnElement="Node_05_start-clients">
+        <dc:Bounds x="2512" y="1374" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_login" bpmnElement="Node_05_login" isMarkerVisible="false">
+        <dc:Bounds x="2520" y="1526" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="2563.2" y="1558" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_wait" bpmnElement="Node_05_wait">
+        <dc:Bounds x="2512" y="1718" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_avail" bpmnElement="Node_05_avail" isMarkerVisible="false">
+        <dc:Bounds x="2624" y="1870" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_ready" bpmnElement="Node_05_ready" isMarkerVisible="false">
+        <dc:Bounds x="2520" y="1958" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="2563.2" y="1990" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_collect" bpmnElement="Node_05_collect">
+        <dc:Bounds x="2864" y="2150" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_export" bpmnElement="Node_05_export">
+        <dc:Bounds x="416" y="406" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_rotate" bpmnElement="Node_05_rotate">
+        <dc:Bounds x="1472" y="958" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_merge-before-rank" bpmnElement="Node_05_merge-before-rank" isMarkerVisible="false">
+        <dc:Bounds x="1232" y="1150" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_rank" bpmnElement="Node_05_rank">
+        <dc:Bounds x="1120" y="1238" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_e" bpmnElement="Node_05_e">
+        <dc:Bounds x="2976" y="2302" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_prefix" bpmnElement="Node_05_prefix" isMarkerVisible="false">
+        <dc:Bounds x="2000" y="542" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="2043.2" y="574" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_enable" bpmnElement="Node_05_enable">
+        <dc:Bounds x="1824" y="766" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_start-now" bpmnElement="Node_05_start-now" isMarkerVisible="false">
+        <dc:Bounds x="1832" y="958" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1875.2" y="982" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_missing-prefix" bpmnElement="Node_05_missing-prefix">
+        <dc:Bounds x="2160" y="766" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_export-ok" bpmnElement="Node_05_export-ok" isMarkerVisible="false">
+        <dc:Bounds x="424" y="558" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="467.2" y="590" width="153.6" height="16"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_export-kind" bpmnElement="Node_05_export-kind" isMarkerVisible="false">
+        <dc:Bounds x="80" y="750" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="123.2" y="782" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_export-error" bpmnElement="Node_05_export-error">
+        <dc:Bounds x="416" y="766" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_idle" bpmnElement="Node_05_idle">
+        <dc:Bounds x="2512" y="2150" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_end-start-now" bpmnElement="Node_05_end-start-now">
+        <dc:Bounds x="2104" y="1150" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_end-missing-prefix" bpmnElement="Node_05_end-missing-prefix">
+        <dc:Bounds x="2272" y="990" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_end-export-error" bpmnElement="Node_05_end-export-error">
+        <dc:Bounds x="528" y="990" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_end-rank" bpmnElement="Node_05_end-rank">
+        <dc:Bounds x="1232" y="1406" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_05_end-idle" bpmnElement="Node_05_end-idle">
+        <dc:Bounds x="2624" y="2302" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_05_0" bpmnElement="Flow_05_0">
+        <di:waypoint x="200" y="174"/>
+        <di:waypoint x="200" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_1" bpmnElement="Flow_05_1">
+        <di:waypoint x="320" y="270"/>
+        <di:waypoint x="896" y="270"/>
+        <di:waypoint x="896" y="406"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="527.5" y="237" width="97" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_2" bpmnElement="Flow_05_2">
+        <di:waypoint x="1024" y="446"/>
+        <di:waypoint x="2120" y="446"/>
+        <di:waypoint x="2120" y="542"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_3" bpmnElement="Flow_05_3">
+        <di:waypoint x="2120" y="654"/>
+        <di:waypoint x="2120" y="806"/>
+        <di:waypoint x="2080" y="806"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="2126" y="712.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_4" bpmnElement="Flow_05_4">
+        <di:waypoint x="1952" y="846"/>
+        <di:waypoint x="1952" y="958"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_5" bpmnElement="Flow_05_5">
+        <di:waypoint x="1952" y="1054"/>
+        <di:waypoint x="1952" y="1126"/>
+        <di:waypoint x="1600" y="1126"/>
+        <di:waypoint x="1600" y="1150"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1958" y="1072.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_6" bpmnElement="Flow_05_6">
+        <di:waypoint x="2072" y="1006"/>
+        <di:waypoint x="2120" y="1006"/>
+        <di:waypoint x="2120" y="1150"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="2126" y="1064.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_7" bpmnElement="Flow_05_7">
+        <di:waypoint x="2240" y="598"/>
+        <di:waypoint x="2288" y="598"/>
+        <di:waypoint x="2288" y="766"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="2294" y="664.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_8" bpmnElement="Flow_05_8">
+        <di:waypoint x="2288" y="846"/>
+        <di:waypoint x="2288" y="990"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_9" bpmnElement="Flow_05_9">
+        <di:waypoint x="272" y="286"/>
+        <di:waypoint x="752" y="286"/>
+        <di:waypoint x="752" y="942"/>
+        <di:waypoint x="1744" y="942"/>
+        <di:waypoint x="1744" y="1110"/>
+        <di:waypoint x="1560" y="1110"/>
+        <di:waypoint x="1560" y="1166"/>
+        <di:waypoint x="1584" y="1166"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="372" y="292" width="136" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_10" bpmnElement="Flow_05_10">
+        <di:waypoint x="1728" y="1278"/>
+        <di:waypoint x="2640" y="1278"/>
+        <di:waypoint x="2640" y="1374"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_11" bpmnElement="Flow_05_11">
+        <di:waypoint x="2640" y="1622"/>
+        <di:waypoint x="2640" y="1718"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="2646" y="1656.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_12" bpmnElement="Flow_05_12">
+        <di:waypoint x="2640" y="1814"/>
+        <di:waypoint x="2640" y="1870"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_13" bpmnElement="Flow_05_13">
+        <di:waypoint x="2520" y="1574"/>
+        <di:waypoint x="2496" y="1574"/>
+        <di:waypoint x="2496" y="1886"/>
+        <di:waypoint x="2624" y="1886"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="2502" y="1656.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_14" bpmnElement="Flow_05_14">
+        <di:waypoint x="2992" y="2246"/>
+        <di:waypoint x="2992" y="2302"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_15" bpmnElement="Flow_05_15">
+        <di:waypoint x="200" y="310"/>
+        <di:waypoint x="200" y="446"/>
+        <di:waypoint x="416" y="446"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="124.5" y="452" width="167" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_16" bpmnElement="Flow_05_16">
+        <di:waypoint x="544" y="486"/>
+        <di:waypoint x="544" y="558"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_17" bpmnElement="Flow_05_17">
+        <di:waypoint x="424" y="598"/>
+        <di:waypoint x="200" y="598"/>
+        <di:waypoint x="200" y="750"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="293" y="604" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_18" bpmnElement="Flow_05_18">
+        <di:waypoint x="544" y="638"/>
+        <di:waypoint x="544" y="766"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="550" y="688.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_19" bpmnElement="Flow_05_19">
+        <di:waypoint x="544" y="846"/>
+        <di:waypoint x="544" y="990"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_20" bpmnElement="Flow_05_20">
+        <di:waypoint x="216" y="854.53"/>
+        <di:waypoint x="216" y="1038"/>
+        <di:waypoint x="1232" y="1038"/>
+        <di:waypoint x="1232" y="990"/>
+        <di:waypoint x="1472" y="990"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="222" y="929.03" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_21" bpmnElement="Flow_05_21">
+        <di:waypoint x="200" y="862"/>
+        <di:waypoint x="200" y="1166"/>
+        <di:waypoint x="1232" y="1166"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="206" y="1056.5" width="140" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_22" bpmnElement="Flow_05_22">
+        <di:waypoint x="1472" y="1006"/>
+        <di:waypoint x="1248" y="1006"/>
+        <di:waypoint x="1248" y="1150"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_23" bpmnElement="Flow_05_23">
+        <di:waypoint x="1248" y="1182"/>
+        <di:waypoint x="1248" y="1238"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_24" bpmnElement="Flow_05_24">
+        <di:waypoint x="1248" y="1318"/>
+        <di:waypoint x="1248" y="1406"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_25" bpmnElement="Flow_05_25">
+        <di:waypoint x="1600" y="1182"/>
+        <di:waypoint x="1600" y="1238"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_26" bpmnElement="Flow_05_26">
+        <di:waypoint x="2640" y="1902"/>
+        <di:waypoint x="2640" y="1958"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_27" bpmnElement="Flow_05_27">
+        <di:waypoint x="2640" y="1470"/>
+        <di:waypoint x="2640" y="1526"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_28" bpmnElement="Flow_05_28">
+        <di:waypoint x="2760" y="2006"/>
+        <di:waypoint x="2992" y="2006"/>
+        <di:waypoint x="2992" y="2150"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="2853" y="2012" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_29" bpmnElement="Flow_05_29">
+        <di:waypoint x="2640" y="2054"/>
+        <di:waypoint x="2640" y="2150"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="2646" y="2088.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_05_30" bpmnElement="Flow_05_30">
+        <di:waypoint x="2640" y="2246"/>
+        <di:waypoint x="2640" y="2302"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

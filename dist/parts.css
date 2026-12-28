@@ -62,7 +62,7 @@
 .reader-overlay .reader-mark[data-portal]:hover { stroke:#226fc4; fill:#388bef10; }
 .reader-option .part-destination { font-size:.82rem; font-weight:600; color:#2264b7; }
 .part-viewer .uml-toolbar { padding-block:8px; }
-.part-viewer .reader-stage { --reader-height:clamp(380px,calc(100dvh - var(--header-height) - 320px),950px); }
+.part-viewer .reader-stage { --reader-height:clamp(355px,calc(100dvh - var(--header-height) - 372px),950px); }
 .uml-dialog .part-overview { overflow:auto; }
 .part-card.linked { border-color:var(--accent); color:var(--accent-strong); }
 .part-hit { pointer-events:stroke; fill:none; stroke:transparent; stroke-width:20; cursor:pointer; }

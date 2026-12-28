@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_07" targetNamespace="https://uroborostale.github.io/atlas/bpmn/07" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_07">
+    <bpmn:participant id="Participant_07" name="07 · Сбор стеков устаревшим сборщиком" processRef="Process_07"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_07" name="07 · Сбор стеков устаревшим сборщиком" isExecutable="false">
+    <bpmn:documentation>Ручной запуск python -m poker_parser.
+
+Настройки, состояние лицензии, режим запуска, лобби и OCR.
+
+Сводка, выгрузка Excel, данные стеков или код ошибки.
+
+Источник § 7.1–7.4. Вариант запускается вручную, в настольном приложении соответствующей кнопки нет.
+
+Код 2 — приватный модуль лицензии отсутствует, код 3 — лицензия недействительна. Успешная авторизация или разрешённый режим разработчика допускает выполнение. Описанная машина без модуля лицензии потребует режим разработчика.
+
+OCR использует до 4 процессов распознавания и поток записи. Из лобби открываются турниры, список игроков прокручивается для считывания клеток стеков, результат пишется в data/poker_data.db и parser_data.
+
+Распознавание и запись работают в фоне. На схеме показан путь данных одного прохода. Следующий проход может начаться до завершения обработки очередей. Завершение работы предусматривает ожидание рабочих и потока записи.
+
+Интервал по умолчанию задаёт 60 с между началами проходов, если сбор укладывается в этот срок. Файл остановки проверяется после прохода и во время паузы, также поддерживается прерывание пользователем. Если нет новых снимков 15 мин, выводится предупреждение.
+
+При завершении в очереди посылаются сигналы об окончании, каждый процесс OCR и поток записи ожидаются до 300 с, затем формируется Excel и закрывается база сборщика.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_07">
+      <bpmn:lane id="Lane_07_0" name="Оператор">
+        <bpmn:flowNodeRef>Node_07_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_launch</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_07_1" name="Сборщик стеков">
+        <bpmn:flowNodeRef>Node_07_config</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_gate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_no</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_mode</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_show</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_ocr</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_fail</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_workers</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_cycle</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_collect</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_stop</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_delay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_merge-before-finish</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_finish</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_close</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_activity-final-e-1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_activity-final-e-3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_activity-final-e-4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_wait-stop</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_07_2" name="Модуль хранения парсера">
+        <bpmn:flowNodeRef>Node_07_export</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_write-excel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_07_activity-final-e-2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_07_3" name="Процессы OCR">
+        <bpmn:flowNodeRef>Node_07_recognize</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_07_4" name="Поток записи">
+        <bpmn:flowNodeRef>Node_07_write</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_07_s">
+      <bpmn:outgoing>Flow_07_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Node_07_launch" name="Запустить сборщик с выбранными параметрами">
+      <bpmn:incoming>Flow_07_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_23</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Node_07_config" name="Прочитать настройки и проверить лицензию">
+      <bpmn:incoming>Flow_07_23</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_1</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_07_gate" name="Результат проверки лицензии" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_07_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_07_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_07_no" name="Сообщить причину отказа, вернуть код 2 или 3">
+      <bpmn:incoming>Flow_07_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_07_mode" name="Режим запуска" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_07_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_5</bpmn:outgoing>
+      <bpmn:outgoing>Flow_07_6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_07_9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_07_show" name="Вывести сводку по базе">
+      <bpmn:incoming>Flow_07_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_07_export" name="Выгрузить Excel">
+      <bpmn:incoming>Flow_07_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_07_ocr" name="OCR готов?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_07_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_10</bpmn:outgoing>
+      <bpmn:outgoing>Flow_07_12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_07_fail" name="Сообщить об ошибке OCR, вернуть код 1">
+      <bpmn:incoming>Flow_07_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_07_workers" name="Запустить процессы распознавания и запись">
+      <bpmn:incoming>Flow_07_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_13</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_07_cycle" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_07_13</bpmn:incoming>
+      <bpmn:incoming>Flow_07_18</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_07_collect" name="Обойти лобби и передать строки игроков в очередь распознавания">
+      <bpmn:incoming>Flow_07_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_15</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_07_recognize" name="Распознать стеки и отправить результаты или ошибки в очередь">
+      <bpmn:incoming>Flow_07_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_24</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_07_write" name="Записать корректные данные и учесть отказы и ошибки">
+      <bpmn:incoming>Flow_07_24</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_25</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_07_stop" name="Запрошена остановка или выполнен разовый проход?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_07_25</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_16</bpmn:outgoing>
+      <bpmn:outgoing>Flow_07_20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_07_delay" name="Выдержать интервал до следующего прохода">
+      <bpmn:incoming>Flow_07_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_17</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_07_merge-before-finish" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_07_19</bpmn:incoming>
+      <bpmn:incoming>Flow_07_20</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_07_finish" name="Остановить обработку очередей и дождаться рабочих и потока записи">
+      <bpmn:incoming>Flow_07_21</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_22</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_07_write-excel" name="Сформировать итоговый файл Excel">
+      <bpmn:incoming>Flow_07_22</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_26</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_07_close" name="Закрыть базу сборщика">
+      <bpmn:incoming>Flow_07_26</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_27</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Node_07_e">
+      <bpmn:incoming>Flow_07_3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Node_07_activity-final-e-1">
+      <bpmn:incoming>Flow_07_7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Node_07_activity-final-e-2">
+      <bpmn:incoming>Flow_07_8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Node_07_activity-final-e-3">
+      <bpmn:incoming>Flow_07_11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Node_07_activity-final-e-4">
+      <bpmn:incoming>Flow_07_27</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Node_07_wait-stop" name="Файл остановки появился во время паузы?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_07_17</bpmn:incoming>
+      <bpmn:outgoing>Flow_07_18</bpmn:outgoing>
+      <bpmn:outgoing>Flow_07_19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_07_0" sourceRef="Node_07_s" targetRef="Node_07_launch"/>
+    <bpmn:sequenceFlow id="Flow_07_1" sourceRef="Node_07_config" targetRef="Node_07_gate"/>
+    <bpmn:sequenceFlow id="Flow_07_2" sourceRef="Node_07_gate" targetRef="Node_07_no" name="нет модуля или лицензия недействительна">
+      <bpmn:conditionExpression>нет модуля или лицензия недействительна</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_07_3" sourceRef="Node_07_no" targetRef="Node_07_e"/>
+    <bpmn:sequenceFlow id="Flow_07_4" sourceRef="Node_07_gate" targetRef="Node_07_mode" name="лицензия либо режим разработчика">
+      <bpmn:conditionExpression>лицензия либо режим разработчика</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_07_5" sourceRef="Node_07_mode" targetRef="Node_07_show" name="--stats без --export">
+      <bpmn:conditionExpression>--stats без --export</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_07_6" sourceRef="Node_07_mode" targetRef="Node_07_export" name="--export">
+      <bpmn:conditionExpression>--export</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_07_7" sourceRef="Node_07_show" targetRef="Node_07_activity-final-e-1"/>
+    <bpmn:sequenceFlow id="Flow_07_8" sourceRef="Node_07_export" targetRef="Node_07_activity-final-e-2"/>
+    <bpmn:sequenceFlow id="Flow_07_9" sourceRef="Node_07_mode" targetRef="Node_07_ocr" name="сбор стеков">
+      <bpmn:conditionExpression>сбор стеков</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_07_10" sourceRef="Node_07_ocr" targetRef="Node_07_fail" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_07_11" sourceRef="Node_07_fail" targetRef="Node_07_activity-final-e-3"/>
+    <bpmn:sequenceFlow id="Flow_07_12" sourceRef="Node_07_ocr" targetRef="Node_07_workers" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_07_13" sourceRef="Node_07_workers" targetRef="Node_07_cycle"/>
+    <bpmn:sequenceFlow id="Flow_07_14" sourceRef="Node_07_cycle" targetRef="Node_07_collect"/>
+    <bpmn:sequenceFlow id="Flow_07_15" sourceRef="Node_07_collect" targetRef="Node_07_recognize"/>
+    <bpmn:sequenceFlow id="Flow_07_16" sourceRef="Node_07_stop" targetRef="Node_07_delay" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_07_17" sourceRef="Node_07_delay" targetRef="Node_07_wait-stop"/>
+    <bpmn:sequenceFlow id="Flow_07_18" sourceRef="Node_07_wait-stop" targetRef="Node_07_cycle" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_07_19" sourceRef="Node_07_wait-stop" targetRef="Node_07_merge-before-finish" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_07_20" sourceRef="Node_07_stop" targetRef="Node_07_merge-before-finish" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_07_21" sourceRef="Node_07_merge-before-finish" targetRef="Node_07_finish"/>
+    <bpmn:sequenceFlow id="Flow_07_22" sourceRef="Node_07_finish" targetRef="Node_07_write-excel"/>
+    <bpmn:sequenceFlow id="Flow_07_23" sourceRef="Node_07_launch" targetRef="Node_07_config"/>
+    <bpmn:sequenceFlow id="Flow_07_24" sourceRef="Node_07_recognize" targetRef="Node_07_write"/>
+    <bpmn:sequenceFlow id="Flow_07_25" sourceRef="Node_07_write" targetRef="Node_07_stop"/>
+    <bpmn:sequenceFlow id="Flow_07_26" sourceRef="Node_07_write-excel" targetRef="Node_07_close"/>
+    <bpmn:sequenceFlow id="Flow_07_27" sourceRef="Node_07_close" targetRef="Node_07_activity-final-e-4"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_07" name="07 · Сбор стеков устаревшим сборщиком">
+    <bpmndi:BPMNPlane id="Plane_07" bpmnElement="Collaboration_07">
+      <bpmndi:BPMNShape id="DI_Participant_07" bpmnElement="Participant_07" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="2096" height="3190"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_07_0" bpmnElement="Lane_07_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="352" height="3160"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_07_1" bpmnElement="Lane_07_1" isHorizontal="false">
+        <dc:Bounds x="384" y="46" width="688" height="3160"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_07_2" bpmnElement="Lane_07_2" isHorizontal="false">
+        <dc:Bounds x="1072" y="46" width="352" height="3160"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_07_3" bpmnElement="Lane_07_3" isHorizontal="false">
+        <dc:Bounds x="1424" y="46" width="352" height="3160"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_07_4" bpmnElement="Lane_07_4" isHorizontal="false">
+        <dc:Bounds x="1776" y="46" width="352" height="3160"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_s" bpmnElement="Node_07_s">
+        <dc:Bounds x="192" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_launch" bpmnElement="Node_07_launch">
+        <dc:Bounds x="80" y="230" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_config" bpmnElement="Node_07_config">
+        <dc:Bounds x="600" y="382" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_gate" bpmnElement="Node_07_gate" isMarkerVisible="false">
+        <dc:Bounds x="608" y="518" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="651.2" y="550" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_no" bpmnElement="Node_07_no">
+        <dc:Bounds x="440" y="726" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_mode" bpmnElement="Node_07_mode" isMarkerVisible="false">
+        <dc:Bounds x="776" y="734" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="819.2" y="766" width="153.6" height="16"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_show" bpmnElement="Node_07_show">
+        <dc:Bounds x="768" y="918" width="256" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_export" bpmnElement="Node_07_export">
+        <dc:Bounds x="1120" y="918" width="256" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_ocr" bpmnElement="Node_07_ocr" isMarkerVisible="false">
+        <dc:Bounds x="776" y="1030" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="819.2" y="1062" width="153.6" height="16"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_fail" bpmnElement="Node_07_fail">
+        <dc:Bounds x="432" y="1206" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_workers" bpmnElement="Node_07_workers">
+        <dc:Bounds x="768" y="1206" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_cycle" bpmnElement="Node_07_cycle" isMarkerVisible="false">
+        <dc:Bounds x="880" y="1422" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_collect" bpmnElement="Node_07_collect">
+        <dc:Bounds x="600" y="1510" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_recognize" bpmnElement="Node_07_recognize">
+        <dc:Bounds x="1472" y="1662" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_write" bpmnElement="Node_07_write">
+        <dc:Bounds x="1824" y="1814" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_stop" bpmnElement="Node_07_stop" isMarkerVisible="false">
+        <dc:Bounds x="608" y="1966" width="240" height="176"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="651.2" y="2014" width="153.6" height="80"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_delay" bpmnElement="Node_07_delay">
+        <dc:Bounds x="600" y="2238" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_merge-before-finish" bpmnElement="Node_07_merge-before-finish" isMarkerVisible="false">
+        <dc:Bounds x="712" y="2598" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_finish" bpmnElement="Node_07_finish">
+        <dc:Bounds x="600" y="2686" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_write-excel" bpmnElement="Node_07_write-excel">
+        <dc:Bounds x="1120" y="2838" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_close" bpmnElement="Node_07_close">
+        <dc:Bounds x="600" y="2974" width="256" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_e" bpmnElement="Node_07_e">
+        <dc:Bounds x="552" y="934" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_activity-final-e-1" bpmnElement="Node_07_activity-final-e-1">
+        <dc:Bounds x="880" y="1334" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_activity-final-e-2" bpmnElement="Node_07_activity-final-e-2">
+        <dc:Bounds x="1232" y="1230" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_activity-final-e-3" bpmnElement="Node_07_activity-final-e-3">
+        <dc:Bounds x="544" y="1422" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_activity-final-e-4" bpmnElement="Node_07_activity-final-e-4">
+        <dc:Bounds x="712" y="3094" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_07_wait-stop" bpmnElement="Node_07_wait-stop" isMarkerVisible="false">
+        <dc:Bounds x="592" y="2374" width="272" height="128"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="640.96" y="2414" width="174.08" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_07_0" bpmnElement="Flow_07_0">
+        <di:waypoint x="208" y="174"/>
+        <di:waypoint x="208" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_1" bpmnElement="Flow_07_1">
+        <di:waypoint x="728" y="462"/>
+        <di:waypoint x="728" y="518"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_2" bpmnElement="Flow_07_2">
+        <di:waypoint x="728" y="630"/>
+        <di:waypoint x="728" y="774"/>
+        <di:waypoint x="696" y="774"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="516" y="672" width="206" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_3" bpmnElement="Flow_07_3">
+        <di:waypoint x="568" y="822"/>
+        <di:waypoint x="568" y="934"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_4" bpmnElement="Flow_07_4">
+        <di:waypoint x="848" y="574"/>
+        <di:waypoint x="896" y="574"/>
+        <di:waypoint x="896" y="734"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="902" y="640" width="140" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_5" bpmnElement="Flow_07_5">
+        <di:waypoint x="896" y="814"/>
+        <di:waypoint x="896" y="918"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="706" y="848.5" width="184" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_6" bpmnElement="Flow_07_6">
+        <di:waypoint x="968" y="758"/>
+        <di:waypoint x="1248" y="758"/>
+        <di:waypoint x="1248" y="918"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1075.5" y="764" width="89" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_7" bpmnElement="Flow_07_7">
+        <di:waypoint x="768" y="950"/>
+        <di:waypoint x="744" y="950"/>
+        <di:waypoint x="744" y="1310"/>
+        <di:waypoint x="896" y="1310"/>
+        <di:waypoint x="896" y="1334"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_8" bpmnElement="Flow_07_8">
+        <di:waypoint x="1248" y="982"/>
+        <di:waypoint x="1248" y="1230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_9" bpmnElement="Flow_07_9">
+        <di:waypoint x="1016" y="774"/>
+        <di:waypoint x="1040" y="774"/>
+        <di:waypoint x="1040" y="1070"/>
+        <di:waypoint x="1016" y="1070"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="962" y="848" width="72" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_10" bpmnElement="Flow_07_10">
+        <di:waypoint x="776" y="1070"/>
+        <di:waypoint x="560" y="1070"/>
+        <di:waypoint x="560" y="1206"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="641" y="1076" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_11" bpmnElement="Flow_07_11">
+        <di:waypoint x="560" y="1286"/>
+        <di:waypoint x="560" y="1422"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_12" bpmnElement="Flow_07_12">
+        <di:waypoint x="896" y="1110"/>
+        <di:waypoint x="896" y="1206"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="902" y="1144.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_13" bpmnElement="Flow_07_13">
+        <di:waypoint x="928" y="1286"/>
+        <di:waypoint x="928" y="1398"/>
+        <di:waypoint x="896" y="1398"/>
+        <di:waypoint x="896" y="1422"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_14" bpmnElement="Flow_07_14">
+        <di:waypoint x="896" y="1454"/>
+        <di:waypoint x="896" y="1558"/>
+        <di:waypoint x="856" y="1558"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_15" bpmnElement="Flow_07_15">
+        <di:waypoint x="728" y="1606"/>
+        <di:waypoint x="728" y="1710"/>
+        <di:waypoint x="1472" y="1710"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_16" bpmnElement="Flow_07_16">
+        <di:waypoint x="728" y="2142"/>
+        <di:waypoint x="728" y="2238"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="734" y="2176.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_17" bpmnElement="Flow_07_17">
+        <di:waypoint x="728" y="2318"/>
+        <di:waypoint x="728" y="2374"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_18" bpmnElement="Flow_07_18">
+        <di:waypoint x="712" y="2381.53"/>
+        <di:waypoint x="712" y="2334"/>
+        <di:waypoint x="584" y="2334"/>
+        <di:waypoint x="584" y="1470"/>
+        <di:waypoint x="856" y="1470"/>
+        <di:waypoint x="856" y="1438"/>
+        <di:waypoint x="880" y="1438"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="625" y="2340" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_19" bpmnElement="Flow_07_19">
+        <di:waypoint x="728" y="2502"/>
+        <di:waypoint x="728" y="2598"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="734" y="2536.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_20" bpmnElement="Flow_07_20">
+        <di:waypoint x="848" y="2054"/>
+        <di:waypoint x="880" y="2054"/>
+        <di:waypoint x="880" y="2614"/>
+        <di:waypoint x="744" y="2614"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="886" y="2128.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_21" bpmnElement="Flow_07_21">
+        <di:waypoint x="728" y="2630"/>
+        <di:waypoint x="728" y="2686"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_22" bpmnElement="Flow_07_22">
+        <di:waypoint x="728" y="2782"/>
+        <di:waypoint x="728" y="2878"/>
+        <di:waypoint x="1120" y="2878"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_23" bpmnElement="Flow_07_23">
+        <di:waypoint x="208" y="326"/>
+        <di:waypoint x="208" y="422"/>
+        <di:waypoint x="600" y="422"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_24" bpmnElement="Flow_07_24">
+        <di:waypoint x="1600" y="1758"/>
+        <di:waypoint x="1600" y="1862"/>
+        <di:waypoint x="1824" y="1862"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_25" bpmnElement="Flow_07_25">
+        <di:waypoint x="1824" y="1878"/>
+        <di:waypoint x="728" y="1878"/>
+        <di:waypoint x="728" y="1966"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_26" bpmnElement="Flow_07_26">
+        <di:waypoint x="1248" y="2918"/>
+        <di:waypoint x="1248" y="3006"/>
+        <di:waypoint x="856" y="3006"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_07_27" bpmnElement="Flow_07_27">
+        <di:waypoint x="728" y="3038"/>
+        <di:waypoint x="728" y="3094"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

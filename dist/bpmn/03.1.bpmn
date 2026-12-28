@@ -1,0 +1,613 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_03.1" targetNamespace="https://uroborostale.github.io/atlas/bpmn/03.1" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_03.1">
+    <bpmn:participant id="Participant_03.1" name="03.1 · Запуск и цикл слежения за игроками" processRef="Process_03.1"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_03.1" name="03.1 · Запуск и цикл слежения за игроками" isExecutable="false">
+    <bpmn:documentation>Назначение оркестратора или ручной запуск live_track.
+
+Ник, список ников или файл назначения для слежения. Для обхода можно использовать список по умолчанию. Настройки, лобби и база парсера.
+
+Записи о турнирах, входах и результатах, снимки в обычном профиле и статус рабочего для фермы при настроенном отчёте.
+
+Для режима слежения нужен ник, список ников или файл назначения. При отсутствии этих данных, обязательной настройки или лобби команда завершается с кодом 1. Рабочий фермы ждёт файл назначения до 120 с и при тайм-ауте начинает с пустого списка.
+
+Без --follow используется обход без удержания окон. Он может загрузить список ников по умолчанию, при отсутствии лобби пишет ошибку в журнал и возвращается. Повторный обход через заданный интервал включается параметром --loop.
+
+При назначениях фермы, а также при нескольких никах с включённым повторным поиском, первый поиск выполняет фоновый сканер (03.2). В остальных случаях первый поиск синхронный. Повторный фоновый поиск запускается при положительном интервале или при работе с файлом назначения. Параметр --table добавляет наблюдение за столом в поддерживаемых окнах. Фоновый поиск идёт одновременно с основным циклом. Рабочий принимает готовые наблюдения без ожидания завершения поиска. После синхронного прохода сканер сначала выдерживает паузу.
+
+Настраиваемый период круга по окнам по умолчанию 1 с, в lite — 5 с, при активном фокусе маркетов — не больше 0,7 с по умолчанию. Назначения и фокус проверяются раз в 2 с. Фокус читается вне режима файла назначения. Снятые назначения закрывают окна, новые и запрошенные на пересканирование ники получают приоритет.
+
+Вход проверяется раз в 5 с по умолчанию. Первый признак выхода ставит обработку экрана на паузу, подтверждённое состояние передаётся ферме как kicked или logged_out. Пауза снимается после подтверждённого входа. Отчёт рабочего при наличии файла статуса пишется каждые 5 с.
+
+Очистка посторонних окон проверяется раз в 30 с. Проверка брошенных входов выполняется впервые примерно через минуту, затем раз в 10 мин. По умолчанию закрываются входы с последним снимком не менее 6 ч назад либо без снимков, открытые не менее 24 ч назад. Текущие наблюдения исключаются. Если последнее место 1, сохраняется место 2.
+
+При приёме наблюдений из очереди действует настраиваемый предел в 120 одновременных наблюдений по умолчанию. В общих окнах ники меняются по очереди. Попытка фиксации транзакции выполняется после каждого наблюдения, ошибки записи журналируются.
+
+При штатном выходе рабочий подаёт сигнал сканеру, закрывает окна и фиксирует транзакцию. Файл остановки фермы проверяет оркестратор. Аварийное завершение процесса не гарантирует штатную очистку. Незакрытый вход можно продолжить или обработать в следующем запуске. Без активных окон рабочий фермы продолжает ожидать назначения. Разовый сеанс заканчивается после выполненного поиска, когда нет активных турниров, открытых наблюдений и находок в очереди.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_03.1">
+      <bpmn:lane id="Lane_03.1_0" name="Команда live_track">
+        <bpmn:flowNodeRef>Node_03.1_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_mode</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_bad-args</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_error</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_activity-final-e-1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_03.1_1" name="Рабочий парсера">
+        <bpmn:flowNodeRef>Node_03.1_pass-ready</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_passes</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_pass</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_again</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_delay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_init</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_first-background</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_scan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_repeat-scan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_launch-merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_background</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_loop</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_stop</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_close</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_maintain</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_login</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_drain</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_watching</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_pause</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_read</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_save</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_activity-final-e-2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_03.1_no-lobby</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_03.1_2" name="Фоновый сканер">
+        <bpmn:flowNodeRef>Node_03.1_start-search</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_03.1_s">
+      <bpmn:outgoing>Flow_03.1_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Node_03.1_mode" name="Выбран режим слежения?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_03.1_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_03.1_6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_03.1_pass-ready" name="Возможен обход?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_03.1_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_23</bpmn:outgoing>
+      <bpmn:outgoing>Flow_03.1_25</bpmn:outgoing>
+      <bpmn:outgoing>Flow_03.1_26</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_03.1_passes" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_03.1_4</bpmn:incoming>
+      <bpmn:incoming>Flow_03.1_23</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_03.1_pass" name="Обойти список ников без удержания окон">
+      <bpmn:incoming>Flow_03.1_22</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_03.1_again" name="Повторять обход?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_03.1_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_03.1_5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_03.1_delay" name="Подождать заданный интервал">
+      <bpmn:incoming>Flow_03.1_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_03.1_check" name="Есть настройки, лобби и ники или файл назначения?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_03.1_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_7</bpmn:outgoing>
+      <bpmn:outgoing>Flow_03.1_9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_03.1_bad-args" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_03.1_7</bpmn:incoming>
+      <bpmn:incoming>Flow_03.1_25</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_24</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_03.1_error" name="Вывести ошибку и завершить команду с кодом 1">
+      <bpmn:incoming>Flow_03.1_24</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="Node_03.1_init" name="Загрузить ники, зарегистрировать игроков и проверить вход в аккаунт">
+      <bpmn:incoming>Flow_03.1_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_03.1_first-background" name="Первый поиск фоновый?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_03.1_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_28</bpmn:outgoing>
+      <bpmn:outgoing>Flow_03.1_29</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Node_03.1_scan" name="Выполнить первый поиск синхронно (03.2)">
+      <bpmn:incoming>Flow_03.1_28</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_11</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="Node_03.1_repeat-scan" name="Включён повторный поиск?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_03.1_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_30</bpmn:outgoing>
+      <bpmn:outgoing>Flow_03.1_31</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_03.1_launch-merge" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_03.1_29</bpmn:incoming>
+      <bpmn:incoming>Flow_03.1_30</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_32</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_03.1_background" name="Запустить фоновый сканер">
+      <bpmn:incoming>Flow_03.1_32</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_33</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:callActivity id="Node_03.1_start-search" name="Начать фоновый поиск турниров (03.2)">
+      <bpmn:incoming>Flow_03.1_33</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_34</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="Node_03.1_loop" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_03.1_18</bpmn:incoming>
+      <bpmn:incoming>Flow_03.1_21</bpmn:incoming>
+      <bpmn:incoming>Flow_03.1_31</bpmn:incoming>
+      <bpmn:incoming>Flow_03.1_34</bpmn:incoming>
+      <bpmn:incoming>Flow_03.1_37</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_03.1_stop" name="Есть условие штатного завершения?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_03.1_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_13</bpmn:outgoing>
+      <bpmn:outgoing>Flow_03.1_15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_03.1_close" name="Остановить сканер, закрыть окна, сохранить транзакцию">
+      <bpmn:incoming>Flow_03.1_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_14</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_03.1_maintain" name="Прочитать назначения или фокус, обновить отчёт и выполнить проверки по таймерам">
+      <bpmn:incoming>Flow_03.1_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_16</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_03.1_login" name="Клиент в аккаунте?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_03.1_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_17</bpmn:outgoing>
+      <bpmn:outgoing>Flow_03.1_19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_03.1_drain" name="Принять новые наблюдения из очереди в пределах лимита">
+      <bpmn:incoming>Flow_03.1_19</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_35</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_03.1_watching" name="Есть окна для наблюдения?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_03.1_35</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_36</bpmn:outgoing>
+      <bpmn:outgoing>Flow_03.1_37</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_03.1_pause" name="Выдержать паузу без обработки экрана">
+      <bpmn:incoming>Flow_03.1_17</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_18</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:callActivity id="Node_03.1_read" name="Обработать снимки окон (03.3, 03.4)">
+      <bpmn:incoming>Flow_03.1_36</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_20</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:serviceTask id="Node_03.1_save" name="Фиксировать транзакции и обновить наблюдения">
+      <bpmn:incoming>Flow_03.1_20</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_21</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Node_03.1_e">
+      <bpmn:incoming>Flow_03.1_5</bpmn:incoming>
+      <bpmn:incoming>Flow_03.1_27</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Node_03.1_activity-final-e-1">
+      <bpmn:incoming>Flow_03.1_8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Node_03.1_activity-final-e-2">
+      <bpmn:incoming>Flow_03.1_14</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Node_03.1_no-lobby" name="Записать в журнал, что лобби не найдено">
+      <bpmn:incoming>Flow_03.1_26</bpmn:incoming>
+      <bpmn:outgoing>Flow_03.1_27</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_03.1_0" sourceRef="Node_03.1_s" targetRef="Node_03.1_mode"/>
+    <bpmn:sequenceFlow id="Flow_03.1_1" sourceRef="Node_03.1_mode" targetRef="Node_03.1_pass-ready" name="нет, обход">
+      <bpmn:conditionExpression>нет, обход</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_2" sourceRef="Node_03.1_pass" targetRef="Node_03.1_again"/>
+    <bpmn:sequenceFlow id="Flow_03.1_3" sourceRef="Node_03.1_again" targetRef="Node_03.1_delay" name="задан loop, остановки нет">
+      <bpmn:conditionExpression>задан loop, остановки нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_4" sourceRef="Node_03.1_delay" targetRef="Node_03.1_passes"/>
+    <bpmn:sequenceFlow id="Flow_03.1_5" sourceRef="Node_03.1_again" targetRef="Node_03.1_e" name="разовый проход или остановка">
+      <bpmn:conditionExpression>разовый проход или остановка</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_6" sourceRef="Node_03.1_mode" targetRef="Node_03.1_check" name="да, слежение">
+      <bpmn:conditionExpression>да, слежение</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_7" sourceRef="Node_03.1_check" targetRef="Node_03.1_bad-args" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_8" sourceRef="Node_03.1_error" targetRef="Node_03.1_activity-final-e-1"/>
+    <bpmn:sequenceFlow id="Flow_03.1_9" sourceRef="Node_03.1_check" targetRef="Node_03.1_init" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_10" sourceRef="Node_03.1_init" targetRef="Node_03.1_first-background"/>
+    <bpmn:sequenceFlow id="Flow_03.1_11" sourceRef="Node_03.1_scan" targetRef="Node_03.1_repeat-scan"/>
+    <bpmn:sequenceFlow id="Flow_03.1_12" sourceRef="Node_03.1_loop" targetRef="Node_03.1_stop"/>
+    <bpmn:sequenceFlow id="Flow_03.1_13" sourceRef="Node_03.1_stop" targetRef="Node_03.1_close" name="запрос штатной остановки или завершён разовый сеанс">
+      <bpmn:conditionExpression>запрос штатной остановки или завершён разовый сеанс</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_14" sourceRef="Node_03.1_close" targetRef="Node_03.1_activity-final-e-2"/>
+    <bpmn:sequenceFlow id="Flow_03.1_15" sourceRef="Node_03.1_stop" targetRef="Node_03.1_maintain" name="продолжается">
+      <bpmn:conditionExpression>продолжается</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_16" sourceRef="Node_03.1_maintain" targetRef="Node_03.1_login"/>
+    <bpmn:sequenceFlow id="Flow_03.1_17" sourceRef="Node_03.1_login" targetRef="Node_03.1_pause" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_18" sourceRef="Node_03.1_pause" targetRef="Node_03.1_loop"/>
+    <bpmn:sequenceFlow id="Flow_03.1_19" sourceRef="Node_03.1_login" targetRef="Node_03.1_drain" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_20" sourceRef="Node_03.1_read" targetRef="Node_03.1_save"/>
+    <bpmn:sequenceFlow id="Flow_03.1_21" sourceRef="Node_03.1_save" targetRef="Node_03.1_loop"/>
+    <bpmn:sequenceFlow id="Flow_03.1_22" sourceRef="Node_03.1_passes" targetRef="Node_03.1_pass"/>
+    <bpmn:sequenceFlow id="Flow_03.1_23" sourceRef="Node_03.1_pass-ready" targetRef="Node_03.1_passes" name="настройки и лобби доступны">
+      <bpmn:conditionExpression>настройки и лобби доступны</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_24" sourceRef="Node_03.1_bad-args" targetRef="Node_03.1_error"/>
+    <bpmn:sequenceFlow id="Flow_03.1_25" sourceRef="Node_03.1_pass-ready" targetRef="Node_03.1_bad-args" name="нет обязательных настроек">
+      <bpmn:conditionExpression>нет обязательных настроек</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_26" sourceRef="Node_03.1_pass-ready" targetRef="Node_03.1_no-lobby" name="нет лобби">
+      <bpmn:conditionExpression>нет лобби</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_27" sourceRef="Node_03.1_no-lobby" targetRef="Node_03.1_e"/>
+    <bpmn:sequenceFlow id="Flow_03.1_28" sourceRef="Node_03.1_first-background" targetRef="Node_03.1_scan" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_29" sourceRef="Node_03.1_first-background" targetRef="Node_03.1_launch-merge" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_30" sourceRef="Node_03.1_repeat-scan" targetRef="Node_03.1_launch-merge" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_31" sourceRef="Node_03.1_repeat-scan" targetRef="Node_03.1_loop" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_32" sourceRef="Node_03.1_launch-merge" targetRef="Node_03.1_background"/>
+    <bpmn:sequenceFlow id="Flow_03.1_33" sourceRef="Node_03.1_background" targetRef="Node_03.1_start-search"/>
+    <bpmn:sequenceFlow id="Flow_03.1_34" sourceRef="Node_03.1_start-search" targetRef="Node_03.1_loop"/>
+    <bpmn:sequenceFlow id="Flow_03.1_35" sourceRef="Node_03.1_drain" targetRef="Node_03.1_watching"/>
+    <bpmn:sequenceFlow id="Flow_03.1_36" sourceRef="Node_03.1_watching" targetRef="Node_03.1_read" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_03.1_37" sourceRef="Node_03.1_watching" targetRef="Node_03.1_loop" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_03.1" name="03.1 · Запуск и цикл слежения за игроками">
+    <bpmndi:BPMNPlane id="Plane_03.1" bpmnElement="Collaboration_03.1">
+      <bpmndi:BPMNShape id="DI_Participant_03.1" bpmnElement="Participant_03.1" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="1424" height="3302"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_03.1_0" bpmnElement="Lane_03.1_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="352" height="3272"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_03.1_1" bpmnElement="Lane_03.1_1" isHorizontal="false">
+        <dc:Bounds x="384" y="46" width="720" height="3272"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_03.1_2" bpmnElement="Lane_03.1_2" isHorizontal="false">
+        <dc:Bounds x="1104" y="46" width="352" height="3272"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_s" bpmnElement="Node_03.1_s">
+        <dc:Bounds x="192" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_mode" bpmnElement="Node_03.1_mode" isMarkerVisible="false">
+        <dc:Bounds x="88" y="230" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="131.2" y="262" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_pass-ready" bpmnElement="Node_03.1_pass-ready" isMarkerVisible="false">
+        <dc:Bounds x="432" y="446" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="475.2" y="470" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_passes" bpmnElement="Node_03.1_passes" isMarkerVisible="false">
+        <dc:Bounds x="432" y="670" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_pass" bpmnElement="Node_03.1_pass">
+        <dc:Bounds x="432" y="950" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_again" bpmnElement="Node_03.1_again" isMarkerVisible="false">
+        <dc:Bounds x="440" y="1134" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="483.2" y="1158" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_delay" bpmnElement="Node_03.1_delay">
+        <dc:Bounds x="432" y="1310" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_check" bpmnElement="Node_03.1_check" isMarkerVisible="false">
+        <dc:Bounds x="752" y="422" width="304" height="128"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="806.72" y="462" width="194.56" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_bad-args" bpmnElement="Node_03.1_bad-args" isMarkerVisible="false">
+        <dc:Bounds x="192" y="670" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_error" bpmnElement="Node_03.1_error">
+        <dc:Bounds x="80" y="942" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_init" bpmnElement="Node_03.1_init">
+        <dc:Bounds x="776" y="774" width="256" height="112"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_first-background" bpmnElement="Node_03.1_first-background" isMarkerVisible="false">
+        <dc:Bounds x="784" y="942" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="827.2" y="974" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_scan" bpmnElement="Node_03.1_scan">
+        <dc:Bounds x="776" y="1134" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_repeat-scan" bpmnElement="Node_03.1_repeat-scan" isMarkerVisible="false">
+        <dc:Bounds x="784" y="1438" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="827.2" y="1462" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_launch-merge" bpmnElement="Node_03.1_launch-merge" isMarkerVisible="false">
+        <dc:Bounds x="728" y="1630" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_background" bpmnElement="Node_03.1_background">
+        <dc:Bounds x="616" y="1718" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_start-search" bpmnElement="Node_03.1_start-search">
+        <dc:Bounds x="1152" y="1854" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_loop" bpmnElement="Node_03.1_loop" isMarkerVisible="false">
+        <dc:Bounds x="712" y="1990" width="64" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_stop" bpmnElement="Node_03.1_stop" isMarkerVisible="false">
+        <dc:Bounds x="624" y="2110" width="240" height="128"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="667.2" y="2150" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_close" bpmnElement="Node_03.1_close">
+        <dc:Bounds x="448" y="2342" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_maintain" bpmnElement="Node_03.1_maintain">
+        <dc:Bounds x="784" y="2334" width="256" height="112"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_login" bpmnElement="Node_03.1_login" isMarkerVisible="false">
+        <dc:Bounds x="792" y="2502" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="835.2" y="2526" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_drain" bpmnElement="Node_03.1_drain">
+        <dc:Bounds x="464" y="2678" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_watching" bpmnElement="Node_03.1_watching" isMarkerVisible="false">
+        <dc:Bounds x="624" y="2830" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="667.2" y="2862" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_pause" bpmnElement="Node_03.1_pause">
+        <dc:Bounds x="800" y="2686" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_read" bpmnElement="Node_03.1_read">
+        <dc:Bounds x="616" y="3022" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_save" bpmnElement="Node_03.1_save">
+        <dc:Bounds x="616" y="3158" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_e" bpmnElement="Node_03.1_e">
+        <dc:Bounds x="768" y="1334" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_activity-final-e-1" bpmnElement="Node_03.1_activity-final-e-1">
+        <dc:Bounds x="192" y="1158" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_activity-final-e-2" bpmnElement="Node_03.1_activity-final-e-2">
+        <dc:Bounds x="560" y="2526" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_03.1_no-lobby" bpmnElement="Node_03.1_no-lobby">
+        <dc:Bounds x="544" y="646" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_0" bpmnElement="Flow_03.1_0">
+        <di:waypoint x="208" y="174"/>
+        <di:waypoint x="208" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_1" bpmnElement="Flow_03.1_1">
+        <di:waypoint x="328" y="278"/>
+        <di:waypoint x="552" y="278"/>
+        <di:waypoint x="552" y="446"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="558" y="288.5" width="98" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_2" bpmnElement="Flow_03.1_2">
+        <di:waypoint x="560" y="1030"/>
+        <di:waypoint x="560" y="1134"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_3" bpmnElement="Flow_03.1_3">
+        <di:waypoint x="560" y="1214"/>
+        <di:waypoint x="560" y="1310"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="566" y="1240" width="128" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_4" bpmnElement="Flow_03.1_4">
+        <di:waypoint x="432" y="1350"/>
+        <di:waypoint x="408" y="1350"/>
+        <di:waypoint x="408" y="686"/>
+        <di:waypoint x="432" y="686"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_5" bpmnElement="Flow_03.1_5">
+        <di:waypoint x="680" y="1174"/>
+        <di:waypoint x="760" y="1174"/>
+        <di:waypoint x="760" y="1310"/>
+        <di:waypoint x="784" y="1310"/>
+        <di:waypoint x="784" y="1334"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="766" y="1223.5" width="102" height="61"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_6" bpmnElement="Flow_03.1_6">
+        <di:waypoint x="288" y="262"/>
+        <di:waypoint x="920" y="262"/>
+        <di:waypoint x="920" y="428.74"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="388" y="229" width="120" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_7" bpmnElement="Flow_03.1_7">
+        <di:waypoint x="904" y="422"/>
+        <di:waypoint x="904" y="406"/>
+        <di:waypoint x="168" y="406"/>
+        <di:waypoint x="168" y="686"/>
+        <di:waypoint x="192" y="686"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="761" y="373" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_8" bpmnElement="Flow_03.1_8">
+        <di:waypoint x="208" y="1038"/>
+        <di:waypoint x="208" y="1158"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_9" bpmnElement="Flow_03.1_9">
+        <di:waypoint x="904" y="550"/>
+        <di:waypoint x="904" y="774"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="910" y="648.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_10" bpmnElement="Flow_03.1_10">
+        <di:waypoint x="904" y="886"/>
+        <di:waypoint x="904" y="942"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_11" bpmnElement="Flow_03.1_11">
+        <di:waypoint x="904" y="1214"/>
+        <di:waypoint x="904" y="1438"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_12" bpmnElement="Flow_03.1_12">
+        <di:waypoint x="744" y="2054"/>
+        <di:waypoint x="744" y="2110"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_13" bpmnElement="Flow_03.1_13">
+        <di:waypoint x="744" y="2238"/>
+        <di:waypoint x="744" y="2390"/>
+        <di:waypoint x="704" y="2390"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="533" y="2255.5" width="205" height="61"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_14" bpmnElement="Flow_03.1_14">
+        <di:waypoint x="576" y="2438"/>
+        <di:waypoint x="576" y="2526"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_15" bpmnElement="Flow_03.1_15">
+        <di:waypoint x="864" y="2174"/>
+        <di:waypoint x="912" y="2174"/>
+        <di:waypoint x="912" y="2334"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="918" y="2240.5" width="127" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_16" bpmnElement="Flow_03.1_16">
+        <di:waypoint x="912" y="2446"/>
+        <di:waypoint x="912" y="2502"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_17" bpmnElement="Flow_03.1_17">
+        <di:waypoint x="912" y="2582"/>
+        <di:waypoint x="912" y="2686"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="860" y="2616.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_18" bpmnElement="Flow_03.1_18">
+        <di:waypoint x="928" y="2686"/>
+        <di:waypoint x="928" y="2598"/>
+        <di:waypoint x="1056" y="2598"/>
+        <di:waypoint x="1056" y="2078"/>
+        <di:waypoint x="760" y="2078"/>
+        <di:waypoint x="760" y="2038"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_19" bpmnElement="Flow_03.1_19">
+        <di:waypoint x="792" y="2542"/>
+        <di:waypoint x="608" y="2542"/>
+        <di:waypoint x="608" y="2678"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="677" y="2548" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_20" bpmnElement="Flow_03.1_20">
+        <di:waypoint x="744" y="3102"/>
+        <di:waypoint x="744" y="3158"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_21" bpmnElement="Flow_03.1_21">
+        <di:waypoint x="872" y="3198"/>
+        <di:waypoint x="1072" y="3198"/>
+        <di:waypoint x="1072" y="2022"/>
+        <di:waypoint x="776" y="2022"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_22" bpmnElement="Flow_03.1_22">
+        <di:waypoint x="448" y="702"/>
+        <di:waypoint x="448" y="926"/>
+        <di:waypoint x="560" y="926"/>
+        <di:waypoint x="560" y="950"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_23" bpmnElement="Flow_03.1_23">
+        <di:waypoint x="552" y="526"/>
+        <di:waypoint x="552" y="630"/>
+        <di:waypoint x="448" y="630"/>
+        <di:waypoint x="448" y="670"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="392" y="552" width="154" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_24" bpmnElement="Flow_03.1_24">
+        <di:waypoint x="208" y="702"/>
+        <di:waypoint x="208" y="942"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_25" bpmnElement="Flow_03.1_25">
+        <di:waypoint x="432" y="486"/>
+        <di:waypoint x="208" y="486"/>
+        <di:waypoint x="208" y="670"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="225" y="492" width="158" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_26" bpmnElement="Flow_03.1_26">
+        <di:waypoint x="672" y="486"/>
+        <di:waypoint x="688" y="486"/>
+        <di:waypoint x="688" y="646"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="588" y="552.5" width="94" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_27" bpmnElement="Flow_03.1_27">
+        <di:waypoint x="704" y="726"/>
+        <di:waypoint x="704" y="1350"/>
+        <di:waypoint x="768" y="1350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_28" bpmnElement="Flow_03.1_28">
+        <di:waypoint x="904" y="1038"/>
+        <di:waypoint x="904" y="1134"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="852" y="1072.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_29" bpmnElement="Flow_03.1_29">
+        <di:waypoint x="920" y="1031.6"/>
+        <di:waypoint x="920" y="1118"/>
+        <di:waypoint x="1048" y="1118"/>
+        <di:waypoint x="1048" y="1646"/>
+        <di:waypoint x="760" y="1646"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="941" y="1085" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_30" bpmnElement="Flow_03.1_30">
+        <di:waypoint x="784" y="1486"/>
+        <di:waypoint x="744" y="1486"/>
+        <di:waypoint x="744" y="1630"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="750" y="1544.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_31" bpmnElement="Flow_03.1_31">
+        <di:waypoint x="824" y="1470"/>
+        <di:waypoint x="600" y="1470"/>
+        <di:waypoint x="600" y="1966"/>
+        <di:waypoint x="728" y="1966"/>
+        <di:waypoint x="728" y="2006"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="689" y="1476" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_32" bpmnElement="Flow_03.1_32">
+        <di:waypoint x="744" y="1662"/>
+        <di:waypoint x="744" y="1718"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_33" bpmnElement="Flow_03.1_33">
+        <di:waypoint x="872" y="1758"/>
+        <di:waypoint x="1280" y="1758"/>
+        <di:waypoint x="1280" y="1854"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_34" bpmnElement="Flow_03.1_34">
+        <di:waypoint x="1152" y="1894"/>
+        <di:waypoint x="744" y="1894"/>
+        <di:waypoint x="744" y="1990"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_35" bpmnElement="Flow_03.1_35">
+        <di:waypoint x="720" y="2726"/>
+        <di:waypoint x="744" y="2726"/>
+        <di:waypoint x="744" y="2830"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_36" bpmnElement="Flow_03.1_36">
+        <di:waypoint x="744" y="2926"/>
+        <di:waypoint x="744" y="3022"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="750" y="2960.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_03.1_37" bpmnElement="Flow_03.1_37">
+        <di:waypoint x="624" y="2878"/>
+        <di:waypoint x="432" y="2878"/>
+        <di:waypoint x="432" y="2022"/>
+        <di:waypoint x="712" y="2022"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="505" y="2884" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

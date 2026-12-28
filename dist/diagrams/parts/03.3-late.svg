@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="351" height="832" viewBox="0 0 351 832" role="img" aria-labelledby="title">
-<title id="title">03.3-late Регистрация открыта · Ход процесса</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="351" height="832" viewBox="0 0 351 832" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 03.3-late Регистрация открыта · Компактный вид</title>
 <style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
 .lane-label{font-size:16px;font-weight:650}
 .node-label{font-size:16px;font-weight:600}
@@ -14,8 +14,17 @@
 .action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
 .call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
 .decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
-.merge{fill:#edeaff;stroke:#8b7ee0}</style>
-<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
 <rect width="100%" height="100%" fill="#fafbff"/>
 <path class="halo" d="M195 376L195 432"/><path data-edge="15" data-from="pending" data-to="resume-merge" class="flow" d="M195 376L195 432"><title>pending → resume-merge</title></path>
 <path class="halo" d="M195 184L195 280"/><path data-edge="20" data-from="late-entry" data-to="pending" class="flow" d="M195 184L195 280"><title>да</title></path>
@@ -24,9 +33,9 @@
 <path class="halo" d="M75 112L61 112Q51 112 51 122L51 438Q51 448 61 448L179 448"/><path data-edge="23" data-from="late-entry" data-to="resume-merge" class="flow" d="M75 112L61 112Q51 112 51 122L51 438Q51 448 61 448L179 448"><title>нет</title></path>
 <g data-guard="20"><rect x="176" y="218.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="195" y="230" dominant-baseline="central">да</text></g>
 <g data-guard="23"><rect x="28" y="206.02" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="51" y="217.52" dominant-baseline="central">нет</text></g>
-<g data-node="late-entry" data-responsibility="Рабочий парсера"><title>Найден открытый вход? · Рабочий парсера</title><polygon class="decision" points="195,40 315,112 195,184 75,112"/><text class="actor check" x="195" y="72" dominant-baseline="central">Рабочий</text><text class="actor check" x="195" y="91" dominant-baseline="central">парсера</text><text class="node-label question" x="195" y="110" dominant-baseline="central">Найден</text><text class="node-label question" x="195" y="129" dominant-baseline="central">открытый</text><text class="node-label question" x="195" y="148" dominant-baseline="central">вход?</text></g>
-<g data-node="pending" data-responsibility="Модуль хранения парсера"><title>Отметить поздний вылет без закрытия входа · Модуль хранения парсера</title><rect class="action" x="67" y="280" width="256" height="96" rx="16"/><text class="actor" x="195" y="303" dominant-baseline="central">Модуль хранения парсера</text><text class="node-label" x="195" y="327.5" dominant-baseline="central">Отметить поздний вылет</text><text class="node-label" x="195" y="347.5" dominant-baseline="central">без закрытия входа</text></g>
-<g data-node="resume-merge" data-responsibility="Рабочий парсера"><title>Слияние · Рабочий парсера</title><polygon class="merge" points="195,432 211,448 195,464 179,448"/></g>
-<g data-node="continue-watch" data-responsibility="Рабочий парсера"><title>Продолжить наблюдение и повторить поиск игрока · Рабочий парсера</title><rect class="action" x="67" y="520" width="256" height="112" rx="16"/><text class="actor" x="195" y="541" dominant-baseline="central">Рабочий парсера</text><text class="node-label" x="195" y="565.5" dominant-baseline="central">Продолжить</text><text class="node-label" x="195" y="585.5" dominant-baseline="central">наблюдение и повторить</text><text class="node-label" x="195" y="605.5" dominant-baseline="central">поиск игрока</text></g>
-<g data-node="activity-final-e-5" data-responsibility="Рабочий парсера"><title>Конец · Рабочий парсера</title><circle cx="195" cy="704" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="195" cy="704" r="10" fill="#363461"/></g>
+<g data-node="late-entry" data-responsibility="Рабочий парсера" data-bpmn="exclusiveGateway"><title>Найден открытый вход? · Рабочий парсера</title><polygon class="decision" points="195,40 315,112 195,184 75,112"/><path data-symbol="xor" d="M189.5 49l11 11m0 -11l-11 11" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/><text class="actor check" x="195" y="77" dominant-baseline="central">Рабочий</text><text class="actor check" x="195" y="95" dominant-baseline="central">парсера</text><text class="node-label question" x="195" y="113" dominant-baseline="central">Найден</text><text class="node-label question" x="195" y="131" dominant-baseline="central">открытый</text><text class="node-label question" x="195" y="149" dominant-baseline="central">вход?</text></g>
+<g data-node="pending" data-responsibility="Модуль хранения парсера" data-bpmn="serviceTask"><title>Отметить поздний вылет без закрытия входа · Модуль хранения парсера</title><rect class="action" x="67" y="280" width="256" height="96" rx="12"/><path data-symbol="serviceTask" transform="translate(74 286) scale(.86)" d="M6.6 1h2.8l.4 2 1.1.5 1.7-1.1 2 2-1.1 1.7.5 1.1 2 .4v2.8l-2 .4-.5 1.1 1.1 1.7-2 2-1.7-1.1-1.1.5-.4 2H6.6l-.4-2-1.1-.5-1.7 1.1-2-2 1.1-1.7-.5-1.1-2-.4V7.6l2-.4.5-1.1-1.1-1.7 2-2 1.7 1.1 1.1-.5Z M10.7 9a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="actor" x="195" y="303" dominant-baseline="central">Модуль хранения парсера</text><text class="node-label" x="195" y="327.5" dominant-baseline="central">Отметить поздний вылет</text><text class="node-label" x="195" y="347.5" dominant-baseline="central">без закрытия входа</text></g>
+<g data-node="resume-merge" data-responsibility="Рабочий парсера" data-bpmn="exclusiveGateway"><title>Слияние · Рабочий парсера</title><polygon class="merge" points="195,432 211,448 195,464 179,448"/><path data-symbol="xor" d="M190.2 443.2l9.6 9.6m0 -9.6l-9.6 9.6" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/></g>
+<g data-node="continue-watch" data-responsibility="Рабочий парсера" data-bpmn="serviceTask"><title>Продолжить наблюдение и повторить поиск игрока · Рабочий парсера</title><rect class="action" x="67" y="520" width="256" height="112" rx="12"/><path data-symbol="serviceTask" transform="translate(74 526) scale(.86)" d="M6.6 1h2.8l.4 2 1.1.5 1.7-1.1 2 2-1.1 1.7.5 1.1 2 .4v2.8l-2 .4-.5 1.1 1.1 1.7-2 2-1.7-1.1-1.1.5-.4 2H6.6l-.4-2-1.1-.5-1.7 1.1-2-2 1.1-1.7-.5-1.1-2-.4V7.6l2-.4.5-1.1-1.1-1.7 2-2 1.7 1.1 1.1-.5Z M10.7 9a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="actor" x="195" y="541" dominant-baseline="central">Рабочий парсера</text><text class="node-label" x="195" y="565.5" dominant-baseline="central">Продолжить</text><text class="node-label" x="195" y="585.5" dominant-baseline="central">наблюдение и повторить</text><text class="node-label" x="195" y="605.5" dominant-baseline="central">поиск игрока</text></g>
+<g data-node="activity-final-e-5" data-responsibility="Рабочий парсера" data-bpmn="endEvent"><title>Конец · Рабочий парсера</title><circle cx="195" cy="704" r="16" fill="#fff1f3" stroke="#b83858" stroke-width="4.5"/></g>
 </svg>

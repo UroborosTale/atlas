@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_09.1" targetNamespace="https://uroborostale.github.io/atlas/bpmn/09.1" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_09.1">
+    <bpmn:participant id="Participant_09.1" name="09.1 · Пересчитать рейтинг игроков" processRef="Process_09.1"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_09.1" name="09.1 · Пересчитать рейтинг игроков" isExecutable="false">
+    <bpmn:documentation>Команда compute [--force] или задача «Пересчитать» на сайте рейтинга.
+
+Параметры расчёта, база парсера, база рейтинга и признак полного пересчёта.
+
+Обновлённый рейтинг и история расчёта в rating.db, сведения о последнем пересчёте или список ошибок параметров.
+
+Источник — § 9.1–9.4. Алгоритм рейтинга — Glicko-2. Варианты расчёта — canonical, weighted и extended.
+
+Из базы парсера берутся игроки, турниры с бай-ином и известной датой старта либо окончания, итоги с положительным известным местом. Учитываются и вылеты из продолжающихся турниров с известным местом.
+
+По каждому периоду сохраняются история, наблюдения, прогнозы и сводка. Изменения фиксируются после первого обработанного периода, затем с шагом в 25 периодов и по завершении варианта.
+
+В отметку последнего расчёта входят время, число результатов и турниров, хэш параметров и сводка по вариантам.
+
+База парсера открывается для чтения. Маркеты используют рассчитанный рейтинг в модели.
+
+После ручной правки базы запуск расчёта находит первый изменившийся период и пересчитывает рейтинг с него. При работе без lite рейтинг читает основную базу парсера.
+
+Для каждого периода модель рассчитывает изменения рейтинга. Модуль рейтинга записывает результаты перед переходом к следующему периоду.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_09.1">
+      <bpmn:lane id="Lane_09.1_0" name="Модуль рейтинга">
+        <bpmn:flowNodeRef>Node_09.1_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_validate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_error</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_read</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_refs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_changed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_first</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_delta</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_from</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_restore</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_period-loop</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_period</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_write</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_skip</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_done</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_more</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_mark</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_09.1_1" name="Модель Glicko-2">
+        <bpmn:flowNodeRef>Node_09.1_loop</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_events</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_09.1_compute</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_09.1_s">
+      <bpmn:outgoing>Flow_09.1_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Node_09.1_validate" name="Загрузить и проверить параметры">
+      <bpmn:incoming>Flow_09.1_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_1</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_09.1_valid" name="Параметры корректны?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_09.1_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_09.1_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_09.1_error" name="Прервать расчёт и передать ошибки параметров">
+      <bpmn:incoming>Flow_09.1_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_09.1_read" name="Загрузить игроков, турниры и итоги">
+      <bpmn:incoming>Flow_09.1_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_09.1_refs" name="Обновить справочники рейтинга">
+      <bpmn:incoming>Flow_09.1_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_09.1_loop" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_09.1_6</bpmn:incoming>
+      <bpmn:incoming>Flow_09.1_23</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_09.1_events" name="Построить события, периоды и их отпечатки">
+      <bpmn:incoming>Flow_09.1_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_09.1_changed" name="С какого периода считать?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_09.1_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_9</bpmn:outgoing>
+      <bpmn:outgoing>Flow_09.1_10</bpmn:outgoing>
+      <bpmn:outgoing>Flow_09.1_11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_09.1_first" name="Начать полный пересчёт всех периодов">
+      <bpmn:incoming>Flow_09.1_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_12</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_09.1_delta" name="Выбрать первый изменившийся период">
+      <bpmn:incoming>Flow_09.1_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_13</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_09.1_from" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_09.1_12</bpmn:incoming>
+      <bpmn:incoming>Flow_09.1_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_09.1_restore" name="Удалить историю с выбранного периода и восстановить состояние до него">
+      <bpmn:incoming>Flow_09.1_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_15</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_09.1_period-loop" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_09.1_15</bpmn:incoming>
+      <bpmn:incoming>Flow_09.1_20</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_16</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_09.1_period" name="Остались периоды для пересчёта?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_09.1_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_17</bpmn:outgoing>
+      <bpmn:outgoing>Flow_09.1_18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_09.1_compute" name="Рассчитать изменения рейтинга и прогнозы за период">
+      <bpmn:incoming>Flow_09.1_17</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_19</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_09.1_write" name="Записать историю, наблюдения, прогнозы и сводку периода">
+      <bpmn:incoming>Flow_09.1_19</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_20</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_09.1_skip" name="Отметить recomputed: 0">
+      <bpmn:incoming>Flow_09.1_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_21</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_09.1_done" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_09.1_18</bpmn:incoming>
+      <bpmn:incoming>Flow_09.1_21</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_09.1_more" name="Есть следующий вариант?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_09.1_22</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_23</bpmn:outgoing>
+      <bpmn:outgoing>Flow_09.1_24</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_09.1_mark" name="Записать время, показатели и сводку последнего пересчёта">
+      <bpmn:incoming>Flow_09.1_24</bpmn:incoming>
+      <bpmn:outgoing>Flow_09.1_25</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Node_09.1_end">
+      <bpmn:incoming>Flow_09.1_4</bpmn:incoming>
+      <bpmn:incoming>Flow_09.1_25</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_09.1_0" sourceRef="Node_09.1_s" targetRef="Node_09.1_validate"/>
+    <bpmn:sequenceFlow id="Flow_09.1_1" sourceRef="Node_09.1_validate" targetRef="Node_09.1_valid"/>
+    <bpmn:sequenceFlow id="Flow_09.1_2" sourceRef="Node_09.1_valid" targetRef="Node_09.1_read" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_09.1_3" sourceRef="Node_09.1_valid" targetRef="Node_09.1_error" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_09.1_4" sourceRef="Node_09.1_error" targetRef="Node_09.1_end"/>
+    <bpmn:sequenceFlow id="Flow_09.1_5" sourceRef="Node_09.1_read" targetRef="Node_09.1_refs"/>
+    <bpmn:sequenceFlow id="Flow_09.1_6" sourceRef="Node_09.1_refs" targetRef="Node_09.1_loop"/>
+    <bpmn:sequenceFlow id="Flow_09.1_7" sourceRef="Node_09.1_loop" targetRef="Node_09.1_events"/>
+    <bpmn:sequenceFlow id="Flow_09.1_8" sourceRef="Node_09.1_events" targetRef="Node_09.1_changed"/>
+    <bpmn:sequenceFlow id="Flow_09.1_9" sourceRef="Node_09.1_changed" targetRef="Node_09.1_first" name="задан --force">
+      <bpmn:conditionExpression>задан --force</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_09.1_10" sourceRef="Node_09.1_changed" targetRef="Node_09.1_delta" name="есть отличия, без --force">
+      <bpmn:conditionExpression>есть отличия, без --force</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_09.1_11" sourceRef="Node_09.1_changed" targetRef="Node_09.1_skip" name="изменений нет, без --force">
+      <bpmn:conditionExpression>изменений нет, без --force</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_09.1_12" sourceRef="Node_09.1_first" targetRef="Node_09.1_from"/>
+    <bpmn:sequenceFlow id="Flow_09.1_13" sourceRef="Node_09.1_delta" targetRef="Node_09.1_from"/>
+    <bpmn:sequenceFlow id="Flow_09.1_14" sourceRef="Node_09.1_from" targetRef="Node_09.1_restore"/>
+    <bpmn:sequenceFlow id="Flow_09.1_15" sourceRef="Node_09.1_restore" targetRef="Node_09.1_period-loop"/>
+    <bpmn:sequenceFlow id="Flow_09.1_16" sourceRef="Node_09.1_period-loop" targetRef="Node_09.1_period"/>
+    <bpmn:sequenceFlow id="Flow_09.1_17" sourceRef="Node_09.1_period" targetRef="Node_09.1_compute" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_09.1_18" sourceRef="Node_09.1_period" targetRef="Node_09.1_done" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_09.1_19" sourceRef="Node_09.1_compute" targetRef="Node_09.1_write"/>
+    <bpmn:sequenceFlow id="Flow_09.1_20" sourceRef="Node_09.1_write" targetRef="Node_09.1_period-loop"/>
+    <bpmn:sequenceFlow id="Flow_09.1_21" sourceRef="Node_09.1_skip" targetRef="Node_09.1_done"/>
+    <bpmn:sequenceFlow id="Flow_09.1_22" sourceRef="Node_09.1_done" targetRef="Node_09.1_more"/>
+    <bpmn:sequenceFlow id="Flow_09.1_23" sourceRef="Node_09.1_more" targetRef="Node_09.1_loop" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_09.1_24" sourceRef="Node_09.1_more" targetRef="Node_09.1_mark" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_09.1_25" sourceRef="Node_09.1_mark" targetRef="Node_09.1_end"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_09.1" name="09.1 · Пересчитать рейтинг игроков">
+    <bpmndi:BPMNPlane id="Plane_09.1" bpmnElement="Collaboration_09.1">
+      <bpmndi:BPMNShape id="DI_Participant_09.1" bpmnElement="Participant_09.1" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="1040" height="2638"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_09.1_0" bpmnElement="Lane_09.1_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="688" height="2608"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_09.1_1" bpmnElement="Lane_09.1_1" isHorizontal="false">
+        <dc:Bounds x="720" y="46" width="352" height="2608"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_s" bpmnElement="Node_09.1_s">
+        <dc:Bounds x="360" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_validate" bpmnElement="Node_09.1_validate">
+        <dc:Bounds x="248" y="230" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_valid" bpmnElement="Node_09.1_valid" isMarkerVisible="false">
+        <dc:Bounds x="256" y="366" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="299.2" y="390" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_error" bpmnElement="Node_09.1_error">
+        <dc:Bounds x="80" y="542" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_read" bpmnElement="Node_09.1_read">
+        <dc:Bounds x="416" y="550" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_refs" bpmnElement="Node_09.1_refs">
+        <dc:Bounds x="248" y="694" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_loop" bpmnElement="Node_09.1_loop" isMarkerVisible="false">
+        <dc:Bounds x="880" y="830" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_events" bpmnElement="Node_09.1_events">
+        <dc:Bounds x="768" y="918" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_changed" bpmnElement="Node_09.1_changed" isMarkerVisible="false">
+        <dc:Bounds x="256" y="1054" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="299.2" y="1078" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_first" bpmnElement="Node_09.1_first">
+        <dc:Bounds x="80" y="1246" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_delta" bpmnElement="Node_09.1_delta">
+        <dc:Bounds x="416" y="1246" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_from" bpmnElement="Node_09.1_from" isMarkerVisible="false">
+        <dc:Bounds x="360" y="1494" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_restore" bpmnElement="Node_09.1_restore">
+        <dc:Bounds x="248" y="1582" width="256" height="112"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_period-loop" bpmnElement="Node_09.1_period-loop" isMarkerVisible="false">
+        <dc:Bounds x="360" y="1750" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_period" bpmnElement="Node_09.1_period" isMarkerVisible="false">
+        <dc:Bounds x="256" y="1838" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="299.2" y="1870" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_compute" bpmnElement="Node_09.1_compute">
+        <dc:Bounds x="768" y="2046" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_write" bpmnElement="Node_09.1_write">
+        <dc:Bounds x="416" y="2198" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_skip" bpmnElement="Node_09.1_skip">
+        <dc:Bounds x="248" y="1374" width="256" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_done" bpmnElement="Node_09.1_done" isMarkerVisible="false">
+        <dc:Bounds x="360" y="2078" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_more" bpmnElement="Node_09.1_more" isMarkerVisible="false">
+        <dc:Bounds x="96" y="2198" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="139.2" y="2222" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_mark" bpmnElement="Node_09.1_mark">
+        <dc:Bounds x="248" y="2390" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_09.1_end" bpmnElement="Node_09.1_end">
+        <dc:Bounds x="360" y="2542" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_0" bpmnElement="Flow_09.1_0">
+        <di:waypoint x="376" y="174"/>
+        <di:waypoint x="376" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_1" bpmnElement="Flow_09.1_1">
+        <di:waypoint x="376" y="310"/>
+        <di:waypoint x="376" y="366"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_2" bpmnElement="Flow_09.1_2">
+        <di:waypoint x="376" y="446"/>
+        <di:waypoint x="376" y="590"/>
+        <di:waypoint x="416" y="590"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="382" y="504.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_3" bpmnElement="Flow_09.1_3">
+        <di:waypoint x="256" y="406"/>
+        <di:waypoint x="208" y="406"/>
+        <di:waypoint x="208" y="542"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="214" y="456.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_4" bpmnElement="Flow_09.1_4">
+        <di:waypoint x="208" y="638"/>
+        <di:waypoint x="208" y="1094"/>
+        <di:waypoint x="64" y="1094"/>
+        <di:waypoint x="64" y="2558"/>
+        <di:waypoint x="360" y="2558"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_5" bpmnElement="Flow_09.1_5">
+        <di:waypoint x="544" y="630"/>
+        <di:waypoint x="544" y="734"/>
+        <di:waypoint x="504" y="734"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_6" bpmnElement="Flow_09.1_6">
+        <di:waypoint x="504" y="750"/>
+        <di:waypoint x="896" y="750"/>
+        <di:waypoint x="896" y="830"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_7" bpmnElement="Flow_09.1_7">
+        <di:waypoint x="896" y="862"/>
+        <di:waypoint x="896" y="918"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_8" bpmnElement="Flow_09.1_8">
+        <di:waypoint x="768" y="958"/>
+        <di:waypoint x="376" y="958"/>
+        <di:waypoint x="376" y="1054"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_9" bpmnElement="Flow_09.1_9">
+        <di:waypoint x="256" y="1102"/>
+        <di:waypoint x="208" y="1102"/>
+        <di:waypoint x="208" y="1246"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="74" y="1160.5" width="128" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_10" bpmnElement="Flow_09.1_10">
+        <di:waypoint x="496" y="1102"/>
+        <di:waypoint x="544" y="1102"/>
+        <di:waypoint x="544" y="1246"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="550" y="1160" width="124" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_11" bpmnElement="Flow_09.1_11">
+        <di:waypoint x="376" y="1150"/>
+        <di:waypoint x="376" y="1374"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="382" y="1184" width="133" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_12" bpmnElement="Flow_09.1_12">
+        <di:waypoint x="208" y="1326"/>
+        <di:waypoint x="208" y="1470"/>
+        <di:waypoint x="376" y="1470"/>
+        <di:waypoint x="376" y="1494"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_13" bpmnElement="Flow_09.1_13">
+        <di:waypoint x="544" y="1326"/>
+        <di:waypoint x="544" y="1510"/>
+        <di:waypoint x="392" y="1510"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_14" bpmnElement="Flow_09.1_14">
+        <di:waypoint x="376" y="1526"/>
+        <di:waypoint x="376" y="1582"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_15" bpmnElement="Flow_09.1_15">
+        <di:waypoint x="376" y="1694"/>
+        <di:waypoint x="376" y="1750"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_16" bpmnElement="Flow_09.1_16">
+        <di:waypoint x="376" y="1782"/>
+        <di:waypoint x="376" y="1838"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_17" bpmnElement="Flow_09.1_17">
+        <di:waypoint x="496" y="1894"/>
+        <di:waypoint x="896" y="1894"/>
+        <di:waypoint x="896" y="2046"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="605" y="1900" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_18" bpmnElement="Flow_09.1_18">
+        <di:waypoint x="376" y="1950"/>
+        <di:waypoint x="376" y="2078"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="382" y="2000.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_19" bpmnElement="Flow_09.1_19">
+        <di:waypoint x="896" y="2142"/>
+        <di:waypoint x="896" y="2246"/>
+        <di:waypoint x="672" y="2246"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_20" bpmnElement="Flow_09.1_20">
+        <di:waypoint x="544" y="2198"/>
+        <di:waypoint x="544" y="1766"/>
+        <di:waypoint x="392" y="1766"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_21" bpmnElement="Flow_09.1_21">
+        <di:waypoint x="248" y="1406"/>
+        <di:waypoint x="224" y="1406"/>
+        <di:waypoint x="224" y="2094"/>
+        <di:waypoint x="360" y="2094"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_22" bpmnElement="Flow_09.1_22">
+        <di:waypoint x="376" y="2110"/>
+        <di:waypoint x="376" y="2246"/>
+        <di:waypoint x="336" y="2246"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_23" bpmnElement="Flow_09.1_23">
+        <di:waypoint x="296" y="2262"/>
+        <di:waypoint x="400" y="2262"/>
+        <di:waypoint x="400" y="2310"/>
+        <di:waypoint x="1040" y="2310"/>
+        <di:waypoint x="1040" y="846"/>
+        <di:waypoint x="912" y="846"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="349" y="2268" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_24" bpmnElement="Flow_09.1_24">
+        <di:waypoint x="216" y="2294"/>
+        <di:waypoint x="216" y="2438"/>
+        <di:waypoint x="248" y="2438"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="222" y="2352.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_09.1_25" bpmnElement="Flow_09.1_25">
+        <di:waypoint x="376" y="2486"/>
+        <di:waypoint x="376" y="2542"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_00.1" targetNamespace="https://uroborostale.github.io/atlas/bpmn/00.1" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_00.1">
+    <bpmn:participant id="Participant_00.1" name="00.1 · Использование данных турнира" processRef="Process_00.1"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_00.1" name="00.1 · Использование данных турнира" isExecutable="false">
+    <bpmn:documentation>Запрошен пересчёт рейтинга, начался цикл синхронизации рынков или сработал таймер выгрузки lite.
+
+Уже сохранённые в SQLite сведения о турнирах, игроках, входах и результатах. Для расчёта рынков используется также рейтинг игроков.
+
+В зависимости от запроса обновлён рейтинг, обновлены состояние турнира и рынков либо подготовлена облегчённая копия данных.
+
+Рейтинг, синхронизация рынков и выгрузка lite запускаются по независимым триггерам. На схеме показан один случай использования готовых данных.
+
+Рейтинг может читать базу парсера или распакованную облегчённую копию. Маркеты используют рейтинг игроков для расчёта вероятностей.
+
+Выгрузка lite включает выбранные таблицы SQLite.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_00.1">
+      <bpmn:lane id="Lane_00.1_0" name="Модуль рейтинга">
+        <bpmn:flowNodeRef>Node_00.1_rate</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_00.1_1" name="Логика процесса">
+        <bpmn:flowNodeRef>Node_00.1_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_00.1_use</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_00.1_result</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_00.1_e</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_00.1_2" name="Сервер маркетов">
+        <bpmn:flowNodeRef>Node_00.1_markets</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_00.1_3" name="systemd">
+        <bpmn:flowNodeRef>Node_00.1_timer</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_00.1_4" name="Модуль экспорта">
+        <bpmn:flowNodeRef>Node_00.1_report</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_00.1_s">
+      <bpmn:outgoing>Flow_00.1_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Node_00.1_use" name="Что запущено?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_00.1_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_00.1_1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_00.1_2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_00.1_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Node_00.1_rate" name="Прочитать результаты и пересчитать рейтинг (09)">
+      <bpmn:incoming>Flow_00.1_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_00.1_5</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="Node_00.1_markets" name="Синхронизировать турнир и рынки (11)">
+      <bpmn:incoming>Flow_00.1_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_00.1_6</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:serviceTask id="Node_00.1_timer" name="Запустить службу выгрузки по таймеру">
+      <bpmn:incoming>Flow_00.1_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_00.1_4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:callActivity id="Node_00.1_report" name="Скопировать выбранные таблицы и сжать файл (05)">
+      <bpmn:incoming>Flow_00.1_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_00.1_7</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="Node_00.1_result" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_00.1_5</bpmn:incoming>
+      <bpmn:incoming>Flow_00.1_6</bpmn:incoming>
+      <bpmn:incoming>Flow_00.1_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_00.1_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Node_00.1_e">
+      <bpmn:incoming>Flow_00.1_8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_00.1_0" sourceRef="Node_00.1_s" targetRef="Node_00.1_use"/>
+    <bpmn:sequenceFlow id="Flow_00.1_1" sourceRef="Node_00.1_use" targetRef="Node_00.1_rate" name="пересчёт рейтинга">
+      <bpmn:conditionExpression>пересчёт рейтинга</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_00.1_2" sourceRef="Node_00.1_use" targetRef="Node_00.1_markets" name="синхронизация рынков">
+      <bpmn:conditionExpression>синхронизация рынков</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_00.1_3" sourceRef="Node_00.1_use" targetRef="Node_00.1_timer" name="выгрузка lite по расписанию">
+      <bpmn:conditionExpression>выгрузка lite по расписанию</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_00.1_4" sourceRef="Node_00.1_timer" targetRef="Node_00.1_report"/>
+    <bpmn:sequenceFlow id="Flow_00.1_5" sourceRef="Node_00.1_rate" targetRef="Node_00.1_result"/>
+    <bpmn:sequenceFlow id="Flow_00.1_6" sourceRef="Node_00.1_markets" targetRef="Node_00.1_result"/>
+    <bpmn:sequenceFlow id="Flow_00.1_7" sourceRef="Node_00.1_report" targetRef="Node_00.1_result"/>
+    <bpmn:sequenceFlow id="Flow_00.1_8" sourceRef="Node_00.1_result" targetRef="Node_00.1_e"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_00.1" name="00.1 · Использование данных турнира">
+    <bpmndi:BPMNPlane id="Plane_00.1" bpmnElement="Collaboration_00.1">
+      <bpmndi:BPMNShape id="DI_Participant_00.1" bpmnElement="Participant_00.1" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="1744" height="926"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_00.1_0" bpmnElement="Lane_00.1_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="352" height="896"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_00.1_1" bpmnElement="Lane_00.1_1" isHorizontal="false">
+        <dc:Bounds x="384" y="46" width="336" height="896"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_00.1_2" bpmnElement="Lane_00.1_2" isHorizontal="false">
+        <dc:Bounds x="720" y="46" width="352" height="896"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_00.1_3" bpmnElement="Lane_00.1_3" isHorizontal="false">
+        <dc:Bounds x="1072" y="46" width="352" height="896"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_00.1_4" bpmnElement="Lane_00.1_4" isHorizontal="false">
+        <dc:Bounds x="1424" y="46" width="352" height="896"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_00.1_s" bpmnElement="Node_00.1_s">
+        <dc:Bounds x="536" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_00.1_use" bpmnElement="Node_00.1_use" isMarkerVisible="false">
+        <dc:Bounds x="432" y="230" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="475.2" y="262" width="153.6" height="16"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_00.1_rate" bpmnElement="Node_00.1_rate">
+        <dc:Bounds x="80" y="406" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_00.1_markets" bpmnElement="Node_00.1_markets">
+        <dc:Bounds x="768" y="414" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_00.1_timer" bpmnElement="Node_00.1_timer">
+        <dc:Bounds x="1120" y="414" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_00.1_report" bpmnElement="Node_00.1_report">
+        <dc:Bounds x="1472" y="558" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_00.1_result" bpmnElement="Node_00.1_result" isMarkerVisible="false">
+        <dc:Bounds x="520" y="710" width="64" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_00.1_e" bpmnElement="Node_00.1_e">
+        <dc:Bounds x="536" y="830" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_00.1_0" bpmnElement="Flow_00.1_0">
+        <di:waypoint x="552" y="174"/>
+        <di:waypoint x="552" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_00.1_1" bpmnElement="Flow_00.1_1">
+        <di:waypoint x="552" y="310"/>
+        <di:waypoint x="552" y="454"/>
+        <di:waypoint x="336" y="454"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="558" y="368.5" width="162" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_00.1_2" bpmnElement="Flow_00.1_2">
+        <di:waypoint x="672" y="270"/>
+        <di:waypoint x="896" y="270"/>
+        <di:waypoint x="896" y="414"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="902" y="280.5" width="140" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_00.1_3" bpmnElement="Flow_00.1_3">
+        <di:waypoint x="624" y="254"/>
+        <di:waypoint x="1248" y="254"/>
+        <di:waypoint x="1248" y="414"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="727.5" y="221" width="241" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_00.1_4" bpmnElement="Flow_00.1_4">
+        <di:waypoint x="1376" y="454"/>
+        <di:waypoint x="1600" y="454"/>
+        <di:waypoint x="1600" y="558"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_00.1_5" bpmnElement="Flow_00.1_5">
+        <di:waypoint x="336" y="470"/>
+        <di:waypoint x="552" y="470"/>
+        <di:waypoint x="552" y="710"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_00.1_6" bpmnElement="Flow_00.1_6">
+        <di:waypoint x="768" y="454"/>
+        <di:waypoint x="568" y="454"/>
+        <di:waypoint x="568" y="726"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_00.1_7" bpmnElement="Flow_00.1_7">
+        <di:waypoint x="1600" y="654"/>
+        <di:waypoint x="1600" y="742"/>
+        <di:waypoint x="584" y="742"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_00.1_8" bpmnElement="Flow_00.1_8">
+        <di:waypoint x="552" y="774"/>
+        <di:waypoint x="552" y="830"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

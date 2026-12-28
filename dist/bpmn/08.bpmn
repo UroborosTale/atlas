@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_08" targetNamespace="https://uroborostale.github.io/atlas/bpmn/08" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_08">
+    <bpmn:participant id="Participant_08" name="08 · Выполнение служебных операций парсера" processRef="Process_08"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_08" name="08 · Выполнение служебных операций парсера" isExecutable="false">
+    <bpmn:documentation>Запуск вручную или из настольного приложения.
+
+Выбранная команда, параметры экрана, распознавания, базы или фермы.
+
+Обновлённая конфигурация, отчёт на экране, файл или просмотр базы.
+
+Оператор размечает области на экране, команда сохраняет координаты. При сбросе проверяется наличие конфигурации и полей разметки. Подтверждение запрашивается, если не задан --yes. После подтверждения или с --yes команда создаёт резервную копию и удаляет только поля разметки. Утилиты bench и check_ocr проверяют распознавание и задержки, build_glyphs сохраняет образцы цифр.
+
+db_view_server запускает HTTP-просмотр БД только для чтения. farm_top выводит CPU и ОЗУ по клиентам. gen_demo_db создаёт демонстрационную БД. export_rating_db копирует таблицы для рейтинга, может отобрать только завершённые турниры и опционально сжать результат (05).
+
+search_players и search_winnings выполняют поиск, preview_server запускает просмотр, download_models загружает веса OCR. Серверы могут продолжать работу после запуска, статус процесса запуска зафиксирован в модели.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_08">
+      <bpmn:lane id="Lane_08_0" name="Оператор">
+        <bpmn:flowNodeRef>Node_08_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_select</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_cal</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_ask</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_08_1" name="Служебные команды парсера">
+        <bpmn:flowNodeRef>Node_08_tool</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_save</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_bench</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_data</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_base</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_query</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_m</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_result</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_present</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_confirmed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_backup</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_08_missing</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_08_s">
+      <bpmn:outgoing>Flow_08_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Node_08_select" name="Выбрать служебную команду и параметры запуска">
+      <bpmn:incoming>Flow_08_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_13</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Node_08_tool" name="Назначение команды" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_08_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_08_2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_08_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_08_4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_08_5</bpmn:outgoing>
+      <bpmn:outgoing>Flow_08_15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Node_08_cal" name="Разметить области и точки на экране">
+      <bpmn:incoming>Flow_08_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:task id="Node_08_save" name="Сохранить координаты разметки в конфигурации">
+      <bpmn:incoming>Flow_08_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_08_bench" name="Замерить OCR, создать образцы или скачать веса">
+      <bpmn:incoming>Flow_08_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_08_data" name="Запустить просмотр базы или экрана, вывести данные">
+      <bpmn:incoming>Flow_08_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_08_base" name="Сгенерировать демо-базу или экспортировать копию для рейтинга">
+      <bpmn:incoming>Flow_08_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_08_query" name="Выполнить поиск игроков и призов, вывести загрузку фермы">
+      <bpmn:incoming>Flow_08_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_08_m" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_08_7</bpmn:incoming>
+      <bpmn:incoming>Flow_08_8</bpmn:incoming>
+      <bpmn:incoming>Flow_08_9</bpmn:incoming>
+      <bpmn:incoming>Flow_08_10</bpmn:incoming>
+      <bpmn:incoming>Flow_08_14</bpmn:incoming>
+      <bpmn:incoming>Flow_08_17</bpmn:incoming>
+      <bpmn:incoming>Flow_08_18</bpmn:incoming>
+      <bpmn:incoming>Flow_08_20</bpmn:incoming>
+      <bpmn:incoming>Flow_08_24</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_08_result" name="Вернуть результат команды или запущенный сервис">
+      <bpmn:incoming>Flow_08_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Node_08_e">
+      <bpmn:incoming>Flow_08_12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Node_08_present" name="Нужен сброс разметки?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_08_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_16</bpmn:outgoing>
+      <bpmn:outgoing>Flow_08_18</bpmn:outgoing>
+      <bpmn:outgoing>Flow_08_19</bpmn:outgoing>
+      <bpmn:outgoing>Flow_08_22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_08_ask" name="Подтвердить сброс?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_08_19</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_20</bpmn:outgoing>
+      <bpmn:outgoing>Flow_08_21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_08_confirmed" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_08_21</bpmn:incoming>
+      <bpmn:incoming>Flow_08_22</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_23</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_08_backup" name="Создать резервную копию и удалить поля разметки">
+      <bpmn:incoming>Flow_08_23</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_24</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_08_missing" name="Сообщить об отсутствии файла настроек">
+      <bpmn:incoming>Flow_08_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_08_17</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Flow_08_0" sourceRef="Node_08_s" targetRef="Node_08_select"/>
+    <bpmn:sequenceFlow id="Flow_08_1" sourceRef="Node_08_tool" targetRef="Node_08_cal" name="разметка">
+      <bpmn:conditionExpression>разметка</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_08_2" sourceRef="Node_08_tool" targetRef="Node_08_bench" name="распознавание">
+      <bpmn:conditionExpression>распознавание</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_08_3" sourceRef="Node_08_tool" targetRef="Node_08_data" name="просмотр">
+      <bpmn:conditionExpression>просмотр</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_08_4" sourceRef="Node_08_tool" targetRef="Node_08_base" name="демо или экспорт">
+      <bpmn:conditionExpression>демо или экспорт</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_08_5" sourceRef="Node_08_tool" targetRef="Node_08_query" name="поиск или ресурсы">
+      <bpmn:conditionExpression>поиск или ресурсы</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_08_6" sourceRef="Node_08_cal" targetRef="Node_08_save"/>
+    <bpmn:sequenceFlow id="Flow_08_7" sourceRef="Node_08_bench" targetRef="Node_08_m"/>
+    <bpmn:sequenceFlow id="Flow_08_8" sourceRef="Node_08_data" targetRef="Node_08_m"/>
+    <bpmn:sequenceFlow id="Flow_08_9" sourceRef="Node_08_base" targetRef="Node_08_m"/>
+    <bpmn:sequenceFlow id="Flow_08_10" sourceRef="Node_08_query" targetRef="Node_08_m"/>
+    <bpmn:sequenceFlow id="Flow_08_11" sourceRef="Node_08_m" targetRef="Node_08_result"/>
+    <bpmn:sequenceFlow id="Flow_08_12" sourceRef="Node_08_result" targetRef="Node_08_e"/>
+    <bpmn:sequenceFlow id="Flow_08_13" sourceRef="Node_08_select" targetRef="Node_08_tool"/>
+    <bpmn:sequenceFlow id="Flow_08_14" sourceRef="Node_08_save" targetRef="Node_08_m"/>
+    <bpmn:sequenceFlow id="Flow_08_15" sourceRef="Node_08_tool" targetRef="Node_08_present" name="сброс калибровки">
+      <bpmn:conditionExpression>сброс калибровки</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_08_16" sourceRef="Node_08_present" targetRef="Node_08_missing" name="файл не найден">
+      <bpmn:conditionExpression>файл не найден</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_08_17" sourceRef="Node_08_missing" targetRef="Node_08_m"/>
+    <bpmn:sequenceFlow id="Flow_08_18" sourceRef="Node_08_present" targetRef="Node_08_m" name="нет полей разметки">
+      <bpmn:conditionExpression>нет полей разметки</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_08_19" sourceRef="Node_08_present" targetRef="Node_08_ask" name="требуется подтверждение">
+      <bpmn:conditionExpression>требуется подтверждение</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_08_20" sourceRef="Node_08_ask" targetRef="Node_08_m" name="отмена">
+      <bpmn:conditionExpression>отмена</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_08_21" sourceRef="Node_08_ask" targetRef="Node_08_confirmed" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_08_22" sourceRef="Node_08_present" targetRef="Node_08_confirmed" name="задан --yes">
+      <bpmn:conditionExpression>задан --yes</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_08_23" sourceRef="Node_08_confirmed" targetRef="Node_08_backup"/>
+    <bpmn:sequenceFlow id="Flow_08_24" sourceRef="Node_08_backup" targetRef="Node_08_m"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_08" name="08 · Выполнение служебных операций парсера">
+    <bpmndi:BPMNPlane id="Plane_08" bpmnElement="Collaboration_08">
+      <bpmndi:BPMNShape id="DI_Participant_08" bpmnElement="Participant_08" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="1040" height="1982"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_08_0" bpmnElement="Lane_08_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="352" height="1952"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_08_1" bpmnElement="Lane_08_1" isHorizontal="false">
+        <dc:Bounds x="384" y="46" width="688" height="1952"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_s" bpmnElement="Node_08_s">
+        <dc:Bounds x="192" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_select" bpmnElement="Node_08_select">
+        <dc:Bounds x="80" y="230" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_tool" bpmnElement="Node_08_tool" isMarkerVisible="false">
+        <dc:Bounds x="608" y="382" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="651.2" y="406" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_cal" bpmnElement="Node_08_cal">
+        <dc:Bounds x="80" y="614" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_save" bpmnElement="Node_08_save">
+        <dc:Bounds x="432" y="1158" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_bench" bpmnElement="Node_08_bench">
+        <dc:Bounds x="432" y="606" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_data" bpmnElement="Node_08_data">
+        <dc:Bounds x="768" y="606" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_base" bpmnElement="Node_08_base">
+        <dc:Bounds x="432" y="750" width="256" height="112"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_query" bpmnElement="Node_08_query">
+        <dc:Bounds x="768" y="758" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_m" bpmnElement="Node_08_m" isMarkerVisible="false">
+        <dc:Bounds x="680" y="1582" width="96" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_result" bpmnElement="Node_08_result">
+        <dc:Bounds x="600" y="1734" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_e" bpmnElement="Node_08_e">
+        <dc:Bounds x="712" y="1886" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_present" bpmnElement="Node_08_present" isMarkerVisible="false">
+        <dc:Bounds x="608" y="910" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="651.2" y="942" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_ask" bpmnElement="Node_08_ask" isMarkerVisible="false">
+        <dc:Bounds x="88" y="1150" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="131.2" y="1182" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_confirmed" bpmnElement="Node_08_confirmed" isMarkerVisible="false">
+        <dc:Bounds x="712" y="1342" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_backup" bpmnElement="Node_08_backup">
+        <dc:Bounds x="600" y="1430" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_08_missing" bpmnElement="Node_08_missing">
+        <dc:Bounds x="768" y="1158" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_08_0" bpmnElement="Flow_08_0">
+        <di:waypoint x="208" y="174"/>
+        <di:waypoint x="208" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_1" bpmnElement="Flow_08_1">
+        <di:waypoint x="656" y="406"/>
+        <di:waypoint x="208" y="406"/>
+        <di:waypoint x="208" y="614"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="507.5" y="373" width="89" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_2" bpmnElement="Flow_08_2">
+        <di:waypoint x="728" y="462"/>
+        <di:waypoint x="728" y="654"/>
+        <di:waypoint x="688" y="654"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="590" y="512.5" width="132" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_3" bpmnElement="Flow_08_3">
+        <di:waypoint x="848" y="422"/>
+        <di:waypoint x="896" y="422"/>
+        <di:waypoint x="896" y="606"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="902" y="488.5" width="89" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_4" bpmnElement="Flow_08_4">
+        <di:waypoint x="608" y="422"/>
+        <di:waypoint x="416" y="422"/>
+        <di:waypoint x="416" y="726"/>
+        <di:waypoint x="560" y="726"/>
+        <di:waypoint x="560" y="750"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="421" y="428" width="150" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_5" bpmnElement="Flow_08_5">
+        <di:waypoint x="800" y="406"/>
+        <di:waypoint x="1040" y="406"/>
+        <di:waypoint x="1040" y="734"/>
+        <di:waypoint x="896" y="734"/>
+        <di:waypoint x="896" y="758"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="910.5" y="412" width="115" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_6" bpmnElement="Flow_08_6">
+        <di:waypoint x="336" y="654"/>
+        <di:waypoint x="400" y="654"/>
+        <di:waypoint x="400" y="1198"/>
+        <di:waypoint x="432" y="1198"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_7" bpmnElement="Flow_08_7">
+        <di:waypoint x="432" y="670"/>
+        <di:waypoint x="352" y="670"/>
+        <di:waypoint x="352" y="942"/>
+        <di:waypoint x="72" y="942"/>
+        <di:waypoint x="72" y="1646"/>
+        <di:waypoint x="696" y="1646"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_8" bpmnElement="Flow_08_8">
+        <di:waypoint x="880" y="702"/>
+        <di:waypoint x="880" y="742"/>
+        <di:waypoint x="752" y="742"/>
+        <di:waypoint x="752" y="870"/>
+        <di:waypoint x="864" y="870"/>
+        <di:waypoint x="864" y="1142"/>
+        <di:waypoint x="752" y="1142"/>
+        <di:waypoint x="752" y="1326"/>
+        <di:waypoint x="872" y="1326"/>
+        <di:waypoint x="872" y="1614"/>
+        <di:waypoint x="760" y="1614"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_9" bpmnElement="Flow_08_9">
+        <di:waypoint x="560" y="862"/>
+        <di:waypoint x="560" y="894"/>
+        <di:waypoint x="1040" y="894"/>
+        <di:waypoint x="1040" y="1646"/>
+        <di:waypoint x="760" y="1646"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_10" bpmnElement="Flow_08_10">
+        <di:waypoint x="896" y="854"/>
+        <di:waypoint x="896" y="878"/>
+        <di:waypoint x="1056" y="878"/>
+        <di:waypoint x="1056" y="1694"/>
+        <di:waypoint x="744" y="1694"/>
+        <di:waypoint x="744" y="1662"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_11" bpmnElement="Flow_08_11">
+        <di:waypoint x="728" y="1678"/>
+        <di:waypoint x="728" y="1734"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_12" bpmnElement="Flow_08_12">
+        <di:waypoint x="728" y="1830"/>
+        <di:waypoint x="728" y="1886"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_13" bpmnElement="Flow_08_13">
+        <di:waypoint x="336" y="278"/>
+        <di:waypoint x="728" y="278"/>
+        <di:waypoint x="728" y="382"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_14" bpmnElement="Flow_08_14">
+        <di:waypoint x="560" y="1238"/>
+        <di:waypoint x="560" y="1614"/>
+        <di:waypoint x="696" y="1614"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_15" bpmnElement="Flow_08_15">
+        <di:waypoint x="744" y="456.67"/>
+        <di:waypoint x="744" y="916.4"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="750" y="555.17" width="140" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_16" bpmnElement="Flow_08_16">
+        <di:waypoint x="848" y="958"/>
+        <di:waypoint x="896" y="958"/>
+        <di:waypoint x="896" y="1158"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="902" y="1024" width="76" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_17" bpmnElement="Flow_08_17">
+        <di:waypoint x="896" y="1238"/>
+        <di:waypoint x="896" y="1630"/>
+        <di:waypoint x="776" y="1630"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_18" bpmnElement="Flow_08_18">
+        <di:waypoint x="712" y="999.6"/>
+        <di:waypoint x="712" y="1326"/>
+        <di:waypoint x="584" y="1326"/>
+        <di:waypoint x="584" y="1558"/>
+        <di:waypoint x="728" y="1558"/>
+        <di:waypoint x="728" y="1582"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="539" y="1090.1" width="167" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_19" bpmnElement="Flow_08_19">
+        <di:waypoint x="608" y="958"/>
+        <di:waypoint x="208" y="958"/>
+        <di:waypoint x="208" y="1150"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="412" y="964" width="136" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_20" bpmnElement="Flow_08_20">
+        <di:waypoint x="192" y="1239.6"/>
+        <di:waypoint x="192" y="1630"/>
+        <di:waypoint x="680" y="1630"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="198" y="1402.1" width="72" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_21" bpmnElement="Flow_08_21">
+        <di:waypoint x="208" y="1246"/>
+        <di:waypoint x="208" y="1358"/>
+        <di:waypoint x="712" y="1358"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="214" y="1288.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_22" bpmnElement="Flow_08_22">
+        <di:waypoint x="728" y="1006"/>
+        <di:waypoint x="728" y="1342"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="734" y="1048.5" width="111" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_23" bpmnElement="Flow_08_23">
+        <di:waypoint x="728" y="1374"/>
+        <di:waypoint x="728" y="1430"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_08_24" bpmnElement="Flow_08_24">
+        <di:waypoint x="744" y="1526"/>
+        <di:waypoint x="744" y="1598"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

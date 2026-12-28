@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1808" height="944" viewBox="0 0 1808 944" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 00.1 Использование данных турнира · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Модуль рейтинга"><rect x="32" y="16" width="352" height="896" fill="#fff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#efedff" stroke="#d4daeb"/><g transform="translate(58 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M-8 -6h16v10H-8z M0 4v3 M-4 7h8" fill="none" stroke="#6351ca" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="222" y="46" dominant-baseline="central">Модуль рейтинга</text></g>
+<g data-lane="Управление потоком"><rect x="384" y="16" width="336" height="896" fill="#f6f8fd" stroke="#dfe2f1"/><rect x="384" y="16" width="336" height="64" fill="#eef1f7" stroke="#d4daeb"/><g transform="translate(410 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M0 -8 8 0 0 8 -8 0Z M-2 -2 2 2 M2 -2 -2 2" fill="none" stroke="#6a738b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="566" y="46" dominant-baseline="central">Логика процесса</text></g>
+<g data-lane="Сервер маркетов"><rect x="720" y="16" width="352" height="896" fill="#fff" stroke="#dfe2f1"/><rect x="720" y="16" width="352" height="64" fill="#e7f1ff" stroke="#d4daeb"/><g transform="translate(746 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M-8 -6h16v10H-8z M0 4v3 M-4 7h8" fill="none" stroke="#356abd" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="910" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<g data-lane="systemd"><rect x="1072" y="16" width="352" height="896" fill="#f6f8fd" stroke="#dfe2f1"/><rect x="1072" y="16" width="352" height="64" fill="#fff0dc" stroke="#d4daeb"/><g transform="translate(1098 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M-8 -6h16v10H-8z M0 4v3 M-4 7h8" fill="none" stroke="#a96513" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="1262" y="46" dominant-baseline="central">systemd</text></g>
+<g data-lane="Модуль экспорта"><rect x="1424" y="16" width="352" height="896" fill="#fff" stroke="#dfe2f1"/><rect x="1424" y="16" width="352" height="64" fill="#fbeaf3" stroke="#d4daeb"/><g transform="translate(1450 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M-8 -6h16v10H-8z M0 4v3 M-4 7h8" fill="none" stroke="#b1437a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="1614" y="46" dominant-baseline="central">Модуль экспорта</text></g>
+<path class="halo" d="M552 144L552 200"/><path data-edge="0" data-from="s" data-to="use" class="flow" d="M552 144L552 200"><title>s → use</title></path>
+<path class="halo" d="M552 280L552 414Q552 424 542 424L336 424"/><path data-edge="1" data-from="use" data-to="rate" class="flow" d="M552 280L552 414Q552 424 542 424L336 424"><title>пересчёт рейтинга</title></path>
+<path class="halo" d="M672 240L886 240Q896 240 896 250L896 384"/><path data-edge="2" data-from="use" data-to="markets" class="flow" d="M672 240L886 240Q896 240 896 250L896 384"><title>синхронизация рынков</title></path>
+<path class="halo" d="M624 224L1238 224Q1248 224 1248 234L1248 384"/><path data-edge="3" data-from="use" data-to="timer" class="flow" d="M624 224L1238 224Q1248 224 1248 234L1248 384"><title>выгрузка lite по расписанию</title></path>
+<path class="halo" d="M1376 424L1590 424Q1600 424 1600 434L1600 528"/><path data-edge="4" data-from="timer" data-to="report" class="flow" d="M1376 424L1590 424Q1600 424 1600 434L1600 528"><title>timer → report</title></path>
+<path class="halo" d="M336 440L542 440Q552 440 552 450L552 680"/><path data-edge="5" data-from="rate" data-to="result" class="flow" d="M336 440L542 440Q552 440 552 450L552 680"><title>rate → result</title></path>
+<path class="halo" d="M768 424L578 424Q568 424 568 434L568 696"/><path data-edge="6" data-from="markets" data-to="result" class="flow" d="M768 424L578 424Q568 424 568 434L568 696"><title>markets → result</title></path>
+<path class="halo" d="M1600 624L1600 702Q1600 712 1590 712L584 712"/><path data-edge="7" data-from="report" data-to="result" class="flow" d="M1600 624L1600 702Q1600 712 1590 712L584 712"><title>report → result</title></path>
+<path class="halo" d="M552 744L552 800"/><path data-edge="8" data-from="result" data-to="e" class="flow" d="M552 744L552 800"><title>result → e</title></path>
+<g data-guard="1"><rect x="471" y="338.5" width="162" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="552" y="350" dominant-baseline="central">пересчёт рейтинга</text></g>
+<g data-guard="2"><rect x="800" y="253" width="192" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="896" y="264.5" dominant-baseline="central">синхронизация рынков</text></g>
+<g data-guard="3"><rect x="703.18" y="207" width="241" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="823.68" y="218.5" dominant-baseline="central">выгрузка lite по расписанию</text></g>
+<g data-node="s" data-responsibility="Управление потоком" data-bpmn="startEvent"><title>Начало · Логика процесса</title><circle cx="552" cy="128" r="16" fill="#e7f9f2" stroke="#088060" stroke-width="2"/></g>
+<g data-node="use" data-responsibility="Управление потоком" data-bpmn="exclusiveGateway"><title>Что запущено? · Логика процесса</title><polygon class="decision" points="552,200 672,240 552,280 432,240"/><path data-symbol="xor" d="M546.5 211l11 11m0 -11l-11 11" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/><text class="node-label question" x="552" y="241" dominant-baseline="central">Что запущено?</text></g>
+<g data-node="rate" data-responsibility="Модуль рейтинга" data-bpmn="callActivity"><title>Прочитать результаты и пересчитать рейтинг (09) · Модуль рейтинга</title><rect class="call" x="80" y="376" width="256" height="96" rx="12"/><text class="node-label" x="208" y="398" dominant-baseline="central">Прочитать результаты</text><text class="node-label" x="208" y="418" dominant-baseline="central">и пересчитать</text><text class="node-label" x="208" y="438" dominant-baseline="central">рейтинг (09)</text><path data-symbol="collapsed" d="M202 456h12v12h-12Zm2 6h8m-4-4v8" fill="#fff" stroke="#126d60" stroke-width="1.5"/></g>
+<g data-node="markets" data-responsibility="Сервер маркетов" data-bpmn="callActivity"><title>Синхронизировать турнир и рынки (11) · Сервер маркетов</title><rect class="call" x="768" y="384" width="256" height="80" rx="12"/><text class="node-label" x="896" y="408" dominant-baseline="central">Синхронизировать</text><text class="node-label" x="896" y="428" dominant-baseline="central">турнир и рынки (11)</text><path data-symbol="collapsed" d="M890 448h12v12h-12Zm2 6h8m-4-4v8" fill="#fff" stroke="#126d60" stroke-width="1.5"/></g>
+<g data-node="timer" data-responsibility="systemd" data-bpmn="serviceTask"><title>Запустить службу выгрузки по таймеру · systemd</title><rect class="action" x="1120" y="384" width="256" height="80" rx="12"/><path data-symbol="serviceTask" transform="translate(1127 390) scale(.86)" d="M6.6 1h2.8l.4 2 1.1.5 1.7-1.1 2 2-1.1 1.7.5 1.1 2 .4v2.8l-2 .4-.5 1.1 1.1 1.7-2 2-1.7-1.1-1.1.5-.4 2H6.6l-.4-2-1.1-.5-1.7 1.1-2-2 1.1-1.7-.5-1.1-2-.4V7.6l2-.4.5-1.1-1.1-1.7 2-2 1.7 1.1 1.1-.5Z M10.7 9a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="node-label" x="1248" y="412" dominant-baseline="central">Запустить службу</text><text class="node-label" x="1248" y="432" dominant-baseline="central">выгрузки по таймеру</text></g>
+<g data-node="report" data-responsibility="Модуль экспорта" data-bpmn="callActivity"><title>Скопировать выбранные таблицы и сжать файл (05) · Модуль экспорта</title><rect class="call" x="1472" y="528" width="256" height="96" rx="12"/><text class="node-label" x="1600" y="550" dominant-baseline="central">Скопировать</text><text class="node-label" x="1600" y="570" dominant-baseline="central">выбранные таблицы</text><text class="node-label" x="1600" y="590" dominant-baseline="central">и сжать файл (05)</text><path data-symbol="collapsed" d="M1594 608h12v12h-12Zm2 6h8m-4-4v8" fill="#fff" stroke="#126d60" stroke-width="1.5"/></g>
+<g data-node="result" data-responsibility="Управление потоком" data-bpmn="exclusiveGateway"><title>Слияние · Логика процесса</title><polygon class="merge" points="552,680 584,712 552,744 520,712"/><path data-symbol="xor" d="M542.4 702.4l19.2 19.2m0 -19.2l-19.2 19.2" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/></g>
+<g data-node="e" data-responsibility="Управление потоком" data-bpmn="endEvent"><title>Конец · Логика процесса</title><circle cx="552" cy="816" r="16" fill="#fff1f3" stroke="#b83858" stroke-width="4.5"/></g>
+</svg>

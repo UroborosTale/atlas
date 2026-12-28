@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_14.S2" targetNamespace="https://uroborostale.github.io/atlas/bpmn/14.S2" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_14.S2">
+    <bpmn:participant id="Participant_14.S2" name="14.S2 · Жизненный цикл заявки участника" processRef="Process_14.S2"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_14.S2" name="14.S2 · Жизненный цикл заявки участника" isExecutable="false">
+    <bpmn:documentation>Участник подал заявку по API либо администратор подал тестовую заявку от счёта пользователя или бота.
+
+Исход, сторона, цена, количество, тип срока GTC или IOC, счёт и текущая книга заявок.
+
+Отказ либо номер и статус заявки, исполненный объём и сделки. Изменения отражаются в книге и на счёте.
+
+Биржа хранит статусы заявки open, filled и cancelled. Отказ проверки происходит до регистрации заявки.
+
+До исполнения биржа проверяет параметры заявки, исход и счёт, блокировку счёта, статус open, наличие средств или контрактов и соблюдение post-only. При нужной задержке проверка статуса рынка выполняется после обновления книги.
+
+Покупка резервирует стоимость и максимальную комиссию, продажа резервирует контракты. При исполнении учитывается приоритет цены и времени. GTC остаётся в книге при положительном остатке. IOC снимает остаток сразу, включая случай без сделок.
+
+Открытый остаток снимается по запросу администратора или владельца, при блокировке счёта, расчёте или отмене рынка, а также при защите от самосделки. Снятие освобождает оставшийся резерв.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_14.S2">
+      <bpmn:lane id="Lane_14.S2_0" name="Сервер маркетов">
+        <bpmn:flowNodeRef>Node_14.S2_i</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.S2_receive</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_14.S2_1" name="Биржа">
+        <bpmn:flowNodeRef>Node_14.S2_checks</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.S2_validation</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.S2_rejected</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.S2_reserve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.S2_matching</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.S2_remaining</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.S2_resting</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.S2_bookEvent</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.S2_update</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.S2_filled</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.S2_cancelled</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.S2_f</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_14.S2_i">
+      <bpmn:outgoing>Flow_14.S2_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Node_14.S2_receive" name="Принять заявку из API или админки">
+      <bpmn:incoming>Flow_14.S2_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.S2_1</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_14.S2_checks" name="Проверить параметры заявки, рынок, счёт и резервы">
+      <bpmn:incoming>Flow_14.S2_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.S2_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_14.S2_validation" name="Проверки пройдены?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_14.S2_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.S2_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_14.S2_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_14.S2_rejected" name="Отклонить заявку и вернуть причину">
+      <bpmn:incoming>Flow_14.S2_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.S2_6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_14.S2_reserve" name="Зарезервировать активы и зарегистрировать заявку">
+      <bpmn:incoming>Flow_14.S2_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.S2_5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_14.S2_matching" name="Свести заявки по цене и времени">
+      <bpmn:incoming>Flow_14.S2_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.S2_7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_14.S2_remaining" name="Что осталось после сведения?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_14.S2_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.S2_8</bpmn:outgoing>
+      <bpmn:outgoing>Flow_14.S2_9</bpmn:outgoing>
+      <bpmn:outgoing>Flow_14.S2_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_14.S2_resting" name="Оставить остаток в книге (open)">
+      <bpmn:incoming>Flow_14.S2_9</bpmn:incoming>
+      <bpmn:incoming>Flow_14.S2_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.S2_11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_14.S2_bookEvent" name="Что произошло с остатком?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_14.S2_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.S2_12</bpmn:outgoing>
+      <bpmn:outgoing>Flow_14.S2_14</bpmn:outgoing>
+      <bpmn:outgoing>Flow_14.S2_15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_14.S2_update" name="Обновить объём остатка">
+      <bpmn:incoming>Flow_14.S2_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.S2_13</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_14.S2_filled" name="Завершить исполнение и вернуть излишек резерва (filled)">
+      <bpmn:incoming>Flow_14.S2_8</bpmn:incoming>
+      <bpmn:incoming>Flow_14.S2_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.S2_16</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_14.S2_cancelled" name="Снять остаток и освободить резерв (cancelled)">
+      <bpmn:incoming>Flow_14.S2_10</bpmn:incoming>
+      <bpmn:incoming>Flow_14.S2_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.S2_17</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Node_14.S2_f">
+      <bpmn:incoming>Flow_14.S2_6</bpmn:incoming>
+      <bpmn:incoming>Flow_14.S2_16</bpmn:incoming>
+      <bpmn:incoming>Flow_14.S2_17</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_14.S2_0" sourceRef="Node_14.S2_i" targetRef="Node_14.S2_receive"/>
+    <bpmn:sequenceFlow id="Flow_14.S2_1" sourceRef="Node_14.S2_receive" targetRef="Node_14.S2_checks"/>
+    <bpmn:sequenceFlow id="Flow_14.S2_2" sourceRef="Node_14.S2_checks" targetRef="Node_14.S2_validation"/>
+    <bpmn:sequenceFlow id="Flow_14.S2_3" sourceRef="Node_14.S2_validation" targetRef="Node_14.S2_rejected" name="[есть нарушение] / вернуть причину">
+      <bpmn:conditionExpression>[есть нарушение] / вернуть причину</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.S2_4" sourceRef="Node_14.S2_validation" targetRef="Node_14.S2_reserve" name="[проверки пройдены] / зарезервировать активы">
+      <bpmn:conditionExpression>[проверки пройдены] / зарезервировать активы</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.S2_5" sourceRef="Node_14.S2_reserve" targetRef="Node_14.S2_matching"/>
+    <bpmn:sequenceFlow id="Flow_14.S2_6" sourceRef="Node_14.S2_rejected" targetRef="Node_14.S2_f"/>
+    <bpmn:sequenceFlow id="Flow_14.S2_7" sourceRef="Node_14.S2_matching" targetRef="Node_14.S2_remaining" name="Сведение завершено">
+      <bpmn:conditionExpression>Сведение завершено</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.S2_8" sourceRef="Node_14.S2_remaining" targetRef="Node_14.S2_filled" name="[остаток 0] / вернуть лишний резерв">
+      <bpmn:conditionExpression>[остаток 0] / вернуть лишний резерв</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.S2_9" sourceRef="Node_14.S2_remaining" targetRef="Node_14.S2_resting" name="[остаток &gt; 0 и GTC] / выставить в книгу">
+      <bpmn:conditionExpression>[остаток &gt; 0 и GTC] / выставить в книгу</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.S2_10" sourceRef="Node_14.S2_remaining" targetRef="Node_14.S2_cancelled" name="[остаток &gt; 0 и IOC] / снять остаток">
+      <bpmn:conditionExpression>[остаток &gt; 0 и IOC] / снять остаток</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.S2_11" sourceRef="Node_14.S2_resting" targetRef="Node_14.S2_bookEvent"/>
+    <bpmn:sequenceFlow id="Flow_14.S2_12" sourceRef="Node_14.S2_bookEvent" targetRef="Node_14.S2_update" name="Исполнение [остаток &gt; 0] / обновить объём">
+      <bpmn:conditionExpression>Исполнение [остаток &gt; 0] / обновить объём</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.S2_13" sourceRef="Node_14.S2_update" targetRef="Node_14.S2_resting"/>
+    <bpmn:sequenceFlow id="Flow_14.S2_14" sourceRef="Node_14.S2_bookEvent" targetRef="Node_14.S2_filled" name="Исполнение [остаток 0]">
+      <bpmn:conditionExpression>Исполнение [остаток 0]</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.S2_15" sourceRef="Node_14.S2_bookEvent" targetRef="Node_14.S2_cancelled" name="Снятие остатка / вернуть резерв">
+      <bpmn:conditionExpression>Снятие остатка / вернуть резерв</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.S2_16" sourceRef="Node_14.S2_filled" targetRef="Node_14.S2_f"/>
+    <bpmn:sequenceFlow id="Flow_14.S2_17" sourceRef="Node_14.S2_cancelled" targetRef="Node_14.S2_f"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_14.S2" name="14.S2 · Жизненный цикл заявки участника">
+    <bpmndi:BPMNPlane id="Plane_14.S2" bpmnElement="Collaboration_14.S2">
+      <bpmndi:BPMNShape id="DI_Participant_14.S2" bpmnElement="Participant_14.S2" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="1040" height="1910"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_14.S2_0" bpmnElement="Lane_14.S2_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="352" height="1880"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_14.S2_1" bpmnElement="Lane_14.S2_1" isHorizontal="false">
+        <dc:Bounds x="384" y="46" width="688" height="1880"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.S2_i" bpmnElement="Node_14.S2_i">
+        <dc:Bounds x="192" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.S2_receive" bpmnElement="Node_14.S2_receive">
+        <dc:Bounds x="80" y="230" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.S2_checks" bpmnElement="Node_14.S2_checks">
+        <dc:Bounds x="600" y="366" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.S2_validation" bpmnElement="Node_14.S2_validation" isMarkerVisible="false">
+        <dc:Bounds x="608" y="518" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="651.2" y="542" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.S2_rejected" bpmnElement="Node_14.S2_rejected">
+        <dc:Bounds x="432" y="702" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.S2_reserve" bpmnElement="Node_14.S2_reserve">
+        <dc:Bounds x="768" y="694" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.S2_matching" bpmnElement="Node_14.S2_matching">
+        <dc:Bounds x="600" y="846" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.S2_remaining" bpmnElement="Node_14.S2_remaining" isMarkerVisible="false">
+        <dc:Bounds x="592" y="982" width="272" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="640.96" y="1014" width="174.08" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.S2_resting" bpmnElement="Node_14.S2_resting">
+        <dc:Bounds x="600" y="1174" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.S2_bookEvent" bpmnElement="Node_14.S2_bookEvent" isMarkerVisible="false">
+        <dc:Bounds x="608" y="1310" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="651.2" y="1350" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.S2_update" bpmnElement="Node_14.S2_update">
+        <dc:Bounds x="432" y="1534" width="256" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.S2_filled" bpmnElement="Node_14.S2_filled">
+        <dc:Bounds x="768" y="1518" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.S2_cancelled" bpmnElement="Node_14.S2_cancelled">
+        <dc:Bounds x="600" y="1662" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.S2_f" bpmnElement="Node_14.S2_f">
+        <dc:Bounds x="712" y="1814" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_0" bpmnElement="Flow_14.S2_0">
+        <di:waypoint x="208" y="174"/>
+        <di:waypoint x="208" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_1" bpmnElement="Flow_14.S2_1">
+        <di:waypoint x="336" y="270"/>
+        <di:waypoint x="728" y="270"/>
+        <di:waypoint x="728" y="366"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_2" bpmnElement="Flow_14.S2_2">
+        <di:waypoint x="728" y="462"/>
+        <di:waypoint x="728" y="518"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_3" bpmnElement="Flow_14.S2_3">
+        <di:waypoint x="728" y="598"/>
+        <di:waypoint x="728" y="742"/>
+        <di:waypoint x="688" y="742"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="612" y="607" width="110" height="78"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_4" bpmnElement="Flow_14.S2_4">
+        <di:waypoint x="848" y="558"/>
+        <di:waypoint x="896" y="558"/>
+        <di:waypoint x="896" y="694"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="902" y="596.5" width="140" height="51"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_5" bpmnElement="Flow_14.S2_5">
+        <di:waypoint x="896" y="790"/>
+        <di:waypoint x="896" y="886"/>
+        <di:waypoint x="856" y="886"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_6" bpmnElement="Flow_14.S2_6">
+        <di:waypoint x="560" y="782"/>
+        <di:waypoint x="560" y="1014"/>
+        <di:waypoint x="400" y="1014"/>
+        <di:waypoint x="400" y="1830"/>
+        <di:waypoint x="712" y="1830"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_7" bpmnElement="Flow_14.S2_7">
+        <di:waypoint x="728" y="926"/>
+        <di:waypoint x="728" y="982"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="734" y="936.5" width="176" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_8" bpmnElement="Flow_14.S2_8">
+        <di:waypoint x="864" y="1030"/>
+        <di:waypoint x="912" y="1030"/>
+        <di:waypoint x="912" y="1518"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="918" y="1088" width="140" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_9" bpmnElement="Flow_14.S2_9">
+        <di:waypoint x="728" y="1078"/>
+        <di:waypoint x="728" y="1174"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="546" y="1104" width="176" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_10" bpmnElement="Flow_14.S2_10">
+        <di:waypoint x="592" y="1030"/>
+        <di:waypoint x="416" y="1030"/>
+        <di:waypoint x="416" y="1710"/>
+        <di:waypoint x="600" y="1710"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="440" y="1036" width="128" height="61"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_11" bpmnElement="Flow_14.S2_11">
+        <di:waypoint x="728" y="1254"/>
+        <di:waypoint x="728" y="1310"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_12" bpmnElement="Flow_14.S2_12">
+        <di:waypoint x="712" y="1414.53"/>
+        <di:waypoint x="712" y="1566"/>
+        <di:waypoint x="688" y="1566"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="569" y="1456.03" width="137" height="61"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_13" bpmnElement="Flow_14.S2_13">
+        <di:waypoint x="560" y="1534"/>
+        <di:waypoint x="560" y="1214"/>
+        <di:waypoint x="600" y="1214"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_14" bpmnElement="Flow_14.S2_14">
+        <di:waypoint x="848" y="1366"/>
+        <di:waypoint x="896" y="1366"/>
+        <di:waypoint x="896" y="1518"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="779" y="1432" width="111" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_15" bpmnElement="Flow_14.S2_15">
+        <di:waypoint x="728" y="1422"/>
+        <di:waypoint x="728" y="1662"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="572" y="1608" width="150" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_16" bpmnElement="Flow_14.S2_16">
+        <di:waypoint x="896" y="1614"/>
+        <di:waypoint x="896" y="1830"/>
+        <di:waypoint x="744" y="1830"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.S2_17" bpmnElement="Flow_14.S2_17">
+        <di:waypoint x="728" y="1758"/>
+        <di:waypoint x="728" y="1814"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

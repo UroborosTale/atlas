@@ -7,7 +7,7 @@ const { drawEdge, drawGuard, marker, textLines, xml, sty } = require('./uml-svg.
 const dist = path.resolve(__dirname, '../dist');
 global.window = {};
 require('../dist/catalog.js');
-require('../dist/registry.js');
+
 
 // These two lifecycle graphs have many reverse transitions. Keep their routes
 // explicit, but derive every caption, status code and edge index from the catalog.
@@ -180,9 +180,9 @@ function draw(model) {
 }
 
 const check = process.argv.includes('--check');
-const models = window.ATLAS_DATA.models.filter(m => m.kind === 'state');
+const models = window.PROCESS_CATALOG.models.filter(m => m.kind === 'state');
 for (const model of models) {
-  const file = path.resolve(dist, model.diagram);
+  const file = path.resolve(dist, model.reviewedDiagram || model.diagram);
   assert.ok(file.startsWith(path.join(dist, 'diagrams') + path.sep));
   const svg = draw(model);
   if (check) assert.equal(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), svg, 'Расхождение UML ' + model.id);

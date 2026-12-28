@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_14.1" targetNamespace="https://uroborostale.github.io/atlas/bpmn/14.1" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_14.1">
+    <bpmn:participant id="Participant_14.1" name="14.1 · Создание и открытие рынка" processRef="Process_14.1"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_14.1" name="14.1 · Создание и открытие рынка" isExecutable="false">
+    <bpmn:documentation>Администратор создаёт или копирует рынок. Система может создать рынок из каталога живого или ручного турнира.
+
+Тип рынка, турнир, отслеживаемые игроки, размер финального стола F, число призовых мест I, комиссия, лимит риска, параметры мейкера, признак немедленного открытия.
+
+Ошибка проверки либо номер рынка и предупреждения о согласованности F и I. В платформе созданы исходы и счёт мейкера, рынок остаётся draft либо проходит открытие.
+
+Источник — разделы 14.1, 14.2 «Создание рынка», 14.3А. Функция create_market_admin в service.py:306.
+
+Проверяются наличие турнира, допустимость типа, состав отслеживаемых игроков, отсутствие повторов и корректность числа игроков. Для win, ft, itm нужен 1 игрок, для best_group и ko_group — 2–8, для ko_pair — 2.
+
+Рынки нокаутов доступны в турнирах с баунти. F и I должны быть в пределах 1…число участников, комиссия — 0…0,2, лимит риска — от нуля.
+
+В описанной реализации рынок можно создать и открыть до окончания поздней регистрации.
+
+При копировании сервер берёт параметры исходного рынка и создаёт черновик. Бюджет перечисляется при положительном лимите и наличии казначейства. Создание черновика, счёта, финансирование и применение параметров мейкера входят в одну транзакцию. Ошибка в ней отменяет создание. Пакетное открытие подготовленных рынков показано в 11.1 и 15.3.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_14.1">
+      <bpmn:lane id="Lane_14.1_0" name="Логика процесса">
+        <bpmn:flowNodeRef>Node_14.1_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_source</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_14.1_1" name="Администратор">
+        <bpmn:flowNodeRef>Node_14.1_choose</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_14.1_2" name="Сервер маркетов">
+        <bpmn:flowNodeRef>Node_14.1_preset</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_params</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_errors</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_error</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_eb</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_committed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_abort</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_im</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_op</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_m</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_ok</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_e</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_14.1_3" name="Биржа">
+        <bpmn:flowNodeRef>Node_14.1_draft</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_fund</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_14.1_4" name="Маркет-мейкер">
+        <bpmn:flowNodeRef>Node_14.1_setup</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_14.1_maker</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_14.1_5" name="Модель вероятностей">
+        <bpmn:flowNodeRef>Node_14.1_model</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_14.1_s">
+      <bpmn:outgoing>Flow_14.1_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Node_14.1_source" name="Как создаётся рынок?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_14.1_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_14.1_2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Node_14.1_choose" name="Задать параметры рынка или выбрать рынок для копирования">
+      <bpmn:incoming>Flow_14.1_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Node_14.1_preset" name="Подготовить параметры рынка из каталога турнира">
+      <bpmn:incoming>Flow_14.1_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_14.1_params" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_14.1_3</bpmn:incoming>
+      <bpmn:incoming>Flow_14.1_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_14.1_valid" name="Параметры рынка допустимы?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_14.1_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_14.1_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_14.1_errors" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_14.1_7</bpmn:incoming>
+      <bpmn:incoming>Flow_14.1_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_14.1_error" name="Вернуть ошибку создания рынка">
+      <bpmn:incoming>Flow_14.1_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Node_14.1_eb">
+      <bpmn:incoming>Flow_14.1_8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Node_14.1_draft" name="Создать черновик, исходы и пулы обеспечения">
+      <bpmn:incoming>Flow_14.1_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_14.1_fund" name="Создать счёт мейкера и при необходимости перечислить бюджет">
+      <bpmn:incoming>Flow_14.1_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Node_14.1_setup" name="Применить заданные настройки мейкера">
+      <bpmn:incoming>Flow_14.1_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_14.1_committed" name="Создание рынка прошло успешно?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_14.1_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_12</bpmn:outgoing>
+      <bpmn:outgoing>Flow_14.1_13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_14.1_abort" name="Отменить изменения при ошибке транзакции">
+      <bpmn:incoming>Flow_14.1_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_14</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_14.1_im" name="Открыть рынок сразу?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_14.1_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_16</bpmn:outgoing>
+      <bpmn:outgoing>Flow_14.1_17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_14.1_op" name="Открыть черновик и записать действие в аудит">
+      <bpmn:incoming>Flow_14.1_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_18</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:callActivity id="Node_14.1_model" name="12 · Пересчитать вероятности рынка">
+      <bpmn:incoming>Flow_14.1_18</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_19</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="Node_14.1_maker" name="13 · Обновить котировки рынка">
+      <bpmn:incoming>Flow_14.1_19</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_20</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="Node_14.1_m" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_14.1_17</bpmn:incoming>
+      <bpmn:incoming>Flow_14.1_20</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_14.1_ok" name="Вернуть номер рынка и предупреждения по F и I">
+      <bpmn:incoming>Flow_14.1_21</bpmn:incoming>
+      <bpmn:outgoing>Flow_14.1_22</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Node_14.1_e">
+      <bpmn:incoming>Flow_14.1_22</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_14.1_0" sourceRef="Node_14.1_s" targetRef="Node_14.1_source"/>
+    <bpmn:sequenceFlow id="Flow_14.1_1" sourceRef="Node_14.1_source" targetRef="Node_14.1_choose" name="из админки">
+      <bpmn:conditionExpression>из админки</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.1_2" sourceRef="Node_14.1_source" targetRef="Node_14.1_preset" name="запуск по каталогу">
+      <bpmn:conditionExpression>запуск по каталогу</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.1_3" sourceRef="Node_14.1_choose" targetRef="Node_14.1_params"/>
+    <bpmn:sequenceFlow id="Flow_14.1_4" sourceRef="Node_14.1_preset" targetRef="Node_14.1_params"/>
+    <bpmn:sequenceFlow id="Flow_14.1_5" sourceRef="Node_14.1_params" targetRef="Node_14.1_valid"/>
+    <bpmn:sequenceFlow id="Flow_14.1_6" sourceRef="Node_14.1_valid" targetRef="Node_14.1_draft" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.1_7" sourceRef="Node_14.1_valid" targetRef="Node_14.1_errors" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.1_8" sourceRef="Node_14.1_error" targetRef="Node_14.1_eb"/>
+    <bpmn:sequenceFlow id="Flow_14.1_9" sourceRef="Node_14.1_draft" targetRef="Node_14.1_fund"/>
+    <bpmn:sequenceFlow id="Flow_14.1_10" sourceRef="Node_14.1_fund" targetRef="Node_14.1_setup"/>
+    <bpmn:sequenceFlow id="Flow_14.1_11" sourceRef="Node_14.1_setup" targetRef="Node_14.1_committed"/>
+    <bpmn:sequenceFlow id="Flow_14.1_12" sourceRef="Node_14.1_committed" targetRef="Node_14.1_im" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.1_13" sourceRef="Node_14.1_committed" targetRef="Node_14.1_abort" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.1_14" sourceRef="Node_14.1_abort" targetRef="Node_14.1_errors"/>
+    <bpmn:sequenceFlow id="Flow_14.1_15" sourceRef="Node_14.1_errors" targetRef="Node_14.1_error"/>
+    <bpmn:sequenceFlow id="Flow_14.1_16" sourceRef="Node_14.1_im" targetRef="Node_14.1_op" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.1_17" sourceRef="Node_14.1_im" targetRef="Node_14.1_m" name="нет, в том числе для копии и пакета">
+      <bpmn:conditionExpression>нет, в том числе для копии и пакета</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14.1_18" sourceRef="Node_14.1_op" targetRef="Node_14.1_model"/>
+    <bpmn:sequenceFlow id="Flow_14.1_19" sourceRef="Node_14.1_model" targetRef="Node_14.1_maker"/>
+    <bpmn:sequenceFlow id="Flow_14.1_20" sourceRef="Node_14.1_maker" targetRef="Node_14.1_m"/>
+    <bpmn:sequenceFlow id="Flow_14.1_21" sourceRef="Node_14.1_m" targetRef="Node_14.1_ok"/>
+    <bpmn:sequenceFlow id="Flow_14.1_22" sourceRef="Node_14.1_ok" targetRef="Node_14.1_e"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_14.1" name="14.1 · Создание и открытие рынка">
+    <bpmndi:BPMNPlane id="Plane_14.1" bpmnElement="Collaboration_14.1">
+      <bpmndi:BPMNShape id="DI_Participant_14.1" bpmnElement="Participant_14.1" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="2416" height="2470"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_14.1_0" bpmnElement="Lane_14.1_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="336" height="2440"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_14.1_1" bpmnElement="Lane_14.1_1" isHorizontal="false">
+        <dc:Bounds x="368" y="46" width="352" height="2440"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_14.1_2" bpmnElement="Lane_14.1_2" isHorizontal="false">
+        <dc:Bounds x="720" y="46" width="672" height="2440"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_14.1_3" bpmnElement="Lane_14.1_3" isHorizontal="false">
+        <dc:Bounds x="1392" y="46" width="352" height="2440"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_14.1_4" bpmnElement="Lane_14.1_4" isHorizontal="false">
+        <dc:Bounds x="1744" y="46" width="352" height="2440"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_14.1_5" bpmnElement="Lane_14.1_5" isHorizontal="false">
+        <dc:Bounds x="2096" y="46" width="352" height="2440"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_s" bpmnElement="Node_14.1_s">
+        <dc:Bounds x="184" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_source" bpmnElement="Node_14.1_source" isMarkerVisible="false">
+        <dc:Bounds x="80" y="230" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="123.2" y="262" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_choose" bpmnElement="Node_14.1_choose">
+        <dc:Bounds x="416" y="422" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_preset" bpmnElement="Node_14.1_preset">
+        <dc:Bounds x="928" y="422" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_params" bpmnElement="Node_14.1_params" isMarkerVisible="false">
+        <dc:Bounds x="1040" y="574" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_valid" bpmnElement="Node_14.1_valid" isMarkerVisible="false">
+        <dc:Bounds x="936" y="662" width="240" height="128"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="979.2" y="702" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_errors" bpmnElement="Node_14.1_errors" isMarkerVisible="false">
+        <dc:Bounds x="904" y="1758" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_error" bpmnElement="Node_14.1_error">
+        <dc:Bounds x="928" y="1878" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_eb" bpmnElement="Node_14.1_eb">
+        <dc:Bounds x="1040" y="2038" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_draft" bpmnElement="Node_14.1_draft">
+        <dc:Bounds x="1440" y="886" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_fund" bpmnElement="Node_14.1_fund">
+        <dc:Bounds x="1440" y="1038" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_setup" bpmnElement="Node_14.1_setup">
+        <dc:Bounds x="1792" y="1190" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_committed" bpmnElement="Node_14.1_committed" isMarkerVisible="false">
+        <dc:Bounds x="936" y="1326" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="979.2" y="1358" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_abort" bpmnElement="Node_14.1_abort">
+        <dc:Bounds x="768" y="1542" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_im" bpmnElement="Node_14.1_im" isMarkerVisible="false">
+        <dc:Bounds x="1104" y="1534" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1147.2" y="1566" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_op" bpmnElement="Node_14.1_op">
+        <dc:Bounds x="1088" y="1726" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_model" bpmnElement="Node_14.1_model">
+        <dc:Bounds x="2144" y="1878" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_maker" bpmnElement="Node_14.1_maker">
+        <dc:Bounds x="1792" y="2014" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_m" bpmnElement="Node_14.1_m" isMarkerVisible="false">
+        <dc:Bounds x="1040" y="2150" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_ok" bpmnElement="Node_14.1_ok">
+        <dc:Bounds x="928" y="2238" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_14.1_e" bpmnElement="Node_14.1_e">
+        <dc:Bounds x="1040" y="2374" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_0" bpmnElement="Flow_14.1_0">
+        <di:waypoint x="200" y="174"/>
+        <di:waypoint x="200" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_1" bpmnElement="Flow_14.1_1">
+        <di:waypoint x="200" y="326"/>
+        <di:waypoint x="200" y="470"/>
+        <di:waypoint x="416" y="470"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="206" y="384.5" width="102" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_2" bpmnElement="Flow_14.1_2">
+        <di:waypoint x="320" y="278"/>
+        <di:waypoint x="1056" y="278"/>
+        <di:waypoint x="1056" y="422"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="372.5" y="284" width="167" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_3" bpmnElement="Flow_14.1_3">
+        <di:waypoint x="544" y="518"/>
+        <di:waypoint x="544" y="590"/>
+        <di:waypoint x="1040" y="590"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_4" bpmnElement="Flow_14.1_4">
+        <di:waypoint x="1056" y="518"/>
+        <di:waypoint x="1056" y="574"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_5" bpmnElement="Flow_14.1_5">
+        <di:waypoint x="1056" y="606"/>
+        <di:waypoint x="1056" y="662"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_6" bpmnElement="Flow_14.1_6">
+        <di:waypoint x="1056" y="790"/>
+        <di:waypoint x="1056" y="934"/>
+        <di:waypoint x="1440" y="934"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1062" y="848.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_7" bpmnElement="Flow_14.1_7">
+        <di:waypoint x="936" y="726"/>
+        <di:waypoint x="752" y="726"/>
+        <di:waypoint x="752" y="1774"/>
+        <di:waypoint x="904" y="1774"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="817" y="732" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_8" bpmnElement="Flow_14.1_8">
+        <di:waypoint x="1056" y="1958"/>
+        <di:waypoint x="1056" y="2038"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_9" bpmnElement="Flow_14.1_9">
+        <di:waypoint x="1568" y="982"/>
+        <di:waypoint x="1568" y="1038"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_10" bpmnElement="Flow_14.1_10">
+        <di:waypoint x="1568" y="1134"/>
+        <di:waypoint x="1568" y="1230"/>
+        <di:waypoint x="1792" y="1230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_11" bpmnElement="Flow_14.1_11">
+        <di:waypoint x="1792" y="1246"/>
+        <di:waypoint x="1056" y="1246"/>
+        <di:waypoint x="1056" y="1326"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_12" bpmnElement="Flow_14.1_12">
+        <di:waypoint x="1176" y="1382"/>
+        <di:waypoint x="1224" y="1382"/>
+        <di:waypoint x="1224" y="1534"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1230" y="1440.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_13" bpmnElement="Flow_14.1_13">
+        <di:waypoint x="1056" y="1438"/>
+        <di:waypoint x="1056" y="1582"/>
+        <di:waypoint x="1024" y="1582"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1062" y="1496.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_14" bpmnElement="Flow_14.1_14">
+        <di:waypoint x="896" y="1622"/>
+        <di:waypoint x="896" y="1734"/>
+        <di:waypoint x="920" y="1734"/>
+        <di:waypoint x="920" y="1758"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_15" bpmnElement="Flow_14.1_15">
+        <di:waypoint x="920" y="1790"/>
+        <di:waypoint x="920" y="1854"/>
+        <di:waypoint x="1056" y="1854"/>
+        <di:waypoint x="1056" y="1878"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_16" bpmnElement="Flow_14.1_16">
+        <di:waypoint x="1224" y="1630"/>
+        <di:waypoint x="1224" y="1726"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1230" y="1664.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_17" bpmnElement="Flow_14.1_17">
+        <di:waypoint x="1104" y="1582"/>
+        <di:waypoint x="1072" y="1582"/>
+        <di:waypoint x="1072" y="1862"/>
+        <di:waypoint x="1200" y="1862"/>
+        <di:waypoint x="1200" y="2126"/>
+        <di:waypoint x="1056" y="2126"/>
+        <di:waypoint x="1056" y="2150"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="903" y="1648" width="163" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_18" bpmnElement="Flow_14.1_18">
+        <di:waypoint x="1216" y="1822"/>
+        <di:waypoint x="1216" y="1918"/>
+        <di:waypoint x="2144" y="1918"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_19" bpmnElement="Flow_14.1_19">
+        <di:waypoint x="2272" y="1958"/>
+        <di:waypoint x="2272" y="2054"/>
+        <di:waypoint x="2048" y="2054"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_20" bpmnElement="Flow_14.1_20">
+        <di:waypoint x="1920" y="2094"/>
+        <di:waypoint x="1920" y="2166"/>
+        <di:waypoint x="1072" y="2166"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_21" bpmnElement="Flow_14.1_21">
+        <di:waypoint x="1056" y="2182"/>
+        <di:waypoint x="1056" y="2238"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14.1_22" bpmnElement="Flow_14.1_22">
+        <di:waypoint x="1056" y="2318"/>
+        <di:waypoint x="1056" y="2374"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

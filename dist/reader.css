@@ -140,7 +140,7 @@
 .reader-overlay .reader-condition { display: block; cursor: pointer; pointer-events: all; }
 .reader-overlay .reader-condition:hover { fill: #5b50de14; stroke: var(--accent); stroke-width: 2; }
 .reader-lines path.is-lit { display: block; stroke: var(--accent); stroke-width: 2.7; marker-end: url(#trace-arrow); }
-.reader-lines .return { stroke-dasharray: 6 5; }
+.reader-lines .return { stroke-dasharray: none; }
 .reader-condition.is-lit { display: block; stroke: var(--accent); stroke-width: 1.55; }
 .reader-overlay > .reader-mark {
   cursor: pointer;
@@ -291,6 +291,55 @@
 .reader-repeat { margin-top: 16px; color: var(--accent-strong); }
 .reader-index { margin-top: auto; padding: 18px; }
 .reader-index .reader-picker { width: 100%; min-height: 42px; border-radius: 10px; background-color: var(--surface); color: var(--muted); }
+
+/* Role menus cover the entire process, even on a sheet with one lane. */
+.bpmn-roles, .bpmn-roles-title, .bpmn-role { display:flex; align-items:center; gap:7px; }
+.bpmn-roles {
+  flex:none; padding:9px 16px; overflow-x:auto; min-width:0; max-width:100%;
+  background:white; border-bottom:1px solid var(--stroke); scrollbar-width:thin;
+  scrollbar-color:#cdd3e9 transparent; white-space:nowrap;
+}
+.bpmn-roles-title { color:var(--muted); margin-right:6px; font-size:.84rem; font-weight:550; }
+.bpmn-roles-title .reader-icon { width:16px; height:16px; }
+.bpmn-role {
+  position:relative; flex:none; font-size:.81rem; font-weight:550; min-height:32px;
+  padding:5px 10px; color:#424f72; background:#f6f7fc; border:1px solid #e3e7f2; border-radius:9px;
+}
+.bpmn-role .reader-icon { transform:rotate(90deg); width:12px; height:12px; }
+@media (min-width:821px) {
+  .bpmn-roles { flex-wrap:wrap; }
+  .bpmn-role { padding-inline:8px; gap:5px; }
+}
+.bpmn-role:is(.is-current,:hover,:focus-within) { color:var(--accent-strong); border-color:#c3bffe; background:var(--accent-wash); }
+.bpmn-role:focus-within { outline:2px solid var(--accent); }
+.bpmn-role select { position:absolute; inset:0; width:100%; min-width:0; height:100%; min-height:0; opacity:0; cursor:pointer; }
+.reader-nav .reader-download { background:var(--accent-wash); }
+.reader-source { display:inline-flex; margin-top:10px; color:var(--accent-strong); background:var(--accent-wash); white-space:normal; }
+.reader-help { flex-wrap:wrap; row-gap:8px; }
+.reader-key :is(i.key-start,i.key-end) { width:14px; height:14px; border-radius:50%; margin-inline:2px; }
+.reader-key i.key-start { background:#e7f9f2; border-color:#088060; }
+.reader-key i.key-end { background:#fff1f3; border:3px solid #b83858; }
+.reader-key :is(i.key-decision,i.key-merge) { background:#fff7e6; border-color:#c58323; }
+.reader-key :is(i.key-decision,i.key-merge,i.key-call)::after {
+  content:""; display:block; margin:auto; width:7px; height:7px; position:relative; top:50%;
+  transform:translateY(-50%); color:#a5680f;
+  background:linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat,
+             linear-gradient(currentColor,currentColor) center / 1.5px 100% no-repeat;
+}
+.reader-key i.key-call::after { color:#126d60; }
+@media (max-width:1180px) {
+  .reader-nav .reader-copy span { display:none; }
+}
+@media (max-width:820px) {
+  .bpmn-roles { padding:7px 10px; gap:6px; }
+  .bpmn-role { min-height:36px; }
+  .bpmn-role select { font-size:16px; }
+  .bpmn-roles-title span,.reader-nav .reader-download span { display:none; }
+}
+@media (max-width:460px) {
+  .reader-nav .reader-info + .reader-btn span { display:none; }
+  .reader-nav .reader-btn { min-width:34px; }
+}
 
 /* Description and alternate text navigation below the diagram. */
 .uml-page .page-block-group { margin: 32px 0; gap: 14px; }

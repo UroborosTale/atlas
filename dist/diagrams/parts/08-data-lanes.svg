@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="752" height="600" viewBox="0 0 752 600" role="img" aria-labelledby="title">
-<title id="title">08-data Работа с данными · Дорожки ответственности</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="600" viewBox="0 0 752 600" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 08-data Работа с данными · Дорожки ответственности</title>
 <style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
 .lane-label{font-size:16px;font-weight:650}
 .node-label{font-size:16px;font-weight:600}
@@ -14,15 +14,24 @@
 .action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
 .call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
 .decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
-.merge{fill:#edeaff;stroke:#8b7ee0}</style>
-<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
 <rect width="100%" height="100%" fill="#fafbff"/>
-<g data-lane="Служебные команды парсера"><rect x="32" y="16" width="688" height="552" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Служебные команды парсера</text></g>
+<g data-lane="Служебные команды парсера"><rect x="32" y="16" width="688" height="552" fill="#fff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#efedff" stroke="#d4daeb"/><g transform="translate(58 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M-8 -6h16v10H-8z M0 4v3 M-4 7h8" fill="none" stroke="#6351ca" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="390" y="46" dominant-baseline="central">Служебные команды парсера</text></g>
 <path class="halo" d="M208 216L208 446Q208 456 218 456L248 456"/><path data-edge="8" data-from="data" data-to="m" class="flow" d="M208 216L208 446Q208 456 218 456L248 456"><title>data → m</title></path>
 <path class="halo" d="M544 224L544 446Q544 456 534 456L504 456"/><path data-edge="9" data-from="base" data-to="m" class="flow" d="M544 224L544 446Q544 456 534 456L504 456"><title>base → m</title></path>
 <path class="halo" d="M376 368L376 424"/><path data-edge="10" data-from="query" data-to="m" class="flow" d="M376 368L376 424"><title>query → m</title></path>
-<g data-node="data" data-responsibility="Служебные команды парсера"><title>Запустить просмотр базы или экрана, вывести данные · Служебные команды парсера</title><rect class="action" x="80" y="120" width="256" height="96" rx="16"/><text class="node-label" x="208" y="146" dominant-baseline="central">Запустить просмотр</text><text class="node-label" x="208" y="166" dominant-baseline="central">базы или экрана,</text><text class="node-label" x="208" y="186" dominant-baseline="central">вывести данные</text></g>
-<g data-node="base" data-responsibility="Служебные команды парсера"><title>Сгенерировать демо-базу или экспортировать копию для рейтинга · Служебные команды парсера</title><rect class="action" x="416" y="112" width="256" height="112" rx="16"/><text class="node-label" x="544" y="136" dominant-baseline="central">Сгенерировать</text><text class="node-label" x="544" y="156" dominant-baseline="central">демо-базу</text><text class="node-label" x="544" y="176" dominant-baseline="central">или экспортировать</text><text class="node-label" x="544" y="196" dominant-baseline="central">копию для рейтинга</text></g>
-<g data-node="query" data-responsibility="Служебные команды парсера"><title>Выполнить поиск игроков и призов, вывести загрузку фермы · Служебные команды парсера</title><rect class="action" x="248" y="272" width="256" height="96" rx="16"/><text class="node-label" x="376" y="298" dominant-baseline="central">Выполнить поиск</text><text class="node-label" x="376" y="318" dominant-baseline="central">игроков и призов,</text><text class="node-label" x="376" y="338" dominant-baseline="central">вывести загрузку фермы</text></g>
+<g data-node="data" data-responsibility="Служебные команды парсера" data-bpmn="task"><title>Запустить просмотр базы или экрана, вывести данные · Служебные команды парсера</title><rect class="action" x="80" y="120" width="256" height="96" rx="12"/><text class="node-label" x="208" y="146" dominant-baseline="central">Запустить просмотр</text><text class="node-label" x="208" y="166" dominant-baseline="central">базы или экрана,</text><text class="node-label" x="208" y="186" dominant-baseline="central">вывести данные</text></g>
+<g data-node="base" data-responsibility="Служебные команды парсера" data-bpmn="task"><title>Сгенерировать демо-базу или экспортировать копию для рейтинга · Служебные команды парсера</title><rect class="action" x="416" y="112" width="256" height="112" rx="12"/><text class="node-label" x="544" y="136" dominant-baseline="central">Сгенерировать</text><text class="node-label" x="544" y="156" dominant-baseline="central">демо-базу</text><text class="node-label" x="544" y="176" dominant-baseline="central">или экспортировать</text><text class="node-label" x="544" y="196" dominant-baseline="central">копию для рейтинга</text></g>
+<g data-node="query" data-responsibility="Служебные команды парсера" data-bpmn="task"><title>Выполнить поиск игроков и призов, вывести загрузку фермы · Служебные команды парсера</title><rect class="action" x="248" y="272" width="256" height="96" rx="12"/><text class="node-label" x="376" y="298" dominant-baseline="central">Выполнить поиск</text><text class="node-label" x="376" y="318" dominant-baseline="central">игроков и призов,</text><text class="node-label" x="376" y="338" dominant-baseline="central">вывести загрузку фермы</text></g>
 <g data-node="m" data-portal="result" data-responsibility="Служебные команды парсера"><title>Результат операции → Вернуть результат</title><rect class="portal" x="248" y="424" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 444h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="442" style="fill:#225ca9" dominant-baseline="central">Результат операции</text><text class="node-label" x="376" y="465" dominant-baseline="central">Вернуть результат</text></g>
 </svg>

@@ -1,0 +1,701 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_11.1" targetNamespace="https://uroborostale.github.io/atlas/bpmn/11.1" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_11.1">
+    <bpmn:participant id="Participant_11.1" name="11.1 · Запустить рынки живого турнира" processRef="Process_11.1"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_11.1" name="11.1 · Запустить рынки живого турнира" isExecutable="false">
+    <bpmn:documentation>Администратор выбирает рынки на вкладке «Живые турниры» или сервер выбирает турнир при старте либо в авто-режиме.
+
+Данные и снимки турнира из базы парсера, рейтинг игроков, каталог и выбранные рынки.
+
+Открытые рынки, отчёт ручного запуска либо ошибка. Для завершённого турнира платформа готовит предложение расчёта.
+
+Источник — § 11.1–11.4. Список включает турниры в игре, на перерыве, в поздней регистрации и в регистрации после времени старта при наличии снимка. Снимки не старше 900 с имеют приоритет.
+
+Каталог включает победу, финальный стол и призы по каждому отслеживаемому игроку, сравнение места по парам и группам от 3 игроков и сравнение нокаутов для турниров с нокаутами.
+
+При первом ручном запуске турнир связывается с записью парсера и получает игроков с рейтингом. Пустая или демо-платформа сбрасывается с созданием казначейства, тестовых счетов и ботов. При серверном выборе платформу сбрасывают перед запуском.
+
+Каталог помечает ранее созданные рынки во всех статусах, кроме void. Уже отмеченные рынки пропускаются. Ошибка выбора или создания записывается для конкретного рынка. В автоматическом режиме индивидуальные рынки создаются для первых восьми игроков, при достаточном числе участников создаются групповые и парные рынки.
+
+В ручном режиме созданные рынки открываются одной операцией и записываются в журнал запуска. Пересчёт вероятностей и проход мейкера выполняются при создании хотя бы одного рынка. Для завершённого турнира предложение расчёта формируется и при отсутствии новых рынков.
+
+В рабочем контуре живые рынки открываются и во время поздней регистрации. Требование владельца открывать их после поздней регистрации реализовано только при стресс-тесте.
+
+Для уже подключённого турнира каталог строится из сохранённого состояния. При первом запуске через интерфейс требуется подтверждение. Отмена подтверждения завершает операцию до отправки заявки на запуск.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_11.1">
+      <bpmn:lane id="Lane_11.1_0" name="Администратор">
+        <bpmn:flowNodeRef>Node_11.1_pick</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_choose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_confirm</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_11.1_1" name="Интерфейс маркетов">
+        <bpmn:flowNodeRef>Node_11.1_list</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_catalog</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_first</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_out</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_report</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_11.1_2" name="Логика процесса">
+        <bpmn:flowNodeRef>Node_11.1_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_11.1_3" name="Сервер маркетов">
+        <bpmn:flowNodeRef>Node_11.1_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_mode</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_auto_reset</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_auto_launch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_auto_done</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_merge-before-auto_finish</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_auto_finish</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_data</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_nodata</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_submit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_bind</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_loop</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_created</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_skip</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_merge-before-error</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_error</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_done</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_more</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_ready_open</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_open</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_reprice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_merge-before-closed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_closed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_11.1_resolve</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_11.1_4" name="Биржа">
+        <bpmn:flowNodeRef>Node_11.1_create</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_11.1_s">
+      <bpmn:outgoing>Flow_11.1_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Node_11.1_mode" name="Кто запускает рынки?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_11.1_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11.1_2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_11.1_auto_reset" name="Сбросить платформу для нового турнира">
+      <bpmn:incoming>Flow_11.1_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_36</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:callActivity id="Node_11.1_auto_launch" name="Создать турнир и автоматически открыть набор рынков">
+      <bpmn:incoming>Flow_11.1_36</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_37</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="Node_11.1_auto_done" name="Автоматический запуск удался?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_11.1_37</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_38</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11.1_39</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_11.1_merge-before-auto_finish" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_11.1_38</bpmn:incoming>
+      <bpmn:incoming>Flow_11.1_39</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_40</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_11.1_auto_finish" name="Вернуть состояние турнира или ошибку запуска">
+      <bpmn:incoming>Flow_11.1_40</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_41</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Node_11.1_list" name="Показать список живых турниров">
+      <bpmn:incoming>Flow_11.1_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:userTask id="Node_11.1_pick" name="Выбрать турнир">
+      <bpmn:incoming>Flow_11.1_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Node_11.1_data" name="Турнир уже подключён или есть снимок парсера?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_11.1_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_5</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11.1_13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_11.1_nodata" name="Вернуть ошибку отсутствия снимков">
+      <bpmn:incoming>Flow_11.1_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_14</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Node_11.1_catalog" name="Показать каталог и отметить уже запущенные рынки">
+      <bpmn:incoming>Flow_11.1_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:userTask id="Node_11.1_choose" name="Отметить доступные рынки и запросить запуск">
+      <bpmn:incoming>Flow_11.1_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Node_11.1_first" name="Первый запуск турнира?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_11.1_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_8</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11.1_9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_11.1_confirm" name="Подтвердить запуск?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_11.1_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_10</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11.1_11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_11.1_submit" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_11.1_9</bpmn:incoming>
+      <bpmn:incoming>Flow_11.1_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_11.1_bind" name="При первом запуске подключить турнир и игроков, затем проверить каталог">
+      <bpmn:incoming>Flow_11.1_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_15</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_11.1_loop" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_11.1_15</bpmn:incoming>
+      <bpmn:incoming>Flow_11.1_23</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_16</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_11.1_check" name="Можно создать выбранный рынок?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_11.1_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_17</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11.1_18</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11.1_19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Node_11.1_create" name="Создать черновик рынка и счёт маркет-мейкера (14)">
+      <bpmn:incoming>Flow_11.1_17</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_29</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="Node_11.1_created" name="Каков результат создания?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_11.1_29</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_30</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11.1_31</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_11.1_skip" name="Записать пропуск уже существующего рынка">
+      <bpmn:incoming>Flow_11.1_18</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_20</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_11.1_merge-before-error" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_11.1_19</bpmn:incoming>
+      <bpmn:incoming>Flow_11.1_31</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_32</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_11.1_error" name="Записать ошибку каталога или создания">
+      <bpmn:incoming>Flow_11.1_32</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_21</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_11.1_done" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_11.1_20</bpmn:incoming>
+      <bpmn:incoming>Flow_11.1_21</bpmn:incoming>
+      <bpmn:incoming>Flow_11.1_30</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_11.1_more" name="Есть ещё выбранные рынки?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_11.1_22</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_23</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11.1_24</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_11.1_ready_open" name="Созданы новые рынки?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_11.1_24</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_42</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11.1_43</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Node_11.1_open" name="Открыть созданные рынки и записать запуск в аудит">
+      <bpmn:incoming>Flow_11.1_42</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_25</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="Node_11.1_reprice" name="Обновить модель и котировки (12.1, 13.1)">
+      <bpmn:incoming>Flow_11.1_25</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_26</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="Node_11.1_merge-before-closed" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_11.1_26</bpmn:incoming>
+      <bpmn:incoming>Flow_11.1_43</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_44</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_11.1_closed" name="Турнир завершён?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_11.1_44</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_27</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11.1_33</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Node_11.1_resolve" name="Подготовить предложение расчёта 14">
+      <bpmn:incoming>Flow_11.1_27</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_34</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="Node_11.1_out" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_11.1_33</bpmn:incoming>
+      <bpmn:incoming>Flow_11.1_34</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_35</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_11.1_report" name="Показать число созданных рынков, пропуски и ошибки">
+      <bpmn:incoming>Flow_11.1_35</bpmn:incoming>
+      <bpmn:outgoing>Flow_11.1_28</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Node_11.1_end">
+      <bpmn:incoming>Flow_11.1_11</bpmn:incoming>
+      <bpmn:incoming>Flow_11.1_14</bpmn:incoming>
+      <bpmn:incoming>Flow_11.1_28</bpmn:incoming>
+      <bpmn:incoming>Flow_11.1_41</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_11.1_0" sourceRef="Node_11.1_s" targetRef="Node_11.1_mode"/>
+    <bpmn:sequenceFlow id="Flow_11.1_1" sourceRef="Node_11.1_mode" targetRef="Node_11.1_list" name="администратор">
+      <bpmn:conditionExpression>администратор</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_2" sourceRef="Node_11.1_mode" targetRef="Node_11.1_auto_reset" name="выбор сервером">
+      <bpmn:conditionExpression>выбор сервером</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_3" sourceRef="Node_11.1_list" targetRef="Node_11.1_pick"/>
+    <bpmn:sequenceFlow id="Flow_11.1_4" sourceRef="Node_11.1_pick" targetRef="Node_11.1_data"/>
+    <bpmn:sequenceFlow id="Flow_11.1_5" sourceRef="Node_11.1_data" targetRef="Node_11.1_catalog" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_6" sourceRef="Node_11.1_catalog" targetRef="Node_11.1_choose"/>
+    <bpmn:sequenceFlow id="Flow_11.1_7" sourceRef="Node_11.1_choose" targetRef="Node_11.1_first"/>
+    <bpmn:sequenceFlow id="Flow_11.1_8" sourceRef="Node_11.1_first" targetRef="Node_11.1_confirm" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_9" sourceRef="Node_11.1_first" targetRef="Node_11.1_submit" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_10" sourceRef="Node_11.1_confirm" targetRef="Node_11.1_submit" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_11" sourceRef="Node_11.1_confirm" targetRef="Node_11.1_end" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_12" sourceRef="Node_11.1_submit" targetRef="Node_11.1_bind"/>
+    <bpmn:sequenceFlow id="Flow_11.1_13" sourceRef="Node_11.1_data" targetRef="Node_11.1_nodata" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_14" sourceRef="Node_11.1_nodata" targetRef="Node_11.1_end"/>
+    <bpmn:sequenceFlow id="Flow_11.1_15" sourceRef="Node_11.1_bind" targetRef="Node_11.1_loop"/>
+    <bpmn:sequenceFlow id="Flow_11.1_16" sourceRef="Node_11.1_loop" targetRef="Node_11.1_check"/>
+    <bpmn:sequenceFlow id="Flow_11.1_17" sourceRef="Node_11.1_check" targetRef="Node_11.1_create" name="есть в каталоге и доступен">
+      <bpmn:conditionExpression>есть в каталоге и доступен</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_18" sourceRef="Node_11.1_check" targetRef="Node_11.1_skip" name="уже запущен">
+      <bpmn:conditionExpression>уже запущен</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_19" sourceRef="Node_11.1_check" targetRef="Node_11.1_merge-before-error" name="вне каталога">
+      <bpmn:conditionExpression>вне каталога</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_20" sourceRef="Node_11.1_skip" targetRef="Node_11.1_done"/>
+    <bpmn:sequenceFlow id="Flow_11.1_21" sourceRef="Node_11.1_error" targetRef="Node_11.1_done"/>
+    <bpmn:sequenceFlow id="Flow_11.1_22" sourceRef="Node_11.1_done" targetRef="Node_11.1_more"/>
+    <bpmn:sequenceFlow id="Flow_11.1_23" sourceRef="Node_11.1_more" targetRef="Node_11.1_loop" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_24" sourceRef="Node_11.1_more" targetRef="Node_11.1_ready_open" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_25" sourceRef="Node_11.1_open" targetRef="Node_11.1_reprice"/>
+    <bpmn:sequenceFlow id="Flow_11.1_26" sourceRef="Node_11.1_reprice" targetRef="Node_11.1_merge-before-closed"/>
+    <bpmn:sequenceFlow id="Flow_11.1_27" sourceRef="Node_11.1_closed" targetRef="Node_11.1_resolve" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_28" sourceRef="Node_11.1_report" targetRef="Node_11.1_end"/>
+    <bpmn:sequenceFlow id="Flow_11.1_29" sourceRef="Node_11.1_create" targetRef="Node_11.1_created"/>
+    <bpmn:sequenceFlow id="Flow_11.1_30" sourceRef="Node_11.1_created" targetRef="Node_11.1_done" name="рынок создан">
+      <bpmn:conditionExpression>рынок создан</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_31" sourceRef="Node_11.1_created" targetRef="Node_11.1_merge-before-error" name="ошибка">
+      <bpmn:conditionExpression>ошибка</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_32" sourceRef="Node_11.1_merge-before-error" targetRef="Node_11.1_error"/>
+    <bpmn:sequenceFlow id="Flow_11.1_33" sourceRef="Node_11.1_closed" targetRef="Node_11.1_out" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_34" sourceRef="Node_11.1_resolve" targetRef="Node_11.1_out"/>
+    <bpmn:sequenceFlow id="Flow_11.1_35" sourceRef="Node_11.1_out" targetRef="Node_11.1_report"/>
+    <bpmn:sequenceFlow id="Flow_11.1_36" sourceRef="Node_11.1_auto_reset" targetRef="Node_11.1_auto_launch"/>
+    <bpmn:sequenceFlow id="Flow_11.1_37" sourceRef="Node_11.1_auto_launch" targetRef="Node_11.1_auto_done"/>
+    <bpmn:sequenceFlow id="Flow_11.1_38" sourceRef="Node_11.1_auto_done" targetRef="Node_11.1_merge-before-auto_finish" name="да, модель обновлена и расчёт предложен при завершении">
+      <bpmn:conditionExpression>да, модель обновлена и расчёт предложен при завершении</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_39" sourceRef="Node_11.1_auto_done" targetRef="Node_11.1_merge-before-auto_finish" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_40" sourceRef="Node_11.1_merge-before-auto_finish" targetRef="Node_11.1_auto_finish"/>
+    <bpmn:sequenceFlow id="Flow_11.1_41" sourceRef="Node_11.1_auto_finish" targetRef="Node_11.1_end"/>
+    <bpmn:sequenceFlow id="Flow_11.1_42" sourceRef="Node_11.1_ready_open" targetRef="Node_11.1_open" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_43" sourceRef="Node_11.1_ready_open" targetRef="Node_11.1_merge-before-closed" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_11.1_44" sourceRef="Node_11.1_merge-before-closed" targetRef="Node_11.1_closed"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_11.1" name="11.1 · Запустить рынки живого турнира">
+    <bpmndi:BPMNPlane id="Plane_11.1" bpmnElement="Collaboration_11.1">
+      <bpmndi:BPMNShape id="DI_Participant_11.1" bpmnElement="Participant_11.1" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="1840" height="4350"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_11.1_0" bpmnElement="Lane_11.1_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="352" height="4320"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_11.1_1" bpmnElement="Lane_11.1_1" isHorizontal="false">
+        <dc:Bounds x="384" y="46" width="352" height="4320"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_11.1_2" bpmnElement="Lane_11.1_2" isHorizontal="false">
+        <dc:Bounds x="736" y="46" width="128" height="4320"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_11.1_3" bpmnElement="Lane_11.1_3" isHorizontal="false">
+        <dc:Bounds x="864" y="46" width="656" height="4320"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_11.1_4" bpmnElement="Lane_11.1_4" isHorizontal="false">
+        <dc:Bounds x="1520" y="46" width="352" height="4320"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_s" bpmnElement="Node_11.1_s">
+        <dc:Bounds x="1176" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_mode" bpmnElement="Node_11.1_mode" isMarkerVisible="false">
+        <dc:Bounds x="1072" y="230" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1115.2" y="262" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_auto_reset" bpmnElement="Node_11.1_auto_reset">
+        <dc:Bounds x="1064" y="422" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_auto_launch" bpmnElement="Node_11.1_auto_launch">
+        <dc:Bounds x="1064" y="558" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_auto_done" bpmnElement="Node_11.1_auto_done" isMarkerVisible="false">
+        <dc:Bounds x="1232" y="734" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1275.2" y="774" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_merge-before-auto_finish" bpmnElement="Node_11.1_merge-before-auto_finish" isMarkerVisible="false">
+        <dc:Bounds x="1336" y="998" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_auto_finish" bpmnElement="Node_11.1_auto_finish">
+        <dc:Bounds x="1064" y="1118" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_list" bpmnElement="Node_11.1_list">
+        <dc:Bounds x="432" y="422" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_pick" bpmnElement="Node_11.1_pick">
+        <dc:Bounds x="80" y="574" width="256" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_data" bpmnElement="Node_11.1_data" isMarkerVisible="false">
+        <dc:Bounds x="912" y="710" width="240" height="160"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="955.2" y="758" width="153.6" height="64"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_nodata" bpmnElement="Node_11.1_nodata">
+        <dc:Bounds x="912" y="974" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_catalog" bpmnElement="Node_11.1_catalog">
+        <dc:Bounds x="432" y="966" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_choose" bpmnElement="Node_11.1_choose">
+        <dc:Bounds x="80" y="1118" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_first" bpmnElement="Node_11.1_first" isMarkerVisible="false">
+        <dc:Bounds x="440" y="1270" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="483.2" y="1310" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_confirm" bpmnElement="Node_11.1_confirm" isMarkerVisible="false">
+        <dc:Bounds x="88" y="1478" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="131.2" y="1510" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_submit" bpmnElement="Node_11.1_submit" isMarkerVisible="false">
+        <dc:Bounds x="1176" y="1670" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_bind" bpmnElement="Node_11.1_bind">
+        <dc:Bounds x="1064" y="1758" width="256" height="112"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_loop" bpmnElement="Node_11.1_loop" isMarkerVisible="false">
+        <dc:Bounds x="1176" y="1926" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_check" bpmnElement="Node_11.1_check" isMarkerVisible="false">
+        <dc:Bounds x="1072" y="2014" width="240" height="144"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1115.2" y="2062" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_create" bpmnElement="Node_11.1_create">
+        <dc:Bounds x="1568" y="2254" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_created" bpmnElement="Node_11.1_created" isMarkerVisible="false">
+        <dc:Bounds x="1072" y="2406" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1115.2" y="2438" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_skip" bpmnElement="Node_11.1_skip">
+        <dc:Bounds x="1064" y="2262" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_merge-before-error" bpmnElement="Node_11.1_merge-before-error" isMarkerVisible="false">
+        <dc:Bounds x="1176" y="2614" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_error" bpmnElement="Node_11.1_error">
+        <dc:Bounds x="1064" y="2702" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_done" bpmnElement="Node_11.1_done" isMarkerVisible="false">
+        <dc:Bounds x="1176" y="2838" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_more" bpmnElement="Node_11.1_more" isMarkerVisible="false">
+        <dc:Bounds x="1072" y="2926" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1115.2" y="2958" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_ready_open" bpmnElement="Node_11.1_ready_open" isMarkerVisible="false">
+        <dc:Bounds x="1072" y="3134" width="240" height="96"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1115.2" y="3166" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_open" bpmnElement="Node_11.1_open">
+        <dc:Bounds x="1064" y="3326" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_reprice" bpmnElement="Node_11.1_reprice">
+        <dc:Bounds x="1064" y="3478" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_merge-before-closed" bpmnElement="Node_11.1_merge-before-closed" isMarkerVisible="false">
+        <dc:Bounds x="1176" y="3614" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_closed" bpmnElement="Node_11.1_closed" isMarkerVisible="false">
+        <dc:Bounds x="1072" y="3702" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1115.2" y="3726" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_resolve" bpmnElement="Node_11.1_resolve">
+        <dc:Bounds x="1064" y="3878" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_out" bpmnElement="Node_11.1_out" isMarkerVisible="false">
+        <dc:Bounds x="544" y="4014" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_report" bpmnElement="Node_11.1_report">
+        <dc:Bounds x="432" y="4102" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_11.1_end" bpmnElement="Node_11.1_end">
+        <dc:Bounds x="784" y="4254" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_0" bpmnElement="Flow_11.1_0">
+        <di:waypoint x="1192" y="174"/>
+        <di:waypoint x="1192" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_1" bpmnElement="Flow_11.1_1">
+        <di:waypoint x="1072" y="278"/>
+        <di:waypoint x="560" y="278"/>
+        <di:waypoint x="560" y="422"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="886" y="284" width="132" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_2" bpmnElement="Flow_11.1_2">
+        <di:waypoint x="1192" y="326"/>
+        <di:waypoint x="1192" y="422"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1198" y="360.5" width="140" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_3" bpmnElement="Flow_11.1_3">
+        <di:waypoint x="560" y="502"/>
+        <di:waypoint x="560" y="606"/>
+        <di:waypoint x="336" y="606"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_4" bpmnElement="Flow_11.1_4">
+        <di:waypoint x="336" y="622"/>
+        <di:waypoint x="1032" y="622"/>
+        <di:waypoint x="1032" y="710"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_5" bpmnElement="Flow_11.1_5">
+        <di:waypoint x="912" y="790"/>
+        <di:waypoint x="560" y="790"/>
+        <di:waypoint x="560" y="966"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="781" y="796" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_6" bpmnElement="Flow_11.1_6">
+        <di:waypoint x="560" y="1062"/>
+        <di:waypoint x="560" y="1166"/>
+        <di:waypoint x="336" y="1166"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_7" bpmnElement="Flow_11.1_7">
+        <di:waypoint x="208" y="1214"/>
+        <di:waypoint x="208" y="1326"/>
+        <di:waypoint x="440" y="1326"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_8" bpmnElement="Flow_11.1_8">
+        <di:waypoint x="560" y="1382"/>
+        <di:waypoint x="560" y="1526"/>
+        <di:waypoint x="328" y="1526"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="566" y="1440.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_9" bpmnElement="Flow_11.1_9">
+        <di:waypoint x="680" y="1326"/>
+        <di:waypoint x="1192" y="1326"/>
+        <di:waypoint x="1192" y="1670"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="777" y="1332" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_10" bpmnElement="Flow_11.1_10">
+        <di:waypoint x="208" y="1574"/>
+        <di:waypoint x="208" y="1686"/>
+        <di:waypoint x="1176" y="1686"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="214" y="1616.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_11" bpmnElement="Flow_11.1_11">
+        <di:waypoint x="192" y="1567.6"/>
+        <di:waypoint x="192" y="4270"/>
+        <di:waypoint x="784" y="4270"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="198" y="1746.1" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_12" bpmnElement="Flow_11.1_12">
+        <di:waypoint x="1192" y="1702"/>
+        <di:waypoint x="1192" y="1758"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_13" bpmnElement="Flow_11.1_13">
+        <di:waypoint x="1032" y="870"/>
+        <di:waypoint x="1032" y="974"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1038" y="904.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_14" bpmnElement="Flow_11.1_14">
+        <di:waypoint x="1040" y="1054"/>
+        <di:waypoint x="1040" y="1310"/>
+        <di:waypoint x="1840" y="1310"/>
+        <di:waypoint x="1840" y="4270"/>
+        <di:waypoint x="816" y="4270"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_15" bpmnElement="Flow_11.1_15">
+        <di:waypoint x="1192" y="1870"/>
+        <di:waypoint x="1192" y="1926"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_16" bpmnElement="Flow_11.1_16">
+        <di:waypoint x="1192" y="1958"/>
+        <di:waypoint x="1192" y="2014"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_17" bpmnElement="Flow_11.1_17">
+        <di:waypoint x="1312" y="2086"/>
+        <di:waypoint x="1696" y="2086"/>
+        <di:waypoint x="1696" y="2254"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1361.5" y="2092" width="141" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_18" bpmnElement="Flow_11.1_18">
+        <di:waypoint x="1192" y="2158"/>
+        <di:waypoint x="1192" y="2262"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1198" y="2192.5" width="119" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_19" bpmnElement="Flow_11.1_19">
+        <di:waypoint x="1072" y="2086"/>
+        <di:waypoint x="1048" y="2086"/>
+        <di:waypoint x="1048" y="2630"/>
+        <di:waypoint x="1176" y="2630"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1054" y="2192" width="89" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_20" bpmnElement="Flow_11.1_20">
+        <di:waypoint x="1064" y="2302"/>
+        <di:waypoint x="1032" y="2302"/>
+        <di:waypoint x="1032" y="2854"/>
+        <di:waypoint x="1176" y="2854"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_21" bpmnElement="Flow_11.1_21">
+        <di:waypoint x="1192" y="2782"/>
+        <di:waypoint x="1192" y="2838"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_22" bpmnElement="Flow_11.1_22">
+        <di:waypoint x="1192" y="2870"/>
+        <di:waypoint x="1192" y="2926"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_23" bpmnElement="Flow_11.1_23">
+        <di:waypoint x="1072" y="2982"/>
+        <di:waypoint x="1016" y="2982"/>
+        <di:waypoint x="1016" y="1942"/>
+        <di:waypoint x="1176" y="1942"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1022" y="2896.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_24" bpmnElement="Flow_11.1_24">
+        <di:waypoint x="1192" y="3038"/>
+        <di:waypoint x="1192" y="3134"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1198" y="3072.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_25" bpmnElement="Flow_11.1_25">
+        <di:waypoint x="1192" y="3422"/>
+        <di:waypoint x="1192" y="3478"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_26" bpmnElement="Flow_11.1_26">
+        <di:waypoint x="1192" y="3558"/>
+        <di:waypoint x="1192" y="3614"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_27" bpmnElement="Flow_11.1_27">
+        <di:waypoint x="1192" y="3782"/>
+        <di:waypoint x="1192" y="3878"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1198" y="3816.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_28" bpmnElement="Flow_11.1_28">
+        <di:waypoint x="688" y="4150"/>
+        <di:waypoint x="800" y="4150"/>
+        <di:waypoint x="800" y="4254"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_29" bpmnElement="Flow_11.1_29">
+        <di:waypoint x="1696" y="2350"/>
+        <di:waypoint x="1696" y="2446"/>
+        <di:waypoint x="1277.71" y="2446"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_30" bpmnElement="Flow_11.1_30">
+        <di:waypoint x="1312" y="2462"/>
+        <di:waypoint x="1336" y="2462"/>
+        <di:waypoint x="1336" y="2854"/>
+        <di:waypoint x="1208" y="2854"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1342" y="2544.5" width="123" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_31" bpmnElement="Flow_11.1_31">
+        <di:waypoint x="1192" y="2518"/>
+        <di:waypoint x="1192" y="2614"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1198" y="2552.5" width="76" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_32" bpmnElement="Flow_11.1_32">
+        <di:waypoint x="1192" y="2646"/>
+        <di:waypoint x="1192" y="2702"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_33" bpmnElement="Flow_11.1_33">
+        <di:waypoint x="1072" y="3742"/>
+        <di:waypoint x="520" y="3742"/>
+        <di:waypoint x="520" y="4030"/>
+        <di:waypoint x="544" y="4030"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="913" y="3748" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_34" bpmnElement="Flow_11.1_34">
+        <di:waypoint x="1064" y="3918"/>
+        <di:waypoint x="560" y="3918"/>
+        <di:waypoint x="560" y="4014"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_35" bpmnElement="Flow_11.1_35">
+        <di:waypoint x="560" y="4046"/>
+        <di:waypoint x="560" y="4102"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_36" bpmnElement="Flow_11.1_36">
+        <di:waypoint x="1192" y="502"/>
+        <di:waypoint x="1192" y="558"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_37" bpmnElement="Flow_11.1_37">
+        <di:waypoint x="1320" y="606"/>
+        <di:waypoint x="1352" y="606"/>
+        <di:waypoint x="1352" y="734"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_38" bpmnElement="Flow_11.1_38">
+        <di:waypoint x="1352" y="846"/>
+        <di:waypoint x="1352" y="998"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1358" y="896" width="249" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_39" bpmnElement="Flow_11.1_39">
+        <di:waypoint x="1336" y="838.53"/>
+        <di:waypoint x="1336" y="982"/>
+        <di:waypoint x="1312" y="982"/>
+        <di:waypoint x="1312" y="1014"/>
+        <di:waypoint x="1336" y="1014"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1284" y="857.03" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_40" bpmnElement="Flow_11.1_40">
+        <di:waypoint x="1352" y="1030"/>
+        <di:waypoint x="1352" y="1166"/>
+        <di:waypoint x="1320" y="1166"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_41" bpmnElement="Flow_11.1_41">
+        <di:waypoint x="1192" y="1214"/>
+        <di:waypoint x="1192" y="1294"/>
+        <di:waypoint x="1856" y="1294"/>
+        <di:waypoint x="1856" y="4302"/>
+        <di:waypoint x="800" y="4302"/>
+        <di:waypoint x="800" y="4286"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_42" bpmnElement="Flow_11.1_42">
+        <di:waypoint x="1192" y="3230"/>
+        <di:waypoint x="1192" y="3326"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1198" y="3264.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_43" bpmnElement="Flow_11.1_43">
+        <di:waypoint x="1072" y="3182"/>
+        <di:waypoint x="1048" y="3182"/>
+        <di:waypoint x="1048" y="3630"/>
+        <di:waypoint x="1176" y="3630"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1054" y="3272.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11.1_44" bpmnElement="Flow_11.1_44">
+        <di:waypoint x="1192" y="3646"/>
+        <di:waypoint x="1192" y="3702"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

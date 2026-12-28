@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="752" height="648" viewBox="0 0 752 648" role="img" aria-labelledby="title">
-<title id="title">06-results Результаты игроков · Дорожки ответственности</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="648" viewBox="0 0 752 648" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 06-results Результаты игроков · Дорожки ответственности</title>
 <style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
 .lane-label{font-size:16px;font-weight:650}
 .node-label{font-size:16px;font-weight:600}
@@ -14,18 +14,27 @@
 .action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
 .call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
 .decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
-.merge{fill:#edeaff;stroke:#8b7ee0}</style>
-<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
 <rect width="100%" height="100%" fill="#fafbff"/>
-<g data-lane="Хранилище PokerCraft"><rect x="32" y="16" width="688" height="600" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Хранилище PokerCraft</text></g>
+<g data-lane="Хранилище PokerCraft"><rect x="32" y="16" width="688" height="600" fill="#fff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#efedff" stroke="#d4daeb"/><g transform="translate(58 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M-8 -6h16v10H-8z M0 4v3 M-4 7h8" fill="none" stroke="#6351ca" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="390" y="46" dominant-baseline="central">Хранилище PokerCraft</text></g>
 <path class="halo" d="M376 240L376 366Q376 376 366 376L336 376"/><path data-edge="9" data-from="all" data-to="paid" class="flow" d="M376 240L376 366Q376 376 366 376L336 376"><title>да, --all</title></path>
 <path class="halo" d="M392 231.47L392 366Q392 376 402 376L416 376"/><path data-edge="10" data-from="all" data-to="tracked" class="flow" d="M392 231.47L392 366Q392 376 402 376L416 376"><title>нет</title></path>
 <path class="halo" d="M208 416L208 494Q208 504 218 504L248 504"/><path data-edge="11" data-from="paid" data-to="next" class="flow" d="M208 416L208 494Q208 504 218 504L248 504"><title>paid → next</title></path>
 <path class="halo" d="M544 416L544 494Q544 504 534 504L504 504"/><path data-edge="12" data-from="tracked" data-to="next" class="flow" d="M544 416L544 494Q544 504 534 504L504 504"><title>tracked → next</title></path>
 <g data-guard="9"><rect x="304" y="294.5" width="82" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="345" y="306" dominant-baseline="central">да, --all</text></g>
 <g data-guard="10"><rect x="379.35" y="252.65" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="402.35" y="264.15" dominant-baseline="central">нет</text></g>
-<g data-node="all" data-responsibility="Хранилище PokerCraft"><title>Выбраны все оплаченные результаты? · Хранилище PokerCraft</title><polygon class="decision" points="376,112 496,176 376,240 256,176"/><text class="node-label question" x="376" y="155" dominant-baseline="central">Выбраны все</text><text class="node-label question" x="376" y="174" dominant-baseline="central">оплаченные</text><text class="node-label question" x="376" y="193" dominant-baseline="central">результаты?</text></g>
-<g data-node="paid" data-responsibility="Хранилище PokerCraft"><title>Сохранить все оплаченные результаты · Хранилище PokerCraft</title><rect class="action" x="80" y="336" width="256" height="80" rx="16"/><text class="node-label" x="208" y="364" dominant-baseline="central">Сохранить все</text><text class="node-label" x="208" y="384" dominant-baseline="central">оплаченные результаты</text></g>
-<g data-node="tracked" data-responsibility="Хранилище PokerCraft"><title>Сохранить результаты выбранных игроков · Хранилище PokerCraft</title><rect class="action" x="416" y="336" width="256" height="80" rx="16"/><text class="node-label" x="544" y="364" dominant-baseline="central">Сохранить результаты</text><text class="node-label" x="544" y="384" dominant-baseline="central">выбранных игроков</text></g>
+<g data-node="all" data-responsibility="Хранилище PokerCraft" data-bpmn="exclusiveGateway"><title>Выбраны все оплаченные результаты? · Хранилище PokerCraft</title><polygon class="decision" points="376,112 496,176 376,240 256,176"/><path data-symbol="xor" d="M370.5 126l11 11m0 -11l-11 11" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/><text class="node-label question" x="376" y="159" dominant-baseline="central">Выбраны все</text><text class="node-label question" x="376" y="177" dominant-baseline="central">оплаченные</text><text class="node-label question" x="376" y="195" dominant-baseline="central">результаты?</text></g>
+<g data-node="paid" data-responsibility="Хранилище PokerCraft" data-bpmn="task"><title>Сохранить все оплаченные результаты · Хранилище PokerCraft</title><rect class="action" x="80" y="336" width="256" height="80" rx="12"/><text class="node-label" x="208" y="364" dominant-baseline="central">Сохранить все</text><text class="node-label" x="208" y="384" dominant-baseline="central">оплаченные результаты</text></g>
+<g data-node="tracked" data-responsibility="Хранилище PokerCraft" data-bpmn="task"><title>Сохранить результаты выбранных игроков · Хранилище PokerCraft</title><rect class="action" x="416" y="336" width="256" height="80" rx="12"/><text class="node-label" x="544" y="364" dominant-baseline="central">Сохранить результаты</text><text class="node-label" x="544" y="384" dominant-baseline="central">выбранных игроков</text></g>
 <g data-node="next" data-portal="tournaments" data-responsibility="Хранилище PokerCraft"><title>Обработка турниров → Проверить список</title><rect class="portal" x="248" y="472" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 492h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="490" style="fill:#225ca9" dominant-baseline="central">Обработка турниров</text><text class="node-label" x="376" y="513" dominant-baseline="central">Проверить список</text></g>
 </svg>

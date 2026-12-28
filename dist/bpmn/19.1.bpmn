@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_19.1" targetNamespace="https://uroborostale.github.io/atlas/bpmn/19.1" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_19.1">
+    <bpmn:participant id="Participant_19.1" name="19.1 · Прогон симулятора маркет-мейкера" processRef="Process_19.1"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_19.1" name="19.1 · Прогон симулятора маркет-мейкера" isExecutable="false">
+    <bpmn:documentation>Пользователь запрашивает список или запускает сценарий через CLI. Администратор открывает вкладку «Симулятор» или запускает на ней прогон.
+
+Сценарий, seed и длительность. При запуске с сайта используются глобальные параметры мейкера с поправками на один прогон. В CLI можно передать параметры через --set и запросить полный JSON.
+
+Список сценариев, отчёт с метриками или сообщение об ошибке. Успешный запуск с сайта фиксируется действием sim.run.
+
+Веб-интерфейс получает описание доступных сценариев и параметров с сервера и повторно использует его. Сервер проверяет выбранный сценарий, длительность от 60 до 7200 с и названия параметров. Поправки применяются только к прогону.
+
+Сайт запускает отдельный процесс python -I с переменной PATH. Параметры подключения к базе туда не передаются. Во время симуляции запрещены подключения через Python-сокеты. Ошибка процесса или ожидание свыше 120 с прерывают веб-запуск.
+
+Симулятор использует свою книгу с приоритетом цены и времени, частичные исполнения, задержки и модель участников. Котировки планируются по стратегии из модуля 13.
+
+Сайт показывает метрики и графики. CLI по умолчанию печатает сокращённые метрики в JSON, а с --json выводит полный результат.
+
+Источник — sim.py:87–100, 610–617, 675–718, server.py:347–384, web/app.js:1592–1647.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_19.1">
+      <bpmn:lane id="Lane_19.1_0" name="Логика процесса">
+        <bpmn:flowNodeRef>Node_19.1_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_d1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_d4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_m3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_z</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_where</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_19.1_1" name="CLI симулятора">
+        <bpmn:flowNodeRef>Node_19.1_a</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_m1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_cliReport</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_cliError</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_full</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_19.1_2" name="Сервер маркетов">
+        <bpmn:flowNodeRef>Node_19.1_b</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_d2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_c</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_h</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_meta</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_webResult</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_request</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_19.1_3" name="Интерфейс маркетов">
+        <bpmn:flowNodeRef>Node_19.1_mf</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_f</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_i</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_display</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_params</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_19.1_4" name="Симулятор">
+        <bpmn:flowNodeRef>Node_19.1_e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_d3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_19.1_g</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_19.1_s">
+      <bpmn:outgoing>Flow_19.1_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Node_19.1_d1" name="Что запрошено?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_19.1_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_19.1_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_19.1_6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_19.1_12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_19.1_a" name="Вывести перечень сценариев в JSON">
+      <bpmn:incoming>Flow_19.1_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="Node_19.1_b" name="Проверить сценарий, длительность и поправки к параметрам мейкера">
+      <bpmn:incoming>Flow_19.1_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_19.1_d2" name="Параметры сайта допустимы?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_19.1_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_9</bpmn:outgoing>
+      <bpmn:outgoing>Flow_19.1_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_19.1_c" name="Запустить отдельный процесс с лимитом 120 с">
+      <bpmn:incoming>Flow_19.1_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Node_19.1_d" name="Разобрать аргументы запуска">
+      <bpmn:incoming>Flow_19.1_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_19.1_m1" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_19.1_11</bpmn:incoming>
+      <bpmn:incoming>Flow_19.1_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_19.1_e" name="Смоделировать рынок и работу мейкера">
+      <bpmn:incoming>Flow_19.1_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_15</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_19.1_d3" name="Прогон завершён успешно?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_19.1_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_16</bpmn:outgoing>
+      <bpmn:outgoing>Flow_19.1_17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_19.1_mf" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_19.1_10</bpmn:incoming>
+      <bpmn:incoming>Flow_19.1_28</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_29</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_19.1_f" name="Показать ошибку веб-запуска">
+      <bpmn:incoming>Flow_19.1_29</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_30</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="Node_19.1_g" name="Сформировать отчёт о прогоне">
+      <bpmn:incoming>Flow_19.1_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_21</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Node_19.1_d4" name="Запуск с сайта?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_19.1_21</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_22</bpmn:outgoing>
+      <bpmn:outgoing>Flow_19.1_24</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Node_19.1_h" name="Записать аудит sim.run">
+      <bpmn:incoming>Flow_19.1_27</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_31</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Node_19.1_i" name="Показать показатели и графики">
+      <bpmn:incoming>Flow_19.1_31</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_32</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_19.1_m3" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_19.1_2</bpmn:incoming>
+      <bpmn:incoming>Flow_19.1_5</bpmn:incoming>
+      <bpmn:incoming>Flow_19.1_19</bpmn:incoming>
+      <bpmn:incoming>Flow_19.1_23</bpmn:incoming>
+      <bpmn:incoming>Flow_19.1_30</bpmn:incoming>
+      <bpmn:incoming>Flow_19.1_32</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_33</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Node_19.1_z">
+      <bpmn:incoming>Flow_19.1_33</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Node_19.1_meta" name="Вернуть список сценариев и описания параметров">
+      <bpmn:incoming>Flow_19.1_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Node_19.1_display" name="Показать доступные сценарии">
+      <bpmn:incoming>Flow_19.1_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_19.1_params" name="Передать параметры прогона серверу">
+      <bpmn:incoming>Flow_19.1_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_19.1_cliReport" name="Вывести сводку или полный JSON">
+      <bpmn:incoming>Flow_19.1_22</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_23</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_19.1_webResult" name="Получен корректный отчёт в срок?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_19.1_26</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_27</bpmn:outgoing>
+      <bpmn:outgoing>Flow_19.1_28</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_19.1_cliError" name="Завершить команду с ошибкой">
+      <bpmn:incoming>Flow_19.1_18</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_19</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_19.1_where" name="Запуск с сайта?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_19.1_17</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_18</bpmn:outgoing>
+      <bpmn:outgoing>Flow_19.1_20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_19.1_full" name="Передать полный отчёт серверу в JSON">
+      <bpmn:incoming>Flow_19.1_24</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_25</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_19.1_request" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_19.1_20</bpmn:incoming>
+      <bpmn:incoming>Flow_19.1_25</bpmn:incoming>
+      <bpmn:outgoing>Flow_19.1_26</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_19.1_0" sourceRef="Node_19.1_s" targetRef="Node_19.1_d1"/>
+    <bpmn:sequenceFlow id="Flow_19.1_1" sourceRef="Node_19.1_d1" targetRef="Node_19.1_a" name="CLI scenarios">
+      <bpmn:conditionExpression>CLI scenarios</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_19.1_2" sourceRef="Node_19.1_a" targetRef="Node_19.1_m3"/>
+    <bpmn:sequenceFlow id="Flow_19.1_3" sourceRef="Node_19.1_d1" targetRef="Node_19.1_meta" name="открытие вкладки">
+      <bpmn:conditionExpression>открытие вкладки</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_19.1_4" sourceRef="Node_19.1_meta" targetRef="Node_19.1_display"/>
+    <bpmn:sequenceFlow id="Flow_19.1_5" sourceRef="Node_19.1_display" targetRef="Node_19.1_m3"/>
+    <bpmn:sequenceFlow id="Flow_19.1_6" sourceRef="Node_19.1_d1" targetRef="Node_19.1_params" name="прогон с сайта">
+      <bpmn:conditionExpression>прогон с сайта</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_19.1_7" sourceRef="Node_19.1_params" targetRef="Node_19.1_b"/>
+    <bpmn:sequenceFlow id="Flow_19.1_8" sourceRef="Node_19.1_b" targetRef="Node_19.1_d2"/>
+    <bpmn:sequenceFlow id="Flow_19.1_9" sourceRef="Node_19.1_d2" targetRef="Node_19.1_c" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_19.1_10" sourceRef="Node_19.1_d2" targetRef="Node_19.1_mf" name="ошибка проверки">
+      <bpmn:conditionExpression>ошибка проверки</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_19.1_11" sourceRef="Node_19.1_c" targetRef="Node_19.1_m1"/>
+    <bpmn:sequenceFlow id="Flow_19.1_12" sourceRef="Node_19.1_d1" targetRef="Node_19.1_m1" name="CLI run">
+      <bpmn:conditionExpression>CLI run</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_19.1_13" sourceRef="Node_19.1_m1" targetRef="Node_19.1_d"/>
+    <bpmn:sequenceFlow id="Flow_19.1_14" sourceRef="Node_19.1_d" targetRef="Node_19.1_e"/>
+    <bpmn:sequenceFlow id="Flow_19.1_15" sourceRef="Node_19.1_e" targetRef="Node_19.1_d3"/>
+    <bpmn:sequenceFlow id="Flow_19.1_16" sourceRef="Node_19.1_d3" targetRef="Node_19.1_g" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_19.1_17" sourceRef="Node_19.1_d3" targetRef="Node_19.1_where" name="сбой">
+      <bpmn:conditionExpression>сбой</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_19.1_18" sourceRef="Node_19.1_where" targetRef="Node_19.1_cliError" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_19.1_19" sourceRef="Node_19.1_cliError" targetRef="Node_19.1_m3"/>
+    <bpmn:sequenceFlow id="Flow_19.1_20" sourceRef="Node_19.1_where" targetRef="Node_19.1_request" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_19.1_21" sourceRef="Node_19.1_g" targetRef="Node_19.1_d4"/>
+    <bpmn:sequenceFlow id="Flow_19.1_22" sourceRef="Node_19.1_d4" targetRef="Node_19.1_cliReport" name="нет">
+      <bpmn:conditionExpression>нет</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_19.1_23" sourceRef="Node_19.1_cliReport" targetRef="Node_19.1_m3"/>
+    <bpmn:sequenceFlow id="Flow_19.1_24" sourceRef="Node_19.1_d4" targetRef="Node_19.1_full" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_19.1_25" sourceRef="Node_19.1_full" targetRef="Node_19.1_request"/>
+    <bpmn:sequenceFlow id="Flow_19.1_26" sourceRef="Node_19.1_request" targetRef="Node_19.1_webResult"/>
+    <bpmn:sequenceFlow id="Flow_19.1_27" sourceRef="Node_19.1_webResult" targetRef="Node_19.1_h" name="да">
+      <bpmn:conditionExpression>да</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_19.1_28" sourceRef="Node_19.1_webResult" targetRef="Node_19.1_mf" name="сбой или тайм-аут">
+      <bpmn:conditionExpression>сбой или тайм-аут</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_19.1_29" sourceRef="Node_19.1_mf" targetRef="Node_19.1_f"/>
+    <bpmn:sequenceFlow id="Flow_19.1_30" sourceRef="Node_19.1_f" targetRef="Node_19.1_m3"/>
+    <bpmn:sequenceFlow id="Flow_19.1_31" sourceRef="Node_19.1_h" targetRef="Node_19.1_i"/>
+    <bpmn:sequenceFlow id="Flow_19.1_32" sourceRef="Node_19.1_i" targetRef="Node_19.1_m3"/>
+    <bpmn:sequenceFlow id="Flow_19.1_33" sourceRef="Node_19.1_m3" targetRef="Node_19.1_z"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_19.1" name="19.1 · Прогон симулятора маркет-мейкера">
+    <bpmndi:BPMNPlane id="Plane_19.1" bpmnElement="Collaboration_19.1">
+      <bpmndi:BPMNShape id="DI_Participant_19.1" bpmnElement="Participant_19.1" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="2416" height="3006"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_19.1_0" bpmnElement="Lane_19.1_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="336" height="2976"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_19.1_1" bpmnElement="Lane_19.1_1" isHorizontal="false">
+        <dc:Bounds x="368" y="46" width="688" height="2976"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_19.1_2" bpmnElement="Lane_19.1_2" isHorizontal="false">
+        <dc:Bounds x="1056" y="46" width="352" height="2976"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_19.1_3" bpmnElement="Lane_19.1_3" isHorizontal="false">
+        <dc:Bounds x="1408" y="46" width="688" height="2976"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_19.1_4" bpmnElement="Lane_19.1_4" isHorizontal="false">
+        <dc:Bounds x="2096" y="46" width="352" height="2976"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_s" bpmnElement="Node_19.1_s">
+        <dc:Bounds x="184" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_d1" bpmnElement="Node_19.1_d1" isMarkerVisible="false">
+        <dc:Bounds x="80" y="230" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="123.2" y="254" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_a" bpmnElement="Node_19.1_a">
+        <dc:Bounds x="584" y="462" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_b" bpmnElement="Node_19.1_b">
+        <dc:Bounds x="1104" y="606" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_d2" bpmnElement="Node_19.1_d2" isMarkerVisible="false">
+        <dc:Bounds x="1112" y="758" width="240" height="128"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1155.2" y="798" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_c" bpmnElement="Node_19.1_c">
+        <dc:Bounds x="1104" y="982" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_d" bpmnElement="Node_19.1_d">
+        <dc:Bounds x="584" y="1206" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_m1" bpmnElement="Node_19.1_m1" isMarkerVisible="false">
+        <dc:Bounds x="696" y="1118" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_e" bpmnElement="Node_19.1_e">
+        <dc:Bounds x="2144" y="1342" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_d3" bpmnElement="Node_19.1_d3" isMarkerVisible="false">
+        <dc:Bounds x="2152" y="1478" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="2195.2" y="1510" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_mf" bpmnElement="Node_19.1_mf" isMarkerVisible="false">
+        <dc:Bounds x="1736" y="2518" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_f" bpmnElement="Node_19.1_f">
+        <dc:Bounds x="1792" y="2622" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_g" bpmnElement="Node_19.1_g">
+        <dc:Bounds x="2144" y="1686" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_d4" bpmnElement="Node_19.1_d4" isMarkerVisible="false">
+        <dc:Bounds x="80" y="1862" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="123.2" y="1886" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_h" bpmnElement="Node_19.1_h">
+        <dc:Bounds x="1104" y="2502" width="256" height="64"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_i" bpmnElement="Node_19.1_i">
+        <dc:Bounds x="1456" y="2622" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_m3" bpmnElement="Node_19.1_m3" isMarkerVisible="false">
+        <dc:Bounds x="152" y="2758" width="96" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_z" bpmnElement="Node_19.1_z">
+        <dc:Bounds x="184" y="2910" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_meta" bpmnElement="Node_19.1_meta">
+        <dc:Bounds x="1104" y="454" width="256" height="96"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_display" bpmnElement="Node_19.1_display">
+        <dc:Bounds x="1624" y="614" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_params" bpmnElement="Node_19.1_params">
+        <dc:Bounds x="1624" y="462" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_cliReport" bpmnElement="Node_19.1_cliReport">
+        <dc:Bounds x="416" y="2038" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_webResult" bpmnElement="Node_19.1_webResult" isMarkerVisible="false">
+        <dc:Bounds x="1112" y="2262" width="240" height="144"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1155.2" y="2310" width="153.6" height="48"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_cliError" bpmnElement="Node_19.1_cliError">
+        <dc:Bounds x="584" y="1862" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_where" bpmnElement="Node_19.1_where" isMarkerVisible="false">
+        <dc:Bounds x="80" y="1686" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="123.2" y="1710" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_full" bpmnElement="Node_19.1_full">
+        <dc:Bounds x="752" y="2038" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_19.1_request" bpmnElement="Node_19.1_request" isMarkerVisible="false">
+        <dc:Bounds x="1216" y="2174" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_0" bpmnElement="Flow_19.1_0">
+        <di:waypoint x="200" y="174"/>
+        <di:waypoint x="200" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_1" bpmnElement="Flow_19.1_1">
+        <di:waypoint x="200" y="310"/>
+        <di:waypoint x="200" y="502"/>
+        <di:waypoint x="584" y="502"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="206" y="392.5" width="122" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_2" bpmnElement="Flow_19.1_2">
+        <di:waypoint x="584" y="518"/>
+        <di:waypoint x="64" y="518"/>
+        <di:waypoint x="64" y="2734"/>
+        <di:waypoint x="184" y="2734"/>
+        <di:waypoint x="184" y="2774"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_3" bpmnElement="Flow_19.1_3">
+        <di:waypoint x="320" y="270"/>
+        <di:waypoint x="1232" y="270"/>
+        <di:waypoint x="1232" y="454"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="369" y="276" width="158" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_4" bpmnElement="Flow_19.1_4">
+        <di:waypoint x="1360" y="502"/>
+        <di:waypoint x="1600" y="502"/>
+        <di:waypoint x="1600" y="654"/>
+        <di:waypoint x="1624" y="654"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_5" bpmnElement="Flow_19.1_5">
+        <di:waypoint x="1752" y="694"/>
+        <di:waypoint x="1752" y="1518"/>
+        <di:waypoint x="48" y="1518"/>
+        <di:waypoint x="48" y="2806"/>
+        <di:waypoint x="152" y="2806"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_6" bpmnElement="Flow_19.1_6">
+        <di:waypoint x="272" y="254"/>
+        <di:waypoint x="1752" y="254"/>
+        <di:waypoint x="1752" y="462"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="558" y="221" width="132" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_7" bpmnElement="Flow_19.1_7">
+        <di:waypoint x="1624" y="518"/>
+        <di:waypoint x="1384" y="518"/>
+        <di:waypoint x="1384" y="654"/>
+        <di:waypoint x="1360" y="654"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_8" bpmnElement="Flow_19.1_8">
+        <di:waypoint x="1232" y="702"/>
+        <di:waypoint x="1232" y="758"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_9" bpmnElement="Flow_19.1_9">
+        <di:waypoint x="1232" y="886"/>
+        <di:waypoint x="1232" y="982"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1238" y="920.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_10" bpmnElement="Flow_19.1_10">
+        <di:waypoint x="1352" y="822"/>
+        <di:waypoint x="1792" y="822"/>
+        <di:waypoint x="1792" y="2534"/>
+        <di:waypoint x="1768" y="2534"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1413.5" y="828" width="149" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_11" bpmnElement="Flow_19.1_11">
+        <di:waypoint x="1232" y="1062"/>
+        <di:waypoint x="1232" y="1134"/>
+        <di:waypoint x="728" y="1134"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_12" bpmnElement="Flow_19.1_12">
+        <di:waypoint x="184" y="304.67"/>
+        <di:waypoint x="184" y="1094"/>
+        <di:waypoint x="712" y="1094"/>
+        <di:waypoint x="712" y="1118"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="190" y="547.17" width="75" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_13" bpmnElement="Flow_19.1_13">
+        <di:waypoint x="712" y="1150"/>
+        <di:waypoint x="712" y="1206"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_14" bpmnElement="Flow_19.1_14">
+        <di:waypoint x="712" y="1286"/>
+        <di:waypoint x="712" y="1382"/>
+        <di:waypoint x="2144" y="1382"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_15" bpmnElement="Flow_19.1_15">
+        <di:waypoint x="2272" y="1422"/>
+        <di:waypoint x="2272" y="1478"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_16" bpmnElement="Flow_19.1_16">
+        <di:waypoint x="2272" y="1590"/>
+        <di:waypoint x="2272" y="1686"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="2278" y="1624.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_17" bpmnElement="Flow_19.1_17">
+        <di:waypoint x="2152" y="1534"/>
+        <di:waypoint x="200" y="1534"/>
+        <di:waypoint x="200" y="1686"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="2036.5" y="1540" width="55" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_18" bpmnElement="Flow_19.1_18">
+        <di:waypoint x="320" y="1726"/>
+        <di:waypoint x="712" y="1726"/>
+        <di:waypoint x="712" y="1862"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="425" y="1732" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_19" bpmnElement="Flow_19.1_19">
+        <di:waypoint x="712" y="1942"/>
+        <di:waypoint x="712" y="2806"/>
+        <di:waypoint x="248" y="2806"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_20" bpmnElement="Flow_19.1_20">
+        <di:waypoint x="272" y="1710"/>
+        <di:waypoint x="1232" y="1710"/>
+        <di:waypoint x="1232" y="2174"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="485" y="1677" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_21" bpmnElement="Flow_19.1_21">
+        <di:waypoint x="2272" y="1766"/>
+        <di:waypoint x="2272" y="1838"/>
+        <di:waypoint x="200" y="1838"/>
+        <di:waypoint x="200" y="1862"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_22" bpmnElement="Flow_19.1_22">
+        <di:waypoint x="200" y="1942"/>
+        <di:waypoint x="200" y="2078"/>
+        <di:waypoint x="416" y="2078"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="206" y="1992.5" width="46" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_23" bpmnElement="Flow_19.1_23">
+        <di:waypoint x="416" y="2094"/>
+        <di:waypoint x="200" y="2094"/>
+        <di:waypoint x="200" y="2758"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_24" bpmnElement="Flow_19.1_24">
+        <di:waypoint x="320" y="1902"/>
+        <di:waypoint x="568" y="1902"/>
+        <di:waypoint x="568" y="2014"/>
+        <di:waypoint x="880" y="2014"/>
+        <di:waypoint x="880" y="2038"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="421" y="1908" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_25" bpmnElement="Flow_19.1_25">
+        <di:waypoint x="880" y="2118"/>
+        <di:waypoint x="880" y="2190"/>
+        <di:waypoint x="1216" y="2190"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_26" bpmnElement="Flow_19.1_26">
+        <di:waypoint x="1232" y="2206"/>
+        <di:waypoint x="1232" y="2262"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_27" bpmnElement="Flow_19.1_27">
+        <di:waypoint x="1232" y="2406"/>
+        <di:waypoint x="1232" y="2502"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1238" y="2440.5" width="38" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_28" bpmnElement="Flow_19.1_28">
+        <di:waypoint x="1352" y="2334"/>
+        <di:waypoint x="1752" y="2334"/>
+        <di:waypoint x="1752" y="2518"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1409" y="2340" width="158" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_29" bpmnElement="Flow_19.1_29">
+        <di:waypoint x="1752" y="2550"/>
+        <di:waypoint x="1752" y="2662"/>
+        <di:waypoint x="1792" y="2662"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_30" bpmnElement="Flow_19.1_30">
+        <di:waypoint x="1920" y="2702"/>
+        <di:waypoint x="1920" y="2870"/>
+        <di:waypoint x="216" y="2870"/>
+        <di:waypoint x="216" y="2838"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_31" bpmnElement="Flow_19.1_31">
+        <di:waypoint x="1360" y="2534"/>
+        <di:waypoint x="1584" y="2534"/>
+        <di:waypoint x="1584" y="2622"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_32" bpmnElement="Flow_19.1_32">
+        <di:waypoint x="1584" y="2702"/>
+        <di:waypoint x="1584" y="2822"/>
+        <di:waypoint x="232" y="2822"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19.1_33" bpmnElement="Flow_19.1_33">
+        <di:waypoint x="200" y="2854"/>
+        <di:waypoint x="200" y="2910"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

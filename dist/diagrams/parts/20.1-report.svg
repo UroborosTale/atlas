@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="312" height="664" viewBox="0 0 312 664" role="img" aria-labelledby="title">
-<title id="title">20.1-report Выпуск отчётов · Ход процесса</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="664" viewBox="0 0 312 664" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 20.1-report Выпуск отчётов · Компактный вид</title>
 <style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
 .lane-label{font-size:16px;font-weight:650}
 .node-label{font-size:16px;font-weight:600}
@@ -14,16 +14,25 @@
 .action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
 .call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
 .decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
-.merge{fill:#edeaff;stroke:#8b7ee0}</style>
-<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
 <rect width="100%" height="100%" fill="#fafbff"/>
 <path class="halo" d="M156 72L156 128"/><path data-edge="22" data-from="m2" data-to="i" class="flow" d="M156 72L156 128"><title>m2 → i</title></path>
 <path class="halo" d="M156 224L156 280"/><path data-edge="23" data-from="i" data-to="j" class="flow" d="M156 224L156 280"><title>i → j</title></path>
 <path class="halo" d="M156 376L156 432"/><path data-edge="24" data-from="j" data-to="m3" class="flow" d="M156 376L156 432"><title>j → m3</title></path>
 <path class="halo" d="M156 464L156 520"/><path data-edge="30" data-from="m3" data-to="z" class="flow" d="M156 464L156 520"><title>m3 → z</title></path>
-<text class="actor" x="156" y="22" dominant-baseline="central"><title>Команда стресс-теста · Серия прогонов</title>Вход</text><g data-node="m2" data-responsibility="Генератор отчётов"><title>Слияние · Генератор отчётов</title><polygon class="merge" points="156,40 172,56 156,72 140,56"/></g>
-<g data-node="i" data-responsibility="Генератор отчётов"><title>Прочитать DIR/raw.json.gz · Генератор отчётов</title><rect class="action" x="28" y="128" width="256" height="96" rx="16"/><text class="actor" x="156" y="151" dominant-baseline="central">Генератор отчётов</text><text class="node-label" x="156" y="175.5" dominant-baseline="central">Прочитать</text><text class="node-label" x="156" y="195.5" dominant-baseline="central">DIR/raw.json.gz</text></g>
-<g data-node="j" data-responsibility="Генератор отчётов"><title>Сформировать отчёты в указанной папке · Генератор отчётов</title><rect class="action" x="28" y="280" width="256" height="96" rx="16"/><text class="actor" x="156" y="303" dominant-baseline="central">Генератор отчётов</text><text class="node-label" x="156" y="327.5" dominant-baseline="central">Сформировать отчёты</text><text class="node-label" x="156" y="347.5" dominant-baseline="central">в указанной папке</text></g>
-<g data-node="m3" data-responsibility="Управление потоком"><title>Слияние · Управление потоком</title><polygon class="merge" points="156,432 172,448 156,464 140,448"/></g>
-<g data-node="z" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="156" cy="536" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="156" cy="536" r="10" fill="#363461"/></g>
+<text class="actor" x="156" y="22" dominant-baseline="central"><title>Команда стресс-теста · Серия прогонов</title>Вход</text><g data-node="m2" data-responsibility="Генератор отчётов" data-bpmn="exclusiveGateway"><title>Слияние · Генератор отчётов</title><polygon class="merge" points="156,40 172,56 156,72 140,56"/><path data-symbol="xor" d="M151.2 51.2l9.6 9.6m0 -9.6l-9.6 9.6" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/></g>
+<g data-node="i" data-responsibility="Генератор отчётов" data-bpmn="serviceTask"><title>Прочитать DIR/raw.json.gz · Генератор отчётов</title><rect class="action" x="28" y="128" width="256" height="96" rx="12"/><path data-symbol="serviceTask" transform="translate(35 134) scale(.86)" d="M6.6 1h2.8l.4 2 1.1.5 1.7-1.1 2 2-1.1 1.7.5 1.1 2 .4v2.8l-2 .4-.5 1.1 1.1 1.7-2 2-1.7-1.1-1.1.5-.4 2H6.6l-.4-2-1.1-.5-1.7 1.1-2-2 1.1-1.7-.5-1.1-2-.4V7.6l2-.4.5-1.1-1.1-1.7 2-2 1.7 1.1 1.1-.5Z M10.7 9a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="actor" x="156" y="151" dominant-baseline="central">Генератор отчётов</text><text class="node-label" x="156" y="175.5" dominant-baseline="central">Прочитать</text><text class="node-label" x="156" y="195.5" dominant-baseline="central">DIR/raw.json.gz</text></g>
+<g data-node="j" data-responsibility="Генератор отчётов" data-bpmn="serviceTask"><title>Сформировать отчёты в указанной папке · Генератор отчётов</title><rect class="action" x="28" y="280" width="256" height="96" rx="12"/><path data-symbol="serviceTask" transform="translate(35 286) scale(.86)" d="M6.6 1h2.8l.4 2 1.1.5 1.7-1.1 2 2-1.1 1.7.5 1.1 2 .4v2.8l-2 .4-.5 1.1 1.1 1.7-2 2-1.7-1.1-1.1.5-.4 2H6.6l-.4-2-1.1-.5-1.7 1.1-2-2 1.1-1.7-.5-1.1-2-.4V7.6l2-.4.5-1.1-1.1-1.7 2-2 1.7 1.1 1.1-.5Z M10.7 9a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="actor" x="156" y="303" dominant-baseline="central">Генератор отчётов</text><text class="node-label" x="156" y="327.5" dominant-baseline="central">Сформировать отчёты</text><text class="node-label" x="156" y="347.5" dominant-baseline="central">в указанной папке</text></g>
+<g data-node="m3" data-responsibility="Управление потоком" data-bpmn="exclusiveGateway"><title>Слияние · Логика процесса</title><polygon class="merge" points="156,432 172,448 156,464 140,448"/><path data-symbol="xor" d="M151.2 443.2l9.6 9.6m0 -9.6l-9.6 9.6" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/></g>
+<g data-node="z" data-responsibility="Управление потоком" data-bpmn="endEvent"><title>Конец · Логика процесса</title><circle cx="156" cy="536" r="16" fill="#fff1f3" stroke="#b83858" stroke-width="4.5"/></g>
 </svg>

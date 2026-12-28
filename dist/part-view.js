@@ -191,7 +191,7 @@ window.AtlasBreakdown = (() => {
     const tabs = el('div','part-tabs');
     const home = button('Обзор','part-tab part-home',()=>change('overview'));
     home.prepend(icon('parts'));
-    const full = button('Полная UML','part-tab part-full',()=>change('full'));
+    const full = button('Вся схема','part-tab part-full',()=>change('full'));
     full.prepend(icon('model'));
     const label = el('label','part-tab part-menu');
     const picker = el('select','part-picker');

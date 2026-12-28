@@ -3,8 +3,8 @@
 
   const unrecorded = 'Не указано в исходных материалах';
   const labels = {
-    section: 'Раздел', process: 'Процесс', model: 'UML-модель', scenario: 'Сценарий',
-    activity: 'Диаграмма деятельности', state: 'Диаграмма состояний',
+    section: 'Раздел', process: 'Процесс', model: 'BPMN-модель', scenario: 'Сценарий',
+    activity: 'Процесс BPMN', state: 'Жизненный цикл',
     current: 'Текущая система', poly: 'Целевой контур Poly',
     call: 'Вызов', data: 'Передача данных', sequence: 'Последовательность', dependency: 'Зависимость'
   };
@@ -200,7 +200,7 @@
       (!filters.section || item.sectionId === filters.section) &&
       (!filters.scope || item.scope === filters.scope) &&
       (!isModels || !filters.kind || item.kind === filters.kind));
-    root.append(heading(isModels ? 'UML-модели' : 'Процессы', isModels
+    root.append(heading(isModels ? 'BPMN-модели' : 'Процессы', isModels
       ? 'Выберите схему, чтобы изучить действия участников и переходы между ними.'
       : 'Кто участвует в процессе, с чего он начинается и чем заканчивается.'), catalogHeader(state.view, state, api),
       el('p', 'status', isModels ? modelsCount(entries.length) : processesCount(entries.length)));
@@ -239,7 +239,7 @@
       });
       root.append(blockGroup('Сквозные сценарии раздела', group('cards', ...cards)));
     }
-    root.append(blockGroup('UML-модели раздела',
+    root.append(blockGroup('BPMN-модели раздела',
       directory(item.modelIds.map(id => data().models.get(id)), true, api)));
   }
 
@@ -384,7 +384,7 @@
       context.append(outcomes);
       panel.append(context, blockGroup('Действия процесса', processBlocks(item, api)));
     } else if (active === 'diagrams') {
-      panel.append(blockGroup('UML-модели', directory(item.modelIds.map(id => data().models.get(id)), true, api)));
+      panel.append(blockGroup('BPMN-модели', directory(item.modelIds.map(id => data().models.get(id)), true, api)));
     } else if (active === 'io') {
       panel.append(facts([['Запускающее событие', item.trigger], ['Входные данные', item.inputs],
         ['Источники входных данных', item.inputSources], ['Выходные данные', item.outputs],
@@ -426,7 +426,7 @@
 
   const nodeNames = {start:'Начало', end:'Завершение', merge:'Слияние', fork:'Разделение', join:'Синхронизация', stop:'Завершение'};
   const nodeKinds = {start:'Начало', end:'Завершение', merge:'Слияние', fork:'Разделение', join:'Синхронизация',
-    stop:'Завершение', action:'Действие', call:'Подпроцесс', decision:'Развилка', state:'Состояние'};
+    stop:'Завершение', action:'Задача', call:'Вызов процесса', decision:'Исключающий шлюз', state:'Состояние'};
   const nodeLabel = node => node[2] || nodeNames[node[1]] || node[0];
 
   function textBlocks(value, caption, variant) {
@@ -469,7 +469,7 @@
           for (const [, target, condition] of next) {
             links.append(el('li', '', [condition, nodeLabel(nodes.get(target) || [target])].filter(Boolean).join(' → ')));
           }
-          detail.append(link(api, 'Открыть UML ' + model.id, 'model', model.id));
+          detail.append(link(api, 'Открыть BPMN ' + model.id, 'model', model.id));
           card.append(detail);
         }
       }
@@ -486,7 +486,7 @@
     const flow = el('div', 'atlas-transition-flow');
     flow.setAttribute('aria-label', 'Связи выбранного блока');
     const navigation = el('nav', 'atlas-node-navigation');
-    navigation.setAttribute('aria-label', 'Блоки UML-модели');
+    navigation.setAttribute('aria-label', 'Блоки BPMN-модели');
     const menu = new Map();
     const scrollKey = 'atlas-focus-' + model.id;
     let active = display.first;
@@ -561,7 +561,7 @@
 
   function transitions(model) {
     const table = el('table');
-    const caption = el('caption', '', 'Переходы UML-модели');
+    const caption = el('caption', '', 'Переходы BPMN-модели');
     const head = el('thead');
     const header = el('tr');
     for (const title of ['Откуда', 'Условие', 'Куда']) {
@@ -586,6 +586,7 @@
   }
 
   const symbols = {
+    download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
     lanes: 'M3 4h18v16H3z M9 4v16 M15 4v16 M3 9h18',
     flow: 'M6 3h12v5H6z M2 16h8v5H2z M14 16h8v5h-8z M12 8v4 M6 16v-4h12v4',
     back: 'M20 12H4m7-7-7 7 7 7',
@@ -802,12 +803,36 @@
 
   function viewer(model, api) {
     const frame = el('section', 'panel uml-panel uml-direct-viewer');
-    frame.setAttribute('aria-label', 'Просмотр UML-модели');
+    const roleBar = group('bpmn-roles');
+    roleBar.setAttribute('aria-label','Перейти к задаче по роли');
+    roleBar.append(group('bpmn-roles-title',readerIcon('owner'),el('span','','Роли')));
+    const roleMenus = new Map();
+    for (const [id,type,label,role] of model.nodes) {
+      if (!role || !['action','decision','call'].includes(type)) continue;
+      if (!roleMenus.has(role)) {
+        const control=el('label','bpmn-role');
+        const menu=el('select','');
+        menu.setAttribute('aria-label',role+' · перейти к шагу');
+        menu.append(new Option(role,''));
+        menu.options[0].disabled=true;
+        menu.addEventListener('change',()=>{
+          const id=menu.value;
+          menu.value='';
+          if (id) select(id);
+        });
+        control.append(el('span','',role),readerIcon('next'),menu);
+        roleMenus.set(role,{control,menu});
+        roleBar.append(control);
+      }
+      roleMenus.get(role).menu.append(new Option(label,id));
+    }
+    roleBar.hidden=!roleMenus.size;
+    frame.setAttribute('aria-label', 'Просмотр BPMN-модели');
     const viewport = el('div', 'uml-viewport');
     viewport.tabIndex = 0;
-    viewport.setAttribute('aria-label', 'UML-схема. Перемещайтесь стрелками или мышью. В режиме «По шагам» можно выбрать любой блок.');
+    viewport.setAttribute('aria-label', 'BPMN-схема. Перемещайтесь стрелками или мышью. В режиме «По шагам» можно выбрать любой блок.');
     const picture = el('img');
-    picture.alt = 'UML-схема «' + model.title + '»';
+    picture.alt = 'BPMN-схема «' + model.title + '»';
     picture.decoding = 'async';
     const laneHeader = el('div', 'uml-lane-header');
     laneHeader.setAttribute('aria-hidden', 'true');
@@ -844,7 +869,7 @@
     let lastPart = restored ? saved.lastPart : mode;
     let navigation;
     const currentPart = () => outline?.parts.find(part=>part.key === mode);
-    let lanes = Boolean(model.flowDiagram && restored && saved.lanes);
+    let lanes = !restored || saved.lanes !== false;
     let focused = Boolean(restored && saved.focus);
     let mini;
     let trace = null;
@@ -1037,6 +1062,23 @@
     path.addEventListener('toggle',drawTrail);
     function paint() {
       const node = nodes.get(active);
+      for (const [role,{control,menu}] of roleMenus) {
+        const current = mode !== 'overview' && role === node[3];
+        control.classList.toggle('is-current', current);
+        if (!current) {
+          menu.removeAttribute('aria-current');
+          continue;
+        }
+        menu.setAttribute('aria-current', 'true');
+        // Keep the responsible actor visible without scrolling the whole page.
+        if (roleBar.scrollWidth > roleBar.clientWidth) {
+          const item = control.getBoundingClientRect();
+          const bar = roleBar.getBoundingClientRect();
+          if (item.left < bar.left || item.right > bar.right) {
+            roleBar.scrollLeft += item.left - bar.left - Math.max(10, (bar.width - item.width) / 2);
+          }
+        }
+      }
       for (const [id,mark] of marks) mark.classList.toggle('is-chosen',id === active);
       highlight();
       mini?.update();
@@ -1158,6 +1200,7 @@
       toolbar.hidden = stage.hidden = tip.hidden = overview;
       if (currentPart()) lastPart=mode;
       navigation.update(mode,partFor(active,lastPart));
+      roleBar.classList.toggle('overview-roles',overview);
       legend();
       frame.dataset.part = mode;
       if (overview) {
@@ -1207,7 +1250,7 @@
       const part = currentPart();
       const file = part ? 'diagrams/parts/' + model.id + '-' + part.key + (lanes ? '-lanes' : '') + '.svg' :
         lanes || !model.flowDiagram ? model.diagram : model.flowDiagram;
-      picture.alt = 'UML-схема «' + model.title + (part ? ' · ' + part.title : '') + '»';
+      picture.alt = 'BPMN-схема «' + model.title + (part ? ' · ' + part.title : '') + '»';
       const url = new URL(file, document.baseURI);
       url.searchParams.set('v', data().source.version.id);
       if (retry) url.searchParams.set('retry', String(Date.now()));
@@ -1313,7 +1356,7 @@
       const modes = group('reader-modes');
       modes.setAttribute('role','group');
       modes.setAttribute('aria-label','Вид диаграммы');
-      for (const [key,title] of [['flow','Ход процесса'],['lanes','По ролям']]) {
+      for (const [key,title] of [['lanes','По ролям'],['flow','Компактно']]) {
         const button = readerButton(key,title,()=>{
           const next = key === 'lanes';
           if (lanes === next) return;
@@ -1330,9 +1373,8 @@
       toolbar.prepend(modes);
     }
     const tip = group('reader-help');
-    const keyItems = model.flowDiagram
-      ? [['action','Действие'],['decision','Условие'],['call','Подпроцесс'],['merge','Слияние']]
-      : [['action','Состояние'],['decision','Условие']];
+    const keyItems = [['start','Начало'],['action','Задача'],['decision','Выбор ветви'],
+      ['call','Вызов процесса'],['merge','Слияние'],['end','Завершение']];
     function legend() {
       const part = currentPart();
       const items = part ? model.nodes.filter(node=>part.visible.includes(node[0])) : model.nodes;
@@ -1360,9 +1402,10 @@
         follow(index);
       });
       frame.classList.add('part-viewer');
-      frame.append(navigation.bar,navigation.overview);
+      frame.append(navigation.bar,roleBar,navigation.overview);
       syncView();
     }
+    if (!outline) frame.append(roleBar);
     frame.append(toolbar,stage,tip);
     mini = window.AtlasMiniMap.create({viewport,stage,sheet,toolbar,frame,picture,getActive:()=>active,getMarks:()=>marks});
     showSteps(!panel.hidden);
@@ -1382,25 +1425,46 @@
 
   function modelPage(root, item, api) {
     root.classList.add('uml-page');
+    // The catalogue is immutable. Use the same resolved roles as the renderer
+    // for the reading panel and the accessible transition table.
+    item = {...item,nodes:item.nodes.map(([id,type,label])=>{
+      const role = item.roles.get(id);
+      return [id,type,label,['start','end','merge'].includes(type) || role==='Управление потоком' ? '' : role];
+    })};
     const display = viewer(item,api);
     const back = readerButton('back','Назад',() => api.back(),'reader-back');
     const onMap = readerButton('map','На карте',() => api.showOnMap('model',item.id));
     const copy = readerButton('link','Копировать ссылку',() => api.copy('model',item.id),'reader-copy');
+    const download = el('a','reader-btn reader-download');
+    download.href = item.bpmn+'?v='+data().source.version.id;
+    download.download = 'Atlas-'+item.id+'.bpmn';
+    download.title = 'Скачать полную модель BPMN 2.0 с ролями';
+    download.setAttribute('aria-label',download.title);
+    download.append(readerIcon('download'),el('span','','Скачать BPMN'));
     const info = group('reader-info',el('span','reader-code',item.id),el('span','',labels[item.kind]),
       el('span','reader-section',sectionName(item.sectionId)),el('span','reader-scope',labels[item.scope]));
-    root.append(group('uml-page-header',group('reader-nav',back,info,onMap,copy),
+    root.append(group('uml-page-header',group('reader-nav',back,info,onMap,download,copy),
       item.scope === 'poly' ? el('span','reader-proposal','Целевой контур Poly') : null,el('h1','',item.title)),display.frame);
     const raw = el('details', 'atlas-raw-transitions');
     raw.append(el('summary', '', 'Таблица переходов'), transitions(item));
     root.append(blockGroup('Описание модели',
       facts([['Запуск', item.trigger], ['Входные данные', item.inputs], ['Результат', item.outputs]])),
       blockGroup('Блоки и переходы', transitionBlocks(item,display), raw));
+    if (item.kind==='state') {
+      const legacy = el('a','reader-btn reader-source','Открыть исходную диаграмму состояний');
+      legacy.href = item.sourceDiagram;
+      legacy.target = '_blank';
+      legacy.rel = 'noopener';
+      root.append(blockGroup('Состояния и события',
+        item.lifecycleNote ? el('p','',item.lifecycleNote) : el('p','','Для сверки статусов и переходов доступна исходная модель.'),
+        legacy));
+    }
     if (item.notes?.length) root.append(blockGroup('Пояснения', textBlocks(item.notes, 'Примечание', 'note')));
     if (item.processIds.length) {
       root.append(blockGroup('Связанные процессы',
         group('cards', ...item.processIds.map(id => processRecord(data().processes.get(id), api)))));
     }
-    if (known(item.source)) root.append(el('p', 'meta', item.source));
+    if (known(item.source)) root.append(el('p', 'meta', 'Источник · '+item.source));
   }
 
   function notFound(root, api) {

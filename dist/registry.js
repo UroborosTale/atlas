@@ -2,6 +2,9 @@
 
 (function buildAtlas() {
   const catalog = window.PROCESS_CATALOG;
+  const local = typeof module!=='undefined' && module.exports;
+  if (local) require('./lifecycle.js');
+  const assign = local ? require('./responsibilities.js') : window.AtlasResponsibilities;
   const originals = new Map(catalog.models.map(model => [model.id, model]));
   const source = id => originals.get(id).source;
   const unique = values => [...new Set(values.filter(Boolean))];
@@ -89,8 +92,12 @@
   }));
   const models = catalog.models.map(model => ({
     ...model,
-    flowDiagram: model.kind === 'activity' ? 'diagrams/flow/' + model.id + '.svg' : null,
-    diagram: model.reviewedDiagram || (model.kind === 'activity' && model.diagram === 'diagrams/' + model.id + '.svg' ?
+    ...window.AtlasLifecycle[model.id],
+    notation: 'BPMN',
+    diagram: 'bpmn/' + model.id + '.svg',
+    bpmn: 'bpmn/' + model.id + '.bpmn',
+    flowDiagram: 'diagrams/flow/' + model.id + '.svg',
+    sourceDiagram: model.reviewedDiagram || (model.kind === 'activity' && model.diagram === 'diagrams/' + model.id + '.svg' ?
       'diagrams/swimlanes-2.5/' + model.id + '.svg' : model.diagram),
     scope: model.sectionId === 'poly' ? 'poly' : 'current',
     source: model.source,
@@ -98,6 +105,8 @@
     coverage: model.sectionId === 'overview' ? 'overview' : model.kind === 'state' ? 'shared' : 'process',
     processIds: processes.filter(process => process.modelIds.includes(model.id)).map(process => process.id)
   }));
+
+  for (const model of models) model.roles = assign(model);
 
   // The model in the last column explicitly describes this call, transfer or dependency.
   const relationships = [
@@ -285,7 +294,7 @@
     }));
   });
 
-  // Entry points in the overview and in the detailed UML use the same IDs as the SVG.
+  // Entry points in the overview and in the detailed BPMN use the same IDs as the SVG.
   const diagramNodes = {
     'payout-bust': {'00.2':'a'},
     'payout-market': {'00.2':'c', '11.2':'read'},
@@ -333,6 +342,6 @@
 
   window.ATLAS_DATA = {
     sections, processes, models, routes, relations, sectionRelations, routeTransitions, sectionRoutes,
-    version: {id: '3.5', date: '2026-12-28', description: 'Интерактивные обзоры для 41 модели и 165 подпроцессов в двух видах'}
+    version: {id: '4.0', date: '2026-12-28', description: 'BPMN с дорожками исполнителей и выгрузкой редактируемых моделей'}
   };
 }());

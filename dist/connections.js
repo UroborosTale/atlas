@@ -116,7 +116,7 @@ const AtlasConnections = (() => {
         description.append(element('p','',edge.label));
         const source = element('div','link-source');
         source.append(element('span','',edgeNames[edge.type] || edge.type),
-          anchor('model',edge.modelId,'UML ' + edge.modelId));
+          anchor('model',edge.modelId,'BPMN ' + edge.modelId));
         description.append(source);
         shell.append(description);
       }

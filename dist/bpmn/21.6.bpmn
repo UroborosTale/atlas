@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_21.6" targetNamespace="https://uroborostale.github.io/atlas/bpmn/21.6" exporter="Atlas">
+  <bpmn:collaboration id="Collaboration_21.6">
+    <bpmn:participant id="Participant_21.6" name="21.6 · Расчёт, окно оспаривания и отмена рынка на Poly" processRef="Process_21.6"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_21.6" name="21.6 · Расчёт, окно оспаривания и отмена рынка на Poly" isExecutable="false">
+    <bpmn:documentation>Poly получает результат рынка с ПК 8 либо команду отмены.
+
+Результат рынка, срок окна оспаривания или команда управления расчётом.
+
+Выплаты зачислены на Poly, результат отозван до выплаты либо рынок отменён с возвратом ставок.
+
+Схема описывает проектное взаимодействие по ТЗ Poly 1.1. Версия кода, с которой сверяли атлас, содержит реализацию внутренней биржи.
+
+Источник — «вопросики_ответы.md», ответы 4–7, 9 и 11 и раздел 7 ТЗ интеграции Poly.
+
+Poly выступает гарантом и ведёт счета, заявки, резервы, сделки, оспаривания и выплаты участников.
+
+По ТЗ интеграции для отмены рынка с возвратом предусмотрен POST /admin/markets/{id}/void, для отката результата до выплаты — /resolution/revert.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_21.6">
+      <bpmn:lane id="Lane_21.6_0" name="Poly">
+        <bpmn:flowNodeRef>Node_21.6_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.6_request</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.6_void</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.6_voided</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.6_open</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.6_pending</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.6_event</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.6_extend</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.6_revert</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.6_reverted</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.6_early</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.6_close</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.6_pay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_21.6_paid</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_21.6_s">
+      <bpmn:outgoing>Flow_21.6_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Node_21.6_request" name="Что получил Poly?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_21.6_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.6_1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_21.6_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_21.6_void" name="Отменить рынок и вернуть ставки">
+      <bpmn:incoming>Flow_21.6_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.6_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Node_21.6_voided">
+      <bpmn:incoming>Flow_21.6_2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Node_21.6_open" name="Открыть окно оспаривания результата">
+      <bpmn:incoming>Flow_21.6_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.6_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_21.6_pending" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_21.6_4</bpmn:incoming>
+      <bpmn:incoming>Flow_21.6_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.6_5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_21.6_event" name="Какое событие наступило?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_21.6_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.6_6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_21.6_8</bpmn:outgoing>
+      <bpmn:outgoing>Flow_21.6_10</bpmn:outgoing>
+      <bpmn:outgoing>Flow_21.6_11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_21.6_extend" name="Продлить окно оспаривания">
+      <bpmn:incoming>Flow_21.6_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.6_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_21.6_revert" name="Откатить результат до выплаты">
+      <bpmn:incoming>Flow_21.6_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.6_9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Node_21.6_reverted">
+      <bpmn:incoming>Flow_21.6_9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Node_21.6_early" name="Завершить окно оспаривания досрочно">
+      <bpmn:incoming>Flow_21.6_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.6_12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_21.6_close" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_21.6_10</bpmn:incoming>
+      <bpmn:incoming>Flow_21.6_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.6_13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_21.6_pay" name="Завершить расчёт и зачислить выплаты">
+      <bpmn:incoming>Flow_21.6_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_21.6_14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Node_21.6_paid">
+      <bpmn:incoming>Flow_21.6_14</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_21.6_0" sourceRef="Node_21.6_s" targetRef="Node_21.6_request"/>
+    <bpmn:sequenceFlow id="Flow_21.6_1" sourceRef="Node_21.6_request" targetRef="Node_21.6_void" name="команда отмены">
+      <bpmn:conditionExpression>команда отмены</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_21.6_2" sourceRef="Node_21.6_void" targetRef="Node_21.6_voided"/>
+    <bpmn:sequenceFlow id="Flow_21.6_3" sourceRef="Node_21.6_request" targetRef="Node_21.6_open" name="результат рынка">
+      <bpmn:conditionExpression>результат рынка</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_21.6_4" sourceRef="Node_21.6_open" targetRef="Node_21.6_pending"/>
+    <bpmn:sequenceFlow id="Flow_21.6_5" sourceRef="Node_21.6_pending" targetRef="Node_21.6_event"/>
+    <bpmn:sequenceFlow id="Flow_21.6_6" sourceRef="Node_21.6_event" targetRef="Node_21.6_extend" name="команда продлить окно">
+      <bpmn:conditionExpression>команда продлить окно</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_21.6_7" sourceRef="Node_21.6_extend" targetRef="Node_21.6_pending"/>
+    <bpmn:sequenceFlow id="Flow_21.6_8" sourceRef="Node_21.6_event" targetRef="Node_21.6_revert" name="команда отката до выплаты">
+      <bpmn:conditionExpression>команда отката до выплаты</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_21.6_9" sourceRef="Node_21.6_revert" targetRef="Node_21.6_reverted"/>
+    <bpmn:sequenceFlow id="Flow_21.6_10" sourceRef="Node_21.6_event" targetRef="Node_21.6_close" name="срок окна истёк">
+      <bpmn:conditionExpression>срок окна истёк</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_21.6_11" sourceRef="Node_21.6_event" targetRef="Node_21.6_early" name="команда завершить окно досрочно">
+      <bpmn:conditionExpression>команда завершить окно досрочно</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_21.6_12" sourceRef="Node_21.6_early" targetRef="Node_21.6_close"/>
+    <bpmn:sequenceFlow id="Flow_21.6_13" sourceRef="Node_21.6_close" targetRef="Node_21.6_pay"/>
+    <bpmn:sequenceFlow id="Flow_21.6_14" sourceRef="Node_21.6_pay" targetRef="Node_21.6_paid"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_21.6" name="21.6 · Расчёт, окно оспаривания и отмена рынка на Poly">
+    <bpmndi:BPMNPlane id="Plane_21.6" bpmnElement="Collaboration_21.6">
+      <bpmndi:BPMNShape id="DI_Participant_21.6" bpmnElement="Participant_21.6" isHorizontal="false">
+        <dc:Bounds x="32" y="16" width="688" height="1470"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_21.6_0" bpmnElement="Lane_21.6_0" isHorizontal="false">
+        <dc:Bounds x="32" y="46" width="688" height="1440"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.6_s" bpmnElement="Node_21.6_s">
+        <dc:Bounds x="360" y="142" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.6_request" bpmnElement="Node_21.6_request" isMarkerVisible="false">
+        <dc:Bounds x="256" y="230" width="240" height="80"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="299.2" y="254" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.6_void" bpmnElement="Node_21.6_void">
+        <dc:Bounds x="80" y="406" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.6_voided" bpmnElement="Node_21.6_voided">
+        <dc:Bounds x="192" y="542" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.6_open" bpmnElement="Node_21.6_open">
+        <dc:Bounds x="416" y="406" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.6_pending" bpmnElement="Node_21.6_pending" isMarkerVisible="false">
+        <dc:Bounds x="528" y="542" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.6_event" bpmnElement="Node_21.6_event" isMarkerVisible="false">
+        <dc:Bounds x="256" y="630" width="240" height="112"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="299.2" y="670" width="153.6" height="32"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.6_extend" bpmnElement="Node_21.6_extend">
+        <dc:Bounds x="80" y="886" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.6_revert" bpmnElement="Node_21.6_revert">
+        <dc:Bounds x="416" y="886" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.6_reverted" bpmnElement="Node_21.6_reverted">
+        <dc:Bounds x="528" y="1150" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.6_early" bpmnElement="Node_21.6_early">
+        <dc:Bounds x="248" y="1014" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.6_close" bpmnElement="Node_21.6_close" isMarkerVisible="false">
+        <dc:Bounds x="360" y="1150" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.6_pay" bpmnElement="Node_21.6_pay">
+        <dc:Bounds x="248" y="1238" width="256" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_21.6_paid" bpmnElement="Node_21.6_paid">
+        <dc:Bounds x="360" y="1374" width="32" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_0" bpmnElement="Flow_21.6_0">
+        <di:waypoint x="376" y="174"/>
+        <di:waypoint x="376" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_1" bpmnElement="Flow_21.6_1">
+        <di:waypoint x="376" y="310"/>
+        <di:waypoint x="376" y="446"/>
+        <di:waypoint x="336" y="446"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="382" y="360.5" width="140" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_2" bpmnElement="Flow_21.6_2">
+        <di:waypoint x="208" y="486"/>
+        <di:waypoint x="208" y="542"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_3" bpmnElement="Flow_21.6_3">
+        <di:waypoint x="496" y="270"/>
+        <di:waypoint x="544" y="270"/>
+        <di:waypoint x="544" y="406"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="550" y="320.5" width="149" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_4" bpmnElement="Flow_21.6_4">
+        <di:waypoint x="544" y="486"/>
+        <di:waypoint x="544" y="542"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_5" bpmnElement="Flow_21.6_5">
+        <di:waypoint x="544" y="574"/>
+        <di:waypoint x="544" y="670"/>
+        <di:waypoint x="461.71" y="670"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_6" bpmnElement="Flow_21.6_6">
+        <di:waypoint x="256" y="686"/>
+        <di:waypoint x="208" y="686"/>
+        <di:waypoint x="208" y="886"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="214" y="752" width="128" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_7" bpmnElement="Flow_21.6_7">
+        <di:waypoint x="192" y="886"/>
+        <di:waypoint x="192" y="590"/>
+        <di:waypoint x="504" y="590"/>
+        <di:waypoint x="504" y="558"/>
+        <di:waypoint x="528" y="558"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_8" bpmnElement="Flow_21.6_8">
+        <di:waypoint x="496" y="686"/>
+        <di:waypoint x="544" y="686"/>
+        <di:waypoint x="544" y="886"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="550" y="752" width="136" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_9" bpmnElement="Flow_21.6_9">
+        <di:waypoint x="544" y="966"/>
+        <di:waypoint x="544" y="1150"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_10" bpmnElement="Flow_21.6_10">
+        <di:waypoint x="392" y="734.53"/>
+        <di:waypoint x="392" y="998"/>
+        <di:waypoint x="520" y="998"/>
+        <di:waypoint x="520" y="1126"/>
+        <di:waypoint x="376" y="1126"/>
+        <di:waypoint x="376" y="1150"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="399" y="831.09" width="94" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_11" bpmnElement="Flow_21.6_11">
+        <di:waypoint x="376" y="742"/>
+        <di:waypoint x="376" y="1014"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="230" y="808" width="140" height="44"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_12" bpmnElement="Flow_21.6_12">
+        <di:waypoint x="344" y="1094"/>
+        <di:waypoint x="344" y="1166"/>
+        <di:waypoint x="360" y="1166"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_13" bpmnElement="Flow_21.6_13">
+        <di:waypoint x="376" y="1182"/>
+        <di:waypoint x="376" y="1238"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_21.6_14" bpmnElement="Flow_21.6_14">
+        <di:waypoint x="376" y="1318"/>
+        <di:waypoint x="376" y="1374"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

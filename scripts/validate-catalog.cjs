@@ -152,8 +152,10 @@ for (const [index, model] of atlas.models.entries()) {
       filename === model.id + '.svg' && extra.length === 0, model.id + ': путь обновлённой диаграммы');
   }
   const expectedPath = original.reviewedDiagram || defaultPath;
-  assert.equal(model.diagram, expectedPath, model.id + ': локальный путь модели');
-  assert.ok(diagrams.has(model.diagram), model.id + ': отсутствующая диаграмма');
+  assert.equal(model.sourceDiagram, expectedPath, model.id + ': исходная модель');
+  assert.ok(diagrams.has(model.sourceDiagram), model.id + ': отсутствует исходная диаграмма');
+  assert.equal(model.diagram, 'bpmn/' + model.id + '.svg', model.id + ': BPMN с дорожками');
+  assert.equal(model.bpmn, 'bpmn/' + model.id + '.bpmn', model.id + ': файл BPMN');
   const xml = readFileSync(resolve(__dirname, '../dist', model.diagram), 'utf8');
   assert.match(xml, /<svg [^>]+viewBox=/, model.id + ': масштабируемая схема');
   assert.ok(!/<script|<iframe|<foreignObject/i.test(xml), model.id + ': только ресурсы схемы');
@@ -162,9 +164,25 @@ for (const [index, model] of atlas.models.entries()) {
   for (const [from, to] of model.edges) {
     assert.ok(nodes.has(from) && nodes.has(to), model.id + ': переход ' + from + ' → ' + to);
   }
-  assert.deepEqual(model.edges, original.edges, model.id + ': исходные переходы');
-  assert.deepEqual(model.nodes, original.nodes, model.id + ': исходные действия');
+  assert.match(xml, /data-notation="BPMN"/);
   if (model.kind !== 'state') {
+    assert.deepEqual(model.edges, original.edges, model.id + ': исходные переходы');
+    assert.deepEqual(model.nodes, original.nodes, model.id + ': исходные действия');
+  } else {
+    assert.equal(model.sourcePaths.length, original.edges.length);
+    for (const [i, [from, to, guard]] of original.edges.entries()) {
+      const path = model.sourcePaths[i].map(index => model.edges[index]);
+      let at = from;
+      for (const [a, b] of path) {
+        assert.equal(a, at, model.id + ': цепочка ' + i);
+        at = b;
+      }
+      assert.equal(at, to, model.id + ': выход ' + i);
+      assert.deepEqual(path.map(e => e[2]).filter(Boolean), guard ? [guard] : [], model.id + ': условие ' + i);
+    }
+    verifyTransitions(original, readFileSync(resolve(__dirname, '../dist', model.sourceDiagram), 'utf8'));
+  }
+  {
     const assigned = responsibilities(model);
     if (model.scope === 'current') {
       for (const [id, type, , role] of model.nodes) {
@@ -184,19 +202,13 @@ for (const [index, model] of atlas.models.entries()) {
     verifyTransitions(model, xml);
     assert.equal(model.flowDiagram, 'diagrams/flow/' + model.id + '.svg');
     const flow = readFileSync(resolve(__dirname, '../dist', model.flowDiagram), 'utf8');
+    assert.match(flow, /data-notation="BPMN"/);
     assert.match(flow, /<svg [^>]+viewBox=/);
     assert.doesNotMatch(flow, /<script|<iframe|<foreignObject|data-lane=/i);
     const compactNodes = [...flow.matchAll(/data-node="([^"]+)" data-responsibility="([^"]+)"/g)];
     assert.deepEqual(compactNodes.map(match => match.slice(1)), rendered.map(match => match.slice(1)),
       model.id + ': одинаковые блоки и исполнители в обоих видах');
     verifyTransitions(model, flow);
-  } else {
-    assert.ok(!xml.includes('data-lane='), model.id + ': диаграмма состояний');
-    if (original.reviewedDiagram) {
-      assert.deepEqual(new Set([...xml.matchAll(/data-node="([^"]+)"/g)].map(match => match[1])),
-        new Set(model.nodes.map(([id]) => escapeXml(id))), model.id + ': состояния на SVG-схеме');
-      verifyTransitions(model, xml);
-    }
   }
   const owners = atlas.processes.filter(process => process.modelIds.includes(model.id));
   assert.deepEqual(model.processIds, owners.map(process => process.id), model.id + ': реестр процессов');
@@ -291,6 +303,7 @@ for (const [id, {parts, portals: captions = {}}] of Object.entries(plans)) {
       assert.ok(diagrams.has(file), file + ': отсутствует схема');
       const xml = readFileSync(resolve(__dirname, '../dist', file), 'utf8');
       assert.match(xml, /<svg [^>]+viewBox=/, file);
+      assert.match(xml, /data-notation="BPMN"/, file);
       assert.doesNotMatch(xml, /<script|<iframe|<foreignObject/i, file);
       verifyTransitions({id:file, nodes, edges}, xml, indices, portals);
       const rendered = [...xml.matchAll(/data-node="([^"]+)" data-responsibility="([^"]+)"/g)];
@@ -387,6 +400,8 @@ for (const section of atlas.sections) {
   }
 }
 
+// Validate the editable XML together with the reader's version on every deployment.
+require('./validate-bpmn.cjs');
 console.log(JSON.stringify({
   version: atlas.version.id, sections: atlas.sections.length, processes: atlas.processes.length,
   models: atlas.models.length, routes: atlas.routes.length, steps: globalSteps.size, relations: atlas.relations.length,

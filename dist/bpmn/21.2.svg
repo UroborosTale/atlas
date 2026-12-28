@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1616" height="1160" viewBox="0 0 1616 1160" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 21.2 Получить и открыть рынок Poly · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Администратор"><rect x="32" y="16" width="352" height="1112" fill="#fff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#efedff" stroke="#d4daeb"/><g transform="translate(58 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M3 -4a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M-6 7v-2a6 4 0 0 1 12 0v2Z" fill="none" stroke="#6351ca" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="222" y="46" dominant-baseline="central">Администратор</text></g>
+<g data-lane="Poly"><rect x="384" y="16" width="352" height="1112" fill="#f6f8fd" stroke="#dfe2f1"/><rect x="384" y="16" width="352" height="64" fill="#e1f6f1" stroke="#d4daeb"/><g transform="translate(410 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M-8 -6h16v10H-8z M0 4v3 M-4 7h8" fill="none" stroke="#167f70" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="574" y="46" dominant-baseline="central">Poly</text></g>
+<g data-lane="Управление потоком"><rect x="736" y="16" width="128" height="1112" fill="#fff" stroke="#dfe2f1"/><rect x="736" y="16" width="128" height="64" fill="#eef1f7" stroke="#d4daeb"/><g transform="translate(762 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M0 -8 8 0 0 8 -8 0Z M-2 -2 2 2 M2 -2 -2 2" fill="none" stroke="#6a738b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="814" y="37" dominant-baseline="central">Логика</text><text class="lane-label" x="814" y="55" dominant-baseline="central">процесса</text></g>
+<g data-lane="Poly и ПК 8"><rect x="864" y="16" width="368" height="1112" fill="#f6f8fd" stroke="#dfe2f1"/><rect x="864" y="16" width="368" height="64" fill="#fff0dc" stroke="#d4daeb"/><g transform="translate(890 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M-8 -6h16v10H-8z M0 4v3 M-4 7h8" fill="none" stroke="#a96513" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="1062" y="46" dominant-baseline="central">Poly и ПК 8</text></g>
+<g data-lane="ПК 8"><rect x="1232" y="16" width="352" height="1112" fill="#fff" stroke="#dfe2f1"/><rect x="1232" y="16" width="352" height="64" fill="#fbeaf3" stroke="#d4daeb"/><g transform="translate(1258 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M-8 -6h16v10H-8z M0 4v3 M-4 7h8" fill="none" stroke="#b1437a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="1422" y="46" dominant-baseline="central">ПК 8</text></g>
+<path class="halo" d="M208 144L208 200"/><path data-edge="0" data-from="s" data-to="create" class="flow" d="M208 144L208 200"><title>s → create</title></path>
+<path class="halo" d="M208 280L208 366Q208 376 218 376L432 376"/><path data-edge="1" data-from="create" data-to="notify" class="flow" d="M208 280L208 366Q208 376 218 376L432 376"><title>create → notify</title></path>
+<path class="halo" d="M688 376L1398 376Q1408 376 1408 386L1408 472"/><path data-edge="2" data-from="notify" data-to="receive" class="flow" d="M688 376L1398 376Q1408 376 1408 386L1408 472"><title>notify → receive</title></path>
+<path class="halo" d="M1280 512L1058 512Q1048 512 1048 522L1048 608"/><path data-edge="3" data-from="receive" data-to="ready" class="flow" d="M1280 512L1058 512Q1048 512 1048 522L1048 608"><title>receive → ready</title></path>
+<path class="halo" d="M912 696L570 696Q560 696 560 706L560 888"/><path data-edge="4" data-from="ready" data-to="open" class="flow" d="M912 696L570 696Q560 696 560 706L560 888"><title>оба условия выполнены</title></path>
+<path class="halo" d="M1048 784L1048 880"/><path data-edge="5" data-from="ready" data-to="hold" class="flow" d="M1048 784L1048 880"><title>условия пока не выполнены</title></path>
+<path class="halo" d="M1048 960L1048 1022Q1048 1032 1038 1032L816 1032"/><path data-edge="6" data-from="hold" data-to="e" class="flow" d="M1048 960L1048 1022Q1048 1032 1038 1032L816 1032"><title>hold → e</title></path>
+<path class="halo" d="M688 920L790 920Q800 920 800 930L800 1016"/><path data-edge="7" data-from="open" data-to="e" class="flow" d="M688 920L790 920Q800 920 800 930L800 1016"><title>open → e</title></path>
+<g data-guard="4"><rect x="698" y="682.5" width="201" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="798.5" y="694" dominant-baseline="central">оба условия выполнены</text></g>
+<g data-guard="5"><rect x="984" y="810" width="128" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="1048" y="821.5" dominant-baseline="central">условия пока</text><text class="guard condition" x="1048" y="838.5" dominant-baseline="central">не выполнены</text></g>
+<g data-node="s" data-responsibility="Администратор" data-bpmn="startEvent"><title>Начало · Администратор</title><circle cx="208" cy="128" r="16" fill="#e7f9f2" stroke="#088060" stroke-width="2"/></g>
+<g data-node="create" data-responsibility="Администратор" data-bpmn="userTask"><title>Создать рынок в админке Poly · Администратор</title><rect class="action" x="80" y="200" width="256" height="80" rx="12"/><path data-symbol="userTask" transform="translate(87 206) scale(.86)" d="M11 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M2 15v-2a6 4 0 0 1 12 0v2z M5 15v-2 M11 15v-2" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="node-label" x="208" y="228" dominant-baseline="central">Создать рынок</text><text class="node-label" x="208" y="248" dominant-baseline="central">в админке Poly</text></g>
+<g data-node="notify" data-responsibility="Poly" data-bpmn="task"><title>Отправить уведомление о рынке · Poly</title><rect class="action" x="432" y="336" width="256" height="80" rx="12"/><text class="node-label" x="560" y="364" dominant-baseline="central">Отправить</text><text class="node-label" x="560" y="384" dominant-baseline="central">уведомление о рынке</text></g>
+<g data-node="receive" data-responsibility="ПК 8" data-bpmn="task"><title>Принять рынок для турнира · ПК 8</title><rect class="action" x="1280" y="472" width="256" height="80" rx="12"/><text class="node-label" x="1408" y="500" dominant-baseline="central">Принять рынок</text><text class="node-label" x="1408" y="520" dominant-baseline="central">для турнира</text></g>
+<g data-node="ready" data-responsibility="Poly и ПК 8" data-bpmn="exclusiveGateway"><title>Регистрация завершена и число призовых мест известно? · Poly и ПК 8</title><polygon class="decision" points="1048,608 1184,696 1048,784 912,696"/><path data-symbol="xor" d="M1042.5 629.5l11 11m0 -11l-11 11" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/><text class="node-label question" x="1048" y="670" dominant-baseline="central">Регистрация</text><text class="node-label question" x="1048" y="688" dominant-baseline="central">завершена и</text><text class="node-label question" x="1048" y="706" dominant-baseline="central">число призовых</text><text class="node-label question" x="1048" y="724" dominant-baseline="central">мест известно?</text></g>
+<g data-node="hold" data-responsibility="Poly и ПК 8" data-bpmn="task"><title>Оставить рынок в ожидании открытия · Poly и ПК 8</title><rect class="action" x="920" y="880" width="256" height="80" rx="12"/><text class="node-label" x="1048" y="908" dominant-baseline="central">Оставить рынок</text><text class="node-label" x="1048" y="928" dominant-baseline="central">в ожидании открытия</text></g>
+<g data-node="open" data-responsibility="Poly" data-bpmn="task"><title>Открыть торги по рынку · Poly</title><rect class="action" x="432" y="888" width="256" height="64" rx="12"/><text class="node-label" x="560" y="918" dominant-baseline="central">Открыть торги по рынку</text></g>
+<g data-node="e" data-responsibility="Управление потоком" data-bpmn="endEvent"><title>Конец · Логика процесса</title><circle cx="800" cy="1032" r="16" fill="#fff1f3" stroke="#b83858" stroke-width="4.5"/></g>
+</svg>

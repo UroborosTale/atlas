@@ -231,7 +231,7 @@
     }
     const actions = element('div', 'actions scenario-links');
     if (step.processId) actions.append(button('open-process', 'Открыть процесс', () => api.openProcess(step.processId)));
-    if (step.modelId) actions.append(button('open-model', 'UML-модель ' + step.modelId, () => api.openModel(step.modelId)));
+    if (step.modelId) actions.append(button('open-model', 'BPMN-модель ' + step.modelId, () => api.openModel(step.modelId)));
     actions.append(button('copy-step', 'Копировать ссылку на шаг', api.copyStep));
     const facts = element('details','scenario-facts');
     facts.append(element('summary','','Условие и результат'),fields);

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="616" height="560" viewBox="0 0 616 560" role="img" aria-labelledby="title">
-<title id="title">07-ocr Готовность OCR · Ход процесса</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="560" viewBox="0 0 616 560" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 07-ocr Готовность OCR · Компактный вид</title>
 <style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
 .lane-label{font-size:16px;font-weight:650}
 .node-label{font-size:16px;font-weight:600}
@@ -14,8 +14,17 @@
 .action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
 .call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
 .decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
-.merge{fill:#edeaff;stroke:#8b7ee0}</style>
-<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
 <rect width="100%" height="100%" fill="#fafbff"/>
 <path class="halo" d="M308 120L308 254Q308 264 298 264L284 264"/><path data-edge="10" data-from="ocr" data-to="fail" class="flow" d="M308 120L308 254Q308 264 298 264L284 264"><title>нет</title></path>
 <path class="halo" d="M156 312L156 392"/><path data-edge="11" data-from="fail" data-to="activity-final-e-3" class="flow" d="M156 312L156 392"><title>fail → activity-final-e-3</title></path>
@@ -23,9 +32,9 @@
 <path class="halo" d="M460 312L460 368"/><path data-edge="13" data-from="workers" data-to="cycle" class="flow" d="M460 312L460 368"><title>workers → cycle</title></path>
 <g data-guard="10"><rect x="285" y="178.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="308" y="190" dominant-baseline="central">нет</text></g>
 <g data-guard="12"><rect x="441" y="134.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="460" y="146" dominant-baseline="central">да</text></g>
-<g data-node="ocr" data-responsibility="Сборщик стеков"><title>OCR готов? · Сборщик стеков</title><polygon class="decision" points="308,40 444,80 308,120 172,80"/><text class="actor check" x="308" y="68.5" dominant-baseline="central">Сборщик стеков</text><text class="node-label question" x="308" y="87.5" dominant-baseline="central">OCR готов?</text></g>
-<g data-node="fail" data-responsibility="Сборщик стеков"><title>Сообщить об ошибке OCR, вернуть код 1 · Сборщик стеков</title><rect class="action" x="28" y="216" width="256" height="96" rx="16"/><text class="actor" x="156" y="239" dominant-baseline="central">Сборщик стеков</text><text class="node-label" x="156" y="263.5" dominant-baseline="central">Сообщить об ошибке</text><text class="node-label" x="156" y="283.5" dominant-baseline="central">OCR, вернуть код 1</text></g>
-<g data-node="workers" data-responsibility="Сборщик стеков"><title>Запустить процессы распознавания и запись · Сборщик стеков</title><rect class="action" x="332" y="216" width="256" height="96" rx="16"/><text class="actor" x="460" y="239" dominant-baseline="central">Сборщик стеков</text><text class="node-label" x="460" y="263.5" dominant-baseline="central">Запустить процессы</text><text class="node-label" x="460" y="283.5" dominant-baseline="central">распознавания и запись</text></g>
-<g data-node="activity-final-e-3" data-responsibility="Сборщик стеков"><title>Конец · Сборщик стеков</title><circle cx="156" cy="408" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="156" cy="408" r="10" fill="#363461"/></g>
+<g data-node="ocr" data-responsibility="Сборщик стеков" data-bpmn="exclusiveGateway"><title>OCR готов? · Сборщик стеков</title><polygon class="decision" points="308,40 444,80 308,120 172,80"/><path data-symbol="xor" d="M302.5 46.5l11 11m0 -11l-11 11" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/><text class="actor check" x="308" y="72" dominant-baseline="central">Сборщик стеков</text><text class="node-label question" x="308" y="90" dominant-baseline="central">OCR готов?</text></g>
+<g data-node="fail" data-responsibility="Сборщик стеков" data-bpmn="serviceTask"><title>Сообщить об ошибке OCR, вернуть код 1 · Сборщик стеков</title><rect class="action" x="28" y="216" width="256" height="96" rx="12"/><path data-symbol="serviceTask" transform="translate(35 222) scale(.86)" d="M6.6 1h2.8l.4 2 1.1.5 1.7-1.1 2 2-1.1 1.7.5 1.1 2 .4v2.8l-2 .4-.5 1.1 1.1 1.7-2 2-1.7-1.1-1.1.5-.4 2H6.6l-.4-2-1.1-.5-1.7 1.1-2-2 1.1-1.7-.5-1.1-2-.4V7.6l2-.4.5-1.1-1.1-1.7 2-2 1.7 1.1 1.1-.5Z M10.7 9a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="actor" x="156" y="239" dominant-baseline="central">Сборщик стеков</text><text class="node-label" x="156" y="263.5" dominant-baseline="central">Сообщить об ошибке</text><text class="node-label" x="156" y="283.5" dominant-baseline="central">OCR, вернуть код 1</text></g>
+<g data-node="workers" data-responsibility="Сборщик стеков" data-bpmn="serviceTask"><title>Запустить процессы распознавания и запись · Сборщик стеков</title><rect class="action" x="332" y="216" width="256" height="96" rx="12"/><path data-symbol="serviceTask" transform="translate(339 222) scale(.86)" d="M6.6 1h2.8l.4 2 1.1.5 1.7-1.1 2 2-1.1 1.7.5 1.1 2 .4v2.8l-2 .4-.5 1.1 1.1 1.7-2 2-1.7-1.1-1.1.5-.4 2H6.6l-.4-2-1.1-.5-1.7 1.1-2-2 1.1-1.7-.5-1.1-2-.4V7.6l2-.4.5-1.1-1.1-1.7 2-2 1.7 1.1 1.1-.5Z M10.7 9a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="actor" x="460" y="239" dominant-baseline="central">Сборщик стеков</text><text class="node-label" x="460" y="263.5" dominant-baseline="central">Запустить процессы</text><text class="node-label" x="460" y="283.5" dominant-baseline="central">распознавания и запись</text></g>
+<g data-node="activity-final-e-3" data-responsibility="Сборщик стеков" data-bpmn="endEvent"><title>Конец · Сборщик стеков</title><circle cx="156" cy="408" r="16" fill="#fff1f3" stroke="#b83858" stroke-width="4.5"/></g>
 <g data-node="cycle" data-portal="cycle" data-responsibility="Сборщик стеков"><title>Сбор стеков → Начать сбор стеков</title><rect class="portal" x="332" y="368" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M554 396h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="452" y="394" style="fill:#225ca9" dominant-baseline="central">Сбор стеков</text><text class="node-label" x="460" y="417" dominant-baseline="central">Начать сбор стеков</text></g>
 </svg>

@@ -719,12 +719,12 @@
       const description = make('span', 'graph-node-desc', item.summary || item.goal || item.trigger || item.description);
       description.title = item.description || description.textContent;
       let label;
-      if (type === 'step') label = 'UML ' + item.modelId;
+      if (type === 'step') label = 'BPMN ' + item.modelId;
       else if (type === 'scenario') {
         const members = new Set((item.related || []).map(relation => relation.to));
         label = processCount(members.size) + ' в разделе';
       } else if (type === 'model') {
-        label = item.id + ' · ' + (item.kind === 'state' ? 'Состояния' : 'Деятельность');
+        label = item.id + ' · ' + (item.kind === 'state' ? 'Жизненный цикл' : 'Процесс');
       } else {
         const models = modelCount(item.modelIds.length);
         label = type === 'process' ? models : item.processIds.length
