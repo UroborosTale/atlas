@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="944" viewBox="0 0 632 944" role="img" aria-labelledby="title">
+<title id="title">14.6-balance Изменение баланса · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M204 136L38 136Q28 136 28 146L28 718Q28 728 38 728L146 728Q156 728 156 738L156 752"/><path data-edge="3" data-from="amount" data-to="done" class="flow" d="M204 136L38 136Q28 136 28 146L28 718Q28 728 38 728L146 728Q156 728 156 738L156 752"><title>да</title></path>
+<path class="halo" d="M324 232L324 328"/><path data-edge="4" data-from="amount" data-to="valid" class="flow" d="M324 232L324 328"><title>нет</title></path>
+<path class="halo" d="M324 488L324 630Q324 640 314 640L300 640"/><path data-edge="5" data-from="valid" data-to="deposit" class="flow" d="M324 488L324 630Q324 640 314 640L300 640"><title>да</title></path>
+<path class="halo" d="M476 408L484 408Q492 408 492 416L492 592"/><path data-edge="6" data-from="valid" data-to="bad" class="flow" d="M476 408L484 408Q492 408 492 416L492 592"><title>нет</title></path>
+<path class="halo" d="M476 688L476 776"/><path data-edge="7" data-from="bad" data-to="badEnd" class="flow" d="M476 688L476 776"><title>bad → badEnd</title></path>
+<path class="halo" d="M172 696L172 718Q172 728 182 728L202 728Q212 728 212 738L212 752"/><path data-edge="11" data-from="deposit" data-to="done" class="flow" d="M172 696L172 718Q172 728 182 728L202 728Q212 728 212 738L212 752"><title>deposit → done</title></path>
+<g data-guard="3"><rect x="97" y="122.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="116" y="134" dominant-baseline="central">да</text></g>
+<g data-guard="4"><rect x="301" y="266.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="324" y="278" dominant-baseline="central">нет</text></g>
+<g data-guard="5"><rect x="305" y="550.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="324" y="562" dominant-baseline="central">да</text></g>
+<g data-guard="6"><rect x="469" y="504.9" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="492" y="516.4" dominant-baseline="central">нет</text></g>
+<g data-node="deposit" data-responsibility="Биржа"><title>Изменить доступный баланс и провести сумму по журналу · Биржа</title><rect class="action" x="44" y="584" width="256" height="112" rx="16"/><text class="actor" x="172" y="605" dominant-baseline="central">Биржа</text><text class="node-label" x="172" y="629.5" dominant-baseline="central">Изменить доступный</text><text class="node-label" x="172" y="649.5" dominant-baseline="central">баланс и провести</text><text class="node-label" x="172" y="669.5" dominant-baseline="central">сумму по журналу</text></g>
+<g data-node="amount" data-responsibility="Биржа"><title>Сумма после перевода во внутренние единицы нулевая? · Биржа</title><polygon class="decision" points="324,40 444,136 324,232 204,136"/><text class="actor check" x="324" y="86.5" dominant-baseline="central">Биржа</text><text class="node-label question" x="324" y="105.5" dominant-baseline="central">Сумма после</text><text class="node-label question" x="324" y="124.5" dominant-baseline="central">перевода во</text><text class="node-label question" x="324" y="143.5" dominant-baseline="central">внутренние</text><text class="node-label question" x="324" y="162.5" dominant-baseline="central">единицы</text><text class="node-label question" x="324" y="181.5" dominant-baseline="central">нулевая?</text></g>
+<g data-node="valid" data-responsibility="Биржа"><title>Счёт существует и итоговый баланс неотрицателен? · Биржа</title><polygon class="decision" points="324,328 476,408 324,488 172,408"/><text class="actor check" x="324" y="377.5" dominant-baseline="central">Биржа</text><text class="node-label question" x="324" y="396.5" dominant-baseline="central">Счёт существует</text><text class="node-label question" x="324" y="415.5" dominant-baseline="central">и итоговый баланс</text><text class="node-label question" x="324" y="434.5" dominant-baseline="central">неотрицателен?</text></g>
+<g data-node="bad" data-responsibility="Сервер маркетов"><title>Вернуть ошибку изменения баланса · Сервер маркетов</title><rect class="action" x="348" y="592" width="256" height="96" rx="16"/><text class="actor" x="476" y="615" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="476" y="639.5" dominant-baseline="central">Вернуть ошибку</text><text class="node-label" x="476" y="659.5" dominant-baseline="central">изменения баланса</text></g>
+<g data-node="badEnd" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="476" cy="792" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="476" cy="792" r="10" fill="#363461"/></g>
+<g data-node="done" data-portal="audit" data-responsibility="Биржа"><title>Подтверждение → Записать операцию</title><rect class="portal" x="84" y="752" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M306 780h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="204" y="778" style="fill:#225ca9" dominant-baseline="central">Подтверждение</text><text class="node-label" x="212" y="801" dominant-baseline="central">Записать операцию</text></g>
+</svg>

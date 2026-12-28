@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="1176" viewBox="0 0 752 1176" role="img" aria-labelledby="title">
+<title id="title">02.2-startup Проверка запуска · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Оркестратор фермы"><rect x="32" y="16" width="688" height="1128" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Оркестратор фермы</text></g>
+<path class="halo" d="M376 208L376 304"/><path data-edge="6" data-from="start" data-to="worker" class="flow" d="M376 208L376 304"><title>да</title></path>
+<path class="halo" d="M376 400L376 456"/><path data-edge="7" data-from="worker" data-to="read-report" class="flow" d="M376 400L376 456"><title>worker → read-report</title></path>
+<path class="halo" d="M224 640L216 640Q208 640 208 648L208 784"/><path data-edge="8" data-from="fresh-report" data-to="ok" class="flow" d="M224 640L216 640Q208 640 208 648L208 784"><title>да</title></path>
+<path class="halo" d="M466.67 176L550 176Q560 176 560 186L560 792"/><path data-edge="9" data-from="start" data-to="pending" class="flow" d="M466.67 176L550 176Q560 176 560 186L560 792"><title>нет, 3 мин не истекли</title></path>
+<path class="halo" d="M528 640L536 640Q544 640 544 648L544 792"/><path data-edge="10" data-from="fresh-report" data-to="pending" class="flow" d="M528 640L536 640Q544 640 544 648L544 792"><title>нет, 150 с не истекли</title></path>
+<path class="halo" d="M512 160L678 160Q688 160 688 170L688 934Q688 944 678 944L504 944"/><path data-edge="11" data-from="start" data-to="fail" class="flow" d="M512 160L678 160Q688 160 688 170L688 934Q688 944 678 944L504 944"><title>нет, истекли 3 мин</title></path>
+<path class="halo" d="M376 688L376 912"/><path data-edge="12" data-from="fresh-report" data-to="fail" class="flow" d="M376 688L376 912"><title>нет, истекли 150 с</title></path>
+<path class="halo" d="M208 864L208 998Q208 1008 218 1008L366 1008Q376 1008 376 1018L376 1032"/><path data-edge="23" data-from="ok" data-to="activity-final-e-5" class="flow" d="M208 864L208 998Q208 1008 218 1008L366 1008Q376 1008 376 1018L376 1032"><title>ok → activity-final-e-5</title></path>
+<path class="halo" d="M376 536L376 592"/><path data-edge="28" data-from="read-report" data-to="fresh-report" class="flow" d="M376 536L376 592"><title>read-report → fresh-report</title></path>
+<g data-guard="6"><rect x="357" y="242.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="376" y="254" dominant-baseline="central">да</text></g>
+<g data-guard="8"><rect x="189" y="698.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="208" y="710" dominant-baseline="central">да</text></g>
+<g data-guard="9"><rect x="469.5" y="214" width="181" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="560" y="225.5" dominant-baseline="central">нет, 3 мин не истекли</text></g>
+<g data-guard="10"><rect x="452" y="694" width="102" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="503" y="705.5" dominant-baseline="central">нет, 150 с</text><text class="guard condition" x="503" y="722.5" dominant-baseline="central">не истекли</text></g>
+<g data-guard="11"><rect x="565.28" y="129.5" width="80" height="61" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="605.28" y="141" dominant-baseline="central">нет,</text><text class="guard condition" x="605.28" y="158" dominant-baseline="central">истекли</text><text class="guard condition" x="605.28" y="175" dominant-baseline="central">3 мин</text></g>
+<g data-guard="12"><rect x="298.5" y="746.18" width="155" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="376" y="757.68" dominant-baseline="central">нет, истекли 150 с</text></g>
+<g data-node="start" data-responsibility="Оркестратор фермы"><title>Экран, клиент и лобби готовы? · Оркестратор фермы</title><polygon class="decision" points="376,112 512,160 376,208 240,160"/><text class="node-label question" x="376" y="148.5" dominant-baseline="central">Экран, клиент</text><text class="node-label question" x="376" y="167.5" dominant-baseline="central">и лобби готовы?</text></g>
+<g data-node="worker" data-responsibility="Оркестратор фермы"><title>Подогнать лобби один раз и при необходимости запустить рабочего · Оркестратор фермы</title><rect class="action" x="248" y="304" width="256" height="96" rx="16"/><text class="node-label" x="376" y="330" dominant-baseline="central">Подогнать лобби один</text><text class="node-label" x="376" y="350" dominant-baseline="central">раз и при необходимости</text><text class="node-label" x="376" y="370" dominant-baseline="central">запустить рабочего</text></g>
+<g data-node="read-report" data-responsibility="Оркестратор фермы"><title>Проверить наличие и возраст отчёта рабочего · Оркестратор фермы</title><rect class="action" x="248" y="456" width="256" height="80" rx="16"/><text class="node-label" x="376" y="484" dominant-baseline="central">Проверить наличие и</text><text class="node-label" x="376" y="504" dominant-baseline="central">возраст отчёта рабочего</text></g>
+<g data-node="ok" data-responsibility="Оркестратор фермы"><title>Отметить ok, сообщить «в работе» · Оркестратор фермы</title><rect class="action" x="80" y="784" width="256" height="80" rx="16"/><text class="node-label" x="208" y="812" dominant-baseline="central">Отметить ok,</text><text class="node-label" x="208" y="832" dominant-baseline="central">сообщить «в работе»</text></g>
+<g data-node="activity-final-e-5" data-responsibility="Оркестратор фермы"><title>Конец · Оркестратор фермы</title><circle cx="376" cy="1048" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="376" cy="1048" r="10" fill="#363461"/></g>
+<g data-node="fresh-report" data-responsibility="Оркестратор фермы"><title>Свежий отчёт рабочего получен? · Оркестратор фермы</title><polygon class="decision" points="376,592 528,640 376,688 224,640"/><text class="node-label question" x="376" y="628.5" dominant-baseline="central">Свежий отчёт</text><text class="node-label question" x="376" y="647.5" dominant-baseline="central">рабочего получен?</text></g>
+<g data-node="pending" data-portal="state" data-responsibility="Оркестратор фермы"><title>Состояние клиента → Подождать до проверки</title><rect class="portal" x="416" y="792" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M638 812h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="536" y="810" style="fill:#225ca9" dominant-baseline="central">Состояние клиента</text><text class="node-label" x="544" y="833" dominant-baseline="central">Подождать до проверки</text></g>
+<g data-node="fail" data-portal="failure" data-responsibility="Оркестратор фермы"><title>Реакция на сбой → Обработать сбой</title><rect class="portal" x="248" y="912" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 932h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="930" style="fill:#225ca9" dominant-baseline="central">Реакция на сбой</text><text class="node-label" x="376" y="953" dominant-baseline="central">Обработать сбой</text></g>
+</svg>

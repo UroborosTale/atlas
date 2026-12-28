@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1456" height="1224" viewBox="0 0 1456 1224" role="img" aria-labelledby="title">
+<title id="title">05-setup Событие и установка · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Управление потоком"><rect x="32" y="16" width="352" height="1176" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Управление потоком</text></g>
+<g data-lane="Администратор"><rect x="384" y="16" width="352" height="1176" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="560" y="46" dominant-baseline="central">Администратор</text></g>
+<g data-lane="Установщик"><rect x="736" y="16" width="688" height="1176" fill="#fcfcff" stroke="#dfe2f1"/><rect x="736" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="1080" y="46" dominant-baseline="central">Установщик</text></g>
+<path class="halo" d="M208 144L208 200"/><path data-edge="0" data-from="s" data-to="cause" class="flow" d="M208 144L208 200"><title>s → cause</title></path>
+<path class="halo" d="M328 240L550 240Q560 240 560 250L560 376"/><path data-edge="1" data-from="cause" data-to="setup" class="flow" d="M328 240L550 240Q560 240 560 250L560 376"><title>установка</title></path>
+<path class="halo" d="M688 416L1070 416Q1080 416 1080 426L1080 512"/><path data-edge="2" data-from="setup" data-to="prefix" class="flow" d="M688 416L1070 416Q1080 416 1080 426L1080 512"><title>setup → prefix</title></path>
+<path class="halo" d="M1080 624L1080 750Q1080 760 1070 760L1040 760"/><path data-edge="3" data-from="prefix" data-to="enable" class="flow" d="M1080 624L1080 750Q1080 760 1070 760L1040 760"><title>да</title></path>
+<path class="halo" d="M912 800L912 856"/><path data-edge="4" data-from="enable" data-to="start-now" class="flow" d="M912 800L912 856"><title>enable → start-now</title></path>
+<path class="halo" d="M912 952L912 1048"/><path data-edge="5" data-from="start-now" data-to="init" class="flow" d="M912 952L912 1048"><title>да</title></path>
+<path class="halo" d="M1032 904L1126 904Q1136 904 1136 914L1136 1064"/><path data-edge="6" data-from="start-now" data-to="end-start-now" class="flow" d="M1032 904L1126 904Q1136 904 1136 914L1136 1064"><title>нет</title></path>
+<path class="halo" d="M1200 568L1238 568Q1248 568 1248 578L1248 720"/><path data-edge="7" data-from="prefix" data-to="missing-prefix" class="flow" d="M1200 568L1238 568Q1248 568 1248 578L1248 720"><title>нет</title></path>
+<path class="halo" d="M1248 800L1248 888"/><path data-edge="8" data-from="missing-prefix" data-to="end-missing-prefix" class="flow" d="M1248 800L1248 888"><title>missing-prefix → end-missing-prefix</title></path>
+<path class="halo" d="M280 256L406 256Q416 256 416 266L416 1070Q416 1080 426 1080L784 1080"/><path data-edge="9" data-from="cause" data-to="init" class="flow" d="M280 256L406 256Q416 256 416 266L416 1070Q416 1080 426 1080L784 1080"><title>запуск службы</title></path>
+<path class="halo" d="M208 280L208 384"/><path data-edge="15" data-from="cause" data-to="export" class="flow" d="M208 280L208 384"><title>таймер 04:30 или команда export</title></path>
+<g data-guard="1"><rect x="439.58" y="226.5" width="97" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="488.08" y="238" dominant-baseline="central">установка</text></g>
+<g data-guard="3"><rect x="1061" y="678.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="1080" y="690" dominant-baseline="central">да</text></g>
+<g data-guard="5"><rect x="893" y="986.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="912" y="998" dominant-baseline="central">да</text></g>
+<g data-guard="6"><rect x="1113" y="916.1" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="1136" y="927.6" dominant-baseline="central">нет</text></g>
+<g data-guard="7"><rect x="1225" y="630.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="1248" y="642" dominant-baseline="central">нет</text></g>
+<g data-guard="9"><rect x="348" y="269" width="136" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="416" y="280.5" dominant-baseline="central">запуск службы</text></g>
+<g data-guard="15"><rect x="124.5" y="310" width="167" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="208" y="321.5" dominant-baseline="central">таймер 04:30</text><text class="guard condition" x="208" y="338.5" dominant-baseline="central">или команда export</text></g>
+<g data-node="s" data-responsibility="Управление потоком"><title>Начало · Управление потоком</title><circle cx="208" cy="128" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="cause" data-responsibility="Управление потоком"><title>Событие lite · Управление потоком</title><polygon class="decision" points="208,200 328,240 208,280 88,240"/><text class="node-label question" x="208" y="238" dominant-baseline="central">Событие lite</text></g>
+<g data-node="setup" data-responsibility="Администратор"><title>Запустить установку пакета · Администратор</title><rect class="action" x="432" y="376" width="256" height="80" rx="16"/><text class="node-label" x="560" y="404" dominant-baseline="central">Запустить</text><text class="node-label" x="560" y="424" dominant-baseline="central">установку пакета</text></g>
+<g data-node="prefix" data-responsibility="Установщик"><title>Базовый префикс доступен? · Установщик</title><polygon class="decision" points="1080,512 1200,568 1080,624 960,568"/><text class="node-label question" x="1080" y="547" dominant-baseline="central">Базовый</text><text class="node-label question" x="1080" y="566" dominant-baseline="central">префикс</text><text class="node-label question" x="1080" y="585" dominant-baseline="central">доступен?</text></g>
+<g data-node="enable" data-responsibility="Установщик"><title>Подготовить префиксы и включить службы · Установщик</title><rect class="action" x="784" y="720" width="256" height="80" rx="16"/><text class="node-label" x="912" y="748" dominant-baseline="central">Подготовить префиксы</text><text class="node-label" x="912" y="768" dominant-baseline="central">и включить службы</text></g>
+<g data-node="start-now" data-responsibility="Установщик"><title>Нужен немедленный запуск? · Установщик</title><polygon class="decision" points="912,856 1032,904 912,952 792,904"/><text class="node-label question" x="912" y="883" dominant-baseline="central">Нужен</text><text class="node-label question" x="912" y="902" dominant-baseline="central">немедленный</text><text class="node-label question" x="912" y="921" dominant-baseline="central">запуск?</text></g>
+<g data-node="missing-prefix" data-responsibility="Установщик"><title>Сообщить о недостающем префиксе · Установщик</title><rect class="action" x="1120" y="720" width="256" height="80" rx="16"/><text class="node-label" x="1248" y="748" dominant-baseline="central">Сообщить</text><text class="node-label" x="1248" y="768" dominant-baseline="central">о недостающем префиксе</text></g>
+<g data-node="end-start-now" data-responsibility="Установщик"><title>Конец · Установщик</title><circle cx="1136" cy="1080" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="1136" cy="1080" r="10" fill="#363461"/></g>
+<g data-node="end-missing-prefix" data-responsibility="Установщик"><title>Конец · Установщик</title><circle cx="1248" cy="904" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="1248" cy="904" r="10" fill="#363461"/></g>
+<g data-node="init" data-portal="collect" data-responsibility="Установщик"><title>Сбор данных → Запустить службу</title><rect class="portal" x="784" y="1048" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M1006 1068h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="904" y="1066" style="fill:#225ca9" dominant-baseline="central">Сбор данных</text><text class="node-label" x="912" y="1089" dominant-baseline="central">Запустить службу</text></g>
+<g data-node="export" data-portal="export" data-responsibility="Управление потоком"><title>Выгрузка для рейтинга → Создать архив</title><rect class="portal" x="80" y="384" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M302 404h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="200" y="402" style="fill:#225ca9" dominant-baseline="central">Выгрузка для рейтинга</text><text class="node-label" x="208" y="425" dominant-baseline="central">Создать архив</text></g>
+</svg>

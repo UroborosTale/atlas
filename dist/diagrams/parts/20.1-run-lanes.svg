@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1232" height="1512" viewBox="0 0 1232 1512" role="img" aria-labelledby="title">
+<title id="title">20.1-run Одиночный прогон · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Движок стресс-теста"><rect x="32" y="16" width="688" height="1464" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Движок стресс-теста</text></g>
+<g data-lane="CLI стресс-теста"><rect x="720" y="16" width="352" height="1464" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="720" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="896" y="46" dominant-baseline="central">CLI стресс-теста</text></g>
+<g data-lane="Управление потоком"><rect x="1072" y="16" width="128" height="1464" fill="#fcfcff" stroke="#dfe2f1"/><rect x="1072" y="16" width="128" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="1136" y="36.5" dominant-baseline="central">Управление</text><text class="lane-label" x="1136" y="55.5" dominant-baseline="central">потоком</text></g>
+<path class="halo" d="M896 824L896 920"/><path data-edge="25" data-from="log" data-to="save" class="flow" d="M896 824L896 920"><title>да</title></path>
+<path class="halo" d="M896 1000L896 1056"/><path data-edge="26" data-from="save" data-to="result" class="flow" d="M896 1000L896 1056"><title>save → result</title></path>
+<path class="halo" d="M1016 768L1030 768Q1040 768 1040 778L1040 1062Q1040 1072 1030 1072L912 1072"/><path data-edge="27" data-from="log" data-to="result" class="flow" d="M1016 768L1030 768Q1040 768 1040 778L1040 1062Q1040 1072 1030 1072L912 1072"><title>нет</title></path>
+<path class="halo" d="M896 1088L896 1144"/><path data-edge="28" data-from="result" data-to="l" class="flow" d="M896 1088L896 1144"><title>result → l</title></path>
+<path class="halo" d="M1024 1184L1126 1184Q1136 1184 1136 1194L1136 1280"/><path data-edge="29" data-from="l" data-to="m3" class="flow" d="M1024 1184L1126 1184Q1136 1184 1136 1194L1136 1280"><title>l → m3</title></path>
+<path class="halo" d="M1136 1312L1136 1368"/><path data-edge="30" data-from="m3" data-to="z" class="flow" d="M1136 1312L1136 1368"><title>m3 → z</title></path>
+<path class="halo" d="M376 256L376 366Q376 376 366 376L336 376"/><path data-edge="33" data-from="replay" data-to="real" class="flow" d="M376 256L376 366Q376 376 366 376L336 376"><title>да</title></path>
+<path class="halo" d="M392 246.4L392 382Q392 392 402 392L416 392"/><path data-edge="34" data-from="replay" data-to="synthetic" class="flow" d="M392 246.4L392 382Q392 392 402 392L416 392"><title>нет</title></path>
+<path class="halo" d="M336 392L366 392Q376 392 376 402L376 488"/><path data-edge="35" data-from="real" data-to="single" class="flow" d="M336 392L366 392Q376 392 376 402L376 488"><title>real → single</title></path>
+<path class="halo" d="M544 432L544 494Q544 504 534 504L392 504"/><path data-edge="36" data-from="synthetic" data-to="single" class="flow" d="M544 432L544 494Q544 504 534 504L392 504"><title>synthetic → single</title></path>
+<path class="halo" d="M376 520L376 576"/><path data-edge="37" data-from="single" data-to="perform" class="flow" d="M376 520L376 576"><title>single → perform</title></path>
+<path class="halo" d="M504 616L886 616Q896 616 896 626L896 712"/><path data-edge="38" data-from="perform" data-to="log" class="flow" d="M504 616L886 616Q896 616 896 626L896 712"><title>perform → log</title></path>
+<g data-guard="25"><rect x="877" y="858.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="896" y="870" dominant-baseline="central">да</text></g>
+<g data-guard="27"><rect x="1017" y="851.78" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="1040" y="863.28" dominant-baseline="central">нет</text></g>
+<g data-guard="33"><rect x="348.45" y="271.3" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="367.45" y="282.8" dominant-baseline="central">да</text></g>
+<g data-guard="34"><rect x="379.35" y="305.7" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="402.35" y="317.2" dominant-baseline="central">нет</text></g>
+<g data-node="log" data-responsibility="CLI стресс-теста"><title>Запрошен журнал событий? · CLI стресс-теста</title><polygon class="decision" points="896,712 1016,768 896,824 776,768"/><text class="node-label question" x="896" y="747" dominant-baseline="central">Запрошен</text><text class="node-label question" x="896" y="766" dominant-baseline="central">журнал</text><text class="node-label question" x="896" y="785" dominant-baseline="central">событий?</text></g>
+<g data-node="save" data-responsibility="CLI стресс-теста"><title>Записать события в JSONL · CLI стресс-теста</title><rect class="action" x="768" y="920" width="256" height="80" rx="16"/><text class="node-label" x="896" y="948" dominant-baseline="central">Записать</text><text class="node-label" x="896" y="968" dominant-baseline="central">события в JSONL</text></g>
+<g data-node="result" data-responsibility="CLI стресс-теста"><title>Слияние · CLI стресс-теста</title><polygon class="merge" points="896,1056 912,1072 896,1088 880,1072"/></g>
+<g data-node="l" data-responsibility="CLI стресс-теста"><title>Вывести сводку или полный JSON · CLI стресс-теста</title><rect class="action" x="768" y="1144" width="256" height="80" rx="16"/><text class="node-label" x="896" y="1172" dominant-baseline="central">Вывести сводку</text><text class="node-label" x="896" y="1192" dominant-baseline="central">или полный JSON</text></g>
+<g data-node="m3" data-responsibility="Управление потоком"><title>Слияние · Управление потоком</title><polygon class="merge" points="1136,1280 1152,1296 1136,1312 1120,1296"/></g>
+<g data-node="z" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="1136" cy="1384" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="1136" cy="1384" r="10" fill="#363461"/></g>
+<g data-node="replay" data-responsibility="Движок стресс-теста"><title>Запрошен повтор и есть подходящий турнир? · Движок стресс-теста</title><polygon class="decision" points="376,112 496,184 376,256 256,184"/><text class="node-label question" x="376" y="153.5" dominant-baseline="central">Запрошен</text><text class="node-label question" x="376" y="172.5" dominant-baseline="central">повтор и есть</text><text class="node-label question" x="376" y="191.5" dominant-baseline="central">подходящий</text><text class="node-label question" x="376" y="210.5" dominant-baseline="central">турнир?</text></g>
+<g data-node="real" data-responsibility="Движок стресс-теста"><title>Подготовить исторический турнир · Движок стресс-теста</title><rect class="action" x="80" y="352" width="256" height="80" rx="16"/><text class="node-label" x="208" y="380" dominant-baseline="central">Подготовить</text><text class="node-label" x="208" y="400" dominant-baseline="central">исторический турнир</text></g>
+<g data-node="synthetic" data-responsibility="Движок стресс-теста"><title>Создать синтетический турнир · Движок стресс-теста</title><rect class="action" x="416" y="352" width="256" height="80" rx="16"/><text class="node-label" x="544" y="380" dominant-baseline="central">Создать</text><text class="node-label" x="544" y="400" dominant-baseline="central">синтетический турнир</text></g>
+<g data-node="single" data-responsibility="Движок стресс-теста"><title>Слияние · Движок стресс-теста</title><polygon class="merge" points="376,488 392,504 376,520 360,504"/></g>
+<g data-node="perform" data-responsibility="Движок стресс-теста"><title>Выполнить один прогон и вернуть результат · Движок стресс-теста</title><rect class="action" x="248" y="576" width="256" height="80" rx="16"/><text class="node-label" x="376" y="604" dominant-baseline="central">Выполнить один прогон</text><text class="node-label" x="376" y="624" dominant-baseline="central">и вернуть результат</text></g>
+</svg>

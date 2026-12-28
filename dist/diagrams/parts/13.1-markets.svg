@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="1264" viewBox="0 0 904 1264" role="img" aria-labelledby="title">
+<title id="title">13.1-markets Выбор рынка · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M452 72L452 128"/><path data-edge="0" data-from="s" data-to="load" class="flow" d="M452 72L452 128"><title>s → load</title></path>
+<path class="halo" d="M452 240L452 296"/><path data-edge="1" data-from="load" data-to="loop" class="flow" d="M452 240L452 296"><title>load → loop</title></path>
+<path class="halo" d="M452 328L452 384"/><path data-edge="2" data-from="loop" data-to="eligible" class="flow" d="M452 328L452 384"><title>loop → eligible</title></path>
+<path class="halo" d="M452 496L452 558Q452 568 442 568L374 568Q364 568 364 578L364 592"/><path data-edge="3" data-from="eligible" data-to="active" class="flow" d="M452 496L452 558Q452 568 442 568L374 568Q364 568 364 578L364 592"><title>да</title></path>
+<path class="halo" d="M244 688L166 688Q156 688 156 698L156 912"/><path data-edge="4" data-from="active" data-to="risk" class="flow" d="M244 688L166 688Q156 688 156 698L156 912"><title>да</title></path>
+<path class="halo" d="M364 784L364 878Q364 888 374 888L450 888Q460 888 460 898L460 912"/><path data-edge="5" data-from="active" data-to="after-quote" class="flow" d="M364 784L364 878Q364 888 374 888L450 888Q460 888 460 898L460 912"><title>нет</title></path>
+<path class="halo" d="M468 490.67L468 566Q468 576 478 576L538 576Q548 576 548 586L548 672"/><path data-edge="6" data-from="eligible" data-to="processed" class="flow" d="M468 490.67L468 566Q468 576 478 576L538 576Q548 576 548 586L548 672"><title>нет</title></path>
+<path class="halo" d="M548 704L548 846Q548 856 558 856L746 856Q756 856 756 866L756 880"/><path data-edge="23" data-from="processed" data-to="more" class="flow" d="M548 704L548 846Q548 856 558 856L746 856Q756 856 756 866L756 880"><title>processed → more</title></path>
+<path class="halo" d="M772 889.6L772 322Q772 312 762 312L468 312"/><path data-edge="24" data-from="more" data-to="loop" class="flow back" d="M772 889.6L772 322Q772 312 762 312L468 312"><title>да</title></path>
+<path class="halo" d="M756 1024L756 1120"/><path data-edge="25" data-from="more" data-to="end" class="flow" d="M756 1024L756 1120"><title>нет</title></path>
+<g data-guard="3"><rect x="389" y="554.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="408" y="566" dominant-baseline="central">да</text></g>
+<g data-guard="4"><rect x="137" y="710.34" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="156" y="721.84" dominant-baseline="central">да</text></g>
+<g data-guard="5"><rect x="341" y="822.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="364" y="834" dominant-baseline="central">нет</text></g>
+<g data-guard="6"><rect x="489" y="562.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="512" y="574" dominant-baseline="central">нет</text></g>
+<g data-guard="24"><rect x="753" y="783.68" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="772" y="795.18" dominant-baseline="central">да</text></g>
+<g data-guard="25"><rect x="733" y="1058.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="756" y="1070" dominant-baseline="central">нет</text></g>
+<g data-node="s" data-responsibility="Сервер маркетов"><title>Начало · Сервер маркетов</title><circle cx="452" cy="56" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="load" data-responsibility="Сервер маркетов"><title>Получить оценки исходов и сигналы управления, упорядочить рынки · Сервер маркетов</title><rect class="action" x="324" y="128" width="256" height="112" rx="16"/><text class="actor" x="452" y="149" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="452" y="173.5" dominant-baseline="central">Получить оценки исходов</text><text class="node-label" x="452" y="193.5" dominant-baseline="central">и сигналы управления,</text><text class="node-label" x="452" y="213.5" dominant-baseline="central">упорядочить рынки</text></g>
+<g data-node="loop" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="452,296 468,312 452,328 436,312"/></g>
+<g data-node="eligible" data-responsibility="Сервер маркетов"><title>Рынок вне черновика и есть оценки? · Сервер маркетов</title><polygon class="decision" points="452,384 620,440 452,496 284,440"/><text class="actor check" x="452" y="419" dominant-baseline="central">Сервер маркетов</text><text class="node-label question" x="452" y="438" dominant-baseline="central">Рынок вне черновика</text><text class="node-label question" x="452" y="457" dominant-baseline="central">и есть оценки?</text></g>
+<g data-node="active" data-responsibility="Маркет-мейкер"><title>У рынка есть счёт мейкера и допустимый статус? · Маркет-мейкер</title><polygon class="decision" points="364,592 484,688 364,784 244,688"/><text class="actor check" x="364" y="648" dominant-baseline="central">Маркет-мейкер</text><text class="node-label question" x="364" y="667" dominant-baseline="central">У рынка есть</text><text class="node-label question" x="364" y="686" dominant-baseline="central">счёт мейкера</text><text class="node-label question" x="364" y="705" dominant-baseline="central">и допустимый</text><text class="node-label question" x="364" y="724" dominant-baseline="central">статус?</text></g>
+<g data-node="processed" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="548,672 564,688 548,704 532,688"/></g>
+<g data-node="more" data-responsibility="Сервер маркетов"><title>Есть следующий рынок? · Сервер маркетов</title><polygon class="decision" points="756,880 876,952 756,1024 636,952"/><text class="actor check" x="756" y="912" dominant-baseline="central">Сервер</text><text class="actor check" x="756" y="931" dominant-baseline="central">маркетов</text><text class="node-label question" x="756" y="950" dominant-baseline="central">Есть</text><text class="node-label question" x="756" y="969" dominant-baseline="central">следующий</text><text class="node-label question" x="756" y="988" dominant-baseline="central">рынок?</text></g>
+<g data-node="end" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="756" cy="1136" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="756" cy="1136" r="10" fill="#363461"/></g>
+<g data-node="risk" data-portal="plan" data-responsibility="Маркет-мейкер"><title>План котирования → Рассчитать риск</title><rect class="portal" x="28" y="912" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M250 940h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="148" y="938" style="fill:#225ca9" dominant-baseline="central">План котирования</text><text class="node-label" x="156" y="961" dominant-baseline="central">Рассчитать риск</text></g>
+<g data-node="after-quote" data-portal="result" data-responsibility="Маркет-мейкер"><title>Проверка исходов → Проверить исходы</title><rect class="portal" x="332" y="912" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M554 940h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="452" y="938" style="fill:#225ca9" dominant-baseline="central">Проверка исходов</text><text class="node-label" x="460" y="961" dominant-baseline="central">Проверить исходы</text></g>
+</svg>

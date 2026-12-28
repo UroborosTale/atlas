@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1024" viewBox="0 0 920 1024" role="img" aria-labelledby="title">
+<title id="title">18.1-roles Роли рабочих · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M460 136L460 192"/><path data-edge="28" data-from="i" data-to="d4" class="flow" d="M460 136L460 192"><title>i → d4</title></path>
+<path class="halo" d="M366.67 248L166 248Q156 248 156 258L156 432"/><path data-edge="29" data-from="d4" data-to="j" class="flow" d="M366.67 248L166 248Q156 248 156 258L156 432"><title>единственный готовый</title></path>
+<path class="halo" d="M340 264L318 264Q308 264 308 274L308 638Q308 648 318 648L332 648"/><path data-edge="30" data-from="d4" data-to="scout" class="flow" d="M340 264L318 264Q308 264 308 274L308 638Q308 648 318 648L332 648"><title>разведчик</title></path>
+<path class="halo" d="M460 336L460 440"/><path data-edge="31" data-from="d4" data-to="k" class="flow" d="M460 336L460 440"><title>трекер</title></path>
+<path class="halo" d="M580 264L754 264Q764 264 764 274L764 440"/><path data-edge="32" data-from="d4" data-to="idle" class="flow" d="M580 264L754 264Q764 264 764 274L764 440"><title>не готов</title></path>
+<path class="halo" d="M156 544L156 782Q156 792 166 792L428 792"/><path data-edge="35" data-from="j" data-to="m2" class="flow" d="M156 544L156 782Q156 792 166 792L428 792"><title>j → m2</title></path>
+<path class="halo" d="M460 704L460 760"/><path data-edge="36" data-from="scout" data-to="m2" class="flow" d="M460 704L460 760"><title>scout → m2</title></path>
+<path class="halo" d="M588 488L602 488Q612 488 612 498L612 726Q612 736 602 736L486 736Q476 736 476 746L476 776"/><path data-edge="37" data-from="k" data-to="m2" class="flow" d="M588 488L602 488Q612 488 612 498L612 726Q612 736 602 736L486 736Q476 736 476 746L476 776"><title>k → m2</title></path>
+<path class="halo" d="M764 536L764 782Q764 792 754 792L492 792"/><path data-edge="38" data-from="idle" data-to="m2" class="flow" d="M764 536L764 782Q764 792 754 792L492 792"><title>idle → m2</title></path>
+<path class="halo" d="M460 824L460 880"/><path data-edge="39" data-from="m2" data-to="z" class="flow" d="M460 824L460 880"><title>m2 → z</title></path>
+<g data-guard="29"><rect x="176.77" y="226" width="127" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="240.27" y="237.5" dominant-baseline="central">единственный</text><text class="guard condition" x="240.27" y="254.5" dominant-baseline="central">готовый</text></g>
+<g data-guard="30"><rect x="259.5" y="342.66" width="97" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="308" y="354.16" dominant-baseline="central">разведчик</text></g>
+<g data-guard="31"><rect x="424" y="374.5" width="72" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="460" y="386" dominant-baseline="central">трекер</text></g>
+<g data-guard="32"><rect x="629.5" y="250.5" width="85" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="672" y="262" dominant-baseline="central">не готов</text></g>
+<g data-node="i" data-responsibility="Рабочий парсера"><title>Определить роль среди готовых рабочих · Рабочий парсера</title><rect class="action" x="332" y="40" width="256" height="96" rx="16"/><text class="actor" x="460" y="63" dominant-baseline="central">Рабочий парсера</text><text class="node-label" x="460" y="87.5" dominant-baseline="central">Определить роль среди</text><text class="node-label" x="460" y="107.5" dominant-baseline="central">готовых рабочих</text></g>
+<g data-node="d4" data-responsibility="Рабочий парсера"><title>Какая роль назначена? · Рабочий парсера</title><polygon class="decision" points="460,192 580,264 460,336 340,264"/><text class="actor check" x="460" y="233.5" dominant-baseline="central">Рабочий</text><text class="actor check" x="460" y="252.5" dominant-baseline="central">парсера</text><text class="node-label question" x="460" y="271.5" dominant-baseline="central">Какая роль</text><text class="node-label question" x="460" y="290.5" dominant-baseline="central">назначена?</text></g>
+<g data-node="j" data-responsibility="Рабочий парсера"><title>Самостоятельно искать и вести турниры всех игроков · Рабочий парсера</title><rect class="action" x="28" y="432" width="256" height="112" rx="16"/><text class="actor" x="156" y="453" dominant-baseline="central">Рабочий парсера</text><text class="node-label" x="156" y="477.5" dominant-baseline="central">Самостоятельно</text><text class="node-label" x="156" y="497.5" dominant-baseline="central">искать и вести</text><text class="node-label" x="156" y="517.5" dominant-baseline="central">турниры всех игроков</text></g>
+<g data-node="k" data-responsibility="Рабочий парсера"><title>Вести назначенные пары игроков и турниров · Рабочий парсера</title><rect class="action" x="332" y="440" width="256" height="96" rx="16"/><text class="actor" x="460" y="463" dominant-baseline="central">Рабочий парсера</text><text class="node-label" x="460" y="487.5" dominant-baseline="central">Вести назначенные</text><text class="node-label" x="460" y="507.5" dominant-baseline="central">пары игроков и турниров</text></g>
+<g data-node="idle" data-responsibility="Рабочий парсера"><title>Приостановить поиск до готовности · Рабочий парсера</title><rect class="action" x="636" y="440" width="256" height="96" rx="16"/><text class="actor" x="764" y="463" dominant-baseline="central">Рабочий парсера</text><text class="node-label" x="764" y="487.5" dominant-baseline="central">Приостановить</text><text class="node-label" x="764" y="507.5" dominant-baseline="central">поиск до готовности</text></g>
+<g data-node="m2" data-responsibility="Управление потоком"><title>Слияние · Управление потоком</title><polygon class="merge" points="460,760 492,792 460,824 428,792"/></g>
+<g data-node="z" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="460" cy="896" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="460" cy="896" r="10" fill="#363461"/></g>
+<g data-node="scout" data-responsibility="Рабочий парсера"><title>Искать турниры в лобби и распределять пары между трекерами · Рабочий парсера</title><rect class="action" x="332" y="592" width="256" height="112" rx="16"/><text class="actor" x="460" y="613" dominant-baseline="central">Рабочий парсера</text><text class="node-label" x="460" y="637.5" dominant-baseline="central">Искать турниры в лобби</text><text class="node-label" x="460" y="657.5" dominant-baseline="central">и распределять пары</text><text class="node-label" x="460" y="677.5" dominant-baseline="central">между трекерами</text></g>
+</svg>

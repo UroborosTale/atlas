@@ -144,7 +144,7 @@ function fromUrl() {
   if (view === 'model' && Object.hasOwn(AtlasParts.byModel,id)) {
     const requested = params.get('part');
     const part = AtlasParts.byModel[id].parts.find(p=>p.key === requested);
-    if (part && !part.ids.includes(next.entry)) next.entry = part.entry;
+    if (part && !part.visible.includes(next.entry)) next.entry = part.entry;
     next.entryPart = requested === 'full' ? 'full' : part?.key;
   }
   next.tab = ['overview', 'diagrams', 'io', 'relations'].includes(params.get('tab')) ? params.get('tab') : 'overview';

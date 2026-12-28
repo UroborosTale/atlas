@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="960" viewBox="0 0 752 960" role="img" aria-labelledby="title">
+<title id="title">01.1-launch Запуск процесса · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Настольное приложение"><rect x="32" y="16" width="688" height="912" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Настольное приложение</text></g>
+<path class="halo" d="M376 192L376 326Q376 336 366 336L336 336"/><path data-edge="3" data-from="exists" data-to="unknown" class="flow" d="M376 192L376 326Q376 336 366 336L336 336"><title>нет</title></path>
+<path class="halo" d="M208 376L208 472"/><path data-edge="4" data-from="unknown" data-to="end" class="flow" d="M208 376L208 472"><title>unknown → end</title></path>
+<path class="halo" d="M496 152L534 152Q544 152 544 162L544 288"/><path data-edge="5" data-from="exists" data-to="previous" class="flow" d="M496 152L534 152Q544 152 544 162L544 288"><title>да</title></path>
+<path class="halo" d="M544 384L544 440"/><path data-edge="6" data-from="previous" data-to="nick" class="flow" d="M544 384L544 440"><title>previous → nick</title></path>
+<path class="halo" d="M424 488L370 488Q360 488 360 498L360 670Q360 680 350 680L336 680"/><path data-edge="7" data-from="nick" data-to="message" class="flow" d="M424 488L370 488Q360 488 360 498L360 670Q360 680 350 680L336 680"><title>да</title></path>
+<path class="halo" d="M208 712L208 800"/><path data-edge="8" data-from="message" data-to="activity-final-end-1" class="flow" d="M208 712L208 800"><title>message → activity-final-end-1</title></path>
+<path class="halo" d="M544 536L544 632"/><path data-edge="9" data-from="nick" data-to="run" class="flow" d="M544 536L544 632"><title>нет</title></path>
+<path class="halo" d="M544 728L544 784"/><path data-edge="10" data-from="run" data-to="wait" class="flow" d="M544 728L544 784"><title>run → wait</title></path>
+<g data-guard="3"><rect x="353" y="250.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="376" y="262" dominant-baseline="central">нет</text></g>
+<g data-guard="5"><rect x="525" y="206.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="544" y="218" dominant-baseline="central">да</text></g>
+<g data-guard="7"><rect x="341" y="535.94" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="360" y="547.44" dominant-baseline="central">да</text></g>
+<g data-guard="9"><rect x="521" y="570.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="544" y="582" dominant-baseline="central">нет</text></g>
+<g data-node="exists" data-responsibility="Настольное приложение"><title>Сценарий найден? · Настольное приложение</title><polygon class="decision" points="376,112 496,152 376,192 256,152"/><text class="node-label question" x="376" y="140.5" dominant-baseline="central">Сценарий</text><text class="node-label question" x="376" y="159.5" dominant-baseline="central">найден?</text></g>
+<g data-node="unknown" data-responsibility="Настольное приложение"><title>Сообщить о неизвестном сценарии · Настольное приложение</title><rect class="action" x="80" y="296" width="256" height="80" rx="16"/><text class="node-label" x="208" y="324" dominant-baseline="central">Сообщить</text><text class="node-label" x="208" y="344" dominant-baseline="central">о неизвестном сценарии</text></g>
+<g data-node="previous" data-responsibility="Настольное приложение"><title>При необходимости запросить остановку текущего процесса · Настольное приложение</title><rect class="action" x="416" y="288" width="256" height="96" rx="16"/><text class="node-label" x="544" y="314" dominant-baseline="central">При необходимости</text><text class="node-label" x="544" y="334" dominant-baseline="central">запросить остановку</text><text class="node-label" x="544" y="354" dominant-baseline="central">текущего процесса</text></g>
+<g data-node="nick" data-responsibility="Настольное приложение"><title>Обязательный ник пуст? · Настольное приложение</title><polygon class="decision" points="544,440 664,488 544,536 424,488"/><text class="node-label question" x="544" y="476.5" dominant-baseline="central">Обязательный</text><text class="node-label question" x="544" y="495.5" dominant-baseline="central">ник пуст?</text></g>
+<g data-node="message" data-responsibility="Настольное приложение"><title>Запросить ввод ника · Настольное приложение</title><rect class="action" x="80" y="648" width="256" height="64" rx="16"/><text class="node-label" x="208" y="678" dominant-baseline="central">Запросить ввод ника</text></g>
+<g data-node="run" data-responsibility="Настольное приложение"><title>Собрать команду, запустить процесс и вести журнал · Настольное приложение</title><rect class="action" x="416" y="632" width="256" height="96" rx="16"/><text class="node-label" x="544" y="658" dominant-baseline="central">Собрать команду,</text><text class="node-label" x="544" y="678" dominant-baseline="central">запустить процесс</text><text class="node-label" x="544" y="698" dominant-baseline="central">и вести журнал</text></g>
+<g data-node="end" data-responsibility="Настольное приложение"><title>Конец · Настольное приложение</title><circle cx="208" cy="488" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="208" cy="488" r="10" fill="#363461"/></g>
+<g data-node="activity-final-end-1" data-responsibility="Настольное приложение"><title>Конец · Настольное приложение</title><circle cx="208" cy="816" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="208" cy="816" r="10" fill="#363461"/></g>
+<g data-node="wait" data-portal="events" data-responsibility="Настольное приложение"><title>События процесса → Ждать события</title><rect class="portal" x="416" y="784" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M638 804h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="536" y="802" style="fill:#225ca9" dominant-baseline="central">События процесса</text><text class="node-label" x="544" y="825" dominant-baseline="central">Ждать события</text></g>
+</svg>

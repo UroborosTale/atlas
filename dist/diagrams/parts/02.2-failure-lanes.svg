@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="1200" viewBox="0 0 752 1200" role="img" aria-labelledby="title">
+<title id="title">02.2-failure Реакция на сбой · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Оркестратор фермы"><rect x="32" y="16" width="688" height="1152" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Оркестратор фермы</text></g>
+<path class="halo" d="M376 144L376 200"/><path data-edge="15" data-from="fail" data-to="stop-worker" class="flow" d="M376 144L376 200"><title>fail → stop-worker</title></path>
+<path class="halo" d="M376 496L376 622Q376 632 386 632L416 632"/><path data-edge="16" data-from="check" data-to="disable" class="flow" d="M376 496L376 622Q376 632 386 632L416 632"><title>да</title></path>
+<path class="halo" d="M360 486.4L360 622Q360 632 350 632L336 632"/><path data-edge="17" data-from="check" data-to="crashes" class="flow" d="M360 486.4L360 622Q360 632 350 632L336 632"><title>нет</title></path>
+<path class="halo" d="M216 824L216 920"/><path data-edge="18" data-from="count" data-to="dead" class="flow" d="M216 824L216 920"><title>да</title></path>
+<path class="halo" d="M352 776L382 776Q392 776 392 786L392 950Q392 960 402 960L416 960"/><path data-edge="19" data-from="count" data-to="down" class="flow" d="M352 776L382 776Q392 776 392 786L392 950Q392 960 402 960L416 960"><title>нет</title></path>
+<path class="halo" d="M544 672L544 760"/><path data-edge="24" data-from="disable" data-to="activity-final-e-6" class="flow" d="M544 672L544 760"><title>disable → activity-final-e-6</title></path>
+<path class="halo" d="M208 1000L208 1056"/><path data-edge="25" data-from="dead" data-to="activity-final-e-7" class="flow" d="M208 1000L208 1056"><title>dead → activity-final-e-7</title></path>
+<path class="halo" d="M544 1000L544 1056"/><path data-edge="26" data-from="down" data-to="activity-final-e-8" class="flow" d="M544 1000L544 1056"><title>down → activity-final-e-8</title></path>
+<path class="halo" d="M376 296L376 352"/><path data-edge="29" data-from="stop-worker" data-to="check" class="flow" d="M376 296L376 352"><title>stop-worker → check</title></path>
+<path class="halo" d="M216 672L216 728"/><path data-edge="30" data-from="crashes" data-to="count" class="flow" d="M216 672L216 728"><title>crashes → count</title></path>
+<g data-guard="16"><rect x="365.55" y="588.58" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="384.55" y="600.08" dominant-baseline="central">да</text></g>
+<g data-guard="17"><rect x="326.65" y="545.7" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="349.65" y="557.2" dominant-baseline="central">нет</text></g>
+<g data-guard="18"><rect x="197" y="858.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="216" y="870" dominant-baseline="central">да</text></g>
+<g data-guard="19"><rect x="369" y="854.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="392" y="866" dominant-baseline="central">нет</text></g>
+<text class="actor" x="376" y="94" dominant-baseline="central"><title>Проверка запуска · Состояние клиента</title>Вход</text><g data-node="fail" data-responsibility="Оркестратор фермы"><title>Слияние · Оркестратор фермы</title><polygon class="merge" points="376,112 392,128 376,144 360,128"/></g>
+<g data-node="stop-worker" data-responsibility="Оркестратор фермы"><title>Остановить рабочий процесс, если он ещё запущен · Оркестратор фермы</title><rect class="action" x="248" y="200" width="256" height="96" rx="16"/><text class="node-label" x="376" y="226" dominant-baseline="central">Остановить рабочий</text><text class="node-label" x="376" y="246" dominant-baseline="central">процесс, если</text><text class="node-label" x="376" y="266" dominant-baseline="central">он ещё запущен</text></g>
+<g data-node="check" data-responsibility="Оркестратор фермы"><title>Сбой входа или автоперезапуск выключен? · Оркестратор фермы</title><polygon class="decision" points="376,352 496,424 376,496 256,424"/><text class="node-label question" x="376" y="403" dominant-baseline="central">Сбой входа или</text><text class="node-label question" x="376" y="422" dominant-baseline="central">автоперезапуск</text><text class="node-label question" x="376" y="441" dominant-baseline="central">выключен?</text></g>
+<g data-node="crashes" data-responsibility="Оркестратор фермы"><title>Учесть сбой и оставить аварии за последний час · Оркестратор фермы</title><rect class="action" x="80" y="592" width="256" height="80" rx="16"/><text class="node-label" x="208" y="620" dominant-baseline="central">Учесть сбой и оставить</text><text class="node-label" x="208" y="640" dominant-baseline="central">аварии за последний час</text></g>
+<g data-node="disable" data-responsibility="Оркестратор фермы"><title>Снять «в работе» и установить off · Оркестратор фермы</title><rect class="action" x="416" y="592" width="256" height="80" rx="16"/><text class="node-label" x="544" y="620" dominant-baseline="central">Снять «в работе»</text><text class="node-label" x="544" y="640" dominant-baseline="central">и установить off</text></g>
+<g data-node="count" data-responsibility="Оркестратор фермы"><title>Больше четырёх аварий за час? · Оркестратор фермы</title><polygon class="decision" points="216,728 352,776 216,824 80,776"/><text class="node-label question" x="216" y="764.5" dominant-baseline="central">Больше четырёх</text><text class="node-label question" x="216" y="783.5" dominant-baseline="central">аварий за час?</text></g>
+<g data-node="dead" data-responsibility="Оркестратор фермы"><title>Установить dead до ручного включения · Оркестратор фермы</title><rect class="action" x="80" y="920" width="256" height="80" rx="16"/><text class="node-label" x="208" y="948" dominant-baseline="central">Установить dead</text><text class="node-label" x="208" y="968" dominant-baseline="central">до ручного включения</text></g>
+<g data-node="down" data-responsibility="Оркестратор фермы"><title>Установить down и назначить паузу · Оркестратор фермы</title><rect class="action" x="416" y="920" width="256" height="80" rx="16"/><text class="node-label" x="544" y="948" dominant-baseline="central">Установить down</text><text class="node-label" x="544" y="968" dominant-baseline="central">и назначить паузу</text></g>
+<g data-node="activity-final-e-6" data-responsibility="Оркестратор фермы"><title>Конец · Оркестратор фермы</title><circle cx="544" cy="776" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="544" cy="776" r="10" fill="#363461"/></g>
+<g data-node="activity-final-e-7" data-responsibility="Оркестратор фермы"><title>Конец · Оркестратор фермы</title><circle cx="208" cy="1072" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="208" cy="1072" r="10" fill="#363461"/></g>
+<g data-node="activity-final-e-8" data-responsibility="Оркестратор фермы"><title>Конец · Оркестратор фермы</title><circle cx="544" cy="1072" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="544" cy="1072" r="10" fill="#363461"/></g>
+</svg>

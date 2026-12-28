@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="968" viewBox="0 0 768 968" role="img" aria-labelledby="title">
+<title id="title">19.2-run Прогоны по сценариям · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Пользователь"><rect x="32" y="16" width="352" height="920" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Пользователь</text></g>
+<g data-lane="Симулятор"><rect x="384" y="16" width="352" height="920" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="560" y="46" dominant-baseline="central">Симулятор</text></g>
+<path class="halo" d="M208 144L208 200"/><path data-edge="0" data-from="s" data-to="a" class="flow" d="M208 144L208 200"><title>s → a</title></path>
+<path class="halo" d="M336 232L550 232Q560 232 560 242L560 320"/><path data-edge="1" data-from="a" data-to="b" class="flow" d="M336 232L550 232Q560 232 560 242L560 320"><title>a → b</title></path>
+<path class="halo" d="M560 416L560 472"/><path data-edge="2" data-from="b" data-to="c" class="flow" d="M560 416L560 472"><title>b → c</title></path>
+<path class="halo" d="M560 568L560 624"/><path data-edge="3" data-from="c" data-to="d" class="flow" d="M560 568L560 624"><title>c → d</title></path>
+<path class="halo" d="M560 736L560 792"/><path data-edge="4" data-from="d" data-to="acceptable" class="flow" d="M560 736L560 792"><title>d → acceptable</title></path>
+<g data-node="s" data-responsibility="Пользователь"><title>Начало · Пользователь</title><circle cx="208" cy="128" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="a" data-responsibility="Пользователь"><title>Запустить calibrate · Пользователь</title><rect class="action" x="80" y="200" width="256" height="64" rx="16"/><text class="node-label" x="208" y="230" dominant-baseline="central">Запустить calibrate</text></g>
+<g data-node="b" data-responsibility="Симулятор"><title>Загрузить сетку вариантов коэффициентов · Симулятор</title><rect class="action" x="432" y="320" width="256" height="96" rx="16"/><text class="node-label" x="560" y="346" dominant-baseline="central">Загрузить</text><text class="node-label" x="560" y="366" dominant-baseline="central">сетку вариантов</text><text class="node-label" x="560" y="386" dominant-baseline="central">коэффициентов</text></g>
+<g data-node="c" data-responsibility="Симулятор"><title>Прогнать варианты по пяти сценариям с заданным числом seed · Симулятор</title><rect class="action" x="432" y="472" width="256" height="96" rx="16"/><text class="node-label" x="560" y="498" dominant-baseline="central">Прогнать варианты</text><text class="node-label" x="560" y="518" dominant-baseline="central">по пяти сценариям</text><text class="node-label" x="560" y="538" dominant-baseline="central">с заданным числом seed</text></g>
+<g data-node="d" data-responsibility="Симулятор"><title>Рассчитать прибыль, средний спред и долю двустороннего котирования · Симулятор</title><rect class="action" x="432" y="624" width="256" height="112" rx="16"/><text class="node-label" x="560" y="648" dominant-baseline="central">Рассчитать прибыль,</text><text class="node-label" x="560" y="668" dominant-baseline="central">средний спред и долю</text><text class="node-label" x="560" y="688" dominant-baseline="central">двустороннего</text><text class="node-label" x="560" y="708" dominant-baseline="central">котирования</text></g>
+<g data-node="acceptable" data-portal="select" data-responsibility="Симулятор"><title>Выбор коэффициентов → Сравнить варианты</title><rect class="portal" x="432" y="792" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M654 812h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="552" y="810" style="fill:#225ca9" dominant-baseline="central">Выбор коэффициентов</text><text class="node-label" x="560" y="833" dominant-baseline="central">Сравнить варианты</text></g>
+</svg>

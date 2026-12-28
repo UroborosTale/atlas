@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="1256" viewBox="0 0 632 1256" role="img" aria-labelledby="title">
+<title id="title">13.1-orders Размещение заявок · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M324 136L324 192"/><path data-edge="10" data-from="riskops" data-to="placement-loop" class="flow" d="M324 136L324 192"><title>riskops → placement-loop</title></path>
+<path class="halo" d="M324 224L324 280"/><path data-edge="11" data-from="placement-loop" data-to="placements" class="flow" d="M324 224L324 280"><title>placement-loop → placements</title></path>
+<path class="halo" d="M324 424L324 582Q324 592 314 592L300 592"/><path data-edge="12" data-from="placements" data-to="approve" class="flow" d="M324 424L324 582Q324 592 314 592L300 592"><title>да</title></path>
+<path class="halo" d="M460 352L468 352Q476 352 476 360L476 552"/><path data-edge="13" data-from="placements" data-to="recipe" class="flow" d="M460 352L468 352Q476 352 476 360L476 552"><title>нет</title></path>
+<path class="halo" d="M172 664L172 720"/><path data-edge="14" data-from="approve" data-to="approved" class="flow" d="M172 664L172 720"><title>approve → approved</title></path>
+<path class="halo" d="M300 1000L314 1000Q324 1000 324 1010L324 1112"/><path data-edge="16" data-from="publish" data-to="checked-order" class="flow" d="M300 1000L314 1000Q324 1000 324 1010L324 1112"><title>publish → checked-order</title></path>
+<path class="halo" d="M308 1128L38 1128Q28 1128 28 1118L28 218Q28 208 38 208L308 208"/><path data-edge="17" data-from="checked-order" data-to="placement-loop" class="flow back" d="M308 1128L38 1128Q28 1128 28 1118L28 218Q28 208 38 208L308 208"><title>checked-order → placement-loop</title></path>
+<path class="halo" d="M476 1048L476 1118Q476 1128 466 1128L340 1128"/><path data-edge="19" data-from="nochange" data-to="checked-order" class="flow" d="M476 1048L476 1118Q476 1128 466 1128L340 1128"><title>nochange → checked-order</title></path>
+<path class="halo" d="M172 848L172 944"/><path data-edge="31" data-from="approved" data-to="publish" class="flow" d="M172 848L172 944"><title>да</title></path>
+<path class="halo" d="M292 784L466 784Q476 784 476 794L476 952"/><path data-edge="32" data-from="approved" data-to="nochange" class="flow" d="M292 784L466 784Q476 784 476 794L476 952"><title>нет</title></path>
+<g data-guard="12"><rect x="305" y="494.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="324" y="506" dominant-baseline="central">да</text></g>
+<g data-guard="13"><rect x="453" y="438.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="476" y="450" dominant-baseline="central">нет</text></g>
+<g data-guard="31"><rect x="153" y="882.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="172" y="894" dominant-baseline="central">да</text></g>
+<g data-guard="32"><rect x="361" y="770.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="384" y="782" dominant-baseline="central">нет</text></g>
+<g data-node="riskops" data-responsibility="Биржа"><title>Обработать запросы на снятие заявок · Биржа</title><rect class="action" x="196" y="40" width="256" height="96" rx="16"/><text class="actor" x="324" y="63" dominant-baseline="central">Биржа</text><text class="node-label" x="324" y="87.5" dominant-baseline="central">Обработать запросы</text><text class="node-label" x="324" y="107.5" dominant-baseline="central">на снятие заявок</text></g>
+<g data-node="placement-loop" data-responsibility="Маркет-мейкер"><title>Слияние · Маркет-мейкер</title><polygon class="merge" points="324,192 340,208 324,224 308,208"/></g>
+<g data-node="placements" data-responsibility="Маркет-мейкер"><title>Есть ещё заявка на размещение? · Маркет-мейкер</title><polygon class="decision" points="324,280 460,352 324,424 188,352"/><text class="actor check" x="324" y="331" dominant-baseline="central">Маркет-мейкер</text><text class="node-label question" x="324" y="350" dominant-baseline="central">Есть ещё заявка</text><text class="node-label question" x="324" y="369" dominant-baseline="central">на размещение?</text></g>
+<g data-node="approve" data-responsibility="Маркет-мейкер"><title>Проверить отдельную заявку и при необходимости сократить объём · Маркет-мейкер</title><rect class="action" x="44" y="520" width="256" height="144" rx="16"/><text class="actor" x="172" y="547" dominant-baseline="central">Маркет-мейкер</text><text class="node-label" x="172" y="571.5" dominant-baseline="central">Проверить отдельную</text><text class="node-label" x="172" y="591.5" dominant-baseline="central">заявку и при</text><text class="node-label" x="172" y="611.5" dominant-baseline="central">необходимости</text><text class="node-label" x="172" y="631.5" dominant-baseline="central">сократить объём</text></g>
+<g data-node="approved" data-responsibility="Маркет-мейкер"><title>Заявка допустима? · Маркет-мейкер</title><polygon class="decision" points="172,720 292,784 172,848 52,784"/><text class="actor check" x="172" y="763" dominant-baseline="central">Маркет-мейкер</text><text class="node-label question" x="172" y="782" dominant-baseline="central">Заявка</text><text class="node-label question" x="172" y="801" dominant-baseline="central">допустима?</text></g>
+<g data-node="publish" data-responsibility="Биржа"><title>Обработать размещение одобренных частей заявки post-only · Биржа</title><rect class="action" x="44" y="944" width="256" height="112" rx="16"/><text class="actor" x="172" y="965" dominant-baseline="central">Биржа</text><text class="node-label" x="172" y="989.5" dominant-baseline="central">Обработать размещение</text><text class="node-label" x="172" y="1009.5" dominant-baseline="central">одобренных частей</text><text class="node-label" x="172" y="1029.5" dominant-baseline="central">заявки post-only</text></g>
+<g data-node="nochange" data-responsibility="Маркет-мейкер"><title>Записать причину отклонения заявки · Маркет-мейкер</title><rect class="action" x="348" y="952" width="256" height="96" rx="16"/><text class="actor" x="476" y="975" dominant-baseline="central">Маркет-мейкер</text><text class="node-label" x="476" y="999.5" dominant-baseline="central">Записать причину</text><text class="node-label" x="476" y="1019.5" dominant-baseline="central">отклонения заявки</text></g>
+<g data-node="checked-order" data-responsibility="Маркет-мейкер"><title>Слияние · Маркет-мейкер</title><polygon class="merge" points="324,1112 340,1128 324,1144 308,1128"/></g>
+<g data-node="recipe" data-portal="result" data-responsibility="Маркет-мейкер"><title>Проверка исходов → Записать результат</title><rect class="portal" x="348" y="552" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M570 580h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="468" y="578" style="fill:#225ca9" dominant-baseline="central">Проверка исходов</text><text class="node-label" x="476" y="601" dominant-baseline="central">Записать результат</text></g>
+</svg>

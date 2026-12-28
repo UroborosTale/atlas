@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1472" height="1192" viewBox="0 0 1472 1192" role="img" aria-labelledby="title">
+<title id="title">16.1-setup Новое демо · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Сервер маркетов"><rect x="32" y="16" width="352" height="1144" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<g data-lane="Симулятор турнира"><rect x="384" y="16" width="352" height="1144" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="560" y="46" dominant-baseline="central">Симулятор турнира</text></g>
+<g data-lane="Модель вероятностей"><rect x="736" y="16" width="352" height="1144" fill="#fcfcff" stroke="#dfe2f1"/><rect x="736" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="912" y="46" dominant-baseline="central">Модель вероятностей</text></g>
+<g data-lane="Маркет-мейкер"><rect x="1088" y="16" width="352" height="1144" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="1088" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="1264" y="46" dominant-baseline="central">Маркет-мейкер</text></g>
+<path class="halo" d="M208 144L208 200"/><path data-edge="22" data-from="newStart" data-to="new" class="flow" d="M208 144L208 200"><title>newStart → new</title></path>
+<path class="halo" d="M208 296L208 382Q208 392 218 392L432 392"/><path data-edge="23" data-from="new" data-to="createDemo" class="flow" d="M208 296L208 382Q208 392 218 392L432 392"><title>new → createDemo</title></path>
+<path class="halo" d="M560 432L560 526Q560 536 550 536L336 536"/><path data-edge="24" data-from="createDemo" data-to="provision" class="flow" d="M560 432L560 526Q560 536 550 536L336 536"><title>createDemo → provision</title></path>
+<path class="halo" d="M208 584L208 670Q208 680 218 680L784 680"/><path data-edge="25" data-from="provision" data-to="model" class="flow" d="M208 584L208 670Q208 680 218 680L784 680"><title>provision → model</title></path>
+<path class="halo" d="M912 720L912 806Q912 816 922 816L1136 816"/><path data-edge="26" data-from="model" data-to="initialQuotes" class="flow" d="M912 720L912 806Q912 816 922 816L1136 816"><title>model → initialQuotes</title></path>
+<path class="halo" d="M1264 856L1264 942Q1264 952 1254 952L336 952"/><path data-edge="27" data-from="initialQuotes" data-to="startSnapshot" class="flow" d="M1264 856L1264 942Q1264 952 1254 952L336 952"><title>initialQuotes → startSnapshot</title></path>
+<path class="halo" d="M208 992L208 1048"/><path data-edge="28" data-from="startSnapshot" data-to="en" class="flow" d="M208 992L208 1048"><title>startSnapshot → en</title></path>
+<g data-node="new" data-responsibility="Сервер маркетов"><title>Сбросить платформу и выбрать отслеживаемых игроков · Сервер маркетов</title><rect class="action" x="80" y="200" width="256" height="96" rx="16"/><text class="node-label" x="208" y="226" dominant-baseline="central">Сбросить платформу</text><text class="node-label" x="208" y="246" dominant-baseline="central">и выбрать</text><text class="node-label" x="208" y="266" dominant-baseline="central">отслеживаемых игроков</text></g>
+<g data-node="model" data-responsibility="Модель вероятностей"><title>12.1 · Рассчитать начальные вероятности · Модель вероятностей</title><rect class="call" x="784" y="640" width="256" height="80" rx="16"/><path d="M1014 707h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="912" y="668" dominant-baseline="central">12.1 · Рассчитать</text><text class="node-label" x="912" y="688" dominant-baseline="central">начальные вероятности</text></g>
+<g data-node="en" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="208" cy="1064" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="208" cy="1064" r="10" fill="#363461"/></g>
+<text class="actor" x="208" y="94" dominant-baseline="central"><title>Выбор команды</title>Вход</text><g data-node="newStart" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="208,112 224,128 208,144 192,128"/></g>
+<g data-node="createDemo" data-responsibility="Симулятор турнира"><title>Сформировать начальное состояние демо · Симулятор турнира</title><rect class="action" x="432" y="352" width="256" height="80" rx="16"/><text class="node-label" x="560" y="380" dominant-baseline="central">Сформировать начальное</text><text class="node-label" x="560" y="400" dominant-baseline="central">состояние демо</text></g>
+<g data-node="provision" data-responsibility="Сервер маркетов"><title>Сохранить турнир и подготовить счета и рынки · Сервер маркетов</title><rect class="action" x="80" y="488" width="256" height="96" rx="16"/><text class="node-label" x="208" y="514" dominant-baseline="central">Сохранить турнир</text><text class="node-label" x="208" y="534" dominant-baseline="central">и подготовить</text><text class="node-label" x="208" y="554" dominant-baseline="central">счета и рынки</text></g>
+<g data-node="initialQuotes" data-responsibility="Маркет-мейкер"><title>13.1 · Обновить котировки · Маркет-мейкер</title><rect class="call" x="1136" y="776" width="256" height="80" rx="16"/><path d="M1366 843h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="1264" y="804" dominant-baseline="central">13.1 · Обновить</text><text class="node-label" x="1264" y="824" dominant-baseline="central">котировки</text></g>
+<g data-node="startSnapshot" data-responsibility="Сервер маркетов"><title>Сохранить снимок ставок для шага 0 · Сервер маркетов</title><rect class="action" x="80" y="912" width="256" height="80" rx="16"/><text class="node-label" x="208" y="940" dominant-baseline="central">Сохранить снимок</text><text class="node-label" x="208" y="960" dominant-baseline="central">ставок для шага 0</text></g>
+</svg>

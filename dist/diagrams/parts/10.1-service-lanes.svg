@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1232" height="768" viewBox="0 0 1232 768" role="img" aria-labelledby="title">
+<title id="title">10.1-service Работа и остановка · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Сервер маркетов"><rect x="32" y="16" width="352" height="720" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<g data-lane="Оператор"><rect x="384" y="16" width="336" height="720" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="336" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="552" y="46" dominant-baseline="central">Оператор</text></g>
+<g data-lane="Управление потоком"><rect x="720" y="16" width="128" height="720" fill="#fcfcff" stroke="#dfe2f1"/><rect x="720" y="16" width="128" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="784" y="36.5" dominant-baseline="central">Управление</text><text class="lane-label" x="784" y="55.5" dominant-baseline="central">потоком</text></g>
+<g data-lane="Настольное приложение"><rect x="848" y="16" width="352" height="720" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="848" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="1024" y="46" dominant-baseline="central">Настольное приложение</text></g>
+<path class="halo" d="M208 224L208 318Q208 328 218 328L432 328"/><path data-edge="23" data-from="work" data-to="shutdown" class="flow" d="M208 224L208 318Q208 328 218 328L432 328"><title>work → shutdown</title></path>
+<path class="halo" d="M552 376L552 510Q552 520 542 520L336 520"/><path data-edge="24" data-from="shutdown" data-to="stop" class="flow" d="M552 376L552 510Q552 520 542 520L336 520"><title>прерывание в консоли</title></path>
+<path class="halo" d="M672 328L1014 328Q1024 328 1024 338L1024 472"/><path data-edge="25" data-from="shutdown" data-to="close-child" class="flow" d="M672 328L1014 328Q1024 328 1024 338L1024 472"><title>остановка через приложение</title></path>
+<path class="halo" d="M896 520L794 520Q784 520 784 530L784 624"/><path data-edge="26" data-from="close-child" data-to="activity-final-end-2" class="flow" d="M896 520L794 520Q784 520 784 530L784 624"><title>close-child → activity-final-end-2</title></path>
+<path class="halo" d="M208 560L208 630Q208 640 218 640L768 640"/><path data-edge="27" data-from="stop" data-to="activity-final-end-2" class="flow" d="M208 560L208 630Q208 640 218 640L768 640"><title>stop → activity-final-end-2</title></path>
+<g data-guard="24"><rect x="458" y="434.5" width="188" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="552" y="446" dominant-baseline="central">прерывание в консоли</text></g>
+<g data-guard="25"><rect x="712.14" y="306" width="145" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="784.64" y="317.5" dominant-baseline="central">остановка через</text><text class="guard condition" x="784.64" y="334.5" dominant-baseline="central">приложение</text></g>
+<g data-node="work" data-responsibility="Сервер маркетов"><title>Запустить фоновое обслуживание и принимать запросы (10.2) · Сервер маркетов</title><rect class="action" x="80" y="112" width="256" height="112" rx="16"/><text class="node-label" x="208" y="136" dominant-baseline="central">Запустить фоновое</text><text class="node-label" x="208" y="156" dominant-baseline="central">обслуживание</text><text class="node-label" x="208" y="176" dominant-baseline="central">и принимать</text><text class="node-label" x="208" y="196" dominant-baseline="central">запросы (10.2)</text></g>
+<g data-node="shutdown" data-responsibility="Оператор"><title>Как завершается работа? · Оператор</title><polygon class="decision" points="552,280 672,328 552,376 432,328"/><text class="node-label question" x="552" y="307" dominant-baseline="central">Как</text><text class="node-label question" x="552" y="326" dominant-baseline="central">завершается</text><text class="node-label question" x="552" y="345" dominant-baseline="central">работа?</text></g>
+<g data-node="close-child" data-responsibility="Настольное приложение"><title>Завершить запущенный приложением процесс сервера · Настольное приложение</title><rect class="action" x="896" y="472" width="256" height="96" rx="16"/><text class="node-label" x="1024" y="498" dominant-baseline="central">Завершить запущенный</text><text class="node-label" x="1024" y="518" dominant-baseline="central">приложением</text><text class="node-label" x="1024" y="538" dominant-baseline="central">процесс сервера</text></g>
+<g data-node="stop" data-responsibility="Сервер маркетов"><title>Завершить цикл приёма запросов по прерыванию · Сервер маркетов</title><rect class="action" x="80" y="480" width="256" height="80" rx="16"/><text class="node-label" x="208" y="508" dominant-baseline="central">Завершить цикл приёма</text><text class="node-label" x="208" y="528" dominant-baseline="central">запросов по прерыванию</text></g>
+<g data-node="activity-final-end-2" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="784" cy="640" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="784" cy="640" r="10" fill="#363461"/></g>
+</svg>

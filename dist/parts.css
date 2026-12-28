@@ -41,6 +41,9 @@
 .part-kind { width:100%; color:var(--muted); font-size:.78rem; font-weight:550; gap:9px; }
 .part-icon { background:#eeeaff; color:var(--accent); width:32px; height:32px; border-radius:10px; justify-content:center; }
 .part-icon svg { width:18px; height:18px; }
+.part-icon:is([data-icon=power],[data-icon=wallet],[data-icon=send]) { background:#ddf8f1; color:#087a66; }
+.part-icon:is([data-icon=restart],[data-icon=clock],[data-icon=filter]) { background:#fff1d9; color:#a75c00; }
+.part-icon:is([data-icon=people],[data-icon=eye],[data-icon=pulse]) { background:#e4f0ff; color:#2666bc; }
 .part-card[data-part=power] .part-icon,.part-card[data-part=watch] .part-icon,.part-card[data-part=payout] .part-icon,
 .part-card[data-part=chat] .part-icon { background:#ddf8f1; color:#087a66; }
 .part-card[data-part=restart] .part-icon,.part-card[data-part=rollback] .part-icon,.part-card[data-part=dispute] .part-icon,

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1048" height="984" viewBox="0 0 1048 984" role="img" aria-labelledby="title">
+<title id="title">09.2-operation Операции с рейтингом · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M524 96L524 208"/><path data-edge="0" data-from="s" data-to="select" class="flow" d="M524 96L524 208"><title>s → select</title></path>
+<path class="halo" d="M426.86 248L166 248Q156 248 156 258L156 432"/><path data-edge="1" data-from="select" data-to="view" class="flow" d="M426.86 248L166 248Q156 248 156 258L156 432"><title>просмотр на сайте</title></path>
+<path class="halo" d="M621.14 248L882 248Q892 248 892 258L892 440"/><path data-edge="2" data-from="select" data-to="start-job" class="flow" d="M621.14 248L882 248Q892 248 892 258L892 440"><title>пересчёт или подбор</title></path>
+<path class="halo" d="M524 320L524 432"/><path data-edge="4" data-from="select" data-to="cli" class="flow" d="M524 320L524 432"><title>служебная команда</title></path>
+<path class="halo" d="M156 528L156 784"/><path data-edge="5" data-from="view" data-to="end" class="flow" d="M156 528L156 784"><title>view → end</title></path>
+<path class="halo" d="M524 528L524 784"/><path data-edge="6" data-from="cli" data-to="activity-final-end-1" class="flow" d="M524 528L524 784"><title>cli → activity-final-end-1</title></path>
+<path class="halo" d="M388 264L350 264Q340 264 340 274L340 592"/><path data-edge="20" data-from="select" data-to="apply" class="flow" d="M388 264L350 264Q340 264 340 274L340 592"><title>применить результат подбора</title></path>
+<path class="halo" d="M660 264L698 264Q708 264 708 274L708 592"/><path data-edge="21" data-from="select" data-to="merge-before-set" class="flow" d="M660 264L698 264Q708 264 708 274L708 592"><title>изменить или сбросить параметры</title></path>
+<g data-guard="1"><rect x="246.93" y="226" width="89" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="291.43" y="237.5" dominant-baseline="central">просмотр</text><text class="guard condition" x="291.43" y="254.5" dominant-baseline="central">на сайте</text></g>
+<g data-guard="2"><rect x="713.7" y="226" width="102" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="764.7" y="237.5" dominant-baseline="central">пересчёт</text><text class="guard condition" x="764.7" y="254.5" dominant-baseline="central">или подбор</text></g>
+<g data-guard="4"><rect x="441" y="362.5" width="166" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="524" y="374" dominant-baseline="central">служебная команда</text></g>
+<g data-guard="20"><rect x="259" y="346.96" width="162" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="340" y="358.46" dominant-baseline="central">применить</text><text class="guard condition" x="340" y="375.46" dominant-baseline="central">результат подбора</text></g>
+<g data-guard="21"><rect x="612" y="346.96" width="192" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="708" y="358.46" dominant-baseline="central">изменить или сбросить</text><text class="guard condition" x="708" y="375.46" dominant-baseline="central">параметры</text></g>
+<g data-node="s" data-responsibility="Пользователь"><title>Начало · Пользователь</title><circle cx="524" cy="80" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="select" data-responsibility="Пользователь"><title>Какая операция запрошена? · Пользователь</title><polygon class="decision" points="524,208 660,264 524,320 388,264"/><text class="actor check" x="524" y="243" dominant-baseline="central">Пользователь</text><text class="node-label question" x="524" y="262" dominant-baseline="central">Какая операция</text><text class="node-label question" x="524" y="281" dominant-baseline="central">запрошена?</text></g>
+<g data-node="view" data-responsibility="Интерфейс рейтинга"><title>Показать выбранное представление рейтинга · Интерфейс рейтинга</title><rect class="action" x="28" y="432" width="256" height="96" rx="16"/><text class="actor" x="156" y="455" dominant-baseline="central">Интерфейс рейтинга</text><text class="node-label" x="156" y="479.5" dominant-baseline="central">Показать выбранное</text><text class="node-label" x="156" y="499.5" dominant-baseline="central">представление рейтинга</text></g>
+<g data-node="cli" data-responsibility="Модуль рейтинга"><title>Выполнить tune, synth или clear-synth · Модуль рейтинга</title><rect class="action" x="396" y="432" width="256" height="96" rx="16"/><text class="actor" x="524" y="455" dominant-baseline="central">Модуль рейтинга</text><text class="node-label" x="524" y="479.5" dominant-baseline="central">Выполнить tune,</text><text class="node-label" x="524" y="499.5" dominant-baseline="central">synth или clear-synth</text></g>
+<g data-node="end" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="156" cy="800" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="156" cy="800" r="10" fill="#363461"/></g>
+<g data-node="activity-final-end-1" data-responsibility="Модуль рейтинга"><title>Конец · Модуль рейтинга</title><circle cx="524" cy="800" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="524" cy="800" r="10" fill="#363461"/></g>
+<g data-node="start-job" data-portal="job" data-responsibility="Пользователь"><title>Фоновое задание → Проверить занятость</title><rect class="portal" x="764" y="440" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M986 468h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="884" y="466" style="fill:#225ca9" dominant-baseline="central">Фоновое задание</text><text class="node-label" x="892" y="489" dominant-baseline="central">Проверить занятость</text></g>
+<g data-node="apply" data-portal="settings" data-responsibility="Пользователь"><title>Параметры рейтинга → Найти параметры</title><rect class="portal" x="212" y="592" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M434 620h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="332" y="618" style="fill:#225ca9" dominant-baseline="central">Параметры рейтинга</text><text class="node-label" x="340" y="641" dominant-baseline="central">Найти параметры</text></g>
+<g data-node="merge-before-set" data-portal="settings" data-responsibility="Пользователь"><title>Параметры рейтинга → Проверить параметры</title><rect class="portal" x="580" y="592" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M802 620h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="700" y="618" style="fill:#225ca9" dominant-baseline="central">Параметры рейтинга</text><text class="node-label" x="708" y="641" dominant-baseline="central">Проверить параметры</text></g>
+</svg>

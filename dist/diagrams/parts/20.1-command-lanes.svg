@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1456" height="1104" viewBox="0 0 1456 1104" role="img" aria-labelledby="title">
+<title id="title">20.1-command Команда стресс-теста · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Пользователь"><rect x="32" y="16" width="352" height="1056" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Пользователь</text></g>
+<g data-lane="CLI стресс-теста"><rect x="384" y="16" width="688" height="1056" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="728" y="46" dominant-baseline="central">CLI стресс-теста</text></g>
+<g data-lane="Модуль данных стресс-теста"><rect x="1072" y="16" width="352" height="1056" fill="#fcfcff" stroke="#dfe2f1"/><rect x="1072" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="1248" y="46" dominant-baseline="central">Модуль данных стресс-теста</text></g>
+<path class="halo" d="M208 144L208 200"/><path data-edge="0" data-from="s" data-to="a" class="flow" d="M208 144L208 200"><title>s → a</title></path>
+<path class="halo" d="M336 240L718 240Q728 240 728 250L728 336"/><path data-edge="1" data-from="a" data-to="d1" class="flow" d="M336 240L718 240Q728 240 728 250L728 336"><title>a → d1</title></path>
+<path class="halo" d="M848 384L886 384Q896 384 896 394L896 544"/><path data-edge="2" data-from="d1" data-to="d2" class="flow" d="M848 384L886 384Q896 384 896 394L896 544"><title>calib или battery</title></path>
+<path class="halo" d="M608 384L570 384Q560 384 560 394L560 528"/><path data-edge="3" data-from="d1" data-to="k" class="flow" d="M608 384L570 384Q560 384 560 394L560 528"><title>run</title></path>
+<path class="halo" d="M728 432L728 672"/><path data-edge="4" data-from="d1" data-to="m2" class="flow" d="M728 432L728 672"><title>report</title></path>
+<path class="halo" d="M560 624L560 822Q560 832 570 832L1120 832"/><path data-edge="31" data-from="k" data-to="getCal" class="flow" d="M560 624L560 822Q560 832 570 832L1120 832"><title>k → getCal</title></path>
+<path class="halo" d="M1248 872L1248 928"/><path data-edge="32" data-from="getCal" data-to="replay" class="flow" d="M1248 872L1248 928"><title>getCal → replay</title></path>
+<g data-guard="2"><rect x="820.5" y="450.5" width="151" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="896" y="462" dominant-baseline="central">calib или battery</text></g>
+<g data-guard="3"><rect x="537" y="442.5" width="46" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="560" y="454" dominant-baseline="central">run</text></g>
+<g data-guard="4"><rect x="692" y="495.3" width="72" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="728" y="506.8" dominant-baseline="central">report</text></g>
+<g data-node="s" data-responsibility="Пользователь"><title>Начало · Пользователь</title><circle cx="208" cy="128" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="a" data-responsibility="Пользователь"><title>Запустить команду стресс-теста · Пользователь</title><rect class="action" x="80" y="200" width="256" height="80" rx="16"/><text class="node-label" x="208" y="228" dominant-baseline="central">Запустить команду</text><text class="node-label" x="208" y="248" dominant-baseline="central">стресс-теста</text></g>
+<g data-node="d1" data-responsibility="CLI стресс-теста"><title>Какая команда выбрана? · CLI стресс-теста</title><polygon class="decision" points="728,336 848,384 728,432 608,384"/><text class="node-label question" x="728" y="372.5" dominant-baseline="central">Какая команда</text><text class="node-label question" x="728" y="391.5" dominant-baseline="central">выбрана?</text></g>
+<g data-node="k" data-responsibility="CLI стресс-теста"><title>Прочитать параметры и включить журнал по запросу · CLI стресс-теста</title><rect class="action" x="432" y="528" width="256" height="96" rx="16"/><text class="node-label" x="560" y="554" dominant-baseline="central">Прочитать параметры</text><text class="node-label" x="560" y="574" dominant-baseline="central">и включить</text><text class="node-label" x="560" y="594" dominant-baseline="central">журнал по запросу</text></g>
+<g data-node="getCal" data-responsibility="Модуль данных стресс-теста"><title>Загрузить или рассчитать калибровку · Модуль данных стресс-теста</title><rect class="action" x="1120" y="792" width="256" height="80" rx="16"/><text class="node-label" x="1248" y="820" dominant-baseline="central">Загрузить или</text><text class="node-label" x="1248" y="840" dominant-baseline="central">рассчитать калибровку</text></g>
+<g data-node="d2" data-portal="calibration" data-responsibility="CLI стресс-теста"><title>Калибровка → Проверить калибровку</title><rect class="portal" x="768" y="544" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M990 564h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="888" y="562" style="fill:#225ca9" dominant-baseline="central">Калибровка</text><text class="node-label" x="896" y="585" dominant-baseline="central">Проверить калибровку</text></g>
+<g data-node="m2" data-portal="report" data-responsibility="CLI стресс-теста"><title>Выпуск отчётов → Сформировать отчёты</title><rect class="portal" x="600" y="672" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M822 692h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="720" y="690" style="fill:#225ca9" dominant-baseline="central">Выпуск отчётов</text><text class="node-label" x="728" y="713" dominant-baseline="central">Сформировать отчёты</text></g>
+<g data-node="replay" data-portal="run" data-responsibility="Модуль данных стресс-теста"><title>Одиночный прогон → Выбрать турнир</title><rect class="portal" x="1120" y="928" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M1342 948h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="1240" y="946" style="fill:#225ca9" dominant-baseline="central">Одиночный прогон</text><text class="node-label" x="1248" y="969" dominant-baseline="central">Выбрать турнир</text></g>
+</svg>

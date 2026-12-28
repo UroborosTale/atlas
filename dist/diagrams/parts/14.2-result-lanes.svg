@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1168" height="736" viewBox="0 0 1168 736" role="img" aria-labelledby="title">
+<title id="title">14.2-result Ответ по заявке · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Биржа"><rect x="32" y="16" width="352" height="688" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Биржа</text></g>
+<g data-lane="Управление потоком"><rect x="384" y="16" width="400" height="688" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="400" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="584" y="46" dominant-baseline="central">Управление потоком</text></g>
+<g data-lane="Сервер маркетов"><rect x="784" y="16" width="352" height="688" fill="#fcfcff" stroke="#dfe2f1"/><rect x="784" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="960" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<path class="halo" d="M960 536L960 592"/><path data-edge="31" data-from="signal" data-to="e" class="flow" d="M960 536L960 592"><title>signal → e</title></path>
+<path class="halo" d="M208 192L208 286Q208 296 218 296L432 296"/><path data-edge="32" data-from="result" data-to="viaServer" class="flow" d="M208 192L208 286Q208 296 218 296L432 296"><title>result → viaServer</title></path>
+<path class="halo" d="M736 296L950 296Q960 296 960 306L960 440"/><path data-edge="33" data-from="viaServer" data-to="signal" class="flow" d="M736 296L950 296Q960 296 960 306L960 440"><title>да</title></path>
+<path class="halo" d="M584 344L584 472"/><path data-edge="34" data-from="viaServer" data-to="direct" class="flow" d="M584 344L584 472"><title>нет</title></path>
+<g data-guard="33"><rect x="829" y="282.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="848" y="294" dominant-baseline="central">да</text></g>
+<g data-guard="34"><rect x="561" y="394.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="584" y="406" dominant-baseline="central">нет</text></g>
+<g data-node="signal" data-responsibility="Сервер маркетов"><title>Если рынок открыт, пометить его для фонового обновления · Сервер маркетов</title><rect class="action" x="832" y="440" width="256" height="96" rx="16"/><text class="node-label" x="960" y="466" dominant-baseline="central">Если рынок открыт,</text><text class="node-label" x="960" y="486" dominant-baseline="central">пометить его для</text><text class="node-label" x="960" y="506" dominant-baseline="central">фонового обновления</text></g>
+<g data-node="result" data-responsibility="Биржа"><title>Вернуть номер, статус, исполнение и сделки · Биржа</title><rect class="action" x="80" y="112" width="256" height="80" rx="16"/><text class="node-label" x="208" y="140" dominant-baseline="central">Вернуть номер, статус,</text><text class="node-label" x="208" y="160" dominant-baseline="central">исполнение и сделки</text></g>
+<g data-node="viaServer" data-responsibility="Управление потоком"><title>Заявка поступила через сервер? · Управление потоком</title><polygon class="decision" points="584,248 736,296 584,344 432,296"/><text class="node-label question" x="584" y="284.5" dominant-baseline="central">Заявка поступила</text><text class="node-label question" x="584" y="303.5" dominant-baseline="central">через сервер?</text></g>
+<g data-node="direct" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="584" cy="488" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="584" cy="488" r="10" fill="#363461"/></g>
+<g data-node="e" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="960" cy="608" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="960" cy="608" r="10" fill="#363461"/></g>
+</svg>

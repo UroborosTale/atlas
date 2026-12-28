@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="976" viewBox="0 0 920 976" role="img" aria-labelledby="title">
+<title id="title">02.1-command Команда фермы · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M460 72L460 128"/><path data-edge="0" data-from="s" data-to="load" class="flow" d="M460 72L460 128"><title>s → load</title></path>
+<path class="halo" d="M580 368L602 368Q612 368 612 378L612 726Q612 736 602 736L588 736"/><path data-edge="1" data-from="cmd" data-to="read" class="flow" d="M580 368L602 368Q612 368 612 378L612 726Q612 736 602 736L588 736"><title>up</title></path>
+<path class="halo" d="M340 368L166 368Q156 368 156 378L156 536"/><path data-edge="2" data-from="cmd" data-to="setup" class="flow" d="M340 368L166 368Q156 368 156 378L156 536"><title>setup</title></path>
+<path class="halo" d="M460 440L460 544"/><path data-edge="3" data-from="cmd" data-to="status" class="flow" d="M460 440L460 544"><title>status</title></path>
+<path class="halo" d="M553.33 352L754 352Q764 352 764 362L764 536"/><path data-edge="4" data-from="cmd" data-to="down" class="flow" d="M553.33 352L754 352Q764 352 764 362L764 536"><title>down</title></path>
+<path class="halo" d="M156 648L156 832"/><path data-edge="5" data-from="setup" data-to="e" class="flow" d="M156 648L156 832"><title>setup → e</title></path>
+<path class="halo" d="M332 592L318 592Q308 592 308 602L308 798Q308 808 318 808L450 808Q460 808 460 818L460 832"/><path data-edge="6" data-from="status" data-to="activity-final-e-1" class="flow" d="M332 592L318 592Q308 592 308 602L308 798Q308 808 318 808L450 808Q460 808 460 818L460 832"><title>status → activity-final-e-1</title></path>
+<path class="halo" d="M764 648L764 832"/><path data-edge="7" data-from="down" data-to="activity-final-e-2" class="flow" d="M764 648L764 832"><title>down → activity-final-e-2</title></path>
+<path class="halo" d="M460 240L460 296"/><path data-edge="25" data-from="load" data-to="cmd" class="flow" d="M460 240L460 296"><title>load → cmd</title></path>
+<g data-guard="1"><rect x="593" y="442.82" width="38" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="612" y="454.32" dominant-baseline="central">up</text></g>
+<g data-guard="2"><rect x="216.5" y="354.5" width="63" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="248" y="366" dominant-baseline="central">setup</text></g>
+<g data-guard="3"><rect x="424" y="478.5" width="72" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="460" y="490" dominant-baseline="central">status</text></g>
+<g data-guard="4"><rect x="629.17" y="338.5" width="59" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="658.67" y="350" dominant-baseline="central">down</text></g>
+<g data-node="s" data-responsibility="Командная строка фермы"><title>Начало · Командная строка фермы</title><circle cx="460" cy="56" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="load" data-responsibility="Командная строка фермы"><title>Загрузить настройки, определить состав клиентов · Командная строка фермы</title><rect class="action" x="332" y="128" width="256" height="112" rx="16"/><text class="actor" x="460" y="149" dominant-baseline="central">Командная строка фермы</text><text class="node-label" x="460" y="173.5" dominant-baseline="central">Загрузить настройки,</text><text class="node-label" x="460" y="193.5" dominant-baseline="central">определить</text><text class="node-label" x="460" y="213.5" dominant-baseline="central">состав клиентов</text></g>
+<g data-node="cmd" data-responsibility="Командная строка фермы"><title>Команда фермы · Командная строка фермы</title><polygon class="decision" points="460,296 580,368 460,440 340,368"/><text class="actor check" x="460" y="347" dominant-baseline="central">Командная</text><text class="actor check" x="460" y="366" dominant-baseline="central">строка фермы</text><text class="node-label question" x="460" y="385" dominant-baseline="central">Команда фермы</text></g>
+<g data-node="setup" data-responsibility="Командная строка фермы"><title>Показать свободное место и создать недостающие префиксы · Командная строка фермы</title><rect class="action" x="28" y="536" width="256" height="112" rx="16"/><text class="actor" x="156" y="557" dominant-baseline="central">Командная строка фермы</text><text class="node-label" x="156" y="581.5" dominant-baseline="central">Показать свободное</text><text class="node-label" x="156" y="601.5" dominant-baseline="central">место и создать</text><text class="node-label" x="156" y="621.5" dominant-baseline="central">недостающие префиксы</text></g>
+<g data-node="status" data-responsibility="Командная строка фермы"><title>Показать состояние клиентов · Командная строка фермы</title><rect class="action" x="332" y="544" width="256" height="96" rx="16"/><text class="actor" x="460" y="567" dominant-baseline="central">Командная строка фермы</text><text class="node-label" x="460" y="591.5" dominant-baseline="central">Показать</text><text class="node-label" x="460" y="611.5" dominant-baseline="central">состояние клиентов</text></g>
+<g data-node="down" data-responsibility="Командная строка фермы"><title>Принудительно остановить процессы фермы · Командная строка фермы</title><rect class="action" x="636" y="536" width="256" height="112" rx="16"/><text class="actor" x="764" y="557" dominant-baseline="central">Командная строка фермы</text><text class="node-label" x="764" y="581.5" dominant-baseline="central">Принудительно</text><text class="node-label" x="764" y="601.5" dominant-baseline="central">остановить</text><text class="node-label" x="764" y="621.5" dominant-baseline="central">процессы фермы</text></g>
+<g data-node="e" data-responsibility="Командная строка фермы"><title>Конец · Командная строка фермы</title><circle cx="156" cy="848" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="156" cy="848" r="10" fill="#363461"/></g>
+<g data-node="activity-final-e-1" data-responsibility="Командная строка фермы"><title>Конец · Командная строка фермы</title><circle cx="460" cy="848" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="460" cy="848" r="10" fill="#363461"/></g>
+<g data-node="activity-final-e-2" data-responsibility="Командная строка фермы"><title>Конец · Командная строка фермы</title><circle cx="764" cy="848" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="764" cy="848" r="10" fill="#363461"/></g>
+<g data-node="read" data-portal="launch" data-responsibility="Командная строка фермы"><title>Запуск клиентов → Запустить ферму</title><rect class="portal" x="332" y="696" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M554 724h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="452" y="722" style="fill:#225ca9" dominant-baseline="central">Запуск клиентов</text><text class="node-label" x="460" y="745" dominant-baseline="central">Запустить ферму</text></g>
+</svg>

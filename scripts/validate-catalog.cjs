@@ -80,7 +80,7 @@ function verifyTransitions(model, xml, indices = null, portals = new Map()) {
   model.id + ': переходы и условия на SVG-схеме');
   // The generated orthogonal paths start with M and finish with L. Endpoints
   // must be distinct, with enough space for each 12px arrowhead.
-  const ports = new Set(), tips = [];
+  const ports = new Set(), tips = [], segments = [];
   for (const [,i,d] of xml.matchAll(/<path data-edge="(\d+)"[^>]* d="([^"]+)"/g)) {
     const coords = d.match(/^M([\d.]+ [\d.]+).*L([\d.]+ [\d.]+)$/);
     assert.ok(coords, model.id + ': геометрия перехода ' + i);
@@ -91,6 +91,22 @@ function verifyTransitions(model, xml, indices = null, portals = new Map()) {
     const [x,y] = coords[2].split(' ').map(Number);
     assert.ok(tips.every(p=>Math.hypot(p.x-x,p.y-y)>=14), model.id + ': наложение наконечников у перехода ' + i);
     tips.push({x,y});
+    if (indices) {
+      // Q control points are the original corners before the SVG renderer
+      // rounds the bends. Check the orthogonal runs, including their ends.
+      const points = [coords[1], ...Array.from(d.matchAll(/Q([\d.]+ [\d.]+)/g), m=>m[1]), coords[2]]
+        .map(pair=>pair.split(' ').map(Number));
+      for (let j=1; j<points.length; j++) {
+        const [ax,ay]=points[j-1], [bx,by]=points[j];
+        const left=Math.min(ax,bx), top=Math.min(ay,by), right=Math.max(ax,bx), bottom=Math.max(ay,by);
+        assert.ok(ax===bx || ay===by, model.id + ': диагональ перехода ' + i);
+        for (const s of segments) {
+          assert.ok(i===s.i || right<s.left || bottom<s.top || left>s.right || top>s.bottom,
+            model.id + ': пересечение переходов ' + i + ' и ' + s.i);
+        }
+        segments.push({i,left,top,right,bottom});
+      }
+    }
   }
   assert.equal(tips.length, model.edges.length, model.id + ': количество стрелок');
   // Compare visible labels too. A complete <title> alone is not sufficient
@@ -194,12 +210,12 @@ const plans = window.AtlasParts.byModel;
 function verifyOverview(model, parts, owners) {
   const {id} = model;
   const plan = window.AtlasBreakdown.blueprints[id];
-  assert.ok(plan && [plan.positions,plan.hints,plan.icons].every(items => items.length === parts.length),
+  assert.ok(plan && plan.positions.length === parts.length && parts.every(p => p.hint && window.AtlasBreakdown.symbols[p.icon]),
     id + ': комплект карточек обзора');
   const links = new Set();
   for (const [from,to] of model.edges) {
     const a = parts.indexOf(owners.get(from)), b = parts.indexOf(owners.get(to));
-    if (a !== b) links.add('' + a + b);
+    if (!parts[a].visible.includes(to)) links.add('' + a + b);
   }
   assert.deepEqual(new Set(Object.keys(plan.paths)), links, id + ': связи на обзоре');
   // Coordinates use the same 1000-unit canvas and 266 × 148 cards as parts.css.
@@ -225,7 +241,8 @@ function verifyOverview(model, parts, owners) {
     }
   }
 }
-for (const id of ['02.3','03.2','04.1','14.5']) assert.ok(plans[id], id + ': отсутствуют части модели');
+assert.deepEqual(new Set(Object.keys(plans)), new Set(Object.keys(window.AtlasBreakdown.blueprints)),
+  'Комплект обзоров и подпроцессов');
 for (const [id, {parts, portals: captions = {}}] of Object.entries(plans)) {
   const model = indexes.models.get(id);
   assert.ok(model?.kind === 'activity' && parts.length > 1, id + ': разбиение диаграммы деятельности');
@@ -242,17 +259,30 @@ for (const [id, {parts, portals: captions = {}}] of Object.entries(plans)) {
     }
   }
   assert.deepEqual(new Set(owners.keys()), new Set(model.nodes.map(([key]) => key)), id + ': полнота разбиения');
+  assert.equal(owners.get(model.nodes.find(([,type])=>type==='start')[0]), parts[0], id + ': начало в первой части');
+  const exits = model.edges.filter(([a,b])=>!owners.get(a).visible.includes(b));
+  assert.deepEqual(new Set(Object.keys(captions)), new Set(exits.map(([,to])=>to)), id + ': подписи выходов');
   verifyOverview(model,parts,owners);
   const assigned = responsibilities(model);
   for (const part of parts) {
-    const nodes = model.nodes.filter(([key]) => owners.get(key) === part);
+    const nodes = model.nodes.filter(([key]) => part.visible.includes(key));
+    for (const [key,type] of nodes) {
+      if (owners.get(key) === part) continue;
+      const out = model.edges.filter(([a])=>a===key);
+      assert.ok(type==='end' || (type==='merge' && out.length===1 && !out[0][2] &&
+        nodes.some(([id,t])=>id===out[0][1] && t==='end')), id + ': повторяется только общее завершение');
+      assert.ok(model.edges.some(([a,b])=>b===key && part.visible.includes(a)), id + ': недостижимый общий финал');
+    }
     const roles = new Map(nodes.map(([key]) => [escapeXml(key), escapeXml(assigned.get(key))]));
-    const indices = model.edges.flatMap(([from], i) => owners.get(from) === part ? [i] : []);
+    const indices = model.edges.flatMap(([from], i) => part.visible.includes(from) ? [i] : []);
     const edges = indices.map(i => model.edges[i]);
     const portals = new Map();
     for (const [,to] of edges) {
       const target = owners.get(to);
-      if (target !== part) portals.set(escapeXml(to), {key:target.key, label:captions[to] || target.title});
+      if (!part.visible.includes(to)) {
+        assert.ok(captions[to]?.trim(), id + ': нет подписи выхода к ' + to);
+        portals.set(escapeXml(to), {key:target.key, label:captions[to]});
+      }
     }
     for (const lanes of [false, true]) {
       const file = 'diagrams/parts/' + id + '-' + part.key + (lanes ? '-lanes' : '') + '.svg';

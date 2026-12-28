@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1456" height="1032" viewBox="0 0 1456 1032" role="img" aria-labelledby="title">
+<title id="title">17.1-request Тип и формат запроса · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Управление потоком"><rect x="32" y="16" width="352" height="984" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Управление потоком</text></g>
+<g data-lane="Внешняя программа"><rect x="384" y="16" width="352" height="984" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="560" y="46" dominant-baseline="central">Внешняя программа</text></g>
+<g data-lane="API маркетов"><rect x="736" y="16" width="688" height="984" fill="#fcfcff" stroke="#dfe2f1"/><rect x="736" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="1080" y="46" dominant-baseline="central">API маркетов</text></g>
+<path class="halo" d="M208 144L208 200"/><path data-edge="0" data-from="s" data-to="entry" class="flow" d="M208 144L208 200"><title>s → entry</title></path>
+<path class="halo" d="M208 312L208 416"/><path data-edge="1" data-from="entry" data-to="keys" class="flow" d="M208 312L208 416"><title>выдача или отзыв ключа</title></path>
+<path class="halo" d="M328 256L550 256Q560 256 560 266L560 408"/><path data-edge="6" data-from="entry" data-to="req" class="flow" d="M328 256L550 256Q560 256 560 266L560 408"><title>запрос участника</title></path>
+<path class="halo" d="M688 448L1070 448Q1080 448 1080 458L1080 544"/><path data-edge="7" data-from="req" data-to="format" class="flow" d="M688 448L1070 448Q1080 448 1080 458L1080 544"><title>req → format</title></path>
+<path class="halo" d="M1216 608L1238 608Q1248 608 1248 618L1248 768"/><path data-edge="8" data-from="format" data-to="private" class="flow" d="M1216 608L1238 608Q1248 608 1248 618L1248 768"><title>формат и маршрут допустимы</title></path>
+<path class="halo" d="M944 608L922 608Q912 608 912 618L912 768"/><path data-edge="9" data-from="format" data-to="badRequest" class="flow" d="M944 608L922 608Q912 608 912 618L912 768"><title>ошибка формата или маршрута</title></path>
+<path class="halo" d="M1040 800L1070 800Q1080 800 1080 810L1080 888"/><path data-edge="10" data-from="badRequest" data-to="badEnd" class="flow" d="M1040 800L1070 800Q1080 800 1080 810L1080 888"><title>badRequest → badEnd</title></path>
+<g data-guard="1"><rect x="103" y="350.5" width="210" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="208" y="362" dominant-baseline="central">выдача или отзыв ключа</text></g>
+<g data-guard="6"><rect x="367.5" y="242.5" width="153" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="444" y="254" dominant-baseline="central">запрос участника</text></g>
+<g data-guard="8"><rect x="1171" y="682" width="154" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="1248" y="693.5" dominant-baseline="central">формат и маршрут</text><text class="guard condition" x="1248" y="710.5" dominant-baseline="central">допустимы</text></g>
+<g data-guard="9"><rect x="842" y="682" width="140" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="912" y="693.5" dominant-baseline="central">ошибка формата</text><text class="guard condition" x="912" y="710.5" dominant-baseline="central">или маршрута</text></g>
+<g data-node="s" data-responsibility="Управление потоком"><title>Начало · Управление потоком</title><circle cx="208" cy="128" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="entry" data-responsibility="Управление потоком"><title>Кто инициирует операцию? · Управление потоком</title><polygon class="decision" points="208,200 328,256 208,312 88,256"/><text class="node-label question" x="208" y="235" dominant-baseline="central">Кто</text><text class="node-label question" x="208" y="254" dominant-baseline="central">инициирует</text><text class="node-label question" x="208" y="273" dominant-baseline="central">операцию?</text></g>
+<g data-node="req" data-responsibility="Внешняя программа"><title>Передать запрос участника к API · Внешняя программа</title><rect class="action" x="432" y="408" width="256" height="80" rx="16"/><text class="node-label" x="560" y="436" dominant-baseline="central">Передать запрос</text><text class="node-label" x="560" y="456" dominant-baseline="central">участника к API</text></g>
+<g data-node="format" data-responsibility="API маркетов"><title>Запрос можно маршрутизировать? · API маркетов</title><polygon class="decision" points="1080,544 1216,608 1080,672 944,608"/><text class="node-label question" x="1080" y="596.5" dominant-baseline="central">Запрос можно</text><text class="node-label question" x="1080" y="615.5" dominant-baseline="central">маршрутизировать?</text></g>
+<g data-node="badRequest" data-responsibility="API маркетов"><title>Вернуть 400, 404 или 415 · API маркетов</title><rect class="action" x="784" y="768" width="256" height="64" rx="16"/><text class="node-label" x="912" y="798" dominant-baseline="central">Вернуть 400, 404 или 415</text></g>
+<g data-node="badEnd" data-responsibility="API маркетов"><title>Конец · API маркетов</title><circle cx="1080" cy="904" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="1080" cy="904" r="10" fill="#363461"/></g>
+<g data-node="keys" data-portal="keys" data-responsibility="Управление потоком"><title>Управление ключами → Обработать ключ</title><rect class="portal" x="80" y="416" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M302 436h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="200" y="434" style="fill:#225ca9" dominant-baseline="central">Управление ключами</text><text class="node-label" x="208" y="457" dominant-baseline="central">Обработать ключ</text></g>
+<g data-node="private" data-portal="access" data-responsibility="API маркетов"><title>Доступ и лимиты → Проверить доступ</title><rect class="portal" x="1120" y="768" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M1342 788h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="1240" y="786" style="fill:#225ca9" dominant-baseline="central">Доступ и лимиты</text><text class="node-label" x="1248" y="809" dominant-baseline="central">Проверить доступ</text></g>
+</svg>

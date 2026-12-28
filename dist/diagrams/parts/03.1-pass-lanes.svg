@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="1040" viewBox="0 0 752 1040" role="img" aria-labelledby="title">
+<title id="title">03.1-pass Обход списка · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Рабочий парсера"><rect x="32" y="16" width="688" height="992" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Рабочий парсера</text></g>
+<path class="halo" d="M376 616L376 672"/><path data-edge="2" data-from="pass" data-to="again" class="flow" d="M376 616L376 672"><title>pass → again</title></path>
+<path class="halo" d="M376 752L376 814Q376 824 366 824L290 824Q280 824 280 834L280 848"/><path data-edge="3" data-from="again" data-to="delay" class="flow" d="M376 752L376 814Q376 824 366 824L290 824Q280 824 280 834L280 848"><title>задан loop, остановки нет</title></path>
+<path class="halo" d="M152 888L138 888Q128 888 128 878L128 338Q128 328 138 328L248 328"/><path data-edge="4" data-from="delay" data-to="passes" class="flow back" d="M152 888L138 888Q128 888 128 878L128 338Q128 328 138 328L248 328"><title>delay → passes</title></path>
+<path class="halo" d="M392 746.67L392 822Q392 832 402 832L494 832Q504 832 504 842L504 872"/><path data-edge="5" data-from="again" data-to="e" class="flow" d="M392 746.67L392 822Q392 832 402 832L494 832Q504 832 504 842L504 872"><title>разовый проход или остановка</title></path>
+<path class="halo" d="M264 344L264 390Q264 400 254 400L234 400Q224 400 224 410L224 566Q224 576 234 576L248 576"/><path data-edge="22" data-from="passes" data-to="pass" class="flow" d="M264 344L264 390Q264 400 254 400L234 400Q224 400 224 410L224 566Q224 576 234 576L248 576"><title>passes → pass</title></path>
+<path class="halo" d="M360 186.67L360 246Q360 256 350 256L274 256Q264 256 264 266L264 312"/><path data-edge="23" data-from="pass-ready" data-to="passes" class="flow" d="M360 186.67L360 246Q360 256 350 256L274 256Q264 256 264 266L264 312"><title>настройки и лобби доступны</title></path>
+<path class="halo" d="M376 192L376 262Q376 272 366 272L354 272Q344 272 344 282L344 416"/><path data-edge="25" data-from="pass-ready" data-to="bad-args" class="flow" d="M376 192L376 262Q376 272 366 272L354 272Q344 272 344 282L344 416"><title>нет обязательных настроек</title></path>
+<path class="halo" d="M392 186.67L392 254Q392 264 402 264L478 264Q488 264 488 274L488 288"/><path data-edge="26" data-from="pass-ready" data-to="no-lobby" class="flow" d="M392 186.67L392 254Q392 264 402 264L478 264Q488 264 488 274L488 288"><title>нет лобби</title></path>
+<path class="halo" d="M544 368L544 878Q544 888 534 888L520 888"/><path data-edge="27" data-from="no-lobby" data-to="e" class="flow" d="M544 368L544 878Q544 888 534 888L520 888"><title>no-lobby → e</title></path>
+<g data-guard="3"><rect x="154" y="774.5" width="215" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="261.5" y="786" dominant-baseline="central">задан loop, остановки нет</text></g>
+<g data-guard="5"><rect x="382" y="767.33" width="140" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="452" y="778.83" dominant-baseline="central">разовый проход</text><text class="guard condition" x="452" y="795.83" dominant-baseline="central">или остановка</text></g>
+<g data-guard="23"><rect x="135" y="207.83" width="235" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="252.5" y="219.33" dominant-baseline="central">настройки и лобби доступны</text></g>
+<g data-guard="25"><rect x="280.48" y="376" width="231" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="395.98" y="387.5" dominant-baseline="central">нет обязательных настроек</text></g>
+<g data-guard="26"><rect x="382" y="211.83" width="94" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="429" y="223.33" dominant-baseline="central">нет лобби</text></g>
+<g data-node="pass-ready" data-responsibility="Рабочий парсера"><title>Возможен обход? · Рабочий парсера</title><polygon class="decision" points="376,112 496,152 376,192 256,152"/><text class="node-label question" x="376" y="140.5" dominant-baseline="central">Возможен</text><text class="node-label question" x="376" y="159.5" dominant-baseline="central">обход?</text></g>
+<g data-node="passes" data-responsibility="Рабочий парсера"><title>Слияние · Рабочий парсера</title><polygon class="merge" points="264,312 280,328 264,344 248,328"/></g>
+<g data-node="pass" data-responsibility="Рабочий парсера"><title>Обойти список ников без удержания окон · Рабочий парсера</title><rect class="action" x="248" y="536" width="256" height="80" rx="16"/><text class="node-label" x="376" y="564" dominant-baseline="central">Обойти список ников</text><text class="node-label" x="376" y="584" dominant-baseline="central">без удержания окон</text></g>
+<g data-node="again" data-responsibility="Рабочий парсера"><title>Повторять обход? · Рабочий парсера</title><polygon class="decision" points="376,672 496,712 376,752 256,712"/><text class="node-label question" x="376" y="700.5" dominant-baseline="central">Повторять</text><text class="node-label question" x="376" y="719.5" dominant-baseline="central">обход?</text></g>
+<g data-node="delay" data-responsibility="Рабочий парсера"><title>Подождать заданный интервал · Рабочий парсера</title><rect class="action" x="152" y="848" width="256" height="80" rx="16"/><text class="node-label" x="280" y="876" dominant-baseline="central">Подождать</text><text class="node-label" x="280" y="896" dominant-baseline="central">заданный интервал</text></g>
+<g data-node="e" data-responsibility="Рабочий парсера"><title>Конец · Рабочий парсера</title><circle cx="504" cy="888" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="504" cy="888" r="10" fill="#363461"/></g>
+<g data-node="no-lobby" data-responsibility="Рабочий парсера"><title>Записать в журнал, что лобби не найдено · Рабочий парсера</title><rect class="action" x="360" y="288" width="256" height="80" rx="16"/><text class="node-label" x="488" y="316" dominant-baseline="central">Записать в журнал,</text><text class="node-label" x="488" y="336" dominant-baseline="central">что лобби не найдено</text></g>
+<g data-node="bad-args" data-portal="mode" data-responsibility="Рабочий парсера"><title>Режим работы → Сообщить об ошибке</title><rect class="portal" x="248" y="416" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 436h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="434" style="fill:#225ca9" dominant-baseline="central">Режим работы</text><text class="node-label" x="376" y="457" dominant-baseline="central">Сообщить об ошибке</text></g>
+</svg>

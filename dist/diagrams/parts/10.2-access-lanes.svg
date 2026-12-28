@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="832" height="1144" viewBox="0 0 832 1144" role="img" aria-labelledby="title">
+<title id="title">10.2-access Доступ и операция · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Сервер маркетов"><rect x="32" y="16" width="768" height="1096" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="768" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="416" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<path class="halo" d="M536 256L574 256Q584 256 584 266L584 408"/><path data-edge="15" data-from="access" data-to="shot" class="flow" d="M536 256L574 256Q584 256 584 266L584 408"><title>да</title></path>
+<path class="halo" d="M296 256L218 256Q208 256 208 266L208 416"/><path data-edge="16" data-from="access" data-to="denied" class="flow" d="M296 256L218 256Q208 256 208 266L208 416"><title>нет</title></path>
+<path class="halo" d="M208 496L208 632"/><path data-edge="17" data-from="denied" data-to="activity-final-end-3" class="flow" d="M208 496L208 632"><title>denied → activity-final-end-3</title></path>
+<path class="halo" d="M584 504L584 600"/><path data-edge="21" data-from="shot" data-to="evidence" class="flow" d="M584 504L584 600"><title>да</title></path>
+<path class="halo" d="M416 456L402 456Q392 456 392 466L392 774Q392 784 402 784L456 784"/><path data-edge="22" data-from="shot" data-to="process" class="flow" d="M416 456L402 456Q392 456 392 466L392 774Q392 784 402 784L456 784"><title>нет</title></path>
+<path class="halo" d="M584 696L584 718Q584 728 594 728L718 728Q728 728 728 738L728 886Q728 896 718 896L432 896"/><path data-edge="23" data-from="evidence" data-to="dispatched" class="flow" d="M584 696L584 718Q584 728 594 728L718 728Q728 728 728 738L728 886Q728 896 718 896L432 896"><title>evidence → dispatched</title></path>
+<path class="halo" d="M456 800L426 800Q416 800 416 810L416 880"/><path data-edge="24" data-from="process" data-to="dispatched" class="flow" d="M456 800L426 800Q416 800 416 810L416 880"><title>process → dispatched</title></path>
+<path class="halo" d="M416 912L416 968"/><path data-edge="25" data-from="dispatched" data-to="result" class="flow" d="M416 912L416 968"><title>dispatched → result</title></path>
+<path class="halo" d="M416 144L416 200"/><path data-edge="36" data-from="merge-before-access" data-to="access" class="flow" d="M416 144L416 200"><title>merge-before-access → access</title></path>
+<g data-guard="15"><rect x="565" y="318.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="584" y="330" dominant-baseline="central">да</text></g>
+<g data-guard="16"><rect x="185" y="280.9" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="208" y="292.4" dominant-baseline="central">нет</text></g>
+<g data-guard="21"><rect x="565" y="538.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="584" y="550" dominant-baseline="central">да</text></g>
+<g data-guard="22"><rect x="369" y="547.46" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="392" y="558.96" dominant-baseline="central">нет</text></g>
+<text class="actor" x="416" y="94" dominant-baseline="central"><title>Тип запроса · Проверка POST</title>Вход</text><g data-node="merge-before-access" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="416,112 432,128 416,144 400,128"/></g>
+<g data-node="access" data-responsibility="Сервер маркетов"><title>Доступ к маршруту разрешён? · Сервер маркетов</title><polygon class="decision" points="416,200 536,256 416,312 296,256"/><text class="node-label question" x="416" y="235" dominant-baseline="central">Доступ</text><text class="node-label question" x="416" y="254" dominant-baseline="central">к маршруту</text><text class="node-label question" x="416" y="273" dominant-baseline="central">разрешён?</text></g>
+<g data-node="denied" data-responsibility="Сервер маркетов"><title>Вернуть 401 «нужен вход» · Сервер маркетов</title><rect class="action" x="80" y="416" width="256" height="80" rx="16"/><text class="node-label" x="208" y="444" dominant-baseline="central">Вернуть 401</text><text class="node-label" x="208" y="464" dominant-baseline="central">«нужен вход»</text></g>
+<g data-node="shot" data-responsibility="Сервер маркетов"><title>Запрошен скриншот-доказательство? · Сервер маркетов</title><polygon class="decision" points="584,408 752,456 584,504 416,456"/><text class="node-label question" x="584" y="444.5" dominant-baseline="central">Запрошен скриншот-</text><text class="node-label question" x="584" y="463.5" dominant-baseline="central">доказательство?</text></g>
+<g data-node="evidence" data-responsibility="Сервер маркетов"><title>Найти скриншот в копии маркетов или хранилище парсера · Сервер маркетов</title><rect class="action" x="456" y="600" width="256" height="96" rx="16"/><text class="node-label" x="584" y="626" dominant-baseline="central">Найти скриншот</text><text class="node-label" x="584" y="646" dominant-baseline="central">в копии маркетов</text><text class="node-label" x="584" y="666" dominant-baseline="central">или хранилище парсера</text></g>
+<g data-node="process" data-responsibility="Сервер маркетов"><title>Выполнить операцию админки · Сервер маркетов</title><rect class="action" x="456" y="744" width="256" height="80" rx="16"/><text class="node-label" x="584" y="772" dominant-baseline="central">Выполнить</text><text class="node-label" x="584" y="792" dominant-baseline="central">операцию админки</text></g>
+<g data-node="dispatched" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="416,880 432,896 416,912 400,896"/></g>
+<g data-node="activity-final-end-3" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="208" cy="648" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="208" cy="648" r="10" fill="#363461"/></g>
+<g data-node="result" data-portal="response" data-responsibility="Сервер маркетов"><title>Ответ сервера → Подготовить ответ</title><rect class="portal" x="288" y="968" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M510 988h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="408" y="986" style="fill:#225ca9" dominant-baseline="central">Ответ сервера</text><text class="node-label" x="416" y="1009" dominant-baseline="central">Подготовить ответ</text></g>
+</svg>

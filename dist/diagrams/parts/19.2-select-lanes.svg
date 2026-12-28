@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="920" viewBox="0 0 1104 920" role="img" aria-labelledby="title">
+<title id="title">19.2-select Выбор коэффициентов · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Симулятор"><rect x="32" y="16" width="688" height="872" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Симулятор</text></g>
+<g data-lane="CLI симулятора"><rect x="720" y="16" width="352" height="872" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="720" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="896" y="46" dominant-baseline="central">CLI симулятора</text></g>
+<path class="halo" d="M376 256L376 390Q376 400 366 400L336 400"/><path data-edge="5" data-from="acceptable" data-to="e" class="flow" d="M376 256L376 390Q376 400 366 400L336 400"><title>да</title></path>
+<path class="halo" d="M392 246.4L392 390Q392 400 402 400L416 400"/><path data-edge="6" data-from="acceptable" data-to="fallback" class="flow" d="M392 246.4L392 390Q392 400 402 400L416 400"><title>нет</title></path>
+<path class="halo" d="M208 448L208 510Q208 520 218 520L880 520"/><path data-edge="7" data-from="e" data-to="selected" class="flow" d="M208 448L208 510Q208 520 218 520L880 520"><title>e → selected</title></path>
+<path class="halo" d="M672 400L886 400Q896 400 896 410L896 504"/><path data-edge="8" data-from="fallback" data-to="selected" class="flow" d="M672 400L886 400Q896 400 896 410L896 504"><title>fallback → selected</title></path>
+<path class="halo" d="M896 536L896 592"/><path data-edge="9" data-from="selected" data-to="f" class="flow" d="M896 536L896 592"><title>selected → f</title></path>
+<path class="halo" d="M896 688L896 744"/><path data-edge="10" data-from="f" data-to="d1" class="flow" d="M896 688L896 744"><title>f → d1</title></path>
+<g data-guard="5"><rect x="348.45" y="341.86" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="367.45" y="353.36" dominant-baseline="central">да</text></g>
+<g data-guard="6"><rect x="379.35" y="309.7" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="402.35" y="321.2" dominant-baseline="central">нет</text></g>
+<g data-node="acceptable" data-responsibility="Симулятор"><title>Есть варианты в пределах ограничений? · Симулятор</title><polygon class="decision" points="376,112 496,184 376,256 256,184"/><text class="node-label question" x="376" y="163" dominant-baseline="central">Есть варианты</text><text class="node-label question" x="376" y="182" dominant-baseline="central">в пределах</text><text class="node-label question" x="376" y="201" dominant-baseline="central">ограничений?</text></g>
+<g data-node="e" data-responsibility="Симулятор"><title>Выбрать минимальный средний спред с учётом прибыли при равенстве · Симулятор</title><rect class="action" x="80" y="352" width="256" height="96" rx="16"/><text class="node-label" x="208" y="378" dominant-baseline="central">Выбрать минимальный</text><text class="node-label" x="208" y="398" dominant-baseline="central">средний спред с учётом</text><text class="node-label" x="208" y="418" dominant-baseline="central">прибыли при равенстве</text></g>
+<g data-node="fallback" data-responsibility="Симулятор"><title>Выбрать максимальную среднюю прибыль среди всех вариантов · Симулятор</title><rect class="action" x="416" y="352" width="256" height="96" rx="16"/><text class="node-label" x="544" y="378" dominant-baseline="central">Выбрать максимальную</text><text class="node-label" x="544" y="398" dominant-baseline="central">среднюю прибыль</text><text class="node-label" x="544" y="418" dominant-baseline="central">среди всех вариантов</text></g>
+<g data-node="selected" data-responsibility="CLI симулятора"><title>Слияние · CLI симулятора</title><polygon class="merge" points="896,504 912,520 896,536 880,520"/></g>
+<g data-node="f" data-responsibility="CLI симулятора"><title>Вывести подобранные коэффициенты и правило выбора · CLI симулятора</title><rect class="action" x="768" y="592" width="256" height="96" rx="16"/><text class="node-label" x="896" y="618" dominant-baseline="central">Вывести подобранные</text><text class="node-label" x="896" y="638" dominant-baseline="central">коэффициенты</text><text class="node-label" x="896" y="658" dominant-baseline="central">и правило выбора</text></g>
+<g data-node="d1" data-portal="apply" data-responsibility="CLI симулятора"><title>Решение о применении → Рассмотреть применение</title><rect class="portal" x="768" y="744" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M990 764h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="888" y="762" style="fill:#225ca9" dominant-baseline="central">Решение о применении</text><text class="node-label" x="896" y="785" dominant-baseline="central">Рассмотреть применение</text></g>
+</svg>

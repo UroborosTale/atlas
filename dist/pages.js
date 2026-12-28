@@ -178,7 +178,10 @@
       const copy = el('span', 'entry-copy');
       copy.append(el('strong', '', item.title), el('span', '', isModels ? item.trigger : textValue(item.goal)[0]));
       if (isModels) read.append(el('span', 'entry-code', item.id));
-      read.append(copy, el('span', 'entry-meta', isModels ? labels[item.kind] : modelsCount(item.modelIds.length)));
+      const parts = isModels && window.AtlasParts.byModel[item.id]?.parts;
+      const meta = parts ? count(parts.length, {one:'подпроцесс',few:'подпроцесса',many:'подпроцессов'}) :
+        isModels ? labels[item.kind] : modelsCount(item.modelIds.length);
+      read.append(copy, el('span', 'entry-meta', meta));
       const locate = action('', () => api.showOnMap(view, item.id), 'entry-locate');
       locate.title = 'Показать на карте';
       locate.setAttribute('aria-label', 'Показать на карте — ' + item.title);
@@ -267,7 +270,8 @@
     for (const item of processes.values()) add('process', item, sectionName(item.sectionId),
       [item.goal, item.trigger, item.inputs, item.outputs, item.participants, item.actions, item.outcomes]);
     for (const item of models.values()) add('model', item, [sectionName(item.sectionId), labels[item.kind]].filter(Boolean).join(' · '),
-      [item.trigger, item.inputs, item.outputs, item.notes, item.nodes?.map(node => node[2]), item.edges?.map(edge => edge[2]),
+      [item.trigger, item.inputs, item.outputs, item.notes, window.AtlasParts.byModel[item.id]?.parts.map(p=>p.title),
+        item.nodes?.map(node => node[2]), item.edges?.map(edge => edge[2]),
         [...new Set(item.nodes?.map(node => node[3]).filter(Boolean))]]);
     for (const item of scenarios.values()) add('scenario', item, labels[item.scope],
       [item.goal, item.start, item.outcome, item.steps?.flatMap(step => [step.title, step.description, step.condition, step.result])]);
@@ -834,8 +838,10 @@
     const entry = api.entryNode?.(model.id);
     let active = restored ? saved.active : nodes.has(entry) ? entry : first;
     const initialPart = restored ? saved.part : api.entryPart?.();
+    const partFor = (id,preferred) => outline.parts.find(p=>p.key===preferred && p.visible.includes(id)) || byBlock.get(id);
     let mode = !outline ? null : initialPart === 'full' ? 'full' :
-      initialPart === 'overview' || (!restored && !entry) ? 'overview' : byBlock.get(active).key;
+      initialPart === 'overview' || (!restored && !entry) ? 'overview' : partFor(active,initialPart).key;
+    let lastPart = restored ? saved.lastPart : mode;
     let navigation;
     const currentPart = () => outline?.parts.find(part=>part.key === mode);
     let lanes = Boolean(model.flowDiagram && restored && saved.lanes);
@@ -855,7 +861,7 @@
     const compact = window.matchMedia('(max-width: 820px)');
     panel.hidden = restored ? !saved.stepsOpen : compact.matches && !nodes.has(entry) && out(active).length < 2;
     function save() {
-      api.saveReader?.({modelId:model.id,active,part:mode,lanes,focus:focused,stepsOpen:!panel.hidden,trail:trail.slice()});
+      api.saveReader?.({modelId:model.id,active,part:mode,lastPart,lanes,focus:focused,stepsOpen:!panel.hidden,trail:trail.slice()});
     }
     // If the hovered segment leaves a merge, include the incoming branch
     // from the active step only when that identifies a single real choice.
@@ -965,9 +971,9 @@
     }
     function rewind(position) {
       if (!trail[position]) return;
-      const {id} = trail[position];
+      const {id,part} = trail[position];
       trail.length = position;
-      select(id,false);
+      select(id,false,mode==='full' ? undefined : part);
     }
     const back = readerButton('back', 'Назад', () => rewind(trail.length-1));
     const restart = readerButton('reset', 'В начало', () => {
@@ -1072,7 +1078,7 @@
           button.addEventListener('blur',()=>highlight());
           const text = group('reader-option-label');
           if (guard) text.append(guardBadge(guard));
-          if (currentPart() && byBlock.get(id).key !== mode) {
+          if (currentPart() && !currentPart().visible.includes(id)) {
             text.append(el('small','part-destination','→ ' + byBlock.get(id).title));
           }
           text.append(el('span','',nodeLabel(next)));
@@ -1086,7 +1092,7 @@
       if (part) {
         const entrances = new Map();
         for (const [from,to] of model.edges) {
-          if (byBlock.get(from)===part || byBlock.get(to)!==part) continue;
+          if (byBlock.get(from).visible.includes(to) || byBlock.get(to)!==part) continue;
           const destination = forward(to);
           if (!entrances.has(destination)) entrances.set(destination,outline.portals[to] || nodeLabel(nodes.get(destination)));
         }
@@ -1118,8 +1124,8 @@
       const [from,to] = edge;
       // Selecting a guard elsewhere first jumps to its source. Do not invent
       // an edge from the previously selected node to that branch.
-      if (from !== active) trail.push({id:active,edge:null});
-      trail.push({id:from,edge:index});
+      if (from !== active) trail.push({id:active,edge:null,part:currentPart()?.key});
+      trail.push({id:from,edge:index,part:currentPart()?.visible.includes(from) ? mode : undefined});
       select(forward(to),false);
     }
     function switchPart(next, restart = false) {
@@ -1138,19 +1144,20 @@
           load();
           paint();
         }
-        else navigation.focus(active);
+        else navigation.focus(partFor(active,lastPart));
       } else {
         const part = outline.parts.find(item=>item.key === next);
         if (!part) return;
         const remember = mode !== 'overview' || trail.length > 0;
-        select(part.ids.includes(active) ? active : part.entry,remember,next);
+        select(partFor(active,lastPart)===part ? active : part.entry,remember,next);
       }
     }
     function syncView() {
       if (!navigation) return;
       const overview = mode === 'overview';
       toolbar.hidden = stage.hidden = tip.hidden = overview;
-      navigation.update(mode,active);
+      if (currentPart()) lastPart=mode;
+      navigation.update(mode,partFor(active,lastPart));
       legend();
       frame.dataset.part = mode;
       if (overview) {
@@ -1164,10 +1171,10 @@
       if (!nodes.has(id)) return;
       if (remember && id !== active) {
         const options = out(active).filter(([,to])=>to === id || forward(to) === id);
-        trail.push({id:active,edge:options.length === 1 ? model.edges.indexOf(options[0]) : null});
+        trail.push({id:active,edge:options.length === 1 ? model.edges.indexOf(options[0]) : null,part:currentPart()?.key});
       }
       const previousMode = mode;
-      if (outline) mode = explicitPart || (mode === 'full' ? 'full' : byBlock.get(id).key);
+      if (outline) mode = explicitPart || (mode === 'full' ? 'full' : partFor(id,mode).key);
       active = id;
       syncView();
       if (mode !== previousMode) {
@@ -1328,7 +1335,7 @@
       : [['action','Состояние'],['decision','Условие']];
     function legend() {
       const part = currentPart();
-      const items = part ? model.nodes.filter(node=>part.ids.includes(node[0])) : model.nodes;
+      const items = part ? model.nodes.filter(node=>part.visible.includes(node[0])) : model.nodes;
       tip.replaceChildren();
       for (const [key, text] of keyItems) {
         if (!items.some(([,type])=>type === key || (key === 'action' && type === 'state'))) continue;
@@ -1336,7 +1343,7 @@
         entry.append(el('i','key-'+key),text);
         tip.append(entry);
       }
-      if (part && model.edges.some(([a,b])=>byBlock.get(a)===part && byBlock.get(b)!==part)) {
+      if (part && model.edges.some(([a,b])=>byBlock.get(a)===part && !part.visible.includes(b))) {
         const jump = el('span','reader-key');
         jump.append(el('i','key-portal'),'Другой подпроцесс');
         tip.append(jump);

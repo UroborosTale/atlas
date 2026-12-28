@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="816" height="1032" viewBox="0 0 816 1032" role="img" aria-labelledby="title">
+<title id="title">03.1-mode Режим работы · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Команда live_track"><rect x="32" y="16" width="352" height="984" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Команда live_track</text></g>
+<g data-lane="Рабочий парсера"><rect x="384" y="16" width="400" height="984" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="400" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="584" y="46" dominant-baseline="central">Рабочий парсера</text></g>
+<path class="halo" d="M208 144L208 200"/><path data-edge="0" data-from="s" data-to="mode" class="flow" d="M208 144L208 200"><title>s → mode</title></path>
+<path class="halo" d="M208 296L208 416"/><path data-edge="1" data-from="mode" data-to="pass-ready" class="flow" d="M208 296L208 416"><title>нет, обход</title></path>
+<path class="halo" d="M328 248L574 248Q584 248 584 258L584 392"/><path data-edge="6" data-from="mode" data-to="check" class="flow" d="M328 248L574 248Q584 248 584 258L584 392"><title>да, слежение</title></path>
+<path class="halo" d="M432 456L362 456Q352 456 352 466L352 598Q352 608 342 608L218 608Q208 608 208 618L208 632"/><path data-edge="7" data-from="check" data-to="bad-args" class="flow" d="M432 456L362 456Q352 456 352 466L352 598Q352 608 342 608L218 608Q208 608 208 618L208 632"><title>нет</title></path>
+<path class="halo" d="M208 832L208 888"/><path data-edge="8" data-from="error" data-to="activity-final-e-1" class="flow" d="M208 832L208 888"><title>error → activity-final-e-1</title></path>
+<path class="halo" d="M584 520L584 616"/><path data-edge="9" data-from="check" data-to="init" class="flow" d="M584 520L584 616"><title>да</title></path>
+<path class="halo" d="M208 664L208 736"/><path data-edge="24" data-from="bad-args" data-to="error" class="flow" d="M208 664L208 736"><title>bad-args → error</title></path>
+<g data-guard="1"><rect x="159" y="342.5" width="98" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="208" y="354" dominant-baseline="central">нет, обход</text></g>
+<g data-guard="6"><rect x="396" y="234.5" width="120" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="456" y="246" dominant-baseline="central">да, слежение</text></g>
+<g data-guard="7"><rect x="329" y="510.9" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="352" y="522.4" dominant-baseline="central">нет</text></g>
+<g data-guard="9"><rect x="565" y="554.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="584" y="566" dominant-baseline="central">да</text></g>
+<g data-node="s" data-responsibility="Команда live_track"><title>Начало · Команда live_track</title><circle cx="208" cy="128" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="mode" data-responsibility="Команда live_track"><title>Выбран режим слежения? · Команда live_track</title><polygon class="decision" points="208,200 328,248 208,296 88,248"/><text class="node-label question" x="208" y="236.5" dominant-baseline="central">Выбран режим</text><text class="node-label question" x="208" y="255.5" dominant-baseline="central">слежения?</text></g>
+<g data-node="check" data-responsibility="Рабочий парсера"><title>Есть настройки, лобби и ники или файл назначения? · Рабочий парсера</title><polygon class="decision" points="584,392 736,456 584,520 432,456"/><text class="node-label question" x="584" y="435" dominant-baseline="central">Есть настройки,</text><text class="node-label question" x="584" y="454" dominant-baseline="central">лобби и ники или</text><text class="node-label question" x="584" y="473" dominant-baseline="central">файл назначения?</text></g>
+<g data-node="bad-args" data-responsibility="Команда live_track"><title>Слияние · Команда live_track</title><polygon class="merge" points="208,632 224,648 208,664 192,648"/></g>
+<g data-node="error" data-responsibility="Команда live_track"><title>Вывести ошибку и завершить команду с кодом 1 · Команда live_track</title><rect class="action" x="80" y="736" width="256" height="96" rx="16"/><text class="node-label" x="208" y="762" dominant-baseline="central">Вывести ошибку</text><text class="node-label" x="208" y="782" dominant-baseline="central">и завершить</text><text class="node-label" x="208" y="802" dominant-baseline="central">команду с кодом 1</text></g>
+<g data-node="activity-final-e-1" data-responsibility="Команда live_track"><title>Конец · Команда live_track</title><circle cx="208" cy="904" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="208" cy="904" r="10" fill="#363461"/></g>
+<g data-node="pass-ready" data-portal="pass" data-responsibility="Команда live_track"><title>Обход списка → Проверить условия обхода</title><rect class="portal" x="80" y="416" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M302 435h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="200" y="433" style="fill:#225ca9" dominant-baseline="central">Обход списка</text><text class="node-label" x="208" y="456" dominant-baseline="central">Проверить</text><text class="node-label" x="208" y="474" dominant-baseline="central">условия обхода</text></g>
+<g data-node="init" data-portal="search" data-responsibility="Рабочий парсера"><title>Первый поиск → Подготовить слежение</title><rect class="portal" x="456" y="616" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M678 636h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="576" y="634" style="fill:#225ca9" dominant-baseline="central">Первый поиск</text><text class="node-label" x="584" y="657" dominant-baseline="central">Подготовить слежение</text></g>
+</svg>

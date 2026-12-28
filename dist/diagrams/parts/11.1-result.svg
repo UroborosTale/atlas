@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="407" height="1416" viewBox="0 0 407 1416" role="img" aria-labelledby="title">
+<title id="title">11.1-result Открытие и итоги · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M180 376L180 432"/><path data-edge="25" data-from="open" data-to="reprice" class="flow" d="M180 376L180 432"><title>open → reprice</title></path>
+<path class="halo" d="M180 528L180 584"/><path data-edge="26" data-from="reprice" data-to="merge-before-closed" class="flow" d="M180 528L180 584"><title>reprice → merge-before-closed</title></path>
+<path class="halo" d="M180 768L180 864"/><path data-edge="27" data-from="closed" data-to="resolve" class="flow" d="M180 768L180 864"><title>да</title></path>
+<path class="halo" d="M180 1216L180 1272"/><path data-edge="28" data-from="report" data-to="end" class="flow" d="M180 1216L180 1272"><title>report → end</title></path>
+<path class="halo" d="M332 720L346 720Q356 720 356 730L356 1022Q356 1032 346 1032L196 1032"/><path data-edge="33" data-from="closed" data-to="out" class="flow" d="M332 720L346 720Q356 720 356 730L356 1022Q356 1032 346 1032L196 1032"><title>нет</title></path>
+<path class="halo" d="M180 960L180 1016"/><path data-edge="34" data-from="resolve" data-to="out" class="flow" d="M180 960L180 1016"><title>resolve → out</title></path>
+<path class="halo" d="M180 1048L180 1104"/><path data-edge="35" data-from="out" data-to="report" class="flow" d="M180 1048L180 1104"><title>out → report</title></path>
+<path class="halo" d="M180 168L180 264"/><path data-edge="42" data-from="ready_open" data-to="open" class="flow" d="M180 168L180 264"><title>да</title></path>
+<path class="halo" d="M316 104L330 104Q340 104 340 114L340 590Q340 600 330 600L196 600"/><path data-edge="43" data-from="ready_open" data-to="merge-before-closed" class="flow" d="M316 104L330 104Q340 104 340 114L340 590Q340 600 330 600L196 600"><title>нет</title></path>
+<path class="halo" d="M180 616L180 672"/><path data-edge="44" data-from="merge-before-closed" data-to="closed" class="flow" d="M180 616L180 672"><title>merge-before-closed → closed</title></path>
+<g data-guard="27"><rect x="161" y="802.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="180" y="814" dominant-baseline="central">да</text></g>
+<g data-guard="33"><rect x="333" y="806.34" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="356" y="817.84" dominant-baseline="central">нет</text></g>
+<g data-guard="42"><rect x="161" y="202.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="180" y="214" dominant-baseline="central">да</text></g>
+<g data-guard="43"><rect x="317" y="209.54" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="340" y="221.04" dominant-baseline="central">нет</text></g>
+<g data-node="ready_open" data-responsibility="Сервер маркетов"><title>Созданы новые рынки? · Сервер маркетов</title><polygon class="decision" points="180,40 316,104 180,168 44,104"/><text class="actor check" x="180" y="83" dominant-baseline="central">Сервер маркетов</text><text class="node-label question" x="180" y="102" dominant-baseline="central">Созданы</text><text class="node-label question" x="180" y="121" dominant-baseline="central">новые рынки?</text></g>
+<g data-node="open" data-responsibility="Сервер маркетов"><title>Открыть созданные рынки и записать запуск в аудит · Сервер маркетов</title><rect class="call" x="52" y="264" width="256" height="112" rx="16"/><path d="M282 363h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="actor sub" x="180" y="285" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="180" y="309.5" dominant-baseline="central">Открыть созданные</text><text class="node-label" x="180" y="329.5" dominant-baseline="central">рынки и записать</text><text class="node-label" x="180" y="349.5" dominant-baseline="central">запуск в аудит</text></g>
+<g data-node="reprice" data-responsibility="Сервер маркетов"><title>Обновить модель и котировки (12.1, 13.1) · Сервер маркетов</title><rect class="call" x="52" y="432" width="256" height="96" rx="16"/><path d="M282 515h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="actor sub" x="180" y="455" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="180" y="479.5" dominant-baseline="central">Обновить модель</text><text class="node-label" x="180" y="499.5" dominant-baseline="central">и котировки (12.1, 13.1)</text></g>
+<g data-node="merge-before-closed" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="180,584 196,600 180,616 164,600"/></g>
+<g data-node="closed" data-responsibility="Сервер маркетов"><title>Турнир завершён? · Сервер маркетов</title><polygon class="decision" points="180,672 332,720 180,768 28,720"/><text class="actor check" x="180" y="708.5" dominant-baseline="central">Сервер маркетов</text><text class="node-label question" x="180" y="727.5" dominant-baseline="central">Турнир завершён?</text></g>
+<g data-node="resolve" data-responsibility="Сервер маркетов"><title>Подготовить предложение расчёта 14 · Сервер маркетов</title><rect class="call" x="52" y="864" width="256" height="96" rx="16"/><path d="M282 947h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="actor sub" x="180" y="887" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="180" y="911.5" dominant-baseline="central">Подготовить</text><text class="node-label" x="180" y="931.5" dominant-baseline="central">предложение расчёта 14</text></g>
+<g data-node="out" data-responsibility="Интерфейс маркетов"><title>Слияние · Интерфейс маркетов</title><polygon class="merge" points="180,1016 196,1032 180,1048 164,1032"/></g>
+<g data-node="report" data-responsibility="Интерфейс маркетов"><title>Показать число созданных рынков, пропуски и ошибки · Интерфейс маркетов</title><rect class="action" x="52" y="1104" width="256" height="112" rx="16"/><text class="actor" x="180" y="1125" dominant-baseline="central">Интерфейс маркетов</text><text class="node-label" x="180" y="1149.5" dominant-baseline="central">Показать число</text><text class="node-label" x="180" y="1169.5" dominant-baseline="central">созданных рынков,</text><text class="node-label" x="180" y="1189.5" dominant-baseline="central">пропуски и ошибки</text></g>
+<g data-node="end" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="180" cy="1288" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="180" cy="1288" r="10" fill="#363461"/></g>
+</svg>

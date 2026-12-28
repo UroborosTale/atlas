@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="976" viewBox="0 0 752 976" role="img" aria-labelledby="title">
+<title id="title">12.1-market Проверка рынка · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Модель вероятностей"><rect x="32" y="16" width="688" height="928" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Модель вероятностей</text></g>
+<path class="halo" d="M256 256L226 256Q216 256 216 266L216 408"/><path data-edge="4" data-from="loop" data-to="decided" class="flow" d="M256 256L226 256Q216 256 216 266L216 408"><title>да</title></path>
+<path class="halo" d="M216 552L216 648"/><path data-edge="5" data-from="decided" data-to="exact" class="flow" d="M216 552L216 648"><title>да</title></path>
+<path class="halo" d="M336 480L358 480Q368 480 368 490L368 686Q368 696 378 696L416 696"/><path data-edge="6" data-from="decided" data-to="payoffs" class="flow" d="M336 480L358 480Q368 480 368 490L368 686Q368 696 378 696L416 696"><title>нет</title></path>
+<path class="halo" d="M544 744L544 800"/><path data-edge="7" data-from="payoffs" data-to="merge-before-case" class="flow" d="M544 744L544 800"><title>payoffs → merge-before-case</title></path>
+<path class="halo" d="M208 744L208 816"/><path data-edge="8" data-from="exact" data-to="next" class="flow" d="M208 744L208 816"><title>exact → next</title></path>
+<path class="halo" d="M192 832L74 832Q64 832 64 822L64 138Q64 128 74 128L360 128"/><path data-edge="18" data-from="next" data-to="merge-before-loop" class="flow back" d="M192 832L74 832Q64 832 64 822L64 138Q64 128 74 128L360 128"><title>next → merge-before-loop</title></path>
+<path class="halo" d="M376 144L376 200"/><path data-edge="19" data-from="merge-before-loop" data-to="loop" class="flow" d="M376 144L376 200"><title>merge-before-loop → loop</title></path>
+<path class="halo" d="M376 312L376 470Q376 480 386 480L416 480"/><path data-edge="26" data-from="loop" data-to="persist" class="flow" d="M376 312L376 470Q376 480 386 480L416 480"><title>нет</title></path>
+<g data-guard="4"><rect x="197" y="318.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="216" y="330" dominant-baseline="central">да</text></g>
+<g data-guard="5"><rect x="197" y="586.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="216" y="598" dominant-baseline="central">да</text></g>
+<g data-guard="6"><rect x="345" y="563.7" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="368" y="575.2" dominant-baseline="central">нет</text></g>
+<g data-guard="26"><rect x="353" y="382.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="376" y="394" dominant-baseline="central">нет</text></g>
+<g data-node="merge-before-loop" data-responsibility="Модель вероятностей"><title>Слияние · Модель вероятностей</title><polygon class="merge" points="376,112 392,128 376,144 360,128"/></g>
+<g data-node="loop" data-responsibility="Модель вероятностей"><title>Есть ещё рынок для оценки? · Модель вероятностей</title><polygon class="decision" points="376,200 496,256 376,312 256,256"/><text class="node-label question" x="376" y="235" dominant-baseline="central">Есть ещё</text><text class="node-label question" x="376" y="254" dominant-baseline="central">рынок для</text><text class="node-label question" x="376" y="273" dominant-baseline="central">оценки?</text></g>
+<g data-node="decided" data-responsibility="Модель вероятностей"><title>Выплаты по рынку определены правилами? · Модель вероятностей</title><polygon class="decision" points="216,408 336,480 216,552 96,480"/><text class="node-label question" x="216" y="449.5" dominant-baseline="central">Выплаты</text><text class="node-label question" x="216" y="468.5" dominant-baseline="central">по рынку</text><text class="node-label question" x="216" y="487.5" dominant-baseline="central">определены</text><text class="node-label question" x="216" y="506.5" dominant-baseline="central">правилами?</text></g>
+<g data-node="exact" data-responsibility="Модель вероятностей"><title>Записать выплаты или оценку 0,5 с признаком возврата и exact · Модель вероятностей</title><rect class="action" x="80" y="648" width="256" height="96" rx="16"/><text class="node-label" x="208" y="674" dominant-baseline="central">Записать выплаты или</text><text class="node-label" x="208" y="694" dominant-baseline="central">оценку 0,5 с признаком</text><text class="node-label" x="208" y="714" dominant-baseline="central">возврата и exact</text></g>
+<g data-node="payoffs" data-responsibility="Модель вероятностей"><title>Рассчитать выплаты по прогонам для каждого исхода · Модель вероятностей</title><rect class="action" x="416" y="648" width="256" height="96" rx="16"/><text class="node-label" x="544" y="674" dominant-baseline="central">Рассчитать выплаты</text><text class="node-label" x="544" y="694" dominant-baseline="central">по прогонам для</text><text class="node-label" x="544" y="714" dominant-baseline="central">каждого исхода</text></g>
+<g data-node="next" data-responsibility="Модель вероятностей"><title>Слияние · Модель вероятностей</title><polygon class="merge" points="208,816 224,832 208,848 192,832"/></g>
+<g data-node="merge-before-case" data-portal="outcomes" data-responsibility="Модель вероятностей"><title>Оценка исходов → Оценить исход</title><rect class="portal" x="416" y="800" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M638 820h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="536" y="818" style="fill:#225ca9" dominant-baseline="central">Оценка исходов</text><text class="node-label" x="544" y="841" dominant-baseline="central">Оценить исход</text></g>
+<g data-node="persist" data-portal="publish" data-responsibility="Модель вероятностей"><title>Передача оценок → Сохранить прогноз</title><rect class="portal" x="416" y="448" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M638 468h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="536" y="466" style="fill:#225ca9" dominant-baseline="central">Передача оценок</text><text class="node-label" x="544" y="489" dominant-baseline="central">Сохранить прогноз</text></g>
+</svg>

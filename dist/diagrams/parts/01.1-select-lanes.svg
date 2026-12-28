@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1456" height="992" viewBox="0 0 1456 992" role="img" aria-labelledby="title">
+<title id="title">01.1-select Выбор сценария · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Настольное приложение"><rect x="32" y="16" width="352" height="944" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Настольное приложение</text></g>
+<g data-lane="Оператор"><rect x="384" y="16" width="352" height="944" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="560" y="46" dominant-baseline="central">Оператор</text></g>
+<g data-lane="Интерфейс приложения"><rect x="736" y="16" width="688" height="944" fill="#fcfcff" stroke="#dfe2f1"/><rect x="736" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="1080" y="46" dominant-baseline="central">Интерфейс приложения</text></g>
+<path class="halo" d="M208 144L208 200"/><path data-edge="0" data-from="s" data-to="open" class="flow" d="M208 144L208 200"><title>s → open</title></path>
+<path class="halo" d="M208 280L208 366Q208 376 218 376L432 376"/><path data-edge="1" data-from="open" data-to="select" class="flow" d="M208 280L208 366Q208 376 218 376L432 376"><title>open → select</title></path>
+<path class="halo" d="M688 376L1070 376Q1080 376 1080 386L1080 472"/><path data-edge="2" data-from="select" data-to="ui-nick" class="flow" d="M688 376L1070 376Q1080 376 1080 386L1080 472"><title>select → ui-nick</title></path>
+<path class="halo" d="M1080 568L1080 702Q1080 712 1070 712L1040 712"/><path data-edge="28" data-from="ui-nick" data-to="sanitize" class="flow" d="M1080 568L1080 702Q1080 712 1070 712L1040 712"><title>нет</title></path>
+<path class="halo" d="M912 760L912 816"/><path data-edge="29" data-from="sanitize" data-to="exists" class="flow" d="M912 760L912 816"><title>sanitize → exists</title></path>
+<path class="halo" d="M1200 520L1238 520Q1248 520 1248 530L1248 664"/><path data-edge="30" data-from="ui-nick" data-to="focus" class="flow" d="M1200 520L1238 520Q1248 520 1248 530L1248 664"><title>да</title></path>
+<path class="halo" d="M1248 760L1248 832"/><path data-edge="31" data-from="focus" data-to="end-focus" class="flow" d="M1248 760L1248 832"><title>focus → end-focus</title></path>
+<g data-guard="28"><rect x="1057" y="626.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="1080" y="638" dominant-baseline="central">нет</text></g>
+<g data-guard="30"><rect x="1229" y="578.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="1248" y="590" dominant-baseline="central">да</text></g>
+<g data-node="s" data-responsibility="Настольное приложение"><title>Начало · Настольное приложение</title><circle cx="208" cy="128" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="open" data-responsibility="Настольное приложение"><title>Открыть окно и запустить просмотр БД · Настольное приложение</title><rect class="action" x="80" y="200" width="256" height="80" rx="16"/><text class="node-label" x="208" y="228" dominant-baseline="central">Открыть окно</text><text class="node-label" x="208" y="248" dominant-baseline="central">и запустить просмотр БД</text></g>
+<g data-node="select" data-responsibility="Оператор"><title>Нажать кнопку нужного сценария · Оператор</title><rect class="action" x="432" y="336" width="256" height="80" rx="16"/><text class="node-label" x="560" y="364" dominant-baseline="central">Нажать кнопку</text><text class="node-label" x="560" y="384" dominant-baseline="central">нужного сценария</text></g>
+<g data-node="ui-nick" data-responsibility="Интерфейс приложения"><title>Обязательный ник пуст? · Интерфейс приложения</title><polygon class="decision" points="1080,472 1200,520 1080,568 960,520"/><text class="node-label question" x="1080" y="508.5" dominant-baseline="central">Обязательный</text><text class="node-label question" x="1080" y="527.5" dominant-baseline="central">ник пуст?</text></g>
+<g data-node="sanitize" data-responsibility="Интерфейс приложения"><title>Проверить числовые параметры и передать команду запуска · Интерфейс приложения</title><rect class="action" x="784" y="664" width="256" height="96" rx="16"/><text class="node-label" x="912" y="690" dominant-baseline="central">Проверить числовые</text><text class="node-label" x="912" y="710" dominant-baseline="central">параметры и передать</text><text class="node-label" x="912" y="730" dominant-baseline="central">команду запуска</text></g>
+<g data-node="focus" data-responsibility="Интерфейс приложения"><title>Вывести подсказку и перевести фокус в поле ника · Интерфейс приложения</title><rect class="action" x="1120" y="664" width="256" height="96" rx="16"/><text class="node-label" x="1248" y="690" dominant-baseline="central">Вывести подсказку</text><text class="node-label" x="1248" y="710" dominant-baseline="central">и перевести</text><text class="node-label" x="1248" y="730" dominant-baseline="central">фокус в поле ника</text></g>
+<g data-node="end-focus" data-responsibility="Интерфейс приложения"><title>Конец · Интерфейс приложения</title><circle cx="1248" cy="848" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="1248" cy="848" r="10" fill="#363461"/></g>
+<g data-node="exists" data-portal="launch" data-responsibility="Интерфейс приложения"><title>Запуск процесса → Проверить сценарий</title><rect class="portal" x="784" y="816" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M1006 836h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="904" y="834" style="fill:#225ca9" dominant-baseline="central">Запуск процесса</text><text class="node-label" x="912" y="857" dominant-baseline="central">Проверить сценарий</text></g>
+</svg>

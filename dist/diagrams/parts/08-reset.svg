@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="1176" viewBox="0 0 632 1176" role="img" aria-labelledby="title">
+<title id="title">08-reset Сброс разметки · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M316 168L316 424Q316 432 324 432L332 432"/><path data-edge="16" data-from="present" data-to="missing" class="flow" d="M316 168L316 424Q316 432 324 432L332 432"><title>файл не найден</title></path>
+<path class="halo" d="M460 488L460 990Q460 1000 450 1000L388 1000"/><path data-edge="17" data-from="missing" data-to="m" class="flow" d="M460 488L460 990Q460 1000 450 1000L388 1000"><title>missing → m</title></path>
+<path class="halo" d="M452 104L594 104Q604 104 604 114L604 1006Q604 1016 594 1016L388 1016"/><path data-edge="18" data-from="present" data-to="m" class="flow" d="M452 104L594 104Q604 104 604 114L604 1006Q604 1016 594 1016L388 1016"><title>нет полей разметки</title></path>
+<path class="halo" d="M180 104L172 104Q164 104 164 112L164 384"/><path data-edge="19" data-from="present" data-to="ask" class="flow" d="M180 104L172 104Q164 104 164 112L164 384"><title>требуется подтверждение</title></path>
+<path class="halo" d="M284 432L298 432Q308 432 308 442L308 758Q308 768 318 768L346 768Q356 768 356 778L356 934Q356 944 346 944L270 944Q260 944 260 954L260 968"/><path data-edge="20" data-from="ask" data-to="m" class="flow" d="M284 432L298 432Q308 432 308 442L308 758Q308 768 318 768L346 768Q356 768 356 778L356 934Q356 944 346 944L270 944Q260 944 260 954L260 968"><title>отмена</title></path>
+<path class="halo" d="M164 480L164 662Q164 672 174 672L202 672Q212 672 212 682L212 696"/><path data-edge="21" data-from="ask" data-to="confirmed" class="flow" d="M164 480L164 662Q164 672 174 672L202 672Q212 672 212 682L212 696"><title>да</title></path>
+<path class="halo" d="M316 40L316 32Q316 24 308 24L38 24Q28 24 28 34L28 702Q28 712 38 712L196 712"/><path data-edge="22" data-from="present" data-to="confirmed" class="flow" d="M316 40L316 32Q316 24 308 24L38 24Q28 24 28 34L28 702Q28 712 38 712L196 712"><title>задан --yes</title></path>
+<path class="halo" d="M212 728L212 784"/><path data-edge="23" data-from="confirmed" data-to="backup" class="flow" d="M212 728L212 784"><title>confirmed → backup</title></path>
+<path class="halo" d="M228 912L228 968"/><path data-edge="24" data-from="backup" data-to="m" class="flow" d="M228 912L228 968"><title>backup → m</title></path>
+<g data-guard="16"><rect x="249.5" y="286.5" width="133" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="316" y="298" dominant-baseline="central">файл не найден</text></g>
+<g data-guard="18"><rect x="481" y="82" width="94" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="528" y="93.5" dominant-baseline="central">нет полей</text><text class="guard condition" x="528" y="110.5" dominant-baseline="central">разметки</text></g>
+<g data-guard="19"><rect x="96" y="208" width="136" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="164" y="219.5" dominant-baseline="central">требуется</text><text class="guard condition" x="164" y="236.5" dominant-baseline="central">подтверждение</text></g>
+<g data-guard="20"><rect x="272" y="526.02" width="72" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="308" y="537.52" dominant-baseline="central">отмена</text></g>
+<g data-guard="21"><rect x="145" y="562.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="164" y="574" dominant-baseline="central">да</text></g>
+<g data-guard="22"><rect x="61.78" y="14" width="111" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="117.28" y="25.5" dominant-baseline="central">задан --yes</text></g>
+<g data-node="present" data-responsibility="Служебные команды парсера"><title>Нужен сброс разметки? · Служебные команды парсера</title><polygon class="decision" points="316,40 452,104 316,168 180,104"/><text class="actor check" x="316" y="73.5" dominant-baseline="central">Служебные</text><text class="actor check" x="316" y="92.5" dominant-baseline="central">команды парсера</text><text class="node-label question" x="316" y="111.5" dominant-baseline="central">Нужен сброс</text><text class="node-label question" x="316" y="130.5" dominant-baseline="central">разметки?</text></g>
+<g data-node="ask" data-responsibility="Оператор"><title>Подтвердить сброс? · Оператор</title><polygon class="decision" points="164,384 284,432 164,480 44,432"/><text class="actor check" x="164" y="411" dominant-baseline="central">Оператор</text><text class="node-label question" x="164" y="430" dominant-baseline="central">Подтвердить</text><text class="node-label question" x="164" y="449" dominant-baseline="central">сброс?</text></g>
+<g data-node="confirmed" data-responsibility="Служебные команды парсера"><title>Слияние · Служебные команды парсера</title><polygon class="merge" points="212,696 228,712 212,728 196,712"/></g>
+<g data-node="backup" data-responsibility="Служебные команды парсера"><title>Создать резервную копию и удалить поля разметки · Служебные команды парсера</title><rect class="action" x="84" y="784" width="256" height="128" rx="16"/><text class="actor" x="212" y="804.5" dominant-baseline="central">Служебные</text><text class="actor" x="212" y="821.5" dominant-baseline="central">команды парсера</text><text class="node-label" x="212" y="846" dominant-baseline="central">Создать резервную</text><text class="node-label" x="212" y="866" dominant-baseline="central">копию и удалить</text><text class="node-label" x="212" y="886" dominant-baseline="central">поля разметки</text></g>
+<g data-node="missing" data-responsibility="Служебные команды парсера"><title>Сообщить об отсутствии файла настроек · Служебные команды парсера</title><rect class="action" x="332" y="376" width="256" height="112" rx="16"/><text class="actor" x="460" y="398.5" dominant-baseline="central">Служебные</text><text class="actor" x="460" y="415.5" dominant-baseline="central">команды парсера</text><text class="node-label" x="460" y="440" dominant-baseline="central">Сообщить об отсутствии</text><text class="node-label" x="460" y="460" dominant-baseline="central">файла настроек</text></g>
+<g data-node="m" data-portal="result" data-responsibility="Служебные команды парсера"><title>Результат операции → Вернуть результат</title><rect class="portal" x="132" y="968" width="256" height="96" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M354 1004h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="252" y="1002" style="fill:#225ca9" dominant-baseline="central">Результат операции</text><text class="node-label" x="260" y="1025" dominant-baseline="central">Вернуть результат</text></g>
+</svg>

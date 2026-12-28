@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1336" viewBox="0 0 768 1336" role="img" aria-labelledby="title">
+<title id="title">03.1-search Первый поиск · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Рабочий парсера"><rect x="32" y="16" width="352" height="1288" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Рабочий парсера</text></g>
+<g data-lane="Фоновый сканер"><rect x="384" y="16" width="352" height="1288" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="560" y="46" dominant-baseline="central">Фоновый сканер</text></g>
+<path class="halo" d="M208 224L208 280"/><path data-edge="10" data-from="init" data-to="first-background" class="flow" d="M208 224L208 280"><title>init → first-background</title></path>
+<path class="halo" d="M208 552L208 608"/><path data-edge="11" data-from="scan" data-to="repeat-scan" class="flow" d="M208 552L208 608"><title>scan → repeat-scan</title></path>
+<path class="halo" d="M208 376L208 472"/><path data-edge="28" data-from="first-background" data-to="scan" class="flow" d="M208 376L208 472"><title>нет</title></path>
+<path class="halo" d="M328 328L342 328Q352 328 352 338L352 806Q352 816 342 816L224 816"/><path data-edge="29" data-from="first-background" data-to="launch-merge" class="flow" d="M328 328L342 328Q352 328 352 338L352 806Q352 816 342 816L224 816"><title>да</title></path>
+<path class="halo" d="M208 704L208 800"/><path data-edge="30" data-from="repeat-scan" data-to="launch-merge" class="flow" d="M208 704L208 800"><title>да</title></path>
+<path class="halo" d="M88 656L66 656Q56 656 56 666L56 1182Q56 1192 66 1192L80 1192"/><path data-edge="31" data-from="repeat-scan" data-to="loop" class="flow" d="M88 656L66 656Q56 656 56 666L56 1182Q56 1192 66 1192L80 1192"><title>нет</title></path>
+<path class="halo" d="M208 832L208 888"/><path data-edge="32" data-from="launch-merge" data-to="background" class="flow" d="M208 832L208 888"><title>launch-merge → background</title></path>
+<path class="halo" d="M208 968L208 1054Q208 1064 218 1064L432 1064"/><path data-edge="33" data-from="background" data-to="start-search" class="flow" d="M208 968L208 1054Q208 1064 218 1064L432 1064"><title>background → start-search</title></path>
+<path class="halo" d="M560 1104L560 1182Q560 1192 550 1192L336 1192"/><path data-edge="34" data-from="start-search" data-to="loop" class="flow" d="M560 1104L560 1182Q560 1192 550 1192L336 1192"><title>start-search → loop</title></path>
+<g data-guard="28"><rect x="185" y="410.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="208" y="422" dominant-baseline="central">нет</text></g>
+<g data-guard="29"><rect x="333" y="392.58" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="352" y="404.08" dominant-baseline="central">да</text></g>
+<g data-guard="30"><rect x="189" y="738.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="208" y="750" dominant-baseline="central">да</text></g>
+<g data-guard="31"><rect x="43.35" y="728.26" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="66.35" y="739.76" dominant-baseline="central">нет</text></g>
+<g data-node="init" data-responsibility="Рабочий парсера"><title>Загрузить ники, зарегистрировать игроков и проверить вход в аккаунт · Рабочий парсера</title><rect class="action" x="80" y="112" width="256" height="112" rx="16"/><text class="node-label" x="208" y="136" dominant-baseline="central">Загрузить ники,</text><text class="node-label" x="208" y="156" dominant-baseline="central">зарегистрировать</text><text class="node-label" x="208" y="176" dominant-baseline="central">игроков и проверить</text><text class="node-label" x="208" y="196" dominant-baseline="central">вход в аккаунт</text></g>
+<g data-node="first-background" data-responsibility="Рабочий парсера"><title>Первый поиск фоновый? · Рабочий парсера</title><polygon class="decision" points="208,280 328,328 208,376 88,328"/><text class="node-label question" x="208" y="316.5" dominant-baseline="central">Первый поиск</text><text class="node-label question" x="208" y="335.5" dominant-baseline="central">фоновый?</text></g>
+<g data-node="scan" data-responsibility="Рабочий парсера"><title>Выполнить первый поиск синхронно (03.2) · Рабочий парсера</title><rect class="call" x="80" y="472" width="256" height="80" rx="16"/><path d="M310 539h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="208" y="500" dominant-baseline="central">Выполнить первый</text><text class="node-label" x="208" y="520" dominant-baseline="central">поиск синхронно (03.2)</text></g>
+<g data-node="repeat-scan" data-responsibility="Рабочий парсера"><title>Включён повторный поиск? · Рабочий парсера</title><polygon class="decision" points="208,608 328,656 208,704 88,656"/><text class="node-label question" x="208" y="635" dominant-baseline="central">Включён</text><text class="node-label question" x="208" y="654" dominant-baseline="central">повторный</text><text class="node-label question" x="208" y="673" dominant-baseline="central">поиск?</text></g>
+<g data-node="launch-merge" data-responsibility="Рабочий парсера"><title>Слияние · Рабочий парсера</title><polygon class="merge" points="208,800 224,816 208,832 192,816"/></g>
+<g data-node="background" data-responsibility="Рабочий парсера"><title>Запустить фоновый сканер · Рабочий парсера</title><rect class="action" x="80" y="888" width="256" height="80" rx="16"/><text class="node-label" x="208" y="916" dominant-baseline="central">Запустить</text><text class="node-label" x="208" y="936" dominant-baseline="central">фоновый сканер</text></g>
+<g data-node="start-search" data-responsibility="Фоновый сканер"><title>Начать фоновый поиск турниров (03.2) · Фоновый сканер</title><rect class="call" x="432" y="1024" width="256" height="80" rx="16"/><path d="M662 1091h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="560" y="1052" dominant-baseline="central">Начать фоновый</text><text class="node-label" x="560" y="1072" dominant-baseline="central">поиск турниров (03.2)</text></g>
+<g data-node="loop" data-portal="loop" data-responsibility="Рабочий парсера"><title>Цикл слежения → Проверить остановку</title><rect class="portal" x="80" y="1160" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M302 1180h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="200" y="1178" style="fill:#225ca9" dominant-baseline="central">Цикл слежения</text><text class="node-label" x="208" y="1201" dominant-baseline="central">Проверить остановку</text></g>
+</svg>

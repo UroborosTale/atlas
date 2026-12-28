@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1088" height="1240" viewBox="0 0 1088 1240" role="img" aria-labelledby="title">
+<title id="title">03.3-frame Проверка кадра · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Рабочий парсера"><rect x="32" y="16" width="672" height="1192" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="672" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="368" y="46" dominant-baseline="central">Рабочий парсера</text></g>
+<g data-lane="Модуль хранения парсера"><rect x="704" y="16" width="352" height="1192" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="704" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="880" y="46" dominant-baseline="central">Модуль хранения парсера</text></g>
+<path class="halo" d="M368 144L368 200"/><path data-edge="0" data-from="s" data-to="frame" class="flow" d="M368 144L368 200"><title>s → frame</title></path>
+<path class="halo" d="M248 240L218 240Q208 240 208 250L208 400"/><path data-edge="1" data-from="frame" data-to="leave" class="flow" d="M248 240L218 240Q208 240 208 250L208 400"><title>окно закрыто</title></path>
+<path class="halo" d="M208 480L208 712"/><path data-edge="2" data-from="leave" data-to="e" class="flow" d="M208 480L208 712"><title>leave → e</title></path>
+<path class="halo" d="M368 280L368 552"/><path data-edge="3" data-from="frame" data-to="activity-final-e-1" class="flow" d="M368 280L368 552"><title>данных нет</title></path>
+<path class="halo" d="M488 240L526 240Q536 240 536 250L536 376"/><path data-edge="4" data-from="frame" data-to="status" class="flow" d="M488 240L526 240Q536 240 536 250L536 376"><title>кадр прочитан</title></path>
+<path class="halo" d="M656 440L670 440Q680 440 680 450L680 790Q680 800 670 800L546 800Q536 800 536 810L536 824"/><path data-edge="5" data-from="status" data-to="activity-final-e-2" class="flow" d="M656 440L670 440Q680 440 680 450L680 790Q680 800 670 800L546 800Q536 800 536 810L536 824"><title>перерыв или требуется повторный ввод</title></path>
+<path class="halo" d="M536 504L536 680"/><path data-edge="6" data-from="status" data-to="info" class="flow" d="M536 504L536 680"><title>данные пригодны</title></path>
+<path class="halo" d="M496 776L496 950Q496 960 506 960L752 960"/><path data-edge="7" data-from="info" data-to="persist-tour" class="flow" d="M496 776L496 950Q496 960 506 960L752 960"><title>info → persist-tour</title></path>
+<path class="halo" d="M880 1008L880 1064"/><path data-edge="19" data-from="persist-tour" data-to="state" class="flow" d="M880 1008L880 1064"><title>persist-tour → state</title></path>
+<g data-guard="1"><rect x="146.5" y="306.5" width="123" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="208" y="318" dominant-baseline="central">окно закрыто</text></g>
+<g data-guard="3"><rect x="315" y="331.78" width="106" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="368" y="343.28" dominant-baseline="central">данных нет</text></g>
+<g data-guard="4"><rect x="472" y="294.5" width="128" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="536" y="306" dominant-baseline="central">кадр прочитан</text></g>
+<g data-guard="5"><rect x="582" y="533.2" width="196" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="680" y="544.7" dominant-baseline="central">перерыв или требуется</text><text class="guard condition" x="680" y="561.7" dominant-baseline="central">повторный ввод</text></g>
+<g data-guard="6"><rect x="459.5" y="583.78" width="153" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="536" y="595.28" dominant-baseline="central">данные пригодны</text></g>
+<g data-node="s" data-responsibility="Рабочий парсера"><title>Начало · Рабочий парсера</title><circle cx="368" cy="128" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="frame" data-responsibility="Рабочий парсера"><title>Кадр обработан? · Рабочий парсера</title><polygon class="decision" points="368,200 488,240 368,280 248,240"/><text class="node-label question" x="368" y="228.5" dominant-baseline="central">Кадр</text><text class="node-label question" x="368" y="247.5" dominant-baseline="central">обработан?</text></g>
+<g data-node="leave" data-responsibility="Рабочий парсера"><title>Завершить наблюдение без закрытия входа · Рабочий парсера</title><rect class="action" x="80" y="400" width="256" height="80" rx="16"/><text class="node-label" x="208" y="428" dominant-baseline="central">Завершить наблюдение</text><text class="node-label" x="208" y="448" dominant-baseline="central">без закрытия входа</text></g>
+<g data-node="status" data-responsibility="Рабочий парсера"><title>Продолжать обработку кадра? · Рабочий парсера</title><polygon class="decision" points="536,376 656,440 536,504 416,440"/><text class="node-label question" x="536" y="419" dominant-baseline="central">Продолжать</text><text class="node-label question" x="536" y="438" dominant-baseline="central">обработку</text><text class="node-label question" x="536" y="457" dominant-baseline="central">кадра?</text></g>
+<g data-node="info" data-responsibility="Рабочий парсера"><title>Проверить числовые данные турнира и место игрока · Рабочий парсера</title><rect class="action" x="400" y="680" width="256" height="96" rx="16"/><text class="node-label" x="528" y="706" dominant-baseline="central">Проверить числовые</text><text class="node-label" x="528" y="726" dominant-baseline="central">данные турнира</text><text class="node-label" x="528" y="746" dominant-baseline="central">и место игрока</text></g>
+<g data-node="persist-tour" data-responsibility="Модуль хранения парсера"><title>Обновить параметры турнира и сведения о блайндах · Модуль хранения парсера</title><rect class="action" x="752" y="912" width="256" height="96" rx="16"/><text class="node-label" x="880" y="938" dominant-baseline="central">Обновить параметры</text><text class="node-label" x="880" y="958" dominant-baseline="central">турнира и сведения</text><text class="node-label" x="880" y="978" dominant-baseline="central">о блайндах</text></g>
+<g data-node="e" data-responsibility="Рабочий парсера"><title>Конец · Рабочий парсера</title><circle cx="208" cy="728" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="208" cy="728" r="10" fill="#363461"/></g>
+<g data-node="activity-final-e-1" data-responsibility="Рабочий парсера"><title>Конец · Рабочий парсера</title><circle cx="368" cy="568" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="368" cy="568" r="10" fill="#363461"/></g>
+<g data-node="activity-final-e-2" data-responsibility="Рабочий парсера"><title>Конец · Рабочий парсера</title><circle cx="536" cy="840" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="536" cy="840" r="10" fill="#363461"/></g>
+<g data-node="state" data-portal="proof" data-responsibility="Модуль хранения парсера"><title>Подтверждение вылета → Проверить строку игрока</title><rect class="portal" x="752" y="1064" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M974 1084h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="872" y="1082" style="fill:#225ca9" dominant-baseline="central">Подтверждение вылета</text><text class="node-label" x="880" y="1105" dominant-baseline="central">Проверить строку игрока</text></g>
+</svg>

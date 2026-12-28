@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1248" viewBox="0 0 768 1248" role="img" aria-labelledby="title">
+<title id="title">00.3-manual Ручное обновление · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Администратор"><rect x="32" y="16" width="352" height="1200" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Администратор</text></g>
+<g data-lane="Сервер маркетов"><rect x="384" y="16" width="352" height="1200" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="560" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<path class="halo" d="M208 144L208 200"/><path data-edge="19" data-from="manual" data-to="e" class="flow" d="M208 144L208 200"><title>manual → e</title></path>
+<path class="halo" d="M208 296L208 382Q208 392 218 392L432 392"/><path data-edge="20" data-from="e" data-to="store" class="flow" d="M208 296L208 382Q208 392 218 392L432 392"><title>e → store</title></path>
+<path class="halo" d="M560 432L560 488"/><path data-edge="21" data-from="store" data-to="g" class="flow" d="M560 432L560 488"><title>store → g</title></path>
+<path class="halo" d="M560 600L560 656"/><path data-edge="22" data-from="g" data-to="d3" class="flow" d="M560 600L560 656"><title>g → d3</title></path>
+<path class="halo" d="M560 784L560 896"/><path data-edge="23" data-from="d3" data-to="f" class="flow" d="M560 784L560 896"><title>да</title></path>
+<path class="halo" d="M440 720L218 720Q208 720 208 730L208 880"/><path data-edge="24" data-from="d3" data-to="repair" class="flow" d="M440 720L218 720Q208 720 208 730L208 880"><title>нет</title></path>
+<path class="halo" d="M208 976L208 1072"/><path data-edge="25" data-from="repair" data-to="h" class="flow" d="M208 976L208 1072"><title>да</title></path>
+<path class="halo" d="M88 928L74 928Q64 928 64 918L64 138Q64 128 74 128L192 128"/><path data-edge="26" data-from="repair" data-to="manual" class="flow back" d="M88 928L74 928Q64 928 64 918L64 138Q64 128 74 128L192 128"><title>нет</title></path>
+<g data-guard="23"><rect x="541" y="826.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="560" y="838" dominant-baseline="central">да</text></g>
+<g data-guard="24"><rect x="301" y="706.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="324" y="718" dominant-baseline="central">нет</text></g>
+<g data-guard="25"><rect x="189" y="1010.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="208" y="1022" dominant-baseline="central">да</text></g>
+<g data-guard="26"><rect x="41" y="786.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="64" y="798" dominant-baseline="central">нет</text></g>
+<g data-node="manual" data-responsibility="Администратор"><title>Слияние · Администратор</title><polygon class="merge" points="208,112 224,128 208,144 192,128"/></g>
+<g data-node="e" data-responsibility="Администратор"><title>Ввести данные или подтвердить их актуальность (15) · Администратор</title><rect class="call" x="80" y="200" width="256" height="96" rx="16"/><path d="M310 283h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="208" y="226" dominant-baseline="central">Ввести данные</text><text class="node-label" x="208" y="246" dominant-baseline="central">или подтвердить их</text><text class="node-label" x="208" y="266" dominant-baseline="central">актуальность (15)</text></g>
+<g data-node="store" data-responsibility="Сервер маркетов"><title>Включить ручной режим и сохранить состояние · Сервер маркетов</title><rect class="action" x="432" y="352" width="256" height="80" rx="16"/><text class="node-label" x="560" y="380" dominant-baseline="central">Включить ручной режим</text><text class="node-label" x="560" y="400" dominant-baseline="central">и сохранить состояние</text></g>
+<g data-node="g" data-responsibility="Сервер маркетов"><title>Запустить пересчёт при наличии рынков и достаточных данных (15) · Сервер маркетов</title><rect class="call" x="432" y="488" width="256" height="112" rx="16"/><path d="M662 587h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="560" y="512" dominant-baseline="central">Запустить пересчёт</text><text class="node-label" x="560" y="532" dominant-baseline="central">при наличии рынков</text><text class="node-label" x="560" y="552" dominant-baseline="central">и достаточных</text><text class="node-label" x="560" y="572" dominant-baseline="central">данных (15)</text></g>
+<g data-node="d3" data-responsibility="Сервер маркетов"><title>Турнир окончен по ручным данным? · Сервер маркетов</title><polygon class="decision" points="560,656 680,720 560,784 440,720"/><text class="node-label question" x="560" y="689.5" dominant-baseline="central">Турнир</text><text class="node-label question" x="560" y="708.5" dominant-baseline="central">окончен</text><text class="node-label question" x="560" y="727.5" dominant-baseline="central">по ручным</text><text class="node-label question" x="560" y="746.5" dominant-baseline="central">данным?</text></g>
+<g data-node="repair" data-responsibility="Администратор"><title>Вернуть управление парсеру? · Администратор</title><polygon class="decision" points="208,880 328,928 208,976 88,928"/><text class="node-label question" x="208" y="907" dominant-baseline="central">Вернуть</text><text class="node-label question" x="208" y="926" dominant-baseline="central">управление</text><text class="node-label question" x="208" y="945" dominant-baseline="central">парсеру?</text></g>
+<g data-node="f" data-portal="resume" data-responsibility="Сервер маркетов"><title>Итог восстановления → Завершить турнир</title><rect class="portal" x="432" y="896" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M654 916h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="552" y="914" style="fill:#225ca9" dominant-baseline="central">Итог восстановления</text><text class="node-label" x="560" y="937" dominant-baseline="central">Завершить турнир</text></g>
+<g data-node="h" data-portal="resume" data-responsibility="Администратор"><title>Итог восстановления → Вернуться к парсеру</title><rect class="portal" x="80" y="1072" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M302 1092h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="200" y="1090" style="fill:#225ca9" dominant-baseline="central">Итог восстановления</text><text class="node-label" x="208" y="1113" dominant-baseline="central">Вернуться к парсеру</text></g>
+</svg>

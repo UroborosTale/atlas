@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1064" viewBox="0 0 880 1064" role="img" aria-labelledby="title">
+<title id="title">18.1-worker Проверка назначений · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Рабочий парсера"><rect x="32" y="16" width="688" height="1016" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Рабочий парсера</text></g>
+<g data-lane="Управление потоком"><rect x="720" y="16" width="128" height="1016" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="720" y="16" width="128" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="784" y="36.5" dominant-baseline="central">Управление</text><text class="lane-label" x="784" y="55.5" dominant-baseline="central">потоком</text></g>
+<path class="halo" d="M376 256L376 374Q376 384 386 384L416 384"/><path data-edge="23" data-from="d2" data-to="g" class="flow" d="M376 256L376 374Q376 384 386 384L416 384"><title>задан файл focus, нет файла назначений</title></path>
+<path class="halo" d="M360 246.4L360 390Q360 400 350 400L336 400"/><path data-edge="24" data-from="d2" data-to="f" class="flow" d="M360 246.4L360 390Q360 400 350 400L336 400"><title>нет</title></path>
+<path class="halo" d="M416 400L386 400Q376 400 376 410L376 504"/><path data-edge="25" data-from="g" data-to="d3" class="flow" d="M416 400L386 400Q376 400 376 410L376 504"><title>g → d3</title></path>
+<path class="halo" d="M376 600L376 726Q376 736 386 736L416 736"/><path data-edge="26" data-from="d3" data-to="i" class="flow" d="M376 600L376 726Q376 736 386 736L416 736"><title>да</title></path>
+<path class="halo" d="M256 552L218 552Q208 552 208 562L208 696"/><path data-edge="27" data-from="d3" data-to="h" class="flow" d="M256 552L218 552Q208 552 208 562L208 696"><title>нет</title></path>
+<path class="halo" d="M208 440L208 534Q208 544 198 544L74 544Q64 544 64 554L64 838Q64 848 74 848L768 848"/><path data-edge="33" data-from="f" data-to="m2" class="flow" d="M208 440L208 534Q208 544 198 544L74 544Q64 544 64 554L64 838Q64 848 74 848L768 848"><title>f → m2</title></path>
+<path class="halo" d="M208 776L208 798Q208 808 218 808L774 808Q784 808 784 818L784 832"/><path data-edge="34" data-from="h" data-to="m2" class="flow" d="M208 776L208 798Q208 808 218 808L774 808Q784 808 784 818L784 832"><title>h → m2</title></path>
+<path class="halo" d="M784 864L784 920"/><path data-edge="39" data-from="m2" data-to="z" class="flow" d="M784 864L784 920"><title>m2 → z</title></path>
+<g data-guard="23"><rect x="366" y="298" width="184" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="458" y="309.5" dominant-baseline="central">задан файл focus,</text><text class="guard condition" x="458" y="326.5" dominant-baseline="central">нет файла назначений</text></g>
+<g data-guard="24"><rect x="307" y="309.7" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="330" y="321.2" dominant-baseline="central">нет</text></g>
+<g data-guard="26"><rect x="357" y="654.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="376" y="666" dominant-baseline="central">да</text></g>
+<g data-guard="27"><rect x="185" y="610.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="208" y="622" dominant-baseline="central">нет</text></g>
+<g data-node="d2" data-responsibility="Рабочий парсера"><title>Рабочий использует режим focus? · Рабочий парсера</title><polygon class="decision" points="376,112 496,184 376,256 256,184"/><text class="node-label question" x="376" y="163" dominant-baseline="central">Рабочий</text><text class="node-label question" x="376" y="182" dominant-baseline="central">использует</text><text class="node-label question" x="376" y="201" dominant-baseline="central">режим focus?</text></g>
+<g data-node="f" data-responsibility="Рабочий парсера"><title>Работать по текущим назначениям · Рабочий парсера</title><rect class="action" x="80" y="360" width="256" height="80" rx="16"/><text class="node-label" x="208" y="388" dominant-baseline="central">Работать по текущим</text><text class="node-label" x="208" y="408" dominant-baseline="central">назначениям</text></g>
+<g data-node="g" data-responsibility="Рабочий парсера"><title>Передать статус готовности и прочитать файл · Рабочий парсера</title><rect class="action" x="416" y="352" width="256" height="96" rx="16"/><text class="node-label" x="544" y="378" dominant-baseline="central">Передать статус</text><text class="node-label" x="544" y="398" dominant-baseline="central">готовности</text><text class="node-label" x="544" y="418" dominant-baseline="central">и прочитать файл</text></g>
+<g data-node="d3" data-responsibility="Рабочий парсера"><title>Файл читается и on: true? · Рабочий парсера</title><polygon class="decision" points="376,504 496,552 376,600 256,552"/><text class="node-label question" x="376" y="540.5" dominant-baseline="central">Файл читается</text><text class="node-label question" x="376" y="559.5" dominant-baseline="central">и on: true?</text></g>
+<g data-node="h" data-responsibility="Рабочий парсера"><title>Работать по обычному списку игроков · Рабочий парсера</title><rect class="action" x="80" y="696" width="256" height="80" rx="16"/><text class="node-label" x="208" y="724" dominant-baseline="central">Работать по обычному</text><text class="node-label" x="208" y="744" dominant-baseline="central">списку игроков</text></g>
+<g data-node="m2" data-responsibility="Управление потоком"><title>Слияние · Управление потоком</title><polygon class="merge" points="784,832 800,848 784,864 768,848"/></g>
+<g data-node="z" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="784" cy="936" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="784" cy="936" r="10" fill="#363461"/></g>
+<g data-node="i" data-portal="roles" data-responsibility="Рабочий парсера"><title>Роли рабочих → Определить роль</title><rect class="portal" x="416" y="704" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M638 724h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="536" y="722" style="fill:#225ca9" dominant-baseline="central">Роли рабочих</text><text class="node-label" x="544" y="745" dominant-baseline="central">Определить роль</text></g>
+</svg>

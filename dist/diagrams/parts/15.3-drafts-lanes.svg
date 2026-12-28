@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="976" viewBox="0 0 1104 976" role="img" aria-labelledby="title">
+<title id="title">15.3-drafts Подготовка рынков · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Сервер маркетов"><rect x="32" y="16" width="688" height="928" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<g data-lane="Биржа"><rect x="720" y="16" width="352" height="928" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="720" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="896" y="46" dominant-baseline="central">Биржа</text></g>
+<path class="halo" d="M208 400L208 526Q208 536 218 536L768 536"/><path data-edge="5" data-from="choose" data-to="open" class="flow" d="M208 400L208 526Q208 536 218 536L768 536"><title>choose → open</title></path>
+<path class="halo" d="M256 160L218 160Q208 160 208 170L208 304"/><path data-edge="9" data-from="hasState" data-to="choose" class="flow" d="M256 160L218 160Q208 160 208 170L208 304"><title>да</title></path>
+<path class="halo" d="M496 160L534 160Q544 160 544 170L544 312"/><path data-edge="10" data-from="hasState" data-to="noState" class="flow" d="M496 160L534 160Q544 160 544 170L544 312"><title>нет</title></path>
+<path class="halo" d="M416 352L386 352Q376 352 376 362L376 488"/><path data-edge="11" data-from="noState" data-to="noStateEnd" class="flow" d="M416 352L386 352Q376 352 376 362L376 488"><title>noState → noStateEnd</title></path>
+<path class="halo" d="M896 552L896 630Q896 640 886 640L466.67 640"/><path data-edge="21" data-from="open" data-to="made" class="flow" d="M896 552L896 630Q896 640 886 640L466.67 640"><title>open → made</title></path>
+<path class="halo" d="M376 704L376 822Q376 832 366 832L336 832"/><path data-edge="22" data-from="made" data-to="batch" class="flow" d="M376 704L376 822Q376 832 366 832L336 832"><title>да</title></path>
+<path class="halo" d="M512 656L534 656Q544 656 544 666L544 800"/><path data-edge="23" data-from="made" data-to="reply" class="flow" d="M512 656L534 656Q544 656 544 666L544 800"><title>нет</title></path>
+<g data-guard="9"><rect x="189" y="218.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="208" y="230" dominant-baseline="central">да</text></g>
+<g data-guard="10"><rect x="521" y="222.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="544" y="234" dominant-baseline="central">нет</text></g>
+<g data-guard="22"><rect x="357" y="754.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="376" y="766" dominant-baseline="central">да</text></g>
+<g data-guard="23"><rect x="521" y="714.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="544" y="726" dominant-baseline="central">нет</text></g>
+<g data-node="choose" data-responsibility="Сервер маркетов"><title>Отобрать рынки для живых игроков без дублей · Сервер маркетов</title><rect class="action" x="80" y="304" width="256" height="96" rx="16"/><text class="node-label" x="208" y="330" dominant-baseline="central">Отобрать рынки</text><text class="node-label" x="208" y="350" dominant-baseline="central">для живых игроков</text><text class="node-label" x="208" y="370" dominant-baseline="central">без дублей</text></g>
+<g data-node="open" data-responsibility="Биржа"><title>14.1 · Создать допустимые черновики для выбранных рынков · Биржа</title><rect class="call" x="768" y="456" width="256" height="96" rx="16"/><path d="M998 539h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="896" y="482" dominant-baseline="central">14.1 · Создать</text><text class="node-label" x="896" y="502" dominant-baseline="central">допустимые черновики</text><text class="node-label" x="896" y="522" dominant-baseline="central">для выбранных рынков</text></g>
+<g data-node="hasState" data-responsibility="Сервер маркетов"><title>Есть состояние турнира? · Сервер маркетов</title><polygon class="decision" points="376,112 496,160 376,208 256,160"/><text class="node-label question" x="376" y="139" dominant-baseline="central">Есть</text><text class="node-label question" x="376" y="158" dominant-baseline="central">состояние</text><text class="node-label question" x="376" y="177" dominant-baseline="central">турнира?</text></g>
+<g data-node="noState" data-responsibility="Сервер маркетов"><title>Вернуть отказ: нет данных турнира · Сервер маркетов</title><rect class="action" x="416" y="312" width="256" height="80" rx="16"/><text class="node-label" x="544" y="340" dominant-baseline="central">Вернуть отказ: нет</text><text class="node-label" x="544" y="360" dominant-baseline="central">данных турнира</text></g>
+<g data-node="noStateEnd" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="376" cy="504" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="376" cy="504" r="10" fill="#363461"/></g>
+<g data-node="made" data-responsibility="Сервер маркетов"><title>Создан хотя бы один черновик? · Сервер маркетов</title><polygon class="decision" points="376,608 512,656 376,704 240,656"/><text class="node-label question" x="376" y="644.5" dominant-baseline="central">Создан хотя бы</text><text class="node-label question" x="376" y="663.5" dominant-baseline="central">один черновик?</text></g>
+<g data-node="batch" data-portal="open" data-responsibility="Сервер маркетов"><title>Запуск торгов → Открыть рынки</title><rect class="portal" x="80" y="800" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M302 820h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="200" y="818" style="fill:#225ca9" dominant-baseline="central">Запуск торгов</text><text class="node-label" x="208" y="841" dominant-baseline="central">Открыть рынки</text></g>
+<g data-node="reply" data-portal="open" data-responsibility="Сервер маркетов"><title>Запуск торгов → Вернуть результат</title><rect class="portal" x="416" y="800" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M638 820h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="536" y="818" style="fill:#225ca9" dominant-baseline="central">Запуск торгов</text><text class="node-label" x="544" y="841" dominant-baseline="central">Вернуть результат</text></g>
+</svg>

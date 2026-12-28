@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="600" viewBox="0 0 616 600" role="img" aria-labelledby="title">
+<title id="title">08-screen Разметка и OCR · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M156 152L156 224"/><path data-edge="6" data-from="cal" data-to="save" class="flow" d="M156 152L156 224"><title>cal → save</title></path>
+<path class="halo" d="M460 168L460 430Q460 440 450 440L388 440"/><path data-edge="7" data-from="bench" data-to="m" class="flow" d="M460 168L460 430Q460 440 450 440L388 440"><title>bench → m</title></path>
+<path class="halo" d="M156 336L156 358Q156 368 166 368L250 368Q260 368 260 378L260 392"/><path data-edge="14" data-from="save" data-to="m" class="flow" d="M156 336L156 358Q156 368 166 368L250 368Q260 368 260 378L260 392"><title>save → m</title></path>
+<g data-node="cal" data-responsibility="Оператор"><title>Разметить области и точки на экране · Оператор</title><rect class="action" x="28" y="56" width="256" height="96" rx="16"/><text class="actor" x="156" y="79" dominant-baseline="central">Оператор</text><text class="node-label" x="156" y="103.5" dominant-baseline="central">Разметить области</text><text class="node-label" x="156" y="123.5" dominant-baseline="central">и точки на экране</text></g>
+<g data-node="save" data-responsibility="Служебные команды парсера"><title>Сохранить координаты разметки в конфигурации · Служебные команды парсера</title><rect class="action" x="28" y="224" width="256" height="112" rx="16"/><text class="actor" x="156" y="246.5" dominant-baseline="central">Служебные</text><text class="actor" x="156" y="263.5" dominant-baseline="central">команды парсера</text><text class="node-label" x="156" y="288" dominant-baseline="central">Сохранить координаты</text><text class="node-label" x="156" y="308" dominant-baseline="central">разметки в конфигурации</text></g>
+<g data-node="bench" data-responsibility="Служебные команды парсера"><title>Замерить OCR, создать образцы или скачать веса · Служебные команды парсера</title><rect class="action" x="332" y="40" width="256" height="128" rx="16"/><text class="actor" x="460" y="60.5" dominant-baseline="central">Служебные</text><text class="actor" x="460" y="77.5" dominant-baseline="central">команды парсера</text><text class="node-label" x="460" y="102" dominant-baseline="central">Замерить OCR,</text><text class="node-label" x="460" y="122" dominant-baseline="central">создать образцы</text><text class="node-label" x="460" y="142" dominant-baseline="central">или скачать веса</text></g>
+<g data-node="m" data-portal="result" data-responsibility="Служебные команды парсера"><title>Результат операции → Вернуть результат</title><rect class="portal" x="132" y="392" width="256" height="96" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M354 428h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="252" y="426" style="fill:#225ca9" dominant-baseline="central">Результат операции</text><text class="node-label" x="260" y="449" dominant-baseline="central">Вернуть результат</text></g>
+</svg>

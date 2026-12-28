@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="1392" viewBox="0 0 616 1392" role="img" aria-labelledby="title">
+<title id="title">14.3-state Статус рынка · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M188 112L166 112Q156 112 156 122L156 280"/><path data-edge="12" data-from="draftOpen" data-to="openDraft" class="flow" d="M188 112L166 112Q156 112 156 122L156 280"><title>да</title></path>
+<path class="halo" d="M308 184L308 310Q308 320 318 320L332 320"/><path data-edge="13" data-from="draftOpen" data-to="state" class="flow" d="M308 184L308 310Q308 320 318 320L332 320"><title>нет</title></path>
+<path class="halo" d="M332 336L318 336Q308 336 308 346L308 448"/><path data-edge="14" data-from="state" data-to="afterStatus" class="flow" d="M332 336L318 336Q308 336 308 346L308 448"><title>state → afterStatus</title></path>
+<path class="halo" d="M156 392L156 454Q156 464 166 464L292 464"/><path data-edge="15" data-from="openDraft" data-to="afterStatus" class="flow" d="M156 392L156 454Q156 464 166 464L292 464"><title>openDraft → afterStatus</title></path>
+<path class="halo" d="M308 480L308 536"/><path data-edge="16" data-from="afterStatus" data-to="opened" class="flow" d="M308 480L308 536"><title>afterStatus → opened</title></path>
+<path class="halo" d="M308 712L308 808"/><path data-edge="17" data-from="opened" data-to="probabilities" class="flow" d="M308 712L308 808"><title>да</title></path>
+<path class="halo" d="M308 904L308 960"/><path data-edge="18" data-from="probabilities" data-to="maker" class="flow" d="M308 904L308 960"><title>probabilities → maker</title></path>
+<path class="halo" d="M188 624L174 624Q164 624 164 634L164 1118Q164 1128 174 1128L292 1128"/><path data-edge="19" data-from="opened" data-to="m-status" class="flow" d="M188 624L174 624Q164 624 164 634L164 1118Q164 1128 174 1128L292 1128"><title>нет</title></path>
+<path class="halo" d="M308 1056L308 1112"/><path data-edge="20" data-from="maker" data-to="m-status" class="flow" d="M308 1056L308 1112"><title>maker → m-status</title></path>
+<path class="halo" d="M308 1144L308 1200"/><path data-edge="35" data-from="m-status" data-to="m" class="flow" d="M308 1144L308 1200"><title>m-status → m</title></path>
+<g data-guard="12"><rect x="137" y="182.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="156" y="194" dominant-baseline="central">да</text></g>
+<g data-guard="13"><rect x="285" y="238.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="308" y="250" dominant-baseline="central">нет</text></g>
+<g data-guard="17"><rect x="289" y="746.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="308" y="758" dominant-baseline="central">да</text></g>
+<g data-guard="19"><rect x="141" y="731.46" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="164" y="742.96" dominant-baseline="central">нет</text></g>
+<g data-node="draftOpen" data-responsibility="Сервер маркетов"><title>Открывается черновик? · Сервер маркетов</title><polygon class="decision" points="308,40 428,112 308,184 188,112"/><text class="actor check" x="308" y="81.5" dominant-baseline="central">Сервер</text><text class="actor check" x="308" y="100.5" dominant-baseline="central">маркетов</text><text class="node-label question" x="308" y="119.5" dominant-baseline="central">Открывается</text><text class="node-label question" x="308" y="138.5" dominant-baseline="central">черновик?</text></g>
+<g data-node="openDraft" data-responsibility="Сервер маркетов"><title>Открыть черновик и зарегистрировать событие · Сервер маркетов</title><rect class="action" x="28" y="280" width="256" height="112" rx="16"/><text class="actor" x="156" y="301" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="156" y="325.5" dominant-baseline="central">Открыть черновик</text><text class="node-label" x="156" y="345.5" dominant-baseline="central">и зарегистрировать</text><text class="node-label" x="156" y="365.5" dominant-baseline="central">событие</text></g>
+<g data-node="state" data-responsibility="Биржа"><title>Изменить статус и записать в аудит · Биржа</title><rect class="action" x="332" y="288" width="256" height="96" rx="16"/><text class="actor" x="460" y="311" dominant-baseline="central">Биржа</text><text class="node-label" x="460" y="335.5" dominant-baseline="central">Изменить статус</text><text class="node-label" x="460" y="355.5" dominant-baseline="central">и записать в аудит</text></g>
+<g data-node="afterStatus" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="308,448 324,464 308,480 292,464"/></g>
+<g data-node="opened" data-responsibility="Сервер маркетов"><title>Выполнена команда открытия? · Сервер маркетов</title><polygon class="decision" points="308,536 428,624 308,712 188,624"/><text class="actor check" x="308" y="584" dominant-baseline="central">Сервер</text><text class="actor check" x="308" y="603" dominant-baseline="central">маркетов</text><text class="node-label question" x="308" y="622" dominant-baseline="central">Выполнена</text><text class="node-label question" x="308" y="641" dominant-baseline="central">команда</text><text class="node-label question" x="308" y="660" dominant-baseline="central">открытия?</text></g>
+<g data-node="probabilities" data-responsibility="Модель вероятностей"><title>12 · Пересчитать вероятности рынка · Модель вероятностей</title><rect class="call" x="180" y="808" width="256" height="96" rx="16"/><path d="M410 891h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="actor sub" x="308" y="831" dominant-baseline="central">Модель вероятностей</text><text class="node-label" x="308" y="855.5" dominant-baseline="central">12 · Пересчитать</text><text class="node-label" x="308" y="875.5" dominant-baseline="central">вероятности рынка</text></g>
+<g data-node="maker" data-responsibility="Маркет-мейкер"><title>13 · Пересчитать котировки рынка · Маркет-мейкер</title><rect class="call" x="180" y="960" width="256" height="96" rx="16"/><path d="M410 1043h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="actor sub" x="308" y="983" dominant-baseline="central">Маркет-мейкер</text><text class="node-label" x="308" y="1007.5" dominant-baseline="central">13 · Пересчитать</text><text class="node-label" x="308" y="1027.5" dominant-baseline="central">котировки рынка</text></g>
+<g data-node="m-status" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="308,1112 324,1128 308,1144 292,1128"/></g>
+<g data-node="m" data-portal="result" data-responsibility="Сервер маркетов"><title>Отмена и результат → Вернуть результат</title><rect class="portal" x="180" y="1200" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M402 1228h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="300" y="1226" style="fill:#225ca9" dominant-baseline="central">Отмена и результат</text><text class="node-label" x="308" y="1249" dominant-baseline="central">Вернуть результат</text></g>
+</svg>

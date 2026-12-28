@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1088" height="1328" viewBox="0 0 1088 1328" role="img" aria-labelledby="title">
+<title id="title">16.1-result Боты и завершение шага · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Сервер маркетов"><rect x="32" y="16" width="672" height="1280" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="672" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="368" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<g data-lane="Торговые боты"><rect x="704" y="16" width="352" height="1280" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="704" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="880" y="46" dominant-baseline="central">Торговые боты</text></g>
+<path class="halo" d="M368 608L368 750Q368 760 358 760L336 760"/><path data-edge="6" data-from="done" data-to="settle" class="flow" d="M368 608L368 750Q368 760 358 760L336 760"><title>да</title></path>
+<path class="halo" d="M488 568L526 568Q536 568 536 578L536 704"/><path data-edge="7" data-from="done" data-to="more" class="flow" d="M488 568L526 568Q536 568 536 578L536 704"><title>нет</title></path>
+<path class="halo" d="M208 800L208 894Q208 904 218 904L294 904Q304 904 304 914L304 928"/><path data-edge="8" data-from="settle" data-to="reply" class="flow" d="M208 800L208 894Q208 904 218 904L294 904Q304 904 304 914L304 928"><title>settle → reply</title></path>
+<path class="halo" d="M304 960L304 998Q304 1008 314 1008L358 1008Q368 1008 368 1018L368 1032"/><path data-edge="9" data-from="reply" data-to="notify" class="flow" d="M304 960L304 998Q304 1008 314 1008L358 1008Q368 1008 368 1018L368 1032"><title>reply → notify</title></path>
+<path class="halo" d="M536 816L536 884Q536 888 532 888L532 888Q528 888 528 892L528 912"/><path data-edge="10" data-from="more" data-to="loop" class="flow" d="M536 816L536 884Q536 888 532 888L532 888Q528 888 528 892L528 912"><title>да</title></path>
+<path class="halo" d="M416 760L386 760Q376 760 376 770L376 934Q376 944 366 944L320 944"/><path data-edge="11" data-from="more" data-to="reply" class="flow" d="M416 760L386 760Q376 760 376 770L376 934Q376 944 366 944L320 944"><title>нет</title></path>
+<path class="halo" d="M368 1128L368 1184"/><path data-edge="12" data-from="notify" data-to="eo" class="flow" d="M368 1128L368 1184"><title>notify → eo</title></path>
+<path class="halo" d="M488 152L870 152Q880 152 880 162L880 288"/><path data-edge="35" data-from="botsStep" data-to="bots" class="flow" d="M488 152L870 152Q880 152 880 162L880 288"><title>да</title></path>
+<path class="halo" d="M368 192L368 440"/><path data-edge="36" data-from="botsStep" data-to="afterBots" class="flow" d="M368 192L368 440"><title>нет</title></path>
+<path class="halo" d="M880 384L880 446Q880 456 870 456L384 456"/><path data-edge="37" data-from="bots" data-to="afterBots" class="flow" d="M880 384L880 446Q880 456 870 456L384 456"><title>bots → afterBots</title></path>
+<path class="halo" d="M368 472L368 528"/><path data-edge="38" data-from="afterBots" data-to="done" class="flow" d="M368 472L368 528"><title>afterBots → done</title></path>
+<g data-guard="6"><rect x="349" y="670.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="368" y="682" dominant-baseline="central">да</text></g>
+<g data-guard="7"><rect x="513" y="622.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="536" y="634" dominant-baseline="central">нет</text></g>
+<g data-guard="10"><rect x="517" y="838.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="536" y="850" dominant-baseline="central">да</text></g>
+<g data-guard="11"><rect x="353" y="838.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="376" y="850" dominant-baseline="central">нет</text></g>
+<g data-guard="35"><rect x="594.44" y="138.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="613.44" y="150" dominant-baseline="central">да</text></g>
+<g data-guard="36"><rect x="345" y="302.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="368" y="314" dominant-baseline="central">нет</text></g>
+<g data-node="bots" data-responsibility="Торговые боты"><title>Выбрать отмены и подать заявки по профилям ботов · Торговые боты</title><rect class="action" x="752" y="288" width="256" height="96" rx="16"/><text class="node-label" x="880" y="314" dominant-baseline="central">Выбрать отмены</text><text class="node-label" x="880" y="334" dominant-baseline="central">и подать заявки</text><text class="node-label" x="880" y="354" dominant-baseline="central">по профилям ботов</text></g>
+<g data-node="done" data-responsibility="Сервер маркетов"><title>Турнир окончен? · Сервер маркетов</title><polygon class="decision" points="368,528 488,568 368,608 248,568"/><text class="node-label question" x="368" y="556.5" dominant-baseline="central">Турнир</text><text class="node-label question" x="368" y="575.5" dominant-baseline="central">окончен?</text></g>
+<g data-node="settle" data-responsibility="Сервер маркетов"><title>14.4 · Закрыть рынки и подготовить расчёт · Сервер маркетов</title><rect class="call" x="80" y="720" width="256" height="80" rx="16"/><path d="M310 787h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="208" y="748" dominant-baseline="central">14.4 · Закрыть рынки</text><text class="node-label" x="208" y="768" dominant-baseline="central">и подготовить расчёт</text></g>
+<g data-node="more" data-responsibility="Сервер маркетов"><title>Остались запрошенные шаги? · Сервер маркетов</title><polygon class="decision" points="536,704 656,760 536,816 416,760"/><text class="node-label question" x="536" y="739" dominant-baseline="central">Остались</text><text class="node-label question" x="536" y="758" dominant-baseline="central">запрошенные</text><text class="node-label question" x="536" y="777" dominant-baseline="central">шаги?</text></g>
+<g data-node="notify" data-responsibility="Сервер маркетов"><title>Вернуть номера фактически выполненных шагов · Сервер маркетов</title><rect class="action" x="240" y="1032" width="256" height="96" rx="16"/><text class="node-label" x="368" y="1058" dominant-baseline="central">Вернуть номера</text><text class="node-label" x="368" y="1078" dominant-baseline="central">фактически</text><text class="node-label" x="368" y="1098" dominant-baseline="central">выполненных шагов</text></g>
+<g data-node="eo" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="368" cy="1200" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="368" cy="1200" r="10" fill="#363461"/></g>
+<g data-node="reply" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="304,928 320,944 304,960 288,944"/></g>
+<g data-node="botsStep" data-responsibility="Сервер маркетов"><title>Запрошен ход ботов? · Сервер маркетов</title><polygon class="decision" points="368,112 488,152 368,192 248,152"/><text class="node-label question" x="368" y="140.5" dominant-baseline="central">Запрошен</text><text class="node-label question" x="368" y="159.5" dominant-baseline="central">ход ботов?</text></g>
+<g data-node="afterBots" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="368,440 384,456 368,472 352,456"/></g>
+<g data-node="loop" data-portal="step" data-responsibility="Сервер маркетов"><title>Шаг турнира → Начать следующий шаг</title><rect class="portal" x="400" y="912" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M622 932h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="520" y="930" style="fill:#225ca9" dominant-baseline="central">Шаг турнира</text><text class="node-label" x="528" y="953" dominant-baseline="central">Начать следующий шаг</text></g>
+</svg>

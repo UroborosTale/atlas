@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1232" height="1128" viewBox="0 0 1232 1128" role="img" aria-labelledby="title">
+<title id="title">10.1-connection Подключение к базе · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Команда запуска"><rect x="32" y="16" width="688" height="1080" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Команда запуска</text></g>
+<g data-lane="Управление потоком"><rect x="720" y="16" width="128" height="1080" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="720" y="16" width="128" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="784" y="36.5" dominant-baseline="central">Управление</text><text class="lane-label" x="784" y="55.5" dominant-baseline="central">потоком</text></g>
+<g data-lane="Модуль запуска локальной БД"><rect x="848" y="16" width="352" height="1080" fill="#fcfcff" stroke="#dfe2f1"/><rect x="848" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="1024" y="46" dominant-baseline="central">Модуль запуска локальной БД</text></g>
+<path class="halo" d="M376 144L376 200"/><path data-edge="0" data-from="s" data-to="dsn" class="flow" d="M376 144L376 200"><title>s → dsn</title></path>
+<path class="halo" d="M496 272L1014 272Q1024 272 1024 282L1024 440"/><path data-edge="1" data-from="dsn" data-to="local" class="flow" d="M496 272L1014 272Q1024 272 1024 282L1024 440"><title>по умолчанию</title></path>
+<path class="halo" d="M376 344L376 448"/><path data-edge="2" data-from="dsn" data-to="external" class="flow" d="M376 344L376 448"><title>строка задана явно или через окружение</title></path>
+<path class="halo" d="M1024 536L1024 630Q1024 640 1014 640L466 640"/><path data-edge="3" data-from="local" data-to="local-ready" class="flow" d="M1024 536L1024 630Q1024 640 1014 640L466 640"><title>local → local-ready</title></path>
+<path class="halo" d="M376 720L376 862Q376 872 366 872L336 872"/><path data-edge="4" data-from="local-ready" data-to="connected" class="flow" d="M376 720L376 862Q376 872 366 872L336 872"><title>нет</title></path>
+<path class="halo" d="M496 656L534 656Q544 656 544 666L544 816"/><path data-edge="5" data-from="local-ready" data-to="local-failed" class="flow" d="M496 656L534 656Q544 656 544 666L544 816"><title>да</title></path>
+<path class="halo" d="M672 872L774 872Q784 872 784 882L784 984"/><path data-edge="6" data-from="local-failed" data-to="end" class="flow" d="M672 872L774 872Q784 872 784 882L784 984"><title>local-failed → end</title></path>
+<path class="halo" d="M248 488L218 488Q208 488 208 498L208 840"/><path data-edge="7" data-from="external" data-to="connected" class="flow" d="M248 488L218 488Q208 488 208 498L208 840"><title>external → connected</title></path>
+<g data-guard="1"><rect x="561.22" y="258.5" width="123" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="622.72" y="270" dominant-baseline="central">по умолчанию</text></g>
+<g data-guard="2"><rect x="286.5" y="374" width="179" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="376" y="385.5" dominant-baseline="central">строка задана явно</text><text class="guard condition" x="376" y="402.5" dominant-baseline="central">или через окружение</text></g>
+<g data-guard="4"><rect x="353" y="782.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="376" y="794" dominant-baseline="central">нет</text></g>
+<g data-guard="5"><rect x="525" y="722.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="544" y="734" dominant-baseline="central">да</text></g>
+<g data-node="s" data-responsibility="Команда запуска"><title>Начало · Команда запуска</title><circle cx="376" cy="128" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="dsn" data-responsibility="Команда запуска"><title>Как задано подключение к PostgreSQL? · Команда запуска</title><polygon class="decision" points="376,200 496,272 376,344 256,272"/><text class="node-label question" x="376" y="251" dominant-baseline="central">Как задано</text><text class="node-label question" x="376" y="270" dominant-baseline="central">подключение</text><text class="node-label question" x="376" y="289" dominant-baseline="central">к PostgreSQL?</text></g>
+<g data-node="local" data-responsibility="Модуль запуска локальной БД"><title>Проверить порт и при необходимости запустить PostgreSQL · Модуль запуска локальной БД</title><rect class="action" x="896" y="440" width="256" height="96" rx="16"/><text class="node-label" x="1024" y="466" dominant-baseline="central">Проверить порт</text><text class="node-label" x="1024" y="486" dominant-baseline="central">и при необходимости</text><text class="node-label" x="1024" y="506" dominant-baseline="central">запустить PostgreSQL</text></g>
+<g data-node="external" data-responsibility="Команда запуска"><title>Использовать заданную строку подключения · Команда запуска</title><rect class="action" x="248" y="448" width="256" height="80" rx="16"/><text class="node-label" x="376" y="476" dominant-baseline="central">Использовать заданную</text><text class="node-label" x="376" y="496" dominant-baseline="central">строку подключения</text></g>
+<g data-node="local-ready" data-responsibility="Команда запуска"><title>Возникло исключение при запуске БД? · Команда запуска</title><polygon class="decision" points="376,592 496,656 376,720 256,656"/><text class="node-label question" x="376" y="625.5" dominant-baseline="central">Возникло</text><text class="node-label question" x="376" y="644.5" dominant-baseline="central">исключение</text><text class="node-label question" x="376" y="663.5" dominant-baseline="central">при запуске</text><text class="node-label question" x="376" y="682.5" dominant-baseline="central">БД?</text></g>
+<g data-node="local-failed" data-responsibility="Команда запуска"><title>Сообщить о недоступности PostgreSQL и завершить запуск · Команда запуска</title><rect class="action" x="416" y="816" width="256" height="112" rx="16"/><text class="node-label" x="544" y="840" dominant-baseline="central">Сообщить</text><text class="node-label" x="544" y="860" dominant-baseline="central">о недоступности</text><text class="node-label" x="544" y="880" dominant-baseline="central">PostgreSQL</text><text class="node-label" x="544" y="900" dominant-baseline="central">и завершить запуск</text></g>
+<g data-node="end" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="784" cy="1000" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="784" cy="1000" r="10" fill="#363461"/></g>
+<g data-node="connected" data-portal="checks" data-responsibility="Команда запуска"><title>Условия запуска → Проверить подключение</title><rect class="portal" x="80" y="840" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M302 860h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="200" y="858" style="fill:#225ca9" dominant-baseline="central">Условия запуска</text><text class="node-label" x="208" y="881" dominant-baseline="central">Проверить подключение</text></g>
+</svg>

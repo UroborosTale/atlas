@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1408" viewBox="0 0 1120 1408" role="img" aria-labelledby="title">
+<title id="title">05-collect Сбор данных · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="systemd"><rect x="32" y="16" width="352" height="1360" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">systemd</text></g>
+<g data-lane="Оркестратор фермы"><rect x="384" y="16" width="352" height="1360" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="560" y="46" dominant-baseline="central">Оркестратор фермы</text></g>
+<g data-lane="Рабочий парсера"><rect x="736" y="16" width="352" height="1360" fill="#fcfcff" stroke="#dfe2f1"/><rect x="736" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="912" y="46" dominant-baseline="central">Рабочий парсера</text></g>
+<path class="halo" d="M336 240L550 240Q560 240 560 250L560 336"/><path data-edge="10" data-from="profile" data-to="start-clients" class="flow" d="M336 240L550 240Q560 240 560 250L560 336"><title>profile → start-clients</title></path>
+<path class="halo" d="M560 584L560 680"/><path data-edge="11" data-from="login" data-to="wait" class="flow" d="M560 584L560 680"><title>да</title></path>
+<path class="halo" d="M560 776L560 832"/><path data-edge="12" data-from="wait" data-to="avail" class="flow" d="M560 776L560 832"><title>wait → avail</title></path>
+<path class="halo" d="M440 536L426 536Q416 536 416 546L416 838Q416 848 426 848L544 848"/><path data-edge="13" data-from="login" data-to="avail" class="flow" d="M440 536L426 536Q416 536 416 546L416 838Q416 848 426 848L544 848"><title>нет</title></path>
+<path class="halo" d="M912 1208L912 1264"/><path data-edge="14" data-from="collect" data-to="e" class="flow" d="M912 1208L912 1264"><title>collect → e</title></path>
+<path class="halo" d="M208 144L208 200"/><path data-edge="25" data-from="init" data-to="profile" class="flow" d="M208 144L208 200"><title>init → profile</title></path>
+<path class="halo" d="M560 864L560 920"/><path data-edge="26" data-from="avail" data-to="ready" class="flow" d="M560 864L560 920"><title>avail → ready</title></path>
+<path class="halo" d="M560 432L560 488"/><path data-edge="27" data-from="start-clients" data-to="login" class="flow" d="M560 432L560 488"><title>start-clients → login</title></path>
+<path class="halo" d="M680 968L902 968Q912 968 912 978L912 1112"/><path data-edge="28" data-from="ready" data-to="collect" class="flow" d="M680 968L902 968Q912 968 912 978L912 1112"><title>да</title></path>
+<path class="halo" d="M560 1016L560 1112"/><path data-edge="29" data-from="ready" data-to="idle" class="flow" d="M560 1016L560 1112"><title>нет</title></path>
+<path class="halo" d="M560 1208L560 1264"/><path data-edge="30" data-from="idle" data-to="end-idle" class="flow" d="M560 1208L560 1264"><title>idle → end-idle</title></path>
+<g data-guard="11"><rect x="541" y="618.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="560" y="630" dominant-baseline="central">да</text></g>
+<g data-guard="13"><rect x="393" y="622.34" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="416" y="633.84" dominant-baseline="central">нет</text></g>
+<g data-guard="28"><rect x="777" y="954.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="796" y="966" dominant-baseline="central">да</text></g>
+<g data-guard="29"><rect x="537" y="1050.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="560" y="1062" dominant-baseline="central">нет</text></g>
+<text class="actor" x="208" y="94" dominant-baseline="central"><title>Событие и установка</title>Вход</text><g data-node="init" data-responsibility="systemd"><title>Слияние · systemd</title><polygon class="merge" points="208,112 224,128 208,144 192,128"/></g>
+<g data-node="profile" data-responsibility="systemd"><title>Запустить службу фермы с профилем lite · systemd</title><rect class="action" x="80" y="200" width="256" height="80" rx="16"/><text class="node-label" x="208" y="228" dominant-baseline="central">Запустить службу</text><text class="node-label" x="208" y="248" dominant-baseline="central">фермы с профилем lite</text></g>
+<g data-node="start-clients" data-responsibility="Оркестратор фермы"><title>Запустить клиентов и проверить их состояние (02.1) · Оркестратор фермы</title><rect class="call" x="432" y="336" width="256" height="96" rx="16"/><path d="M662 419h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="560" y="362" dominant-baseline="central">Запустить клиентов</text><text class="node-label" x="560" y="382" dominant-baseline="central">и проверить их</text><text class="node-label" x="560" y="402" dominant-baseline="central">состояние (02.1)</text></g>
+<g data-node="login" data-responsibility="Оркестратор фермы"><title>Есть клиенты без входа? · Оркестратор фермы</title><polygon class="decision" points="560,488 680,536 560,584 440,536"/><text class="node-label question" x="560" y="524.5" dominant-baseline="central">Есть клиенты</text><text class="node-label question" x="560" y="543.5" dominant-baseline="central">без входа?</text></g>
+<g data-node="wait" data-responsibility="Оркестратор фермы"><title>Отключить клиентов с подтверждённой потерей входа · Оркестратор фермы</title><rect class="action" x="432" y="680" width="256" height="96" rx="16"/><text class="node-label" x="560" y="706" dominant-baseline="central">Отключить клиентов</text><text class="node-label" x="560" y="726" dominant-baseline="central">с подтверждённой</text><text class="node-label" x="560" y="746" dominant-baseline="central">потерей входа</text></g>
+<g data-node="avail" data-responsibility="Оркестратор фермы"><title>Слияние · Оркестратор фермы</title><polygon class="merge" points="560,832 576,848 560,864 544,848"/></g>
+<g data-node="ready" data-responsibility="Оркестратор фермы"><title>Есть готовые клиенты? · Оркестратор фермы</title><polygon class="decision" points="560,920 680,968 560,1016 440,968"/><text class="node-label question" x="560" y="956.5" dominant-baseline="central">Есть готовые</text><text class="node-label question" x="560" y="975.5" dominant-baseline="central">клиенты?</text></g>
+<g data-node="collect" data-responsibility="Рабочий парсера"><title>Собирать данные готовых клиентов в rating_data.db (03.1) · Рабочий парсера</title><rect class="call" x="784" y="1112" width="256" height="96" rx="16"/><path d="M1014 1195h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="912" y="1138" dominant-baseline="central">Собирать данные</text><text class="node-label" x="912" y="1158" dominant-baseline="central">готовых клиентов</text><text class="node-label" x="912" y="1178" dominant-baseline="central">в rating_data.db (03.1)</text></g>
+<g data-node="e" data-responsibility="Рабочий парсера"><title>Конец · Рабочий парсера</title><circle cx="912" cy="1280" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="912" cy="1280" r="10" fill="#363461"/></g>
+<g data-node="idle" data-responsibility="Оркестратор фермы"><title>Ожидать включения клиентов и следующего цикла · Оркестратор фермы</title><rect class="action" x="432" y="1112" width="256" height="96" rx="16"/><text class="node-label" x="560" y="1138" dominant-baseline="central">Ожидать включения</text><text class="node-label" x="560" y="1158" dominant-baseline="central">клиентов</text><text class="node-label" x="560" y="1178" dominant-baseline="central">и следующего цикла</text></g>
+<g data-node="end-idle" data-responsibility="Оркестратор фермы"><title>Конец · Оркестратор фермы</title><circle cx="560" cy="1280" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="560" cy="1280" r="10" fill="#363461"/></g>
+</svg>

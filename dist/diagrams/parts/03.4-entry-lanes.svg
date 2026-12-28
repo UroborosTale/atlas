@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="752" viewBox="0 0 1104 752" role="img" aria-labelledby="title">
+<title id="title">03.4-entry Вход игрока · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Рабочий парсера"><rect x="32" y="16" width="352" height="704" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Рабочий парсера</text></g>
+<g data-lane="Модуль хранения парсера"><rect x="384" y="16" width="688" height="704" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="728" y="46" dominant-baseline="central">Модуль хранения парсера</text></g>
+<path class="halo" d="M208 144L208 200"/><path data-edge="0" data-from="s" data-to="entry" class="flow" d="M208 144L208 200"><title>s → entry</title></path>
+<path class="halo" d="M208 328L208 432"/><path data-edge="1" data-from="entry" data-to="same" class="flow" d="M208 328L208 432"><title>текущий или восстановленный вход</title></path>
+<path class="halo" d="M328 264L550 264Q560 264 560 274L560 440"/><path data-edge="2" data-from="entry" data-to="new" class="flow" d="M328 264L550 264Q560 264 560 274L560 440"><title>открытого входа в базе нет</title></path>
+<path class="halo" d="M298 248L886 248Q896 248 896 258L896 424"/><path data-edge="3" data-from="entry" data-to="re" class="flow" d="M298 248L886 248Q896 248 896 258L896 424"><title>явный поздний вылет или подтверждённая смена входа</title></path>
+<path class="halo" d="M208 512L208 576"/><path data-edge="4" data-from="same" data-to="m" class="flow" d="M208 512L208 576"><title>same → m</title></path>
+<path class="halo" d="M560 504L560 598Q560 608 550 608L336 608"/><path data-edge="5" data-from="new" data-to="m" class="flow" d="M560 504L560 598Q560 608 550 608L336 608"><title>new → m</title></path>
+<path class="halo" d="M896 520L896 614Q896 624 886 624L336 624"/><path data-edge="6" data-from="re" data-to="m" class="flow" d="M896 520L896 614Q896 624 886 624L336 624"><title>re → m</title></path>
+<g data-guard="1"><rect x="112" y="358" width="192" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="208" y="369.5" dominant-baseline="central">текущий или</text><text class="guard condition" x="208" y="386.5" dominant-baseline="central">восстановленный вход</text></g>
+<g data-guard="2"><rect x="444" y="277" width="232" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="560" y="288.5" dominant-baseline="central">открытого входа в базе нет</text></g>
+<g data-guard="3"><rect x="336" y="216.1" width="239" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="455.5" y="227.6" dominant-baseline="central">явный поздний вылет или</text><text class="guard condition" x="455.5" y="244.6" dominant-baseline="central">подтверждённая смена входа</text></g>
+<g data-node="s" data-responsibility="Рабочий парсера"><title>Начало · Рабочий парсера</title><circle cx="208" cy="128" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="entry" data-responsibility="Рабочий парсера"><title>Что сделать с текущим входом? · Рабочий парсера</title><polygon class="decision" points="208,200 328,264 208,328 88,264"/><text class="node-label question" x="208" y="243" dominant-baseline="central">Что сделать</text><text class="node-label question" x="208" y="262" dominant-baseline="central">с текущим</text><text class="node-label question" x="208" y="281" dominant-baseline="central">входом?</text></g>
+<g data-node="same" data-responsibility="Рабочий парсера"><title>Продолжить текущий или восстановленный вход · Рабочий парсера</title><rect class="action" x="80" y="432" width="256" height="80" rx="16"/><text class="node-label" x="208" y="460" dominant-baseline="central">Продолжить текущий или</text><text class="node-label" x="208" y="480" dominant-baseline="central">восстановленный вход</text></g>
+<g data-node="new" data-responsibility="Модуль хранения парсера"><title>Записать новый вход · Модуль хранения парсера</title><rect class="action" x="432" y="440" width="256" height="64" rx="16"/><text class="node-label" x="560" y="470" dominant-baseline="central">Записать новый вход</text></g>
+<g data-node="re" data-responsibility="Модуль хранения парсера"><title>Закрыть прежний вход и зарегистрировать повторный · Модуль хранения парсера</title><rect class="action" x="768" y="424" width="256" height="96" rx="16"/><text class="node-label" x="896" y="450" dominant-baseline="central">Закрыть прежний вход</text><text class="node-label" x="896" y="470" dominant-baseline="central">и зарегистрировать</text><text class="node-label" x="896" y="490" dominant-baseline="central">повторный</text></g>
+<g data-node="m" data-portal="snapshot" data-responsibility="Рабочий парсера"><title>Стол и снимок → Проверить стол</title><rect class="portal" x="80" y="576" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M302 596h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="200" y="594" style="fill:#225ca9" dominant-baseline="central">Стол и снимок</text><text class="node-label" x="208" y="617" dominant-baseline="central">Проверить стол</text></g>
+</svg>

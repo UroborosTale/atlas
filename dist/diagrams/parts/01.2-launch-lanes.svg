@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="1000" viewBox="0 0 752 1000" role="img" aria-labelledby="title">
+<title id="title">01.2-launch Запуск сервиса · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Настольное приложение"><rect x="32" y="16" width="688" height="952" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Настольное приложение</text></g>
+<path class="halo" d="M376 224L376 280"/><path data-edge="4" data-from="launch" data-to="poll" class="flow" d="M376 224L376 280"><title>launch → poll</title></path>
+<path class="halo" d="M376 312L376 368"/><path data-edge="5" data-from="poll" data-to="check" class="flow" d="M376 312L376 368"><title>poll → check</title></path>
+<path class="halo" d="M376 464L376 704"/><path data-edge="6" data-from="check" data-to="m" class="flow" d="M376 464L376 704"><title>порт отвечает</title></path>
+<path class="halo" d="M256 416L218 416Q208 416 208 426L208 576"/><path data-edge="7" data-from="check" data-to="sleep" class="flow" d="M256 416L218 416Q208 416 208 426L208 576"><title>процесс работает, остались попытки</title></path>
+<path class="halo" d="M192 576L192 306Q192 296 202 296L360 296"/><path data-edge="8" data-from="sleep" data-to="poll" class="flow back" d="M192 576L192 306Q192 296 202 296L360 296"><title>sleep → poll</title></path>
+<path class="halo" d="M496 416L534 416Q544 416 544 426L544 560"/><path data-edge="9" data-from="check" data-to="fail" class="flow" d="M496 416L534 416Q544 416 544 426L544 560"><title>процесс завершился или исчерпаны 120 попыток</title></path>
+<path class="halo" d="M544 656L544 846Q544 856 534 856L504 856"/><path data-edge="12" data-from="fail" data-to="reply" class="flow" d="M544 656L544 846Q544 856 534 856L504 856"><title>fail → reply</title></path>
+<g data-guard="6"><rect x="312" y="527.3" width="128" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="376" y="538.8" dominant-baseline="central">порт отвечает</text></g>
+<g data-guard="7"><rect x="198" y="474" width="158" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="277" y="485.5" dominant-baseline="central">процесс работает,</text><text class="guard condition" x="277" y="502.5" dominant-baseline="central">остались попытки</text></g>
+<g data-guard="9"><rect x="441.5" y="470.32" width="205" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="544" y="481.82" dominant-baseline="central">процесс завершился или</text><text class="guard condition" x="544" y="498.82" dominant-baseline="central">исчерпаны 120 попыток</text></g>
+<g data-node="launch" data-responsibility="Настольное приложение"><title>При необходимости запустить сервис рейтинга (09) или маркетов (10) · Настольное приложение</title><rect class="call" x="248" y="112" width="256" height="112" rx="16"/><path d="M478 211h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="376" y="136" dominant-baseline="central">При необходимости</text><text class="node-label" x="376" y="156" dominant-baseline="central">запустить сервис</text><text class="node-label" x="376" y="176" dominant-baseline="central">рейтинга (09)</text><text class="node-label" x="376" y="196" dominant-baseline="central">или маркетов (10)</text></g>
+<g data-node="poll" data-responsibility="Настольное приложение"><title>Слияние · Настольное приложение</title><polygon class="merge" points="376,280 392,296 376,312 360,296"/></g>
+<g data-node="check" data-responsibility="Настольное приложение"><title>Результат опроса порта · Настольное приложение</title><polygon class="decision" points="376,368 496,416 376,464 256,416"/><text class="node-label question" x="376" y="404.5" dominant-baseline="central">Результат</text><text class="node-label question" x="376" y="423.5" dominant-baseline="central">опроса порта</text></g>
+<g data-node="sleep" data-responsibility="Настольное приложение"><title>Подождать 0,5 с · Настольное приложение</title><rect class="action" x="80" y="576" width="256" height="64" rx="16"/><text class="node-label" x="208" y="606" dominant-baseline="central">Подождать 0,5 с</text></g>
+<g data-node="fail" data-responsibility="Настольное приложение"><title>Завершить ещё работающий процесс и вернуть ошибку · Настольное приложение</title><rect class="action" x="416" y="560" width="256" height="96" rx="16"/><text class="node-label" x="544" y="586" dominant-baseline="central">Завершить ещё</text><text class="node-label" x="544" y="606" dominant-baseline="central">работающий процесс</text><text class="node-label" x="544" y="626" dominant-baseline="central">и вернуть ошибку</text></g>
+<g data-node="m" data-portal="reply" data-responsibility="Настольное приложение"><title>Ответ приложения → Вернуть адрес</title><rect class="portal" x="248" y="704" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 724h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="722" style="fill:#225ca9" dominant-baseline="central">Ответ приложения</text><text class="node-label" x="376" y="745" dominant-baseline="central">Вернуть адрес</text></g>
+<g data-node="reply" data-portal="reply" data-responsibility="Настольное приложение"><title>Ответ приложения → Обработать ответ</title><rect class="portal" x="248" y="824" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 844h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="842" style="fill:#225ca9" dominant-baseline="central">Ответ приложения</text><text class="node-label" x="376" y="865" dominant-baseline="central">Обработать ответ</text></g>
+</svg>

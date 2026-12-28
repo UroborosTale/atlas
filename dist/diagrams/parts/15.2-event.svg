@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1040" viewBox="0 0 920 1040" role="img" aria-labelledby="title">
+<title id="title">15.2-event Событие и источник · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M460 72L460 128"/><path data-edge="0" data-from="s" data-to="evt" class="flow" d="M460 72L460 128"><title>s → evt</title></path>
+<path class="halo" d="M580 192L754 192Q764 192 764 202L764 376"/><path data-edge="1" data-from="evt" data-to="confirm" class="flow" d="M580 192L754 192Q764 192 764 202L764 376"><title>«Данные не изменились»</title></path>
+<path class="halo" d="M460 256L460 352"/><path data-edge="8" data-from="evt" data-to="halt" class="flow" d="M460 256L460 352"><title>истёк порог свежести незавершённого турнира</title></path>
+<path class="halo" d="M460 464L460 568"/><path data-edge="9" data-from="halt" data-to="eh" class="flow" d="M460 464L460 568"><title>halt → eh</title></path>
+<path class="halo" d="M340 192L166 192Q156 192 156 202L156 352"/><path data-edge="10" data-from="evt" data-to="requestReturn" class="flow" d="M340 192L166 192Q156 192 156 202L156 352"><title>смена источника</title></path>
+<path class="halo" d="M164 464L164 520"/><path data-edge="11" data-from="requestReturn" data-to="source" class="flow" d="M164 464L164 520"><title>requestReturn → source</title></path>
+<path class="halo" d="M300 584L418 584Q428 584 428 594L428 752"/><path data-edge="12" data-from="source" data-to="manualOn" class="flow" d="M300 584L418 584Q428 584 428 594L428 752"><title>да</title></path>
+<path class="halo" d="M164 648L164 744"/><path data-edge="14" data-from="source" data-to="reject" class="flow" d="M164 648L164 744"><title>нет</title></path>
+<path class="halo" d="M156 840L156 896"/><path data-edge="15" data-from="reject" data-to="ee" class="flow" d="M156 840L156 896"><title>reject → ee</title></path>
+<g data-guard="1"><rect x="615" y="170" width="114" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="672" y="181.5" dominant-baseline="central">«Данные не</text><text class="guard condition" x="672" y="198.5" dominant-baseline="central">изменились»</text></g>
+<g data-guard="8"><rect x="355.5" y="282" width="209" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="460" y="293.5" dominant-baseline="central">истёк порог свежести</text><text class="guard condition" x="460" y="310.5" dominant-baseline="central">незавершённого турнира</text></g>
+<g data-guard="10"><rect x="175.5" y="178.5" width="145" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="248" y="190" dominant-baseline="central">смена источника</text></g>
+<g data-guard="12"><rect x="345" y="570.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="364" y="582" dominant-baseline="central">да</text></g>
+<g data-guard="14"><rect x="141" y="682.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="164" y="694" dominant-baseline="central">нет</text></g>
+<g data-node="s" data-responsibility="Управление потоком"><title>Начало · Управление потоком</title><circle cx="460" cy="56" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="evt" data-responsibility="Управление потоком"><title>Какое событие обрабатывается? · Управление потоком</title><polygon class="decision" points="460,128 580,192 460,256 340,192"/><text class="node-label question" x="460" y="180.5" dominant-baseline="central">Какое событие</text><text class="node-label question" x="460" y="199.5" dominant-baseline="central">обрабатывается?</text></g>
+<g data-node="requestReturn" data-responsibility="Администратор"><title>Включить ручной ввод или запросить возврат парсеру · Администратор</title><rect class="action" x="28" y="352" width="256" height="112" rx="16"/><text class="actor" x="156" y="373" dominant-baseline="central">Администратор</text><text class="node-label" x="156" y="397.5" dominant-baseline="central">Включить ручной</text><text class="node-label" x="156" y="417.5" dominant-baseline="central">ввод или запросить</text><text class="node-label" x="156" y="437.5" dominant-baseline="central">возврат парсеру</text></g>
+<g data-node="halt" data-responsibility="Маркет-мейкер"><title>Перейти в HALTED и сформировать план отмены заявок (13.1) · Маркет-мейкер</title><rect class="call" x="332" y="352" width="256" height="112" rx="16"/><path d="M562 451h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="actor sub" x="460" y="373" dominant-baseline="central">Маркет-мейкер</text><text class="node-label" x="460" y="397.5" dominant-baseline="central">Перейти в HALTED</text><text class="node-label" x="460" y="417.5" dominant-baseline="central">и сформировать план</text><text class="node-label" x="460" y="437.5" dominant-baseline="central">отмены заявок (13.1)</text></g>
+<g data-node="eh" data-responsibility="Маркет-мейкер"><title>Конец · Маркет-мейкер</title><circle cx="460" cy="584" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="460" cy="584" r="10" fill="#363461"/></g>
+<g data-node="source" data-responsibility="Сервер маркетов"><title>Турнир получен от парсера? · Сервер маркетов</title><polygon class="decision" points="164,520 300,584 164,648 28,584"/><text class="actor check" x="164" y="563" dominant-baseline="central">Сервер маркетов</text><text class="node-label question" x="164" y="582" dominant-baseline="central">Турнир получен</text><text class="node-label question" x="164" y="601" dominant-baseline="central">от парсера?</text></g>
+<g data-node="reject" data-responsibility="Сервер маркетов"><title>Вернуть отказ переключения режима · Сервер маркетов</title><rect class="action" x="28" y="744" width="256" height="96" rx="16"/><text class="actor" x="156" y="767" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="156" y="791.5" dominant-baseline="central">Вернуть отказ</text><text class="node-label" x="156" y="811.5" dominant-baseline="central">переключения режима</text></g>
+<g data-node="ee" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="156" cy="912" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="156" cy="912" r="10" fill="#363461"/></g>
+<g data-node="confirm" data-portal="snapshot" data-responsibility="Управление потоком"><title>Подтверждение данных → Подтвердить данные</title><rect class="portal" x="636" y="376" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M858 396h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="756" y="394" style="fill:#225ca9" dominant-baseline="central">Подтверждение данных</text><text class="node-label" x="764" y="417" dominant-baseline="central">Подтвердить данные</text></g>
+<g data-node="manualOn" data-portal="source" data-responsibility="Сервер маркетов"><title>Выбор источника → Выбрать источник</title><rect class="portal" x="332" y="752" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M554 780h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="452" y="778" style="fill:#225ca9" dominant-baseline="central">Выбор источника</text><text class="node-label" x="460" y="801" dominant-baseline="central">Выбрать источник</text></g>
+</svg>

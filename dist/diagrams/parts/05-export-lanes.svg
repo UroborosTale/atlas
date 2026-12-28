@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1456" height="1152" viewBox="0 0 1456 1152" role="img" aria-labelledby="title">
+<title id="title">05-export Выгрузка для рейтинга · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Модуль экспорта"><rect x="32" y="16" width="352" height="1104" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Модуль экспорта</text></g>
+<g data-lane="Управление потоком"><rect x="384" y="16" width="336" height="1104" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="336" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="552" y="46" dominant-baseline="central">Управление потоком</text></g>
+<g data-lane="systemd"><rect x="720" y="16" width="352" height="1104" fill="#fcfcff" stroke="#dfe2f1"/><rect x="720" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="896" y="46" dominant-baseline="central">systemd</text></g>
+<g data-lane="Оператор"><rect x="1072" y="16" width="352" height="1104" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="1072" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="1248" y="46" dominant-baseline="central">Оператор</text></g>
+<path class="halo" d="M208 192L208 248"/><path data-edge="16" data-from="export" data-to="export-ok" class="flow" d="M208 192L208 248"><title>export → export-ok</title></path>
+<path class="halo" d="M328 288L542 288Q552 288 552 298L552 424"/><path data-edge="17" data-from="export-ok" data-to="export-kind" class="flow" d="M328 288L542 288Q552 288 552 298L552 424"><title>да</title></path>
+<path class="halo" d="M208 328L208 440"/><path data-edge="18" data-from="export-ok" data-to="export-error" class="flow" d="M208 328L208 440"><title>нет</title></path>
+<path class="halo" d="M208 520L208 664"/><path data-edge="19" data-from="export-error" data-to="end-export-error" class="flow" d="M208 520L208 664"><title>export-error → end-export-error</title></path>
+<path class="halo" d="M552 536L552 670Q552 680 562 680L768 680"/><path data-edge="20" data-from="export-kind" data-to="rotate" class="flow" d="M552 536L552 670Q552 680 562 680L768 680"><title>да</title></path>
+<path class="halo" d="M536 528.53L536 790Q536 800 546 800L1232 800"/><path data-edge="21" data-from="export-kind" data-to="merge-before-rank" class="flow" d="M536 528.53L536 790Q536 800 546 800L1232 800"><title>нет, команда export</title></path>
+<path class="halo" d="M1024 680L1238 680Q1248 680 1248 690L1248 784"/><path data-edge="22" data-from="rotate" data-to="merge-before-rank" class="flow" d="M1024 680L1238 680Q1248 680 1248 690L1248 784"><title>rotate → merge-before-rank</title></path>
+<path class="halo" d="M1248 816L1248 872"/><path data-edge="23" data-from="merge-before-rank" data-to="rank" class="flow" d="M1248 816L1248 872"><title>merge-before-rank → rank</title></path>
+<path class="halo" d="M1248 952L1248 1008"/><path data-edge="24" data-from="rank" data-to="end-rank" class="flow" d="M1248 952L1248 1008"><title>rank → end-rank</title></path>
+<g data-guard="17"><rect x="421" y="274.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="440" y="286" dominant-baseline="central">да</text></g>
+<g data-guard="18"><rect x="185" y="370.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="208" y="382" dominant-baseline="central">нет</text></g>
+<g data-guard="20"><rect x="541.55" y="594.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="560.55" y="606" dominant-baseline="central">да</text></g>
+<g data-guard="21"><rect x="450.5" y="702.35" width="171" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="536" y="713.85" dominant-baseline="central">нет, команда export</text></g>
+<g data-node="export" data-responsibility="Модуль экспорта"><title>Создать сжатую копию базы (08) · Модуль экспорта</title><rect class="call" x="80" y="112" width="256" height="80" rx="16"/><path d="M310 179h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="208" y="140" dominant-baseline="central">Создать сжатую</text><text class="node-label" x="208" y="160" dominant-baseline="central">копию базы (08)</text></g>
+<g data-node="rotate" data-responsibility="systemd"><title>Удалить старые архивы по правилу хранения 14 дней · systemd</title><rect class="action" x="768" y="632" width="256" height="96" rx="16"/><text class="node-label" x="896" y="658" dominant-baseline="central">Удалить старые</text><text class="node-label" x="896" y="678" dominant-baseline="central">архивы по правилу</text><text class="node-label" x="896" y="698" dominant-baseline="central">хранения 14 дней</text></g>
+<g data-node="merge-before-rank" data-responsibility="Оператор"><title>Слияние · Оператор</title><polygon class="merge" points="1248,784 1264,800 1248,816 1232,800"/></g>
+<g data-node="rank" data-responsibility="Оператор"><title>Получить и распаковать архив для рейтинга (09) · Оператор</title><rect class="call" x="1120" y="872" width="256" height="80" rx="16"/><path d="M1350 939h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="1248" y="900" dominant-baseline="central">Получить и распаковать</text><text class="node-label" x="1248" y="920" dominant-baseline="central">архив для рейтинга (09)</text></g>
+<g data-node="export-ok" data-responsibility="Модуль экспорта"><title>Архив создан? · Модуль экспорта</title><polygon class="decision" points="208,248 328,288 208,328 88,288"/><text class="node-label question" x="208" y="286" dominant-baseline="central">Архив создан?</text></g>
+<g data-node="export-kind" data-responsibility="Управление потоком"><title>Экспорт выполнен службой? · Управление потоком</title><polygon class="decision" points="552,424 672,480 552,536 432,480"/><text class="node-label question" x="552" y="459" dominant-baseline="central">Экспорт</text><text class="node-label question" x="552" y="478" dominant-baseline="central">выполнен</text><text class="node-label question" x="552" y="497" dominant-baseline="central">службой?</text></g>
+<g data-node="export-error" data-responsibility="Модуль экспорта"><title>Завершить экспорт с ошибкой · Модуль экспорта</title><rect class="action" x="80" y="440" width="256" height="80" rx="16"/><text class="node-label" x="208" y="468" dominant-baseline="central">Завершить</text><text class="node-label" x="208" y="488" dominant-baseline="central">экспорт с ошибкой</text></g>
+<g data-node="end-export-error" data-responsibility="Модуль экспорта"><title>Конец · Модуль экспорта</title><circle cx="208" cy="680" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="208" cy="680" r="10" fill="#363461"/></g>
+<g data-node="end-rank" data-responsibility="Оператор"><title>Конец · Оператор</title><circle cx="1248" cy="1024" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="1248" cy="1024" r="10" fill="#363461"/></g>
+</svg>

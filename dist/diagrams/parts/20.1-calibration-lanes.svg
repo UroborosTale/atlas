@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="1168" viewBox="0 0 752 1168" role="img" aria-labelledby="title">
+<title id="title">20.1-calibration Калибровка · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Модуль данных стресс-теста"><rect x="32" y="16" width="688" height="1120" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Модуль данных стресс-теста</text></g>
+<path class="halo" d="M376 272L376 398Q376 408 366 408L344 408"/><path data-edge="5" data-from="d2" data-to="cached" class="flow" d="M376 272L376 398Q376 408 366 408L344 408"><title>да</title></path>
+<path class="halo" d="M216 448L216 518Q216 528 206 528L74 528Q64 528 64 538L64 910Q64 920 74 920L360 920"/><path data-edge="6" data-from="cached" data-to="ready" class="flow" d="M216 448L216 518Q216 528 206 528L74 528Q64 528 64 538L64 910Q64 920 74 920L360 920"><title>cached → ready</title></path>
+<path class="halo" d="M392 261.33L392 398Q392 408 402 408L424 408"/><path data-edge="7" data-from="d2" data-to="source" class="flow" d="M392 261.33L392 398Q392 408 402 408L424 408"><title>нет</title></path>
+<path class="halo" d="M472 424L370 424Q360 424 360 434L360 558Q360 568 350 568L336 568"/><path data-edge="8" data-from="source" data-to="c" class="flow" d="M472 424L370 424Q360 424 360 434L360 558Q360 568 350 568L336 568"><title>да</title></path>
+<path class="halo" d="M544 448L544 544"/><path data-edge="9" data-from="source" data-to="d" class="flow" d="M544 448L544 544"><title>нет</title></path>
+<path class="halo" d="M336 584L366 584Q376 584 376 594L376 680"/><path data-edge="10" data-from="c" data-to="m1" class="flow" d="M336 584L366 584Q376 584 376 594L376 680"><title>c → m1</title></path>
+<path class="halo" d="M544 624L544 686Q544 696 534 696L392 696"/><path data-edge="11" data-from="d" data-to="m1" class="flow" d="M544 624L544 686Q544 696 534 696L392 696"><title>d → m1</title></path>
+<path class="halo" d="M376 712L376 768"/><path data-edge="12" data-from="m1" data-to="e" class="flow" d="M376 712L376 768"><title>m1 → e</title></path>
+<path class="halo" d="M376 848L376 904"/><path data-edge="13" data-from="e" data-to="ready" class="flow" d="M376 848L376 904"><title>e → ready</title></path>
+<path class="halo" d="M376 936L376 992"/><path data-edge="14" data-from="ready" data-to="r" class="flow" d="M376 936L376 992"><title>ready → r</title></path>
+<g data-guard="5"><rect x="348.45" y="285" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="367.45" y="296.5" dominant-baseline="central">да</text></g>
+<g data-guard="7"><rect x="379.35" y="321.17" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="402.35" y="332.67" dominant-baseline="central">нет</text></g>
+<g data-guard="8"><rect x="341" y="456.58" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="360" y="468.08" dominant-baseline="central">да</text></g>
+<g data-guard="9"><rect x="521" y="482.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="544" y="494" dominant-baseline="central">нет</text></g>
+<g data-node="d2" data-responsibility="Модуль данных стресс-теста"><title>Калибровка есть в кеше без запроса обновления? · Модуль данных стресс-теста</title><polygon class="decision" points="376,112 496,192 376,272 256,192"/><text class="node-label question" x="376" y="161.5" dominant-baseline="central">Калибровка</text><text class="node-label question" x="376" y="180.5" dominant-baseline="central">есть в кеше</text><text class="node-label question" x="376" y="199.5" dominant-baseline="central">без запроса</text><text class="node-label question" x="376" y="218.5" dominant-baseline="central">обновления?</text></g>
+<g data-node="cached" data-responsibility="Модуль данных стресс-теста"><title>Загрузить сохранённую калибровку · Модуль данных стресс-теста</title><rect class="action" x="88" y="368" width="256" height="80" rx="16"/><text class="node-label" x="216" y="396" dominant-baseline="central">Загрузить сохранённую</text><text class="node-label" x="216" y="416" dominant-baseline="central">калибровку</text></g>
+<g data-node="source" data-responsibility="Модуль данных стресс-теста"><title>Есть база парсера? · Модуль данных стресс-теста</title><polygon class="decision" points="544,368 664,408 544,448 424,408"/><text class="node-label question" x="544" y="396.5" dominant-baseline="central">Есть база</text><text class="node-label question" x="544" y="415.5" dominant-baseline="central">парсера?</text></g>
+<g data-node="c" data-responsibility="Модуль данных стресс-теста"><title>Получить параметры по данным турниров · Модуль данных стресс-теста</title><rect class="action" x="80" y="544" width="256" height="80" rx="16"/><text class="node-label" x="208" y="572" dominant-baseline="central">Получить параметры</text><text class="node-label" x="208" y="592" dominant-baseline="central">по данным турниров</text></g>
+<g data-node="d" data-responsibility="Модуль данных стресс-теста"><title>Использовать запасные значения · Модуль данных стресс-теста</title><rect class="action" x="416" y="544" width="256" height="80" rx="16"/><text class="node-label" x="544" y="572" dominant-baseline="central">Использовать</text><text class="node-label" x="544" y="592" dominant-baseline="central">запасные значения</text></g>
+<g data-node="m1" data-responsibility="Модуль данных стресс-теста"><title>Слияние · Модуль данных стресс-теста</title><polygon class="merge" points="376,680 392,696 376,712 360,696"/></g>
+<g data-node="e" data-responsibility="Модуль данных стресс-теста"><title>Сохранить калибровку в calib.json · Модуль данных стресс-теста</title><rect class="action" x="248" y="768" width="256" height="80" rx="16"/><text class="node-label" x="376" y="796" dominant-baseline="central">Сохранить калибровку</text><text class="node-label" x="376" y="816" dominant-baseline="central">в calib.json</text></g>
+<g data-node="ready" data-responsibility="Модуль данных стресс-теста"><title>Слияние · Модуль данных стресс-теста</title><polygon class="merge" points="376,904 392,920 376,936 360,920"/></g>
+<g data-node="r" data-portal="battery" data-responsibility="Модуль данных стресс-теста"><title>Серия прогонов → Загрузить повторы</title><rect class="portal" x="248" y="992" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 1012h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="1010" style="fill:#225ca9" dominant-baseline="central">Серия прогонов</text><text class="node-label" x="376" y="1033" dominant-baseline="central">Загрузить повторы</text></g>
+</svg>

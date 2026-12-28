@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="1056" viewBox="0 0 752 1056" role="img" aria-labelledby="title">
+<title id="title">14.4-payout Подготовка выплат · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Биржа"><rect x="32" y="16" width="688" height="1008" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Биржа</text></g>
+<path class="halo" d="M376 144L376 200"/><path data-edge="17" data-from="r" data-to="values" class="flow" d="M376 144L376 200"><title>r → values</title></path>
+<path class="halo" d="M376 376L376 518Q376 528 366 528L336 528"/><path data-edge="18" data-from="values" data-to="resolve" class="flow" d="M376 376L376 518Q376 528 366 528L336 528"><title>да</title></path>
+<path class="halo" d="M392 365.65L392 518Q392 528 402 528L416 528"/><path data-edge="19" data-from="values" data-to="invalid" class="flow" d="M392 365.65L392 518Q392 528 402 528L416 528"><title>нет</title></path>
+<path class="halo" d="M208 584L208 670Q208 680 218 680L248 680"/><path data-edge="20" data-from="resolve" data-to="state" class="flow" d="M208 584L208 670Q208 680 218 680L248 680"><title>resolve → state</title></path>
+<path class="halo" d="M376 720L376 776"/><path data-edge="21" data-from="state" data-to="dispute" class="flow" d="M376 720L376 776"><title>state → dispute</title></path>
+<path class="halo" d="M376 856L376 912"/><path data-edge="22" data-from="dispute" data-to="er" class="flow" d="M376 856L376 912"><title>dispute → er</title></path>
+<g data-guard="18"><rect x="348.45" y="467.38" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="367.45" y="478.88" dominant-baseline="central">да</text></g>
+<g data-guard="19"><rect x="379.35" y="433.32" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="402.35" y="444.82" dominant-baseline="central">нет</text></g>
+<text class="actor" x="376" y="94" dominant-baseline="central"><title>Подтверждение · Основание расчёта</title>Вход</text><g data-node="r" data-responsibility="Биржа"><title>Слияние · Биржа</title><polygon class="merge" points="376,112 392,128 376,144 360,128"/></g>
+<g data-node="values" data-responsibility="Биржа"><title>Для каждого исхода задана выплата в допустимых пределах? · Биржа</title><polygon class="decision" points="376,200 512,288 376,376 240,288"/><text class="node-label question" x="376" y="248" dominant-baseline="central">Для каждого</text><text class="node-label question" x="376" y="267" dominant-baseline="central">исхода задана</text><text class="node-label question" x="376" y="286" dominant-baseline="central">выплата</text><text class="node-label question" x="376" y="305" dominant-baseline="central">в допустимых</text><text class="node-label question" x="376" y="324" dominant-baseline="central">пределах?</text></g>
+<g data-node="resolve" data-responsibility="Биржа"><title>Снять заявки, рассчитать ожидающие выплаты и обнулить позиции · Биржа</title><rect class="action" x="80" y="472" width="256" height="112" rx="16"/><text class="node-label" x="208" y="496" dominant-baseline="central">Снять заявки,</text><text class="node-label" x="208" y="516" dominant-baseline="central">рассчитать</text><text class="node-label" x="208" y="536" dominant-baseline="central">ожидающие выплаты</text><text class="node-label" x="208" y="556" dominant-baseline="central">и обнулить позиции</text></g>
+<g data-node="state" data-responsibility="Биржа"><title>Присвоить resolved и установить срок спора · Биржа</title><rect class="action" x="248" y="640" width="256" height="80" rx="16"/><text class="node-label" x="376" y="668" dominant-baseline="central">Присвоить resolved</text><text class="node-label" x="376" y="688" dominant-baseline="central">и установить срок спора</text></g>
+<g data-node="dispute" data-responsibility="Биржа"><title>14.5 · Передать рынок на завершение расчёта · Биржа</title><rect class="call" x="248" y="776" width="256" height="80" rx="16"/><path d="M478 843h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="376" y="804" dominant-baseline="central">14.5 · Передать рынок</text><text class="node-label" x="376" y="824" dominant-baseline="central">на завершение расчёта</text></g>
+<g data-node="er" data-responsibility="Биржа"><title>Конец · Биржа</title><circle cx="376" cy="928" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="376" cy="928" r="10" fill="#363461"/></g>
+<g data-node="invalid" data-portal="confirm" data-responsibility="Биржа"><title>Подтверждение → Сообщить об ошибке</title><rect class="portal" x="416" y="496" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M638 516h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="536" y="514" style="fill:#225ca9" dominant-baseline="central">Подтверждение</text><text class="node-label" x="544" y="537" dominant-baseline="central">Сообщить об ошибке</text></g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="1120" viewBox="0 0 752 1120" role="img" aria-labelledby="title">
+<title id="title">03.3-proof Подтверждение вылета · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Рабочий парсера"><rect x="32" y="16" width="688" height="1072" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Рабочий парсера</text></g>
+<path class="halo" d="M376 208L376 342Q376 352 366 352L344 352"/><path data-edge="8" data-from="state" data-to="active" class="flow" d="M376 208L376 342Q376 352 366 352L344 352"><title>игрок жив</title></path>
+<path class="halo" d="M496 160L534 160Q544 160 544 170L544 304"/><path data-edge="9" data-from="state" data-to="proof" class="flow" d="M496 160L534 160Q544 160 544 170L544 304"><title>метка вылета или строка отсутствует</title></path>
+<path class="halo" d="M216 400L216 528"/><path data-edge="10" data-from="active" data-to="activity-final-e-3" class="flow" d="M216 400L216 528"><title>active → activity-final-e-3</title></path>
+<path class="halo" d="M544 400L544 496"/><path data-edge="11" data-from="proof" data-to="retry" class="flow" d="M544 400L544 496"><title>нет</title></path>
+<path class="halo" d="M416 544L330 544Q320 544 320 554L320 848"/><path data-edge="12" data-from="retry" data-to="activity-final-e-4" class="flow" d="M416 544L330 544Q320 544 320 554L320 848"><title>retry → activity-final-e-4</title></path>
+<path class="halo" d="M664 352L678 352Q688 352 688 362L688 678Q688 688 678 688L664 688"/><path data-edge="13" data-from="proof" data-to="late" class="flow" d="M664 352L678 352Q688 352 688 362L688 678Q688 688 678 688L664 688"><title>да</title></path>
+<path class="halo" d="M544 736L544 832"/><path data-edge="14" data-from="late" data-to="late-entry" class="flow" d="M544 736L544 832"><title>да</title></path>
+<path class="halo" d="M424 688L402 688Q392 688 392 698L392 966Q392 976 402 976L416 976"/><path data-edge="16" data-from="late" data-to="final-entry" class="flow" d="M424 688L402 688Q392 688 392 698L392 966Q392 976 402 976L416 976"><title>нет</title></path>
+<g data-guard="8"><rect x="327" y="266.5" width="98" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="376" y="278" dominant-baseline="central">игрок жив</text></g>
+<g data-guard="9"><rect x="443.5" y="214.32" width="201" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="544" y="225.82" dominant-baseline="central">метка вылета</text><text class="guard condition" x="544" y="242.82" dominant-baseline="central">или строка отсутствует</text></g>
+<g data-guard="11"><rect x="521" y="434.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="544" y="446" dominant-baseline="central">нет</text></g>
+<g data-guard="13"><rect x="669" y="446.02" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="688" y="457.52" dominant-baseline="central">да</text></g>
+<g data-guard="14"><rect x="525" y="770.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="544" y="782" dominant-baseline="central">да</text></g>
+<g data-guard="16"><rect x="369" y="766.66" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="392" y="778.16" dominant-baseline="central">нет</text></g>
+<g data-node="state" data-responsibility="Рабочий парсера"><title>Состояние строки игрока · Рабочий парсера</title><polygon class="decision" points="376,112 496,160 376,208 256,160"/><text class="node-label question" x="376" y="148.5" dominant-baseline="central">Состояние</text><text class="node-label question" x="376" y="167.5" dominant-baseline="central">строки игрока</text></g>
+<g data-node="active" data-responsibility="Рабочий парсера"><title>Обработать живого игрока и конец турнира (03.4) · Рабочий парсера</title><rect class="call" x="88" y="304" width="256" height="96" rx="16"/><path d="M318 387h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="216" y="330" dominant-baseline="central">Обработать живого</text><text class="node-label" x="216" y="350" dominant-baseline="central">игрока и конец</text><text class="node-label" x="216" y="370" dominant-baseline="central">турнира (03.4)</text></g>
+<g data-node="proof" data-responsibility="Рабочий парсера"><title>Есть подтверждение вылета? · Рабочий парсера</title><polygon class="decision" points="544,304 664,352 544,400 424,352"/><text class="node-label question" x="544" y="331" dominant-baseline="central">Есть</text><text class="node-label question" x="544" y="350" dominant-baseline="central">подтверждение</text><text class="node-label question" x="544" y="369" dominant-baseline="central">вылета?</text></g>
+<g data-node="retry" data-responsibility="Рабочий парсера"><title>Повторить поиск или дождаться подтверждения · Рабочий парсера</title><rect class="action" x="416" y="496" width="256" height="96" rx="16"/><text class="node-label" x="544" y="522" dominant-baseline="central">Повторить поиск</text><text class="node-label" x="544" y="542" dominant-baseline="central">или дождаться</text><text class="node-label" x="544" y="562" dominant-baseline="central">подтверждения</text></g>
+<g data-node="late" data-responsibility="Рабочий парсера"><title>Регистрация ещё открыта? · Рабочий парсера</title><polygon class="decision" points="544,640 664,688 544,736 424,688"/><text class="node-label question" x="544" y="676.5" dominant-baseline="central">Регистрация</text><text class="node-label question" x="544" y="695.5" dominant-baseline="central">ещё открыта?</text></g>
+<g data-node="activity-final-e-3" data-responsibility="Рабочий парсера"><title>Конец · Рабочий парсера</title><circle cx="216" cy="544" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="216" cy="544" r="10" fill="#363461"/></g>
+<g data-node="activity-final-e-4" data-responsibility="Рабочий парсера"><title>Конец · Рабочий парсера</title><circle cx="320" cy="864" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="320" cy="864" r="10" fill="#363461"/></g>
+<g data-node="late-entry" data-portal="late" data-responsibility="Рабочий парсера"><title>Регистрация открыта → Проверить вход</title><rect class="portal" x="416" y="832" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M638 852h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="536" y="850" style="fill:#225ca9" dominant-baseline="central">Регистрация открыта</text><text class="node-label" x="544" y="873" dominant-baseline="central">Проверить вход</text></g>
+<g data-node="final-entry" data-portal="finish" data-responsibility="Рабочий парсера"><title>Регистрация закрыта → Проверить вход</title><rect class="portal" x="416" y="944" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M638 964h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="536" y="962" style="fill:#225ca9" dominant-baseline="central">Регистрация закрыта</text><text class="node-label" x="544" y="985" dominant-baseline="central">Проверить вход</text></g>
+</svg>

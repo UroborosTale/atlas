@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="896" viewBox="0 0 616 896" role="img" aria-labelledby="title">
+<title id="title">09.2-job Фоновое задание · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M308 72L308 128"/><path data-edge="3" data-from="start-job" data-to="check" class="flow" d="M308 72L308 128"><title>start-job → check</title></path>
+<path class="halo" d="M308 288L308 422Q308 432 298 432L284 432"/><path data-edge="7" data-from="check" data-to="busy" class="flow" d="M308 288L308 422Q308 432 298 432L284 432"><title>да</title></path>
+<path class="halo" d="M444 208L452 208Q460 208 460 216L460 384"/><path data-edge="8" data-from="check" data-to="run" class="flow" d="M444 208L452 208Q460 208 460 216L460 384"><title>нет</title></path>
+<path class="halo" d="M156 480L156 576"/><path data-edge="9" data-from="busy" data-to="activity-final-end-2" class="flow" d="M156 480L156 576"><title>busy → activity-final-end-2</title></path>
+<path class="halo" d="M460 480L460 536"/><path data-edge="12" data-from="run" data-to="execute" class="flow" d="M460 480L460 536"><title>run → execute</title></path>
+<path class="halo" d="M460 648L460 704"/><path data-edge="13" data-from="execute" data-to="status" class="flow" d="M460 648L460 704"><title>execute → status</title></path>
+<g data-guard="7"><rect x="289" y="346.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="308" y="358" dominant-baseline="central">да</text></g>
+<g data-guard="8"><rect x="437" y="300.1" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="460" y="311.6" dominant-baseline="central">нет</text></g>
+<text class="actor" x="308" y="22" dominant-baseline="central"><title>Операции с рейтингом · Параметры рейтинга</title>Вход</text><g data-node="start-job" data-responsibility="Сервер рейтинга"><title>Слияние · Сервер рейтинга</title><polygon class="merge" points="308,40 324,56 308,72 292,56"/></g>
+<g data-node="check" data-responsibility="Сервер рейтинга"><title>Фоновая задача уже выполняется? · Сервер рейтинга</title><polygon class="decision" points="308,128 444,208 308,288 172,208"/><text class="actor check" x="308" y="177.5" dominant-baseline="central">Сервер рейтинга</text><text class="node-label question" x="308" y="196.5" dominant-baseline="central">Фоновая</text><text class="node-label question" x="308" y="215.5" dominant-baseline="central">задача уже</text><text class="node-label question" x="308" y="234.5" dominant-baseline="central">выполняется?</text></g>
+<g data-node="busy" data-responsibility="Сервер рейтинга"><title>Сообщить, что другая задача выполняется · Сервер рейтинга</title><rect class="action" x="28" y="384" width="256" height="96" rx="16"/><text class="actor" x="156" y="407" dominant-baseline="central">Сервер рейтинга</text><text class="node-label" x="156" y="431.5" dominant-baseline="central">Сообщить, что другая</text><text class="node-label" x="156" y="451.5" dominant-baseline="central">задача выполняется</text></g>
+<g data-node="run" data-responsibility="Сервер рейтинга"><title>Создать фоновую задачу и вернуть её номер · Сервер рейтинга</title><rect class="call" x="332" y="384" width="256" height="96" rx="16"/><path d="M562 467h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="actor sub" x="460" y="407" dominant-baseline="central">Сервер рейтинга</text><text class="node-label" x="460" y="431.5" dominant-baseline="central">Создать фоновую задачу</text><text class="node-label" x="460" y="451.5" dominant-baseline="central">и вернуть её номер</text></g>
+<g data-node="execute" data-responsibility="Модуль рейтинга"><title>Выполнить пересчёт (09.1) или подбор параметров · Модуль рейтинга</title><rect class="call" x="332" y="536" width="256" height="112" rx="16"/><path d="M562 635h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="actor sub" x="460" y="557" dominant-baseline="central">Модуль рейтинга</text><text class="node-label" x="460" y="581.5" dominant-baseline="central">Выполнить пересчёт</text><text class="node-label" x="460" y="601.5" dominant-baseline="central">(09.1) или подбор</text><text class="node-label" x="460" y="621.5" dominant-baseline="central">параметров</text></g>
+<g data-node="activity-final-end-2" data-responsibility="Сервер рейтинга"><title>Конец · Сервер рейтинга</title><circle cx="156" cy="592" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="156" cy="592" r="10" fill="#363461"/></g>
+<g data-node="status" data-portal="status" data-responsibility="Модуль рейтинга"><title>Статус задания → Проверить результат</title><rect class="portal" x="332" y="704" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M554 732h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="452" y="730" style="fill:#225ca9" dominant-baseline="central">Статус задания</text><text class="node-label" x="460" y="753" dominant-baseline="central">Проверить результат</text></g>
+</svg>

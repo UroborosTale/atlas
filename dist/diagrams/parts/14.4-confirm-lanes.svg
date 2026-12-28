@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1352" viewBox="0 0 1120 1352" role="img" aria-labelledby="title">
+<title id="title">14.4-confirm Подтверждение · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Администратор"><rect x="32" y="16" width="368" height="1304" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="368" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="216" y="46" dominant-baseline="central">Администратор</text></g>
+<g data-lane="Сервер маркетов"><rect x="400" y="16" width="688" height="1304" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="400" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="744" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<path class="halo" d="M216 144L216 200"/><path data-edge="6" data-from="wait" data-to="confirm" class="flow" d="M216 144L216 200"><title>wait → confirm</title></path>
+<path class="halo" d="M344 256L734 256Q744 256 744 266L744 368"/><path data-edge="7" data-from="confirm" data-to="isvalid" class="flow" d="M344 256L734 256Q744 256 744 266L744 368"><title>confirm → isvalid</title></path>
+<path class="halo" d="M760 472.53L760 542Q760 552 770 552L846 552Q856 552 856 562L856 576"/><path data-edge="8" data-from="isvalid" data-to="kind" class="flow" d="M760 472.53L760 542Q760 552 770 552L846 552Q856 552 856 562L856 576"><title>да</title></path>
+<path class="halo" d="M744 480L744 550Q744 560 734 560L650 560Q640 560 640 570L640 608"/><path data-edge="9" data-from="isvalid" data-to="invalid" class="flow" d="M744 480L744 550Q744 560 734 560L650 560Q640 560 640 570L640 608"><title>нет</title></path>
+<path class="halo" d="M640 640L640 734Q640 744 630 744L586 744Q576 744 576 754L576 768"/><path data-edge="10" data-from="invalid" data-to="fail" class="flow" d="M640 640L640 734Q640 744 630 744L586 744Q576 744 576 754L576 768"><title>invalid → fail</title></path>
+<path class="halo" d="M576 848L576 1054Q576 1064 566 1064L352 1064"/><path data-edge="11" data-from="fail" data-to="reapply" class="flow" d="M576 848L576 1054Q576 1064 566 1064L352 1064"><title>fail → reapply</title></path>
+<path class="halo" d="M80 1064L66 1064Q56 1064 56 1054L56 138Q56 128 66 128L200 128"/><path data-edge="12" data-from="reapply" data-to="wait" class="flow back" d="M80 1064L66 1064Q56 1064 56 1054L56 138Q56 128 66 128L200 128"><title>да</title></path>
+<path class="halo" d="M216 1112L216 1208"/><path data-edge="13" data-from="reapply" data-to="rejected" class="flow" d="M216 1112L216 1208"><title>нет</title></path>
+<path class="halo" d="M872 665.6L872 742Q872 752 882 752L902 752Q912 752 912 762L912 776"/><path data-edge="14" data-from="kind" data-to="v" class="flow" d="M872 665.6L872 742Q872 752 882 752L902 752Q912 752 912 762L912 776"><title>возврат ставок</title></path>
+<path class="halo" d="M856 672L856 750Q856 760 846 760L778 760Q768 760 768 770L768 862Q768 872 778 872L846 872Q856 872 856 882L856 896"/><path data-edge="15" data-from="kind" data-to="r" class="flow" d="M856 672L856 750Q856 760 846 760L778 760Q768 760 768 770L768 862Q768 872 778 872L846 872Q856 872 856 882L856 896"><title>выплаты</title></path>
+<g data-guard="8"><rect x="789" y="538.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="808" y="550" dominant-baseline="central">да</text></g>
+<g data-guard="9"><rect x="669" y="546.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="692" y="558" dominant-baseline="central">нет</text></g>
+<g data-guard="12"><rect x="37" y="984.98" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="56" y="996.48" dominant-baseline="central">да</text></g>
+<g data-guard="13"><rect x="193" y="1146.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="216" y="1158" dominant-baseline="central">нет</text></g>
+<g data-guard="14"><rect x="862" y="695.3" width="136" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="930" y="706.8" dominant-baseline="central">возврат ставок</text></g>
+<g data-guard="15"><rect x="760" y="702.5" width="89" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="804.5" y="714" dominant-baseline="central">выплаты</text></g>
+<g data-node="wait" data-responsibility="Администратор"><title>Слияние · Администратор</title><polygon class="merge" points="216,112 232,128 216,144 200,128"/></g>
+<g data-node="confirm" data-responsibility="Администратор"><title>Подтвердить предложение, ввести выплаты или запросить возврат · Администратор</title><rect class="action" x="88" y="200" width="256" height="112" rx="16"/><text class="node-label" x="216" y="224" dominant-baseline="central">Подтвердить</text><text class="node-label" x="216" y="244" dominant-baseline="central">предложение,</text><text class="node-label" x="216" y="264" dominant-baseline="central">ввести выплаты</text><text class="node-label" x="216" y="284" dominant-baseline="central">или запросить возврат</text></g>
+<g data-node="isvalid" data-responsibility="Сервер маркетов"><title>Подтверждение допустимо? · Сервер маркетов</title><polygon class="decision" points="744,368 864,424 744,480 624,424"/><text class="node-label question" x="744" y="412.5" dominant-baseline="central">Подтверждение</text><text class="node-label question" x="744" y="431.5" dominant-baseline="central">допустимо?</text></g>
+<g data-node="invalid" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="640,608 656,624 640,640 624,624"/></g>
+<g data-node="fail" data-responsibility="Сервер маркетов"><title>Вернуть ошибку подтверждения · Сервер маркетов</title><rect class="action" x="448" y="768" width="256" height="80" rx="16"/><text class="node-label" x="576" y="796" dominant-baseline="central">Вернуть ошибку</text><text class="node-label" x="576" y="816" dominant-baseline="central">подтверждения</text></g>
+<g data-node="reapply" data-responsibility="Администратор"><title>Отправить новое подтверждение? · Администратор</title><polygon class="decision" points="216,1016 352,1064 216,1112 80,1064"/><text class="node-label question" x="216" y="1052.5" dominant-baseline="central">Отправить новое</text><text class="node-label question" x="216" y="1071.5" dominant-baseline="central">подтверждение?</text></g>
+<g data-node="rejected" data-responsibility="Администратор"><title>Конец · Администратор</title><circle cx="216" cy="1224" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="216" cy="1224" r="10" fill="#363461"/></g>
+<g data-node="kind" data-responsibility="Сервер маркетов"><title>Какой исход подтверждён? · Сервер маркетов</title><polygon class="decision" points="856,576 976,624 856,672 736,624"/><text class="node-label question" x="856" y="612.5" dominant-baseline="central">Какой исход</text><text class="node-label question" x="856" y="631.5" dominant-baseline="central">подтверждён?</text></g>
+<g data-node="v" data-portal="refund" data-responsibility="Сервер маркетов"><title>Возврат ставок → Начать возврат</title><rect class="portal" x="784" y="776" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M1006 796h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="904" y="794" style="fill:#225ca9" dominant-baseline="central">Возврат ставок</text><text class="node-label" x="912" y="817" dominant-baseline="central">Начать возврат</text></g>
+<g data-node="r" data-portal="payout" data-responsibility="Сервер маркетов"><title>Подготовка выплат → Проверить выплаты</title><rect class="portal" x="728" y="896" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M950 916h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="848" y="914" style="fill:#225ca9" dominant-baseline="central">Подготовка выплат</text><text class="node-label" x="856" y="937" dominant-baseline="central">Проверить выплаты</text></g>
+</svg>

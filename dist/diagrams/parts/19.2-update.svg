@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="499" height="1384" viewBox="0 0 499 1384" role="img" aria-labelledby="title">
+<title id="title">19.2-update Обновление параметров · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M108 808L108 942Q108 952 98 952L70 952Q60 952 60 962L60 976"/><path data-edge="13" data-from="m1" data-to="z" class="flow" d="M108 808L108 942Q108 952 98 952L70 952Q60 952 60 962L60 976"><title>m1 → z</title></path>
+<path class="halo" d="M236 392L236 448"/><path data-edge="18" data-from="next" data-to="more" class="flow" d="M236 392L236 448"><title>next → more</title></path>
+<path class="halo" d="M116 544L102 544Q92 544 92 554L92 744Q92 752 100 752L100 752Q108 752 108 760L108 776"/><path data-edge="19" data-from="more" data-to="m1" class="flow" d="M116 544L102 544Q92 544 92 554L92 744Q92 752 100 752L100 752Q108 752 108 760L108 776"><title>нет</title></path>
+<path class="halo" d="M236 640L236 702Q236 712 246 712L290 712Q300 712 300 722L300 736"/><path data-edge="20" data-from="more" data-to="send" class="flow" d="M236 640L236 702Q236 712 246 712L290 712Q300 712 300 722L300 736"><title>да</title></path>
+<path class="halo" d="M300 848L300 870Q300 880 290 880L286 880Q276 880 276 890L276 904"/><path data-edge="21" data-from="send" data-to="validate" class="flow" d="M300 848L300 870Q300 880 290 880L286 880Q276 880 276 890L276 904"><title>send → validate</title></path>
+<path class="halo" d="M428 992L442 992Q452 992 452 982L452 106Q452 96 442 96L364 96"/><path data-edge="22" data-from="validate" data-to="persist" class="flow back" d="M428 992L442 992Q452 992 452 982L452 106Q452 96 442 96L364 96"><title>да</title></path>
+<path class="halo" d="M276 1080L276 1176"/><path data-edge="23" data-from="validate" data-to="reject" class="flow" d="M276 1080L276 1176"><title>нет</title></path>
+<path class="halo" d="M148 1224L38 1224Q28 1224 28 1214L28 386Q28 376 38 376L220 376"/><path data-edge="24" data-from="reject" data-to="next" class="flow back" d="M148 1224L38 1224Q28 1224 28 1214L28 386Q28 376 38 376L220 376"><title>reject → next</title></path>
+<path class="halo" d="M236 152L236 208"/><path data-edge="25" data-from="persist" data-to="requote" class="flow" d="M236 152L236 208"><title>persist → requote</title></path>
+<path class="halo" d="M236 304L236 360"/><path data-edge="26" data-from="requote" data-to="next" class="flow" d="M236 304L236 360"><title>requote → next</title></path>
+<g data-guard="19"><rect x="69" y="655.3" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="92" y="666.8" dominant-baseline="central">нет</text></g>
+<g data-guard="20"><rect x="217" y="662.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="236" y="674" dominant-baseline="central">да</text></g>
+<g data-guard="22"><rect x="433" y="915.78" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="452" y="927.28" dominant-baseline="central">да</text></g>
+<g data-guard="23"><rect x="253" y="1114.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="276" y="1126" dominant-baseline="central">нет</text></g>
+<g data-node="persist" data-responsibility="Маркет-мейкер"><title>Сохранить параметр и записать изменение в аудит · Маркет-мейкер</title><rect class="action" x="108" y="40" width="256" height="112" rx="16"/><text class="actor" x="236" y="61" dominant-baseline="central">Маркет-мейкер</text><text class="node-label" x="236" y="85.5" dominant-baseline="central">Сохранить параметр</text><text class="node-label" x="236" y="105.5" dominant-baseline="central">и записать</text><text class="node-label" x="236" y="125.5" dominant-baseline="central">изменение в аудит</text></g>
+<g data-node="m1" data-responsibility="Управление потоком"><title>Слияние · Управление потоком</title><polygon class="merge" points="108,776 124,792 108,808 92,792"/></g>
+<g data-node="z" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="60" cy="992" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="60" cy="992" r="10" fill="#363461"/></g>
+<g data-node="next" data-responsibility="Интерфейс маркетов"><title>Слияние · Интерфейс маркетов</title><polygon class="merge" points="236,360 252,376 236,392 220,376"/></g>
+<g data-node="more" data-responsibility="Интерфейс маркетов"><title>Остались изменённые параметры? · Интерфейс маркетов</title><polygon class="decision" points="236,448 356,544 236,640 116,544"/><text class="actor check" x="236" y="504" dominant-baseline="central">Интерфейс</text><text class="actor check" x="236" y="523" dominant-baseline="central">маркетов</text><text class="node-label question" x="236" y="542" dominant-baseline="central">Остались</text><text class="node-label question" x="236" y="561" dominant-baseline="central">изменённые</text><text class="node-label question" x="236" y="580" dominant-baseline="central">параметры?</text></g>
+<g data-node="send" data-responsibility="Интерфейс маркетов"><title>Передать следующий изменённый параметр и причину · Интерфейс маркетов</title><rect class="action" x="172" y="736" width="256" height="112" rx="16"/><text class="actor" x="300" y="757" dominant-baseline="central">Интерфейс маркетов</text><text class="node-label" x="300" y="781.5" dominant-baseline="central">Передать следующий</text><text class="node-label" x="300" y="801.5" dominant-baseline="central">изменённый</text><text class="node-label" x="300" y="821.5" dominant-baseline="central">параметр и причину</text></g>
+<g data-node="validate" data-responsibility="Маркет-мейкер"><title>Параметр и область известны, причина указана? · Маркет-мейкер</title><polygon class="decision" points="276,904 428,992 276,1080 124,992"/><text class="actor check" x="276" y="961.5" dominant-baseline="central">Маркет-мейкер</text><text class="node-label question" x="276" y="980.5" dominant-baseline="central">Параметр и область</text><text class="node-label question" x="276" y="999.5" dominant-baseline="central">известны,</text><text class="node-label question" x="276" y="1018.5" dominant-baseline="central">причина указана?</text></g>
+<g data-node="reject" data-responsibility="Интерфейс маркетов"><title>Показать ошибку изменения · Интерфейс маркетов</title><rect class="action" x="148" y="1176" width="256" height="96" rx="16"/><text class="actor" x="276" y="1199" dominant-baseline="central">Интерфейс маркетов</text><text class="node-label" x="276" y="1223.5" dominant-baseline="central">Показать ошибку</text><text class="node-label" x="276" y="1243.5" dominant-baseline="central">изменения</text></g>
+<g data-node="requote" data-responsibility="Сервер маркетов"><title>Обновить котировки турнира 1 (13) · Сервер маркетов</title><rect class="call" x="108" y="208" width="256" height="96" rx="16"/><path d="M338 291h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="actor sub" x="236" y="231" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="236" y="255.5" dominant-baseline="central">Обновить котировки</text><text class="node-label" x="236" y="275.5" dominant-baseline="central">турнира 1 (13)</text></g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="696" height="920" viewBox="0 0 696 920" role="img" aria-labelledby="title">
+<title id="title">10.1-checks Условия запуска · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M348 72L348 128"/><path data-edge="8" data-from="connected" data-to="addr" class="flow" d="M348 72L348 128"><title>connected → addr</title></path>
+<path class="halo" d="M204 528L204 598Q204 608 214 608L450 608Q460 608 460 618L460 632"/><path data-edge="9" data-from="db" data-to="setup" class="flow" d="M204 528L204 598Q204 608 214 608L450 608Q460 608 460 618L460 632"><title>да</title></path>
+<path class="halo" d="M188 518.4L188 624"/><path data-edge="10" data-from="db" data-to="db_error" class="flow" d="M188 518.4L188 624"><title>нет</title></path>
+<path class="halo" d="M156 720L156 776"/><path data-edge="11" data-from="db_error" data-to="end" class="flow" d="M156 720L156 776"><title>db_error → end</title></path>
+<path class="halo" d="M468 208L490 208Q500 208 500 218L500 416"/><path data-edge="14" data-from="addr" data-to="auth_error" class="flow" d="M468 208L490 208Q500 208 500 218L500 416"><title>да</title></path>
+<path class="halo" d="M348 288L348 446Q348 456 338 456L324 456"/><path data-edge="15" data-from="addr" data-to="db" class="flow" d="M348 288L348 446Q348 456 338 456L324 456"><title>нет</title></path>
+<path class="halo" d="M628 456L642 456Q652 456 652 466L652 656"/><path data-edge="16" data-from="auth_error" data-to="activity-final-end-1" class="flow" d="M628 456L642 456Q652 456 652 466L652 656"><title>auth_error → activity-final-end-1</title></path>
+<g data-guard="9"><rect x="300.2" y="594.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="319.2" y="606" dominant-baseline="central">да</text></g>
+<g data-guard="10"><rect x="154.65" y="557.7" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="177.65" y="569.2" dominant-baseline="central">нет</text></g>
+<g data-guard="14"><rect x="481" y="288.1" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="500" y="299.6" dominant-baseline="central">да</text></g>
+<g data-guard="15"><rect x="325" y="350.1" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="348" y="361.6" dominant-baseline="central">нет</text></g>
+<text class="actor" x="348" y="22" dominant-baseline="central"><title>Подключение к базе</title>Вход</text><g data-node="connected" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="348,40 364,56 348,72 332,56"/></g>
+<g data-node="db" data-responsibility="Сервер маркетов"><title>PostgreSQL доступен? · Сервер маркетов</title><polygon class="decision" points="204,384 324,456 204,528 84,456"/><text class="actor check" x="204" y="425.5" dominant-baseline="central">Сервер</text><text class="actor check" x="204" y="444.5" dominant-baseline="central">маркетов</text><text class="node-label question" x="204" y="463.5" dominant-baseline="central">PostgreSQL</text><text class="node-label question" x="204" y="482.5" dominant-baseline="central">доступен?</text></g>
+<g data-node="db_error" data-responsibility="Сервер маркетов"><title>Вывести ошибку подключения · Сервер маркетов</title><rect class="action" x="28" y="624" width="256" height="96" rx="16"/><text class="actor" x="156" y="647" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="156" y="671.5" dominant-baseline="central">Вывести ошибку</text><text class="node-label" x="156" y="691.5" dominant-baseline="central">подключения</text></g>
+<g data-node="addr" data-responsibility="Сервер маркетов"><title>Вход отключён на нелокальном адресе? · Сервер маркетов</title><polygon class="decision" points="348,128 468,208 348,288 228,208"/><text class="actor check" x="348" y="168" dominant-baseline="central">Сервер</text><text class="actor check" x="348" y="187" dominant-baseline="central">маркетов</text><text class="node-label question" x="348" y="206" dominant-baseline="central">Вход отключён</text><text class="node-label question" x="348" y="225" dominant-baseline="central">на нелокальном</text><text class="node-label question" x="348" y="244" dominant-baseline="central">адресе?</text></g>
+<g data-node="auth_error" data-responsibility="Сервер маркетов"><title>Отклонить запуск · Сервер маркетов</title><rect class="action" x="372" y="416" width="256" height="80" rx="16"/><text class="actor" x="500" y="441" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="500" y="465.5" dominant-baseline="central">Отклонить запуск</text></g>
+<g data-node="end" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="156" cy="792" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="156" cy="792" r="10" fill="#363461"/></g>
+<g data-node="activity-final-end-1" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="652" cy="672" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="652" cy="672" r="10" fill="#363461"/></g>
+<g data-node="setup" data-portal="setup" data-responsibility="Сервер маркетов"><title>Настройка сервера → Настроить сервер</title><rect class="portal" x="332" y="632" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M554 660h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="452" y="658" style="fill:#225ca9" dominant-baseline="central">Настройка сервера</text><text class="node-label" x="460" y="681" dominant-baseline="central">Настроить сервер</text></g>
+</svg>

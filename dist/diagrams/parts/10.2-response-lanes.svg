@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="976" viewBox="0 0 752 976" role="img" aria-labelledby="title">
+<title id="title">10.2-response Ответ сервера · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Сервер маркетов"><rect x="32" y="16" width="688" height="928" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<path class="halo" d="M376 224L376 334Q376 344 366 344L274 344Q264 344 264 354L264 368"/><path data-edge="26" data-from="result" data-to="ok" class="flow" d="M376 224L376 334Q376 344 366 344L274 344Q264 344 264 354L264 368"><title>успех</title></path>
+<path class="halo" d="M256 168L130 168Q120 168 120 178L120 446Q120 456 130 456L198 456Q208 456 208 466L208 480"/><path data-edge="27" data-from="result" data-to="wrong" class="flow" d="M256 168L130 168Q120 168 120 178L120 446Q120 456 130 456L198 456Q208 456 208 466L208 480"><title>ошибка бизнес-правила</title></path>
+<path class="halo" d="M496 168L534 168Q544 168 544 178L544 488"/><path data-edge="28" data-from="result" data-to="error" class="flow" d="M496 168L534 168Q544 168 544 178L544 488"><title>внутренний сбой</title></path>
+<path class="halo" d="M264 432L264 454Q264 464 274 464L342 464Q352 464 352 474L352 608Q352 616 344 616L344 616Q336 616 336 624L336 838Q336 848 346 848L360 848"/><path data-edge="29" data-from="ok" data-to="activity-final-end-5" class="flow" d="M264 432L264 454Q264 464 274 464L342 464Q352 464 352 474L352 608Q352 616 344 616L344 616Q336 616 336 624L336 838Q336 848 346 848L360 848"><title>ok → activity-final-end-5</title></path>
+<path class="halo" d="M208 576L208 648"/><path data-edge="30" data-from="wrong" data-to="activity-final-end-6" class="flow" d="M208 576L208 648"><title>wrong → activity-final-end-6</title></path>
+<path class="halo" d="M544 568L544 606Q544 616 554 616L622 616Q632 616 632 626L632 710Q632 720 622 720L554 720Q544 720 544 730L544 744"/><path data-edge="31" data-from="error" data-to="activity-final-end-7" class="flow" d="M544 568L544 606Q544 616 554 616L622 616Q632 616 632 626L632 710Q632 720 622 720L554 720Q544 720 544 730L544 744"><title>error → activity-final-end-7</title></path>
+<path class="halo" d="M392 216.53L392 342Q392 352 402 352L478 352Q488 352 488 362L488 384"/><path data-edge="39" data-from="result" data-to="merge-before-notfound" class="flow" d="M392 216.53L392 342Q392 352 402 352L478 352Q488 352 488 362L488 384"><title>маршрут или файл не найден</title></path>
+<path class="halo" d="M488 416L488 462Q488 472 478 472L410 472Q400 472 400 482L400 598Q400 608 410 608L478 608Q488 608 488 618L488 632"/><path data-edge="40" data-from="merge-before-notfound" data-to="notfound" class="flow" d="M488 416L488 462Q488 472 478 472L410 472Q400 472 400 482L400 598Q400 608 410 608L478 608Q488 608 488 618L488 632"><title>merge-before-notfound → notfound</title></path>
+<path class="halo" d="M488 696L488 798Q488 808 478 808L386 808Q376 808 376 818L376 832"/><path data-edge="41" data-from="notfound" data-to="activity-final-end-5" class="flow" d="M488 696L488 798Q488 808 478 808L386 808Q376 808 376 818L376 832"><title>notfound → activity-final-end-5</title></path>
+<g data-guard="26"><rect x="300" y="330.5" width="63" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="331.5" y="342" dominant-baseline="central">успех</text></g>
+<g data-guard="27"><rect x="50" y="181" width="140" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="120" y="192.5" dominant-baseline="central">ошибка</text><text class="guard condition" x="120" y="209.5" dominant-baseline="central">бизнес-правила</text></g>
+<g data-guard="28"><rect x="471.5" y="314.5" width="145" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="544" y="326" dominant-baseline="central">внутренний сбой</text></g>
+<g data-guard="39"><rect x="382" y="262.27" width="133" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="448.5" y="273.77" dominant-baseline="central">маршрут или</text><text class="guard condition" x="448.5" y="290.77" dominant-baseline="central">файл не найден</text></g>
+<g data-node="result" data-responsibility="Сервер маркетов"><title>Каков результат операции? · Сервер маркетов</title><polygon class="decision" points="376,112 496,168 376,224 256,168"/><text class="node-label question" x="376" y="147" dominant-baseline="central">Каков</text><text class="node-label question" x="376" y="166" dominant-baseline="central">результат</text><text class="node-label question" x="376" y="185" dominant-baseline="central">операции?</text></g>
+<g data-node="ok" data-responsibility="Сервер маркетов"><title>Вернуть данные или файл · Сервер маркетов</title><rect class="action" x="136" y="368" width="256" height="64" rx="16"/><text class="node-label" x="264" y="398" dominant-baseline="central">Вернуть данные или файл</text></g>
+<g data-node="merge-before-notfound" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="488,384 504,400 488,416 472,400"/></g>
+<g data-node="notfound" data-responsibility="Сервер маркетов"><title>Вернуть 404 · Сервер маркетов</title><rect class="action" x="360" y="632" width="256" height="64" rx="16"/><text class="node-label" x="488" y="662" dominant-baseline="central">Вернуть 404</text></g>
+<g data-node="wrong" data-responsibility="Сервер маркетов"><title>Вернуть 400 с причиной ошибки запроса или бизнес-правила · Сервер маркетов</title><rect class="action" x="80" y="480" width="256" height="96" rx="16"/><text class="node-label" x="208" y="506" dominant-baseline="central">Вернуть 400 с причиной</text><text class="node-label" x="208" y="526" dominant-baseline="central">ошибки запроса</text><text class="node-label" x="208" y="546" dominant-baseline="central">или бизнес-правила</text></g>
+<g data-node="error" data-responsibility="Сервер маркетов"><title>Вернуть 500 со сведениями об ошибке · Сервер маркетов</title><rect class="action" x="416" y="488" width="256" height="80" rx="16"/><text class="node-label" x="544" y="516" dominant-baseline="central">Вернуть 500 со</text><text class="node-label" x="544" y="536" dominant-baseline="central">сведениями об ошибке</text></g>
+<g data-node="activity-final-end-5" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="376" cy="848" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="376" cy="848" r="10" fill="#363461"/></g>
+<g data-node="activity-final-end-6" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="208" cy="664" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="208" cy="664" r="10" fill="#363461"/></g>
+<g data-node="activity-final-end-7" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="544" cy="760" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="544" cy="760" r="10" fill="#363461"/></g>
+</svg>

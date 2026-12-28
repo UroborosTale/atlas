@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="1176" viewBox="0 0 752 1176" role="img" aria-labelledby="title">
+<title id="title">11.2-snapshot Снимок турнира · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Модуль синхронизации"><rect x="32" y="16" width="688" height="1128" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Модуль синхронизации</text></g>
+<path class="halo" d="M376 192L376 248"/><path data-edge="9" data-from="copy" data-to="read-start" class="flow" d="M376 192L376 248"><title>copy → read-start</title></path>
+<path class="halo" d="M376 280L376 336"/><path data-edge="10" data-from="read-start" data-to="read" class="flow" d="M376 280L376 336"><title>read-start → read</title></path>
+<path class="halo" d="M376 432L376 488"/><path data-edge="11" data-from="read" data-to="needed" class="flow" d="M376 432L376 488"><title>read → needed</title></path>
+<path class="halo" d="M376 600L376 734Q376 744 366 744L336 744"/><path data-edge="12" data-from="needed" data-to="wait" class="flow" d="M376 600L376 734Q376 744 366 744L336 744"><title>нет</title></path>
+<path class="halo" d="M208 784L208 864"/><path data-edge="13" data-from="wait" data-to="complete" class="flow" d="M208 784L208 864"><title>wait → complete</title></path>
+<path class="halo" d="M496 544L534 544Q544 544 544 554L544 696"/><path data-edge="14" data-from="needed" data-to="join" class="flow" d="M496 544L534 544Q544 544 544 554L544 696"><title>да</title></path>
+<path class="halo" d="M544 792L544 848"/><path data-edge="15" data-from="join" data-to="save" class="flow" d="M544 792L544 848"><title>join → save</title></path>
+<path class="halo" d="M544 944L544 1022Q544 1032 534 1032L504 1032"/><path data-edge="16" data-from="save" data-to="positions" class="flow" d="M544 944L544 1022Q544 1032 534 1032L504 1032"><title>save → positions</title></path>
+<g data-guard="12"><rect x="353" y="658.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="376" y="670" dominant-baseline="central">нет</text></g>
+<g data-guard="14"><rect x="525" y="606.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="544" y="618" dominant-baseline="central">да</text></g>
+<g data-node="copy" data-responsibility="Модуль синхронизации"><title>Попытаться скопировать новые скриншоты · Модуль синхронизации</title><rect class="action" x="248" y="112" width="256" height="80" rx="16"/><text class="node-label" x="376" y="140" dominant-baseline="central">Попытаться скопировать</text><text class="node-label" x="376" y="160" dominant-baseline="central">новые скриншоты</text></g>
+<g data-node="read-start" data-responsibility="Модуль синхронизации"><title>Слияние · Модуль синхронизации</title><polygon class="merge" points="376,248 392,264 376,280 360,264"/></g>
+<g data-node="read" data-responsibility="Модуль синхронизации"><title>Прочитать снимок и дополнить его ранее известными игроками · Модуль синхронизации</title><rect class="action" x="248" y="336" width="256" height="96" rx="16"/><text class="node-label" x="376" y="362" dominant-baseline="central">Прочитать снимок</text><text class="node-label" x="376" y="382" dominant-baseline="central">и дополнить его ранее</text><text class="node-label" x="376" y="402" dominant-baseline="central">известными игроками</text></g>
+<g data-node="needed" data-responsibility="Модуль синхронизации"><title>Есть основание для пересчёта? · Модуль синхронизации</title><polygon class="decision" points="376,488 496,544 376,600 256,544"/><text class="node-label question" x="376" y="523" dominant-baseline="central">Есть</text><text class="node-label question" x="376" y="542" dominant-baseline="central">основание для</text><text class="node-label question" x="376" y="561" dominant-baseline="central">пересчёта?</text></g>
+<g data-node="wait" data-responsibility="Модуль синхронизации"><title>Вернуть признак отсутствия изменений · Модуль синхронизации</title><rect class="action" x="80" y="704" width="256" height="80" rx="16"/><text class="node-label" x="208" y="732" dominant-baseline="central">Вернуть признак</text><text class="node-label" x="208" y="752" dominant-baseline="central">отсутствия изменений</text></g>
+<g data-node="join" data-responsibility="Модуль синхронизации"><title>Добавить новых игроков и создать для них рынки в авто-режиме · Модуль синхронизации</title><rect class="action" x="416" y="696" width="256" height="96" rx="16"/><text class="node-label" x="544" y="722" dominant-baseline="central">Добавить новых игроков</text><text class="node-label" x="544" y="742" dominant-baseline="central">и создать для них</text><text class="node-label" x="544" y="762" dominant-baseline="central">рынки в авто-режиме</text></g>
+<g data-node="save" data-responsibility="Модуль синхронизации"><title>Сохранить данные для отката и новое состояние турнира · Модуль синхронизации</title><rect class="action" x="416" y="848" width="256" height="96" rx="16"/><text class="node-label" x="544" y="874" dominant-baseline="central">Сохранить данные</text><text class="node-label" x="544" y="894" dominant-baseline="central">для отката и новое</text><text class="node-label" x="544" y="914" dominant-baseline="central">состояние турнира</text></g>
+<g data-node="complete" data-portal="result" data-responsibility="Модуль синхронизации"><title>Итоги прохода → Проверить режим</title><rect class="portal" x="80" y="864" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M302 884h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="200" y="882" style="fill:#225ca9" dominant-baseline="central">Итоги прохода</text><text class="node-label" x="208" y="905" dominant-baseline="central">Проверить режим</text></g>
+<g data-node="positions" data-portal="prices" data-responsibility="Модуль синхронизации"><title>Обновление рынков → Проверить места</title><rect class="portal" x="248" y="1000" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 1020h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="1018" style="fill:#225ca9" dominant-baseline="central">Обновление рынков</text><text class="node-label" x="376" y="1041" dominant-baseline="central">Проверить места</text></g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1320" viewBox="0 0 1120 1320" role="img" aria-labelledby="title">
+<title id="title">17.1-operation Операции участника · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="API маркетов"><rect x="32" y="16" width="352" height="1272" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">API маркетов</text></g>
+<g data-lane="Сервер маркетов"><rect x="384" y="16" width="352" height="1272" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="560" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<g data-lane="Биржа"><rect x="736" y="16" width="352" height="1272" fill="#fcfcff" stroke="#dfe2f1"/><rect x="736" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="912" y="46" dominant-baseline="central">Биржа</text></g>
+<path class="halo" d="M208 208L208 304"/><path data-edge="20" data-from="route" data-to="read" class="flow" d="M208 208L208 304"><title>чтение</title></path>
+<path class="halo" d="M328 160L550 160Q560 160 560 170L560 304"/><path data-edge="21" data-from="route" data-to="delay" class="flow" d="M328 160L550 160Q560 160 560 170L560 304"><title>постановка заявки</title></path>
+<path class="halo" d="M560 400L560 486Q560 496 570 496L784 496"/><path data-edge="22" data-from="delay" data-to="place" class="flow" d="M560 400L560 486Q560 496 570 496L784 496"><title>delay → place</title></path>
+<path class="halo" d="M288 144L902 144Q912 144 912 154L912 304"/><path data-edge="23" data-from="route" data-to="cancel" class="flow" d="M288 144L902 144Q912 144 912 154L912 304"><title>отмена заявки</title></path>
+<path class="halo" d="M192 400L192 936"/><path data-edge="24" data-from="read" data-to="done" class="flow" d="M192 400L192 936"><title>read → done</title></path>
+<path class="halo" d="M912 536L912 592"/><path data-edge="25" data-from="place" data-to="accepted" class="flow" d="M912 536L912 592"><title>place → accepted</title></path>
+<path class="halo" d="M912 672L912 806Q912 816 902 816L688 816"/><path data-edge="26" data-from="accepted" data-to="dirty" class="flow" d="M912 672L912 806Q912 816 902 816L688 816"><title>да</title></path>
+<path class="halo" d="M432 816L234 816Q224 816 224 826L224 936"/><path data-edge="27" data-from="dirty" data-to="done" class="flow" d="M432 816L234 816Q224 816 224 826L224 936"><title>dirty → done</title></path>
+<path class="halo" d="M912 400L912 430Q912 440 922 440L1046 440Q1056 440 1056 450L1056 942Q1056 952 1046 952L240 952"/><path data-edge="28" data-from="cancel" data-to="done" class="flow" d="M912 400L912 430Q912 440 922 440L1046 440Q1056 440 1056 450L1056 942Q1056 952 1046 952L240 952"><title>cancel → done</title></path>
+<path class="halo" d="M208 984L208 1040"/><path data-edge="29" data-from="done" data-to="reply" class="flow" d="M208 984L208 1040"><title>done → reply</title></path>
+<path class="halo" d="M208 1120L208 1176"/><path data-edge="30" data-from="reply" data-to="e" class="flow" d="M208 1120L208 1176"><title>reply → e</title></path>
+<path class="halo" d="M792 632L218 632Q208 632 208 642L208 920"/><path data-edge="33" data-from="accepted" data-to="done" class="flow" d="M792 632L218 632Q208 632 208 642L208 920"><title>нет</title></path>
+<g data-guard="20"><rect x="172" y="242.5" width="72" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="208" y="254" dominant-baseline="central">чтение</text></g>
+<g data-guard="21"><rect x="363" y="150" width="162" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="444" y="161.5" dominant-baseline="central">постановка заявки</text></g>
+<g data-guard="23"><rect x="564" y="122" width="72" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="600" y="133.5" dominant-baseline="central">отмена</text><text class="guard condition" x="600" y="150.5" dominant-baseline="central">заявки</text></g>
+<g data-guard="26"><rect x="893" y="730.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="912" y="742" dominant-baseline="central">да</text></g>
+<g data-guard="33"><rect x="675.56" y="618.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="698.56" y="630" dominant-baseline="central">нет</text></g>
+<g data-node="route" data-responsibility="API маркетов"><title>Что требуется выполнить? · API маркетов</title><polygon class="decision" points="208,112 328,160 208,208 88,160"/><text class="node-label question" x="208" y="148.5" dominant-baseline="central">Что требуется</text><text class="node-label question" x="208" y="167.5" dominant-baseline="central">выполнить?</text></g>
+<g data-node="delay" data-responsibility="Сервер маркетов"><title>13.2 · Проверить необходимость задержки и обновления книги · Сервер маркетов</title><rect class="call" x="432" y="304" width="256" height="96" rx="16"/><path d="M662 387h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="560" y="330" dominant-baseline="central">13.2 · Проверить</text><text class="node-label" x="560" y="350" dominant-baseline="central">необходимость задержки</text><text class="node-label" x="560" y="370" dominant-baseline="central">и обновления книги</text></g>
+<g data-node="read" data-responsibility="API маркетов"><title>Прочитать открытые данные, свой счёт или заявки · API маркетов</title><rect class="action" x="80" y="304" width="256" height="96" rx="16"/><text class="node-label" x="208" y="330" dominant-baseline="central">Прочитать открытые</text><text class="node-label" x="208" y="350" dominant-baseline="central">данные, свой</text><text class="node-label" x="208" y="370" dominant-baseline="central">счёт или заявки</text></g>
+<g data-node="place" data-responsibility="Биржа"><title>14.2 · Проверить и обработать заявку · Биржа</title><rect class="call" x="784" y="456" width="256" height="80" rx="16"/><path d="M1014 523h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="912" y="484" dominant-baseline="central">14.2 · Проверить</text><text class="node-label" x="912" y="504" dominant-baseline="central">и обработать заявку</text></g>
+<g data-node="accepted" data-responsibility="Биржа"><title>Заявка принята? · Биржа</title><polygon class="decision" points="912,592 1032,632 912,672 792,632"/><text class="node-label question" x="912" y="620.5" dominant-baseline="central">Заявка</text><text class="node-label question" x="912" y="639.5" dominant-baseline="central">принята?</text></g>
+<g data-node="dirty" data-responsibility="Сервер маркетов"><title>Для открытого рынка запланировать обновление котировок · Сервер маркетов</title><rect class="action" x="432" y="768" width="256" height="96" rx="16"/><text class="node-label" x="560" y="794" dominant-baseline="central">Для открытого</text><text class="node-label" x="560" y="814" dominant-baseline="central">рынка запланировать</text><text class="node-label" x="560" y="834" dominant-baseline="central">обновление котировок</text></g>
+<g data-node="cancel" data-responsibility="Биржа"><title>14.3 · Проверить владельца и отменить заявку · Биржа</title><rect class="call" x="784" y="304" width="256" height="96" rx="16"/><path d="M1014 387h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="912" y="330" dominant-baseline="central">14.3 · Проверить</text><text class="node-label" x="912" y="350" dominant-baseline="central">владельца</text><text class="node-label" x="912" y="370" dominant-baseline="central">и отменить заявку</text></g>
+<g data-node="done" data-responsibility="API маркетов"><title>Слияние · API маркетов</title><polygon class="merge" points="208,920 240,952 208,984 176,952"/></g>
+<g data-node="reply" data-responsibility="API маркетов"><title>Вернуть результат либо ошибку в JSON · API маркетов</title><rect class="action" x="80" y="1040" width="256" height="80" rx="16"/><text class="node-label" x="208" y="1068" dominant-baseline="central">Вернуть результат</text><text class="node-label" x="208" y="1088" dominant-baseline="central">либо ошибку в JSON</text></g>
+<g data-node="e" data-responsibility="API маркетов"><title>Конец · API маркетов</title><circle cx="208" cy="1192" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="208" cy="1192" r="10" fill="#363461"/></g>
+</svg>

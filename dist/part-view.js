@@ -1,12 +1,105 @@
 // The overview uses the real transitions grouped by their endpoints.
-// Positions and bend points keep the links apart in these four small graphs.
+// Shared layouts keep branch and return arrows apart.
 window.AtlasBreakdown = (() => {
   'use strict';
+// Reuse routes for matching graphs. A key combines the source and target
+  // card indices, so a return has its own hit area and arrowhead.
+  const row = {
+    height:262, positions:[[170,131],[500,131],[830,131]],
+    paths:{'01':[303,131,367,131], '12':[633,131,697,131]}
+  };
+  const branch = {
+    height:412, positions:[[310,206],[690,96],[690,316]],
+    paths:{'01':[310,132,310,96,557,96], '02':[310,280,310,316,557,316]}
+  };
+  const square = {
+    height:412, positions:[[310,96],[690,96],[690,316],[310,316]],
+    paths:{'01':[443,96,557,96], '12':[690,170,690,242], '23':[557,316,443,316]}
+  };
+  const choice = {
+    height:412, positions:[[170,206],[500,96],[500,316],[830,206]],
+    paths:{
+      '01':[170,132,170,96,367,96], '02':[170,280,170,316,367,316],
+      '13':[633,96,830,96,830,132], '23':[633,316,830,316,830,280]
+    }
+  };
+  const split = {
+    height:412, positions:[[170,206],[500,206],[830,96],[830,316]],
+    paths:{'01':[303,206,367,206], '12':[500,132,500,96,697,96], '13':[500,280,500,316,697,316]}
+  };
+  const side = {
+    height:412, positions:[[170,206],[500,96],[500,316],[830,316]],
+    paths:{'01':choice.paths['01'], '02':choice.paths['02'], '23':[633,316,697,316]}
+  };
+  const sequence = {
+    height:412, positions:[[170,96],[500,96],[170,316],[500,316],[830,316]],
+    paths:{'01':[303,78,367,78], '10':[367,114,303,114], '02':[170,170,170,242],
+      '23':[303,316,367,316], '34':[633,316,697,316]}
+  };
+  const extend = (plan,paths) => ({...plan,paths:{...plan.paths,...paths}});
+  const direct = extend(row,{'02':[170,57,170,22,830,22,830,57]});
+  const cycle = extend(square,{'23':[557,297,443,297], '32':[443,335,557,335]});
+  const loop = extend(square,{'03':[286,170,286,242], '30':[334,242,334,170], '13':[630,170,630,206,388,206,388,242]});
   const blueprints = {
+    '00.2':extend(sequence,{'12':[500,170,500,206,235,206,235,242]}),
+    '00.3':extend(square,{'03':[310,170,310,242], '13':loop.paths['13']}),
+    '01.1':cycle,
+    '01.2':direct,
+    '02.1':cycle,
+    '02.2':extend(direct,{'01':[303,112,367,112], '10':[367,150,303,150]}),
+    '03.1':extend(sequence,{'34':[633,297,697,297], '43':[697,335,633,335]}),
+    '03.3':split,
+    '03.4':row,
+    '05':branch,
+    '06':extend(row,{'12':[633,112,697,112], '21':[697,150,633,150]}),
+    '07':{
+      height:412, positions:[[170,96],[500,96],[830,96],[830,316],[500,316]],
+      paths:{'01':[303,96,367,96], '12':[633,96,697,96], '23':[830,170,830,242], '34':[697,316,633,316]}
+    },
+    '08':{
+      positions:[[170,292],[500,96],[500,292],[500,488],[830,292]],
+      paths:{'01':[170,218,170,96,367,96], '02':[303,292,367,292], '03':[170,366,170,488,367,488],
+        '14':[633,96,830,96,830,218], '24':[633,292,697,292], '34':[633,488,830,488,830,366]}
+    },
+    '09.1':extend(split,{'23':[830,170,830,242], '31':[697,364,442,364,442,280]}),
+    '09.2':extend(side,{'12':[500,170,500,242]}),
+    '10.1':square,
+    '10.2':{
+      positions:[[170,292],[500,292],[500,115],[500,488],[830,292]],
+      paths:{'01':[303,292,367,292], '03':[170,366,170,488,367,488], '04':[170,218,170,19,830,19,830,218],
+        '12':[500,218,500,189], '13':[500,366,500,414], '14':[633,292,697,292], '34':[633,488,830,488,830,366]}
+    },
+    '11.1':square,
+    '11.2':loop,
+    '12.1':extend(split,{'21':[697,48,442,48,442,132]}),
+    '13.1':loop,
+    '13.2':side,
+    '14.1':row,
+    '14.2':square,
+    '14.3':extend(choice,{'03':[303,206,697,206]}),
+    '14.4':{
+      height:500, positions:[[170,250],[500,250],[830,140],[830,360]],
+      paths:{'01':[303,250,367,250], '02':[170,176,170,30,830,30,830,66],
+        '03':[170,324,170,470,830,470,830,434], '12':[500,176,500,140,697,140],
+        '13':[560,324,560,341,697,341], '31':[697,389,460,389,460,324]}
+    },
+    '14.6':choice,
+    '15.1':row,
+    '15.2':branch,
+    '15.3':side,
+    '16.1':extend(side,{'23':[633,297,697,297], '32':[697,335,633,335]}),
+    '16.2':row,
+    '17.1':side,
+    '18.1':side,
+    '19.1':extend(choice,{'12':[500,170,500,242]}),
+    '19.2':square,
+    '20.1':{
+      height:412, positions:[[170,96],[500,96],[830,96],[170,316],[830,316]],
+      paths:{'01':[303,96,367,96], '03':[170,170,170,242], '04':[235,170,235,206,765,206,765,242],
+        '12':[633,96,697,96], '24':[830,170,830,242]}
+    },
     '02.3': {
       positions:[[170,292],[500,96],[500,292],[500,488],[830,292]],
-      hints:['Страница фермы или Telegram','Режим работы и готовность лобби','Процессы и число наблюдений','Добавление и удаление клиента','Очередь задач или причина отказа'],
-      icons:['controls','power','pulse','people','restart'],
       paths:{
         '01':[170,218,170,96,367,96], '02':[303,292,367,292],
         '03':[170,366,170,488,367,488], '04':[110,366,110,588,890,588,890,366],
@@ -15,8 +108,6 @@ window.AtlasBreakdown = (() => {
     },
     '03.2': {
       positions:[[170,292],[500,292],[830,292],[500,488],[500,96]],
-      hints:['Готовность лобби и обход списка','Пропуск, отчёт или наблюдение','Поиск и открытие окна','Проверка статуса турнира','В очередь или в основной цикл'],
-      icons:['search','filter','window','eye','send'],
       paths:{
         '01':[303,273,367,273], '04':[125,218,125,96,367,96],
         '10':[367,311,303,311], '12':[633,292,697,292], '13':[500,366,500,414],
@@ -25,9 +116,8 @@ window.AtlasBreakdown = (() => {
       }
     },
     '04.1': {
+      height:412,
       positions:[[170,206],[500,96],[830,96],[830,316],[500,316]],
-      hints:['Токен, меню и уведомления','Обновления, ошибки и остановка','Привязка и проверка доступа','Ответ бота или команда ферме','Подтверждение или отмена'],
-      icons:['power','pulse','chat','controls','restart'],
       paths:{
         '01':[303,172,334,172,334,96,367,96],
         '12':[633,77,697,77], '21':[697,115,633,115],
@@ -37,8 +127,6 @@ window.AtlasBreakdown = (() => {
     },
     '14.5': {
       positions:[[170,292],[500,96],[500,292],[830,292],[500,488]],
-      hints:['Проверка статуса и причины','Срок и фоновая проверка','Завершение, продление или откат','Зачисление и возврат остатка','Позиции, баланс и новый расчёт'],
-      icons:['filter','clock','controls','wallet','restart'],
       paths:{
         '01':[170,218,170,96,367,96], '03':[110,366,110,588,890,588,890,366],
         '04':[170,366,170,488,367,488], '12':[478,170,478,218], '13':[633,96,830,96,830,218],
@@ -123,7 +211,7 @@ window.AtlasBreakdown = (() => {
     const overview = el('section','part-overview');
     overview.setAttribute('aria-label','Обзорная схема подпроцессов');
     const canvas = el('div','part-canvas');
-    const height = model.id === '04.1' ? 412 : 610;
+    const height = plan.height || 610;
     canvas.style.setProperty('--part-height',height);
     const lines = svg('svg',{class:'part-lines',viewBox:'0 0 1000 '+height,preserveAspectRatio:'none','aria-hidden':'true'});
     const defs = svg('defs',{});
@@ -137,7 +225,7 @@ window.AtlasBreakdown = (() => {
     const edges = new Map();
     for(const [index,[from,to]] of model.edges.entries()) {
       const a=owner.get(from), b=owner.get(to), key=''+a+b;
-      if(a===b)continue;
+      if(parts[a].visible.includes(to))continue;
       if(!edges.has(key)) {
         const path=svg('path',{d:curve(plan.paths[key]),'data-link':key});
         const kind=b<a && !(model.id==='14.5' && key==='20') ? 'return' : 'forward';
@@ -201,13 +289,14 @@ window.AtlasBreakdown = (() => {
       card.style.left=x/10+'%';
       card.style.top=100*y/height+'%';
       const glyph=el('span','part-icon');
-      glyph.append(icon(plan.icons[i]));
+      glyph.dataset.icon=part.icon;
+      glyph.append(icon(part.icon));
       const kind=el('span','part-kind');
       const count=model.nodes.filter(([key,type])=>part.ids.includes(key)&&['action','decision','call'].includes(type)).length;
       const word = count===1 ? 'блок' : count<5 ? 'блока' : 'блоков';
       kind.append(glyph,el('span','',i===0?'Начало':count+' '+word),icon('next'));
       const title=el('strong','',part.title);
-      const caption=el('span','part-hint',plan.hints[i]);
+      const caption=el('span','part-hint',part.hint);
       const mobile=el('span','part-summary',part.summary);
       card.append(kind,title,caption,mobile);
       const unit=el('div','part-unit');
@@ -274,12 +363,12 @@ window.AtlasBreakdown = (() => {
     overview.append(canvas,foot);
     return {
       bar,overview,
-      focus(id) {
-        const card=cards[owner.get(id)];
+      focus(selectedPart) {
+        const card=cards[parts.indexOf(selectedPart)];
         card?.focus({preventScroll:true});
         if (card && !lines.clientWidth) card.scrollIntoView({block:'nearest'});
       },
-      update(mode,id) {
+      update(mode,selectedPart) {
         const part = parts.find(p=>p.key===mode);
         const show=mode==='overview';
         overview.hidden=!show;
@@ -291,9 +380,9 @@ window.AtlasBreakdown = (() => {
         meta.hidden=show;
         meta.textContent=part ? 'Подпроцесс '+(parts.indexOf(part)+1)+' из '+parts.length : 'Все блоки модели';
         start.hidden=!show;
-        cards.forEach((card,i)=>card.classList.toggle('is-current',owner.get(id)===i));
+        cards.forEach((card,i)=>card.classList.toggle('is-current',parts[i]===selectedPart));
       }
     };
   }
-  return {create,blueprints};
+  return {create,blueprints,symbols};
 })();

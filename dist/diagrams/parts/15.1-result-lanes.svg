@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1472" height="1512" viewBox="0 0 1472 1512" role="img" aria-labelledby="title">
+<title id="title">15.1-result Рынок и итог сохранения · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Сервер маркетов"><rect x="32" y="16" width="352" height="1464" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<g data-lane="Модель вероятностей"><rect x="384" y="16" width="352" height="1464" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="560" y="46" dominant-baseline="central">Модель вероятностей</text></g>
+<g data-lane="Маркет-мейкер"><rect x="736" y="16" width="352" height="1464" fill="#fcfcff" stroke="#dfe2f1"/><rect x="736" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="912" y="46" dominant-baseline="central">Маркет-мейкер</text></g>
+<g data-lane="Интерфейс маркетов"><rect x="1088" y="16" width="352" height="1464" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="1088" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="1264" y="46" dominant-baseline="central">Интерфейс маркетов</text></g>
+<path class="halo" d="M328 168L550 168Q560 168 560 178L560 320"/><path data-edge="11" data-from="market" data-to="calc" class="flow" d="M328 168L550 168Q560 168 560 178L560 320"><title>да</title></path>
+<path class="halo" d="M208 224L208 592"/><path data-edge="12" data-from="market" data-to="m" class="flow" d="M208 224L208 592"><title>нет</title></path>
+<path class="halo" d="M560 400L560 486Q560 496 570 496L784 496"/><path data-edge="13" data-from="calc" data-to="quote" class="flow" d="M560 400L560 486Q560 496 570 496L784 496"><title>calc → quote</title></path>
+<path class="halo" d="M912 536L912 598Q912 608 902 608L224 608"/><path data-edge="14" data-from="quote" data-to="m" class="flow" d="M912 536L912 598Q912 608 902 608L224 608"><title>quote → m</title></path>
+<path class="halo" d="M208 624L208 680"/><path data-edge="15" data-from="m" data-to="finished" class="flow" d="M208 624L208 680"><title>m → finished</title></path>
+<path class="halo" d="M208 760L208 856"/><path data-edge="16" data-from="finished" data-to="settle" class="flow" d="M208 760L208 856"><title>да</title></path>
+<path class="halo" d="M328 720L342 720Q352 720 352 730L352 998Q352 1008 342 1008L224 1008"/><path data-edge="17" data-from="finished" data-to="outm" class="flow" d="M328 720L342 720Q352 720 352 730L352 998Q352 1008 342 1008L224 1008"><title>нет</title></path>
+<path class="halo" d="M208 936L208 992"/><path data-edge="18" data-from="settle" data-to="outm" class="flow" d="M208 936L208 992"><title>settle → outm</title></path>
+<path class="halo" d="M208 1024L208 1080"/><path data-edge="19" data-from="outm" data-to="show" class="flow" d="M208 1024L208 1080"><title>outm → show</title></path>
+<path class="halo" d="M336 1120L1254 1120Q1264 1120 1264 1130L1264 1216"/><path data-edge="20" data-from="show" data-to="display" class="flow" d="M336 1120L1254 1120Q1264 1120 1264 1130L1264 1216"><title>show → display</title></path>
+<path class="halo" d="M1264 1312L1264 1368"/><path data-edge="21" data-from="display" data-to="e" class="flow" d="M1264 1312L1264 1368"><title>display → e</title></path>
+<g data-guard="11"><rect x="425" y="154.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="444" y="166" dominant-baseline="central">да</text></g>
+<g data-guard="12"><rect x="185" y="328.26" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="208" y="339.76" dominant-baseline="central">нет</text></g>
+<g data-guard="16"><rect x="189" y="794.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="208" y="806" dominant-baseline="central">да</text></g>
+<g data-guard="17"><rect x="329" y="798.66" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="352" y="810.16" dominant-baseline="central">нет</text></g>
+<g data-node="market" data-responsibility="Сервер маркетов"><title>Есть рынок и допустим пересчёт? · Сервер маркетов</title><polygon class="decision" points="208,112 328,168 208,224 88,168"/><text class="node-label question" x="208" y="147" dominant-baseline="central">Есть рынок</text><text class="node-label question" x="208" y="166" dominant-baseline="central">и допустим</text><text class="node-label question" x="208" y="185" dominant-baseline="central">пересчёт?</text></g>
+<g data-node="calc" data-responsibility="Модель вероятностей"><title>12.1 · Пересчитать вероятности · Модель вероятностей</title><rect class="call" x="432" y="320" width="256" height="80" rx="16"/><path d="M662 387h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="560" y="348" dominant-baseline="central">12.1 · Пересчитать</text><text class="node-label" x="560" y="368" dominant-baseline="central">вероятности</text></g>
+<g data-node="quote" data-responsibility="Маркет-мейкер"><title>13.1 · Обновить котировки · Маркет-мейкер</title><rect class="call" x="784" y="456" width="256" height="80" rx="16"/><path d="M1014 523h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="912" y="484" dominant-baseline="central">13.1 · Обновить</text><text class="node-label" x="912" y="504" dominant-baseline="central">котировки</text></g>
+<g data-node="m" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="208,592 224,608 208,624 192,608"/></g>
+<g data-node="finished" data-responsibility="Сервер маркетов"><title>Турнир окончен? · Сервер маркетов</title><polygon class="decision" points="208,680 328,720 208,760 88,720"/><text class="node-label question" x="208" y="708.5" dominant-baseline="central">Турнир</text><text class="node-label question" x="208" y="727.5" dominant-baseline="central">окончен?</text></g>
+<g data-node="settle" data-responsibility="Сервер маркетов"><title>14.4 · Закрыть торги и подготовить расчёт · Сервер маркетов</title><rect class="call" x="80" y="856" width="256" height="80" rx="16"/><path d="M310 923h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="208" y="884" dominant-baseline="central">14.4 · Закрыть торги</text><text class="node-label" x="208" y="904" dominant-baseline="central">и подготовить расчёт</text></g>
+<g data-node="outm" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="208,992 224,1008 208,1024 192,1008"/></g>
+<g data-node="show" data-responsibility="Сервер маркетов"><title>Вернуть номер шага и предупреждения · Сервер маркетов</title><rect class="action" x="80" y="1080" width="256" height="80" rx="16"/><text class="node-label" x="208" y="1108" dominant-baseline="central">Вернуть номер шага</text><text class="node-label" x="208" y="1128" dominant-baseline="central">и предупреждения</text></g>
+<g data-node="display" data-responsibility="Интерфейс маркетов"><title>Обновить форму и показать результат сохранения · Интерфейс маркетов</title><rect class="action" x="1136" y="1216" width="256" height="96" rx="16"/><text class="node-label" x="1264" y="1242" dominant-baseline="central">Обновить форму</text><text class="node-label" x="1264" y="1262" dominant-baseline="central">и показать результат</text><text class="node-label" x="1264" y="1282" dominant-baseline="central">сохранения</text></g>
+<g data-node="e" data-responsibility="Интерфейс маркетов"><title>Конец · Интерфейс маркетов</title><circle cx="1264" cy="1384" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="1264" cy="1384" r="10" fill="#363461"/></g>
+</svg>

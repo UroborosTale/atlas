@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="407" height="1296" viewBox="0 0 407 1296" role="img" aria-labelledby="title">
+<title id="title">03.4-finish Итог турнира · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M180 72L180 128"/><path data-edge="15" data-from="keep" data-to="done" class="flow" d="M180 72L180 128"><title>keep → done</title></path>
+<path class="halo" d="M332 184L346 184Q356 184 356 194L356 1158Q356 1168 346 1168L196 1168"/><path data-edge="16" data-from="done" data-to="e" class="flow" d="M332 184L346 184Q356 184 356 194L356 1158Q356 1168 346 1168L196 1168"><title>нет</title></path>
+<path class="halo" d="M180 240L180 336"/><path data-edge="17" data-from="done" data-to="open-at-finish" class="flow" d="M180 240L180 336"><title>да</title></path>
+<path class="halo" d="M180 856L180 912"/><path data-edge="18" data-from="close" data-to="merge-before-score" class="flow" d="M180 856L180 912"><title>close → merge-before-score</title></path>
+<path class="halo" d="M180 1096L180 1152"/><path data-edge="19" data-from="score" data-to="e" class="flow" d="M180 1096L180 1152"><title>score → e</title></path>
+<path class="halo" d="M180 480L180 576"/><path data-edge="20" data-from="open-at-finish" data-to="finish-frame" class="flow" d="M180 480L180 576"><title>да</title></path>
+<path class="halo" d="M300 408L314 408Q324 408 324 418L324 918Q324 928 314 928L196 928"/><path data-edge="21" data-from="open-at-finish" data-to="merge-before-score" class="flow" d="M300 408L314 408Q324 408 324 418L324 918Q324 928 314 928L196 928"><title>нет</title></path>
+<path class="halo" d="M180 944L180 1000"/><path data-edge="22" data-from="merge-before-score" data-to="score" class="flow" d="M180 944L180 1000"><title>merge-before-score → score</title></path>
+<path class="halo" d="M180 688L180 744"/><path data-edge="23" data-from="finish-frame" data-to="close" class="flow" d="M180 688L180 744"><title>finish-frame → close</title></path>
+<g data-guard="16"><rect x="333" y="327.94" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="356" y="339.44" dominant-baseline="central">нет</text></g>
+<g data-guard="17"><rect x="161" y="274.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="180" y="286" dominant-baseline="central">да</text></g>
+<g data-guard="20"><rect x="161" y="514.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="180" y="526" dominant-baseline="central">да</text></g>
+<g data-guard="21"><rect x="301" y="519.3" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="324" y="530.8" dominant-baseline="central">нет</text></g>
+<text class="actor" x="180" y="22" dominant-baseline="central"><title>Стол и снимок</title>Вход</text><g data-node="keep" data-responsibility="Рабочий парсера"><title>Слияние · Рабочий парсера</title><polygon class="merge" points="180,40 196,56 180,72 164,56"/></g>
+<g data-node="done" data-responsibility="Рабочий парсера"><title>Статус завершения подтверждён? · Рабочий парсера</title><polygon class="decision" points="180,128 332,184 180,240 28,184"/><text class="actor check" x="180" y="163" dominant-baseline="central">Рабочий парсера</text><text class="node-label question" x="180" y="182" dominant-baseline="central">Статус завершения</text><text class="node-label question" x="180" y="201" dominant-baseline="central">подтверждён?</text></g>
+<g data-node="open-at-finish" data-responsibility="Рабочий парсера"><title>Остался открытый вход? · Рабочий парсера</title><polygon class="decision" points="180,336 300,408 180,480 60,408"/><text class="actor check" x="180" y="368" dominant-baseline="central">Рабочий</text><text class="actor check" x="180" y="387" dominant-baseline="central">парсера</text><text class="node-label question" x="180" y="406" dominant-baseline="central">Остался</text><text class="node-label question" x="180" y="425" dominant-baseline="central">открытый</text><text class="node-label question" x="180" y="444" dominant-baseline="central">вход?</text></g>
+<g data-node="finish-frame" data-responsibility="Рабочий парсера"><title>Определить место и приз, при возможности сохранить кадр finish · Рабочий парсера</title><rect class="action" x="52" y="576" width="256" height="112" rx="16"/><text class="actor" x="180" y="597" dominant-baseline="central">Рабочий парсера</text><text class="node-label" x="180" y="621.5" dominant-baseline="central">Определить место</text><text class="node-label" x="180" y="641.5" dominant-baseline="central">и приз, при возможности</text><text class="node-label" x="180" y="661.5" dominant-baseline="central">сохранить кадр finish</text></g>
+<g data-node="close" data-responsibility="Модуль хранения парсера"><title>Закрыть вход и пересчитать итог по всем входам игрока · Модуль хранения парсера</title><rect class="action" x="52" y="744" width="256" height="112" rx="16"/><text class="actor" x="180" y="765" dominant-baseline="central">Модуль хранения парсера</text><text class="node-label" x="180" y="789.5" dominant-baseline="central">Закрыть вход</text><text class="node-label" x="180" y="809.5" dominant-baseline="central">и пересчитать итог</text><text class="node-label" x="180" y="829.5" dominant-baseline="central">по всем входам игрока</text></g>
+<g data-node="merge-before-score" data-responsibility="Рабочий парсера"><title>Слияние · Рабочий парсера</title><polygon class="merge" points="180,912 196,928 180,944 164,928"/></g>
+<g data-node="score" data-responsibility="Рабочий парсера"><title>Завершить наблюдение и закрыть окна · Рабочий парсера</title><rect class="action" x="52" y="1000" width="256" height="96" rx="16"/><text class="actor" x="180" y="1023" dominant-baseline="central">Рабочий парсера</text><text class="node-label" x="180" y="1047.5" dominant-baseline="central">Завершить наблюдение</text><text class="node-label" x="180" y="1067.5" dominant-baseline="central">и закрыть окна</text></g>
+<g data-node="e" data-responsibility="Рабочий парсера"><title>Конец · Рабочий парсера</title><circle cx="180" cy="1168" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="180" cy="1168" r="10" fill="#363461"/></g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="832" viewBox="0 0 920 832" role="img" aria-labelledby="title">
+<title id="title">13.2-mode Режим мейкера · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M324 104L166 104Q156 104 156 114L156 264"/><path data-edge="13" data-from="change" data-to="kill" class="flow" d="M324 104L166 104Q156 104 156 114L156 264"><title>выключатель включён</title></path>
+<path class="halo" d="M460 168L460 272"/><path data-edge="14" data-from="change" data-to="paper" class="flow" d="M460 168L460 272"><title>режим PAPER</title></path>
+<path class="halo" d="M596 104L610 104Q620 104 620 114L620 438Q620 448 610 448L476 448"/><path data-edge="15" data-from="change" data-to="now" class="flow" d="M596 104L610 104Q620 104 620 114L620 438Q620 448 610 448L476 448"><title>LIVE или выключатель снят</title></path>
+<path class="halo" d="M562 88L754 88Q764 88 764 98L764 272"/><path data-edge="16" data-from="change" data-to="later" class="flow" d="M562 88L754 88Q764 88 764 98L764 272"><title>остальные настройки таймера и ботов</title></path>
+<path class="halo" d="M156 376L156 438Q156 448 166 448L444 448"/><path data-edge="17" data-from="kill" data-to="now" class="flow" d="M156 376L156 438Q156 448 166 448L444 448"><title>kill → now</title></path>
+<path class="halo" d="M460 464L460 520"/><path data-edge="18" data-from="now" data-to="quote" class="flow" d="M460 464L460 520"><title>now → quote</title></path>
+<path class="halo" d="M460 632L460 688"/><path data-edge="19" data-from="quote" data-to="activity-final-end-1" class="flow" d="M460 632L460 688"><title>quote → activity-final-end-1</title></path>
+<path class="halo" d="M764 368L764 432"/><path data-edge="20" data-from="later" data-to="activity-final-end-3" class="flow" d="M764 368L764 432"><title>later → activity-final-end-3</title></path>
+<path class="halo" d="M460 368L460 432"/><path data-edge="36" data-from="paper" data-to="now" class="flow" d="M460 368L460 432"><title>paper → now</title></path>
+<g data-guard="13"><rect x="60" y="116.1" width="192" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="156" y="127.6" dominant-baseline="central">выключатель включён</text></g>
+<g data-guard="14"><rect x="400" y="206.5" width="120" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="460" y="218" dominant-baseline="central">режим PAPER</text></g>
+<g data-guard="15"><rect x="524" y="192.08" width="192" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="620" y="203.58" dominant-baseline="central">LIVE или выключатель</text><text class="guard condition" x="620" y="220.58" dominant-baseline="central">снят</text></g>
+<g data-guard="16"><rect x="632.2" y="49" width="102" height="78" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="683.2" y="60.5" dominant-baseline="central">остальные</text><text class="guard condition" x="683.2" y="77.5" dominant-baseline="central">настройки</text><text class="guard condition" x="683.2" y="94.5" dominant-baseline="central">таймера</text><text class="guard condition" x="683.2" y="111.5" dominant-baseline="central">и ботов</text></g>
+<g data-node="change" data-responsibility="Сервер маркетов"><title>Как меняется управление? · Сервер маркетов</title><polygon class="decision" points="460,40 596,104 460,168 324,104"/><text class="actor check" x="460" y="83" dominant-baseline="central">Сервер маркетов</text><text class="node-label question" x="460" y="102" dominant-baseline="central">Как меняется</text><text class="node-label question" x="460" y="121" dominant-baseline="central">управление?</text></g>
+<g data-node="kill" data-responsibility="Маркет-мейкер"><title>Снять заявки мейкеров и выдать критическое оповещение · Маркет-мейкер</title><rect class="action" x="28" y="264" width="256" height="112" rx="16"/><text class="actor" x="156" y="285" dominant-baseline="central">Маркет-мейкер</text><text class="node-label" x="156" y="309.5" dominant-baseline="central">Снять заявки</text><text class="node-label" x="156" y="329.5" dominant-baseline="central">мейкеров и выдать</text><text class="node-label" x="156" y="349.5" dominant-baseline="central">критическое оповещение</text></g>
+<g data-node="paper" data-responsibility="Маркет-мейкер"><title>Снять заявки мейкеров для перехода в PAPER · Маркет-мейкер</title><rect class="action" x="332" y="272" width="256" height="96" rx="16"/><text class="actor" x="460" y="295" dominant-baseline="central">Маркет-мейкер</text><text class="node-label" x="460" y="319.5" dominant-baseline="central">Снять заявки мейкеров</text><text class="node-label" x="460" y="339.5" dominant-baseline="central">для перехода в PAPER</text></g>
+<g data-node="now" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="460,432 476,448 460,464 444,448"/></g>
+<g data-node="quote" data-responsibility="Сервер маркетов"><title>Запустить проход мейкера без ожидания таймера (13.1) · Сервер маркетов</title><rect class="call" x="332" y="520" width="256" height="112" rx="16"/><path d="M562 619h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="actor sub" x="460" y="541" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="460" y="565.5" dominant-baseline="central">Запустить проход</text><text class="node-label" x="460" y="585.5" dominant-baseline="central">мейкера без ожидания</text><text class="node-label" x="460" y="605.5" dominant-baseline="central">таймера (13.1)</text></g>
+<g data-node="later" data-responsibility="Сервер маркетов"><title>Применять настройку при следующих проходах · Сервер маркетов</title><rect class="action" x="636" y="272" width="256" height="96" rx="16"/><text class="actor" x="764" y="295" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="764" y="319.5" dominant-baseline="central">Применять настройку</text><text class="node-label" x="764" y="339.5" dominant-baseline="central">при следующих проходах</text></g>
+<g data-node="activity-final-end-1" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="460" cy="704" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="460" cy="704" r="10" fill="#363461"/></g>
+<g data-node="activity-final-end-3" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="764" cy="448" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="764" cy="448" r="10" fill="#363461"/></g>
+</svg>

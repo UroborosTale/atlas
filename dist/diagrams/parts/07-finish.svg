@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="728" viewBox="0 0 312 728" role="img" aria-labelledby="title">
+<title id="title">07-finish Завершение сбора · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M156 72L156 128"/><path data-edge="21" data-from="merge-before-finish" data-to="finish" class="flow" d="M156 72L156 128"><title>merge-before-finish → finish</title></path>
+<path class="halo" d="M156 240L156 296"/><path data-edge="22" data-from="finish" data-to="write-excel" class="flow" d="M156 240L156 296"><title>finish → write-excel</title></path>
+<path class="halo" d="M156 392L156 448"/><path data-edge="26" data-from="write-excel" data-to="close" class="flow" d="M156 392L156 448"><title>write-excel → close</title></path>
+<path class="halo" d="M156 528L156 584"/><path data-edge="27" data-from="close" data-to="activity-final-e-4" class="flow" d="M156 528L156 584"><title>close → activity-final-e-4</title></path>
+<text class="actor" x="156" y="22" dominant-baseline="central"><title>Сбор стеков</title>Вход</text><g data-node="merge-before-finish" data-responsibility="Сборщик стеков"><title>Слияние · Сборщик стеков</title><polygon class="merge" points="156,40 172,56 156,72 140,56"/></g>
+<g data-node="finish" data-responsibility="Сборщик стеков"><title>Остановить обработку очередей и дождаться рабочих и потока записи · Сборщик стеков</title><rect class="action" x="28" y="128" width="256" height="112" rx="16"/><text class="actor" x="156" y="149" dominant-baseline="central">Сборщик стеков</text><text class="node-label" x="156" y="173.5" dominant-baseline="central">Остановить обработку</text><text class="node-label" x="156" y="193.5" dominant-baseline="central">очередей и дождаться</text><text class="node-label" x="156" y="213.5" dominant-baseline="central">рабочих и потока записи</text></g>
+<g data-node="write-excel" data-responsibility="Модуль хранения парсера"><title>Сформировать итоговый файл Excel · Модуль хранения парсера</title><rect class="action" x="28" y="296" width="256" height="96" rx="16"/><text class="actor" x="156" y="319" dominant-baseline="central">Модуль хранения парсера</text><text class="node-label" x="156" y="343.5" dominant-baseline="central">Сформировать</text><text class="node-label" x="156" y="363.5" dominant-baseline="central">итоговый файл Excel</text></g>
+<g data-node="close" data-responsibility="Сборщик стеков"><title>Закрыть базу сборщика · Сборщик стеков</title><rect class="action" x="28" y="448" width="256" height="80" rx="16"/><text class="actor" x="156" y="473" dominant-baseline="central">Сборщик стеков</text><text class="node-label" x="156" y="497.5" dominant-baseline="central">Закрыть базу сборщика</text></g>
+<g data-node="activity-final-e-4" data-responsibility="Сборщик стеков"><title>Конец · Сборщик стеков</title><circle cx="156" cy="600" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="156" cy="600" r="10" fill="#363461"/></g>
+</svg>

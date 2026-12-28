@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="1160" viewBox="0 0 752 1160" role="img" aria-labelledby="title">
+<title id="title">14.2-match Исполнение заявки · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Биржа"><rect x="32" y="16" width="688" height="1112" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Биржа</text></g>
+<path class="halo" d="M376 208L376 264"/><path data-edge="22" data-from="reserve" data-to="match" class="flow" d="M376 208L376 264"><title>reserve → match</title></path>
+<path class="halo" d="M376 360L376 416"/><path data-edge="23" data-from="match" data-to="remain" class="flow" d="M376 360L376 416"><title>match → remain</title></path>
+<path class="halo" d="M256 456L218 456Q208 456 208 466L208 592"/><path data-edge="24" data-from="remain" data-to="book" class="flow" d="M256 456L218 456Q208 456 208 466L208 592"><title>остаток GTC</title></path>
+<path class="halo" d="M496 456L534 456Q544 456 544 466L544 600"/><path data-edge="25" data-from="remain" data-to="drop" class="flow" d="M496 456L534 456Q544 456 544 466L544 600"><title>остаток IOC</title></path>
+<path class="halo" d="M376 496L376 728"/><path data-edge="26" data-from="remain" data-to="m" class="flow" d="M376 496L376 728"><title>исполнена полностью</title></path>
+<path class="halo" d="M336 632L350 632Q360 632 360 642L360 744"/><path data-edge="27" data-from="book" data-to="m" class="flow" d="M336 632L350 632Q360 632 360 642L360 744"><title>book → m</title></path>
+<path class="halo" d="M416 632L402 632Q392 632 392 642L392 744"/><path data-edge="28" data-from="drop" data-to="m" class="flow" d="M416 632L402 632Q392 632 392 642L392 744"><title>drop → m</title></path>
+<path class="halo" d="M376 792L376 848"/><path data-edge="29" data-from="m" data-to="refund" class="flow" d="M376 792L376 848"><title>m → refund</title></path>
+<path class="halo" d="M376 928L376 984"/><path data-edge="30" data-from="refund" data-to="result" class="flow" d="M376 928L376 984"><title>refund → result</title></path>
+<g data-guard="24"><rect x="151" y="510.5" width="114" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="208" y="522" dominant-baseline="central">остаток GTC</text></g>
+<g data-guard="25"><rect x="489.5" y="514.5" width="109" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="544" y="526" dominant-baseline="central">остаток IOC</text></g>
+<g data-guard="26"><rect x="284.5" y="556.74" width="183" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="376" y="568.24" dominant-baseline="central">исполнена полностью</text></g>
+<g data-node="reserve" data-responsibility="Биржа"><title>Зарезервировать активы и зарегистрировать заявку · Биржа</title><rect class="action" x="248" y="112" width="256" height="96" rx="16"/><text class="node-label" x="376" y="138" dominant-baseline="central">Зарезервировать активы</text><text class="node-label" x="376" y="158" dominant-baseline="central">и зарегистрировать</text><text class="node-label" x="376" y="178" dominant-baseline="central">заявку</text></g>
+<g data-node="match" data-responsibility="Биржа"><title>Свести заявки по цене и времени, провести сделки и комиссию · Биржа</title><rect class="action" x="248" y="264" width="256" height="96" rx="16"/><text class="node-label" x="376" y="290" dominant-baseline="central">Свести заявки по цене</text><text class="node-label" x="376" y="310" dominant-baseline="central">и времени, провести</text><text class="node-label" x="376" y="330" dominant-baseline="central">сделки и комиссию</text></g>
+<g data-node="remain" data-responsibility="Биржа"><title>Что делать с остатком? · Биржа</title><polygon class="decision" points="376,416 496,456 376,496 256,456"/><text class="node-label question" x="376" y="444.5" dominant-baseline="central">Что делать</text><text class="node-label question" x="376" y="463.5" dominant-baseline="central">с остатком?</text></g>
+<g data-node="book" data-responsibility="Биржа"><title>Оставить остаток в книге · Биржа</title><rect class="action" x="80" y="592" width="256" height="80" rx="16"/><text class="node-label" x="208" y="620" dominant-baseline="central">Оставить</text><text class="node-label" x="208" y="640" dominant-baseline="central">остаток в книге</text></g>
+<g data-node="drop" data-responsibility="Биржа"><title>Снять остаток заявки · Биржа</title><rect class="action" x="416" y="600" width="256" height="64" rx="16"/><text class="node-label" x="544" y="630" dominant-baseline="central">Снять остаток заявки</text></g>
+<g data-node="m" data-responsibility="Биржа"><title>Слияние · Биржа</title><polygon class="merge" points="376,728 408,760 376,792 344,760"/></g>
+<g data-node="refund" data-responsibility="Биржа"><title>Вернуть излишек резерва · Биржа</title><rect class="action" x="248" y="848" width="256" height="80" rx="16"/><text class="node-label" x="376" y="876" dominant-baseline="central">Вернуть</text><text class="node-label" x="376" y="896" dominant-baseline="central">излишек резерва</text></g>
+<g data-node="result" data-portal="result" data-responsibility="Биржа"><title>Ответ по заявке → Вернуть результат</title><rect class="portal" x="248" y="984" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 1004h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="1002" style="fill:#225ca9" dominant-baseline="central">Ответ по заявке</text><text class="node-label" x="376" y="1025" dominant-baseline="central">Вернуть результат</text></g>
+</svg>

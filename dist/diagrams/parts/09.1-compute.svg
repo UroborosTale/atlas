@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="1032" viewBox="0 0 632 1032" role="img" aria-labelledby="title">
+<title id="title">09.1-compute Пересчёт рейтинга · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M324 72L324 128"/><path data-edge="14" data-from="from" data-to="restore" class="flow" d="M324 72L324 128"><title>from → restore</title></path>
+<path class="halo" d="M324 272L324 328"/><path data-edge="15" data-from="restore" data-to="period-loop" class="flow" d="M324 272L324 328"><title>restore → period-loop</title></path>
+<path class="halo" d="M324 360L324 416"/><path data-edge="16" data-from="period-loop" data-to="period" class="flow" d="M324 360L324 416"><title>period-loop → period</title></path>
+<path class="halo" d="M324 544L324 686Q324 696 314 696L300 696"/><path data-edge="17" data-from="period" data-to="compute" class="flow" d="M324 544L324 686Q324 696 314 696L300 696"><title>да</title></path>
+<path class="halo" d="M476 480L484 480Q492 480 492 488L492 656"/><path data-edge="18" data-from="period" data-to="done" class="flow" d="M476 480L484 480Q492 480 492 488L492 656"><title>нет</title></path>
+<path class="halo" d="M172 752L172 808"/><path data-edge="19" data-from="compute" data-to="write" class="flow" d="M172 752L172 808"><title>compute → write</title></path>
+<path class="halo" d="M156 808L156 778Q156 768 146 768L38 768Q28 768 28 758L28 354Q28 344 38 344L308 344"/><path data-edge="20" data-from="write" data-to="period-loop" class="flow back" d="M156 808L156 778Q156 768 146 768L38 768Q28 768 28 758L28 354Q28 344 38 344L308 344"><title>write → period-loop</title></path>
+<g data-guard="17"><rect x="305" y="606.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="324" y="618" dominant-baseline="central">да</text></g>
+<g data-guard="18"><rect x="469" y="554.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="492" y="566" dominant-baseline="central">нет</text></g>
+<text class="actor" x="324" y="22" dominant-baseline="central"><title>Выбор периодов</title>Возврат</text><g data-node="from" data-responsibility="Модуль рейтинга"><title>Слияние · Модуль рейтинга</title><polygon class="merge" points="324,40 340,56 324,72 308,56"/></g>
+<g data-node="restore" data-responsibility="Модуль рейтинга"><title>Удалить историю с выбранного периода и восстановить состояние до него · Модуль рейтинга</title><rect class="action" x="196" y="128" width="256" height="144" rx="16"/><text class="actor" x="324" y="155" dominant-baseline="central">Модуль рейтинга</text><text class="node-label" x="324" y="179.5" dominant-baseline="central">Удалить историю</text><text class="node-label" x="324" y="199.5" dominant-baseline="central">с выбранного периода</text><text class="node-label" x="324" y="219.5" dominant-baseline="central">и восстановить</text><text class="node-label" x="324" y="239.5" dominant-baseline="central">состояние до него</text></g>
+<g data-node="period-loop" data-responsibility="Модуль рейтинга"><title>Слияние · Модуль рейтинга</title><polygon class="merge" points="324,328 340,344 324,360 308,344"/></g>
+<g data-node="period" data-responsibility="Модуль рейтинга"><title>Остались периоды для пересчёта? · Модуль рейтинга</title><polygon class="decision" points="324,416 476,480 324,544 172,480"/><text class="actor check" x="324" y="459" dominant-baseline="central">Модуль рейтинга</text><text class="node-label question" x="324" y="478" dominant-baseline="central">Остались периоды</text><text class="node-label question" x="324" y="497" dominant-baseline="central">для пересчёта?</text></g>
+<g data-node="compute" data-responsibility="Модель Glicko-2"><title>Рассчитать изменения рейтинга и прогнозы за период · Модель Glicko-2</title><rect class="action" x="44" y="640" width="256" height="112" rx="16"/><text class="actor" x="172" y="661" dominant-baseline="central">Модель Glicko-2</text><text class="node-label" x="172" y="685.5" dominant-baseline="central">Рассчитать</text><text class="node-label" x="172" y="705.5" dominant-baseline="central">изменения рейтинга</text><text class="node-label" x="172" y="725.5" dominant-baseline="central">и прогнозы за период</text></g>
+<g data-node="write" data-responsibility="Модуль рейтинга"><title>Записать историю, наблюдения, прогнозы и сводку периода · Модуль рейтинга</title><rect class="action" x="44" y="808" width="256" height="112" rx="16"/><text class="actor" x="172" y="829" dominant-baseline="central">Модуль рейтинга</text><text class="node-label" x="172" y="853.5" dominant-baseline="central">Записать историю,</text><text class="node-label" x="172" y="873.5" dominant-baseline="central">наблюдения, прогнозы</text><text class="node-label" x="172" y="893.5" dominant-baseline="central">и сводку периода</text></g>
+<g data-node="done" data-portal="report" data-responsibility="Модуль рейтинга"><title>Итоги пересчёта → Проверить варианты</title><rect class="portal" x="348" y="656" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M570 684h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="468" y="682" style="fill:#225ca9" dominant-baseline="central">Итоги пересчёта</text><text class="node-label" x="476" y="705" dominant-baseline="central">Проверить варианты</text></g>
+</svg>

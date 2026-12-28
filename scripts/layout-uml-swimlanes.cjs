@@ -185,6 +185,10 @@ function placeNodes(nodes, wide, compact, arrows, strategy, settings = {}) {
   const aligned = strategy !== 'centered';
   const top = compact ? 1 : LANE_TOP + HEADER;
   const keys = compact ? [''] : [...new Set(nodes.slice().sort((a,b) => a.rank-b.rank || a.order-b.order).map(n => n.role))];
+  if (!compact && settings.laneOrder) {
+    const order = settings.laneOrder.map(id=>nodes.find(n=>n.id===id).role);
+    keys.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  }
   const lanes = keys.map(label => ({ label, ranks: new Map() }));
   const byRole = new Map(lanes.map(lane => [lane.label, lane]));
   for (const n of nodes) {
@@ -577,6 +581,11 @@ function quality(edges, scene) {
 // fits, try the general layout search instead of dropping a guard or edge.
 const reviewed = {
   flow: {
+    '00.2-quotes': {order:'aligned', priority:'direct', wide:1},
+    '08-choose': {order:'aligned', priority:'guards', wide:1},
+    '08-reset': {order:'aligned', priority:'guards', decisionGap:26},
+    '09.2-operation': {order:'aligned', priority:'direct', wide:1},
+    '14.3-command': {order:'centered', priority:'guards', wide:1},
     '00.2': {order:'alternate', priority:'direct'},
     '03.2': {order:'centered', priority:'direct', decisionGap:16},
     '14.3': {order:'centered', priority:'direct', smallMerge:false},
@@ -584,6 +593,12 @@ const reviewed = {
     '19.2': {order:'aligned', priority:'direct', smallMerge:false}
   },
   lanes: {
+    '03.1-search': {order:'aligned', priority:'spread'},
+    '08-screen': {order:'aligned', priority:'direct', wide:2},
+    '08-reset': {order:'aligned', priority:'short', decisionGap:16},
+    '11.1-create': {order:'aligned', priority:'direct', decisionGap:16},
+    '14.3-edit': {order:'centered', priority:'direct', laneOrder:['delete','riskRefresh','m-edits']},
+    '16.1-command': {order:'centered', priority:'direct', laneOrder:['initTimer','cmd','initAdmin','pick','act']},
     '00.1': {order:'aligned', priority:'direct', moveStart:true},
     '00.2': {order:'centered', priority:'direct', smallMerge:true},
     '02.3': {order:'centered', priority:'guards'},
@@ -596,7 +611,7 @@ function chooseLayout(model, responsibilities, compact) {
   if (hint) {
     const nodes = shapeRows(model,responsibilities,compact,hint.smallMerge);
     const arrows = activityRanks(nodes,model.edges);
-    const scene = placeNodes(nodes,0,compact,arrows,hint.order,hint);
+    const scene = placeNodes(nodes,hint.wide || 0,compact,arrows,hint.order,hint);
     if (routeEdges(nodes,arrows,scene,compact,hint.priority) && reserveGuards(nodes,arrows,scene)) {
       return {nodes,arrows,scene};
     }

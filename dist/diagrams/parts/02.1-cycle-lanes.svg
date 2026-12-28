@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="1184" viewBox="0 0 752 1184" role="img" aria-labelledby="title">
+<title id="title">02.1-cycle Рабочий цикл · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Оркестратор фермы"><rect x="32" y="16" width="688" height="1136" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Оркестратор фермы</text></g>
+<path class="halo" d="M376 144L376 200"/><path data-edge="11" data-from="cycle" data-to="stop" class="flow" d="M376 144L376 200"><title>cycle → stop</title></path>
+<path class="halo" d="M376 312L376 446Q376 456 366 456L336 456"/><path data-edge="12" data-from="stop" data-to="clean" class="flow" d="M376 312L376 446Q376 456 366 456L336 456"><title>да</title></path>
+<path class="halo" d="M496 256L534 256Q544 256 544 266L544 408"/><path data-edge="13" data-from="stop" data-to="request" class="flow" d="M496 256L534 256Q544 256 544 266L544 408"><title>нет</title></path>
+<path class="halo" d="M208 504L208 584"/><path data-edge="14" data-from="clean" data-to="activity-final-e-3" class="flow" d="M208 504L208 584"><title>clean → activity-final-e-3</title></path>
+<path class="halo" d="M544 504L544 560"/><path data-edge="15" data-from="request" data-to="tracking" class="flow" d="M544 504L544 560"><title>request → tracking</title></path>
+<path class="halo" d="M544 640L544 736"/><path data-edge="16" data-from="tracking" data-to="health" class="flow" d="M544 640L544 736"><title>да</title></path>
+<path class="halo" d="M424 600L330 600Q320 600 320 610L320 752"/><path data-edge="17" data-from="tracking" data-to="merge-before-snapshot" class="flow" d="M424 600L330 600Q320 600 320 610L320 752"><title>нет</title></path>
+<path class="halo" d="M320 784L320 856"/><path data-edge="22" data-from="merge-before-snapshot" data-to="snapshot" class="flow" d="M320 784L320 856"><title>merge-before-snapshot → snapshot</title></path>
+<path class="halo" d="M376 936L376 992"/><path data-edge="23" data-from="snapshot" data-to="wait" class="flow" d="M376 936L376 992"><title>snapshot → wait</title></path>
+<path class="halo" d="M504 1032L678 1032Q688 1032 688 1022L688 138Q688 128 678 128L392 128"/><path data-edge="24" data-from="wait" data-to="cycle" class="flow back" d="M504 1032L678 1032Q688 1032 688 1022L688 138Q688 128 678 128L392 128"><title>wait → cycle</title></path>
+<g data-guard="12"><rect x="357" y="370.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="376" y="382" dominant-baseline="central">да</text></g>
+<g data-guard="13"><rect x="521" y="318.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="544" y="330" dominant-baseline="central">нет</text></g>
+<g data-guard="16"><rect x="525" y="674.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="544" y="686" dominant-baseline="central">да</text></g>
+<g data-guard="17"><rect x="297" y="613" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="320" y="624.5" dominant-baseline="central">нет</text></g>
+<g data-node="cycle" data-responsibility="Оркестратор фермы"><title>Слияние · Оркестратор фермы</title><polygon class="merge" points="376,112 392,128 376,144 360,128"/></g>
+<g data-node="stop" data-responsibility="Оркестратор фермы"><title>Получена команда остановки? · Оркестратор фермы</title><polygon class="decision" points="376,200 496,256 376,312 256,256"/><text class="node-label question" x="376" y="235" dominant-baseline="central">Получена</text><text class="node-label question" x="376" y="254" dominant-baseline="central">команда</text><text class="node-label question" x="376" y="273" dominant-baseline="central">остановки?</text></g>
+<g data-node="clean" data-responsibility="Оркестратор фермы"><title>Остановить бота и рабочих, закрыть ресурсы по настройкам · Оркестратор фермы</title><rect class="action" x="80" y="408" width="256" height="96" rx="16"/><text class="node-label" x="208" y="434" dominant-baseline="central">Остановить бота</text><text class="node-label" x="208" y="454" dominant-baseline="central">и рабочих, закрыть</text><text class="node-label" x="208" y="474" dominant-baseline="central">ресурсы по настройкам</text></g>
+<g data-node="request" data-responsibility="Оркестратор фермы"><title>Проверить флаг перезапуска рабочих и перечитать список ников · Оркестратор фермы</title><rect class="action" x="416" y="408" width="256" height="96" rx="16"/><text class="node-label" x="544" y="434" dominant-baseline="central">Проверить флаг</text><text class="node-label" x="544" y="454" dominant-baseline="central">перезапуска рабочих и</text><text class="node-label" x="544" y="474" dominant-baseline="central">перечитать список ников</text></g>
+<g data-node="wait" data-responsibility="Оркестратор фермы"><title>Дождаться следующего цикла · Оркестратор фермы</title><rect class="action" x="248" y="992" width="256" height="80" rx="16"/><text class="node-label" x="376" y="1020" dominant-baseline="central">Дождаться</text><text class="node-label" x="376" y="1040" dominant-baseline="central">следующего цикла</text></g>
+<g data-node="activity-final-e-3" data-responsibility="Оркестратор фермы"><title>Конец · Оркестратор фермы</title><circle cx="208" cy="600" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="208" cy="600" r="10" fill="#363461"/></g>
+<g data-node="tracking" data-responsibility="Оркестратор фермы"><title>Слежение включено? · Оркестратор фермы</title><polygon class="decision" points="544,560 664,600 544,640 424,600"/><text class="node-label question" x="544" y="588.5" dominant-baseline="central">Слежение</text><text class="node-label question" x="544" y="607.5" dominant-baseline="central">включено?</text></g>
+<g data-node="merge-before-snapshot" data-responsibility="Оркестратор фермы"><title>Слияние · Оркестратор фермы</title><polygon class="merge" points="320,752 336,768 320,784 304,768"/></g>
+<g data-node="snapshot" data-responsibility="Оркестратор фермы"><title>Опубликовать текущее состояние фермы · Оркестратор фермы</title><rect class="action" x="248" y="856" width="256" height="80" rx="16"/><text class="node-label" x="376" y="884" dominant-baseline="central">Опубликовать текущее</text><text class="node-label" x="376" y="904" dominant-baseline="central">состояние фермы</text></g>
+<g data-node="health" data-portal="assign" data-responsibility="Оркестратор фермы"><title>Назначение ников → Проверить клиентов</title><rect class="portal" x="416" y="736" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M638 756h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="536" y="754" style="fill:#225ca9" dominant-baseline="central">Назначение ников</text><text class="node-label" x="544" y="777" dominant-baseline="central">Проверить клиентов</text></g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="1376" viewBox="0 0 896 1376" role="img" aria-labelledby="title">
+<title id="title">11.1-result Открытие и итоги · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Сервер маркетов"><rect x="32" y="16" width="352" height="1328" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<g data-lane="Интерфейс маркетов"><rect x="384" y="16" width="352" height="1328" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="560" y="46" dominant-baseline="central">Интерфейс маркетов</text></g>
+<g data-lane="Управление потоком"><rect x="736" y="16" width="128" height="1328" fill="#fcfcff" stroke="#dfe2f1"/><rect x="736" y="16" width="128" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="800" y="36.5" dominant-baseline="central">Управление</text><text class="lane-label" x="800" y="55.5" dominant-baseline="central">потоком</text></g>
+<path class="halo" d="M208 400L208 456"/><path data-edge="25" data-from="open" data-to="reprice" class="flow" d="M208 400L208 456"><title>open → reprice</title></path>
+<path class="halo" d="M208 536L208 592"/><path data-edge="26" data-from="reprice" data-to="merge-before-closed" class="flow" d="M208 536L208 592"><title>reprice → merge-before-closed</title></path>
+<path class="halo" d="M208 760L208 856"/><path data-edge="27" data-from="closed" data-to="resolve" class="flow" d="M208 760L208 856"><title>да</title></path>
+<path class="halo" d="M688 1128L790 1128Q800 1128 800 1138L800 1232"/><path data-edge="28" data-from="report" data-to="end" class="flow" d="M688 1128L790 1128Q800 1128 800 1138L800 1232"><title>report → end</title></path>
+<path class="halo" d="M328 720L590 720Q600 720 600 730L600 998Q600 1008 590 1008L576 1008"/><path data-edge="33" data-from="closed" data-to="out" class="flow" d="M328 720L590 720Q600 720 600 730L600 998Q600 1008 590 1008L576 1008"><title>нет</title></path>
+<path class="halo" d="M336 896L550 896Q560 896 560 906L560 992"/><path data-edge="34" data-from="resolve" data-to="out" class="flow" d="M336 896L550 896Q560 896 560 906L560 992"><title>resolve → out</title></path>
+<path class="halo" d="M560 1024L560 1080"/><path data-edge="35" data-from="out" data-to="report" class="flow" d="M560 1024L560 1080"><title>out → report</title></path>
+<path class="halo" d="M208 208L208 304"/><path data-edge="42" data-from="ready_open" data-to="open" class="flow" d="M208 208L208 304"><title>да</title></path>
+<path class="halo" d="M328 160L342 160Q352 160 352 170L352 598Q352 608 342 608L224 608"/><path data-edge="43" data-from="ready_open" data-to="merge-before-closed" class="flow" d="M328 160L342 160Q352 160 352 170L352 598Q352 608 342 608L224 608"><title>нет</title></path>
+<path class="halo" d="M208 624L208 680"/><path data-edge="44" data-from="merge-before-closed" data-to="closed" class="flow" d="M208 624L208 680"><title>merge-before-closed → closed</title></path>
+<g data-guard="27"><rect x="189" y="794.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="208" y="806" dominant-baseline="central">да</text></g>
+<g data-guard="33"><rect x="427.4" y="706.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="450.4" y="718" dominant-baseline="central">нет</text></g>
+<g data-guard="42"><rect x="189" y="242.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="208" y="254" dominant-baseline="central">да</text></g>
+<g data-guard="43"><rect x="329" y="254.02" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="352" y="265.52" dominant-baseline="central">нет</text></g>
+<g data-node="ready_open" data-responsibility="Сервер маркетов"><title>Созданы новые рынки? · Сервер маркетов</title><polygon class="decision" points="208,112 328,160 208,208 88,160"/><text class="node-label question" x="208" y="148.5" dominant-baseline="central">Созданы</text><text class="node-label question" x="208" y="167.5" dominant-baseline="central">новые рынки?</text></g>
+<g data-node="open" data-responsibility="Сервер маркетов"><title>Открыть созданные рынки и записать запуск в аудит · Сервер маркетов</title><rect class="call" x="80" y="304" width="256" height="96" rx="16"/><path d="M310 387h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="208" y="330" dominant-baseline="central">Открыть созданные</text><text class="node-label" x="208" y="350" dominant-baseline="central">рынки и записать</text><text class="node-label" x="208" y="370" dominant-baseline="central">запуск в аудит</text></g>
+<g data-node="reprice" data-responsibility="Сервер маркетов"><title>Обновить модель и котировки (12.1, 13.1) · Сервер маркетов</title><rect class="call" x="80" y="456" width="256" height="80" rx="16"/><path d="M310 523h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="208" y="484" dominant-baseline="central">Обновить модель</text><text class="node-label" x="208" y="504" dominant-baseline="central">и котировки (12.1, 13.1)</text></g>
+<g data-node="merge-before-closed" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="208,592 224,608 208,624 192,608"/></g>
+<g data-node="closed" data-responsibility="Сервер маркетов"><title>Турнир завершён? · Сервер маркетов</title><polygon class="decision" points="208,680 328,720 208,760 88,720"/><text class="node-label question" x="208" y="708.5" dominant-baseline="central">Турнир</text><text class="node-label question" x="208" y="727.5" dominant-baseline="central">завершён?</text></g>
+<g data-node="resolve" data-responsibility="Сервер маркетов"><title>Подготовить предложение расчёта 14 · Сервер маркетов</title><rect class="call" x="80" y="856" width="256" height="80" rx="16"/><path d="M310 923h14m-7-5v10m-7-5v5m14-5v5" fill="none" stroke="#188472" stroke-width="1.7" stroke-linecap="round"/><text class="node-label" x="208" y="884" dominant-baseline="central">Подготовить</text><text class="node-label" x="208" y="904" dominant-baseline="central">предложение расчёта 14</text></g>
+<g data-node="out" data-responsibility="Интерфейс маркетов"><title>Слияние · Интерфейс маркетов</title><polygon class="merge" points="560,992 576,1008 560,1024 544,1008"/></g>
+<g data-node="report" data-responsibility="Интерфейс маркетов"><title>Показать число созданных рынков, пропуски и ошибки · Интерфейс маркетов</title><rect class="action" x="432" y="1080" width="256" height="96" rx="16"/><text class="node-label" x="560" y="1106" dominant-baseline="central">Показать число</text><text class="node-label" x="560" y="1126" dominant-baseline="central">созданных рынков,</text><text class="node-label" x="560" y="1146" dominant-baseline="central">пропуски и ошибки</text></g>
+<g data-node="end" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="800" cy="1248" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="800" cy="1248" r="10" fill="#363461"/></g>
+</svg>

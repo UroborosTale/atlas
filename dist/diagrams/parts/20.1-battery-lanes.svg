@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1248" height="1072" viewBox="0 0 1248 1072" role="img" aria-labelledby="title">
+<title id="title">20.1-battery Серия прогонов · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Модуль данных стресс-теста"><rect x="32" y="16" width="352" height="1024" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Модуль данных стресс-теста</text></g>
+<g data-lane="Управление потоком"><rect x="384" y="16" width="128" height="1024" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="128" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="448" y="36.5" dominant-baseline="central">Управление</text><text class="lane-label" x="448" y="55.5" dominant-baseline="central">потоком</text></g>
+<g data-lane="CLI стресс-теста"><rect x="512" y="16" width="352" height="1024" fill="#fcfcff" stroke="#dfe2f1"/><rect x="512" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="688" y="46" dominant-baseline="central">CLI стресс-теста</text></g>
+<g data-lane="Модуль серийных прогонов"><rect x="864" y="16" width="352" height="1024" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="864" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="1040" y="46" dominant-baseline="central">Модуль серийных прогонов</text></g>
+<path class="halo" d="M336 152L678 152Q688 152 688 162L688 248"/><path data-edge="15" data-from="r" data-to="d3" class="flow" d="M336 152L678 152Q688 152 688 162L688 248"><title>r → d3</title></path>
+<path class="halo" d="M808 296L1030 296Q1040 296 1040 306L1040 440"/><path data-edge="16" data-from="d3" data-to="f" class="flow" d="M808 296L1030 296Q1040 296 1040 306L1040 440"><title>да</title></path>
+<path class="halo" d="M688 344L688 456"/><path data-edge="17" data-from="d3" data-to="cal" class="flow" d="M688 344L688 456"><title>нет, calib</title></path>
+<path class="halo" d="M560 496L458 496Q448 496 448 506L448 640"/><path data-edge="18" data-from="cal" data-to="m3" class="flow" d="M560 496L458 496Q448 496 448 506L448 640"><title>cal → m3</title></path>
+<path class="halo" d="M1040 552L1040 608"/><path data-edge="19" data-from="f" data-to="g" class="flow" d="M1040 552L1040 608"><title>f → g</title></path>
+<path class="halo" d="M1040 704L1040 790Q1040 800 1030 800L816 800"/><path data-edge="20" data-from="g" data-to="h" class="flow" d="M1040 704L1040 790Q1040 800 1030 800L816 800"><title>g → h</title></path>
+<path class="halo" d="M688 840L688 896"/><path data-edge="21" data-from="h" data-to="m2" class="flow" d="M688 840L688 896"><title>h → m2</title></path>
+<path class="halo" d="M448 672L448 784"/><path data-edge="30" data-from="m3" data-to="z" class="flow" d="M448 672L448 784"><title>m3 → z</title></path>
+<g data-guard="16"><rect x="905" y="282.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="924" y="294" dominant-baseline="central">да</text></g>
+<g data-guard="17"><rect x="642.5" y="386.5" width="91" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="688" y="398" dominant-baseline="central">нет, calib</text></g>
+<g data-node="r" data-responsibility="Модуль данных стресс-теста"><title>Загрузить или обновить кеш повторов турниров · Модуль данных стресс-теста</title><rect class="action" x="80" y="112" width="256" height="80" rx="16"/><text class="node-label" x="208" y="140" dominant-baseline="central">Загрузить или обновить</text><text class="node-label" x="208" y="160" dominant-baseline="central">кеш повторов турниров</text></g>
+<g data-node="d3" data-responsibility="CLI стресс-теста"><title>Выбрана команда battery? · CLI стресс-теста</title><polygon class="decision" points="688,248 808,296 688,344 568,296"/><text class="node-label question" x="688" y="275" dominant-baseline="central">Выбрана</text><text class="node-label question" x="688" y="294" dominant-baseline="central">команда</text><text class="node-label question" x="688" y="313" dominant-baseline="central">battery?</text></g>
+<g data-node="cal" data-responsibility="CLI стресс-теста"><title>Вывести сводку калибровки · CLI стресс-теста</title><rect class="action" x="560" y="456" width="256" height="80" rx="16"/><text class="node-label" x="688" y="484" dominant-baseline="central">Вывести сводку</text><text class="node-label" x="688" y="504" dominant-baseline="central">калибровки</text></g>
+<g data-node="f" data-responsibility="Модуль серийных прогонов"><title>Запустить серию синтетических и доступных исторических прогонов · Модуль серийных прогонов</title><rect class="action" x="912" y="440" width="256" height="112" rx="16"/><text class="node-label" x="1040" y="464" dominant-baseline="central">Запустить серию</text><text class="node-label" x="1040" y="484" dominant-baseline="central">синтетических</text><text class="node-label" x="1040" y="504" dominant-baseline="central">и доступных</text><text class="node-label" x="1040" y="524" dominant-baseline="central">исторических прогонов</text></g>
+<g data-node="g" data-responsibility="Модуль серийных прогонов"><title>Найти и перепроверить сценарии повышенного риска · Модуль серийных прогонов</title><rect class="action" x="912" y="608" width="256" height="96" rx="16"/><text class="node-label" x="1040" y="634" dominant-baseline="central">Найти и перепроверить</text><text class="node-label" x="1040" y="654" dominant-baseline="central">сценарии</text><text class="node-label" x="1040" y="674" dominant-baseline="central">повышенного риска</text></g>
+<g data-node="h" data-responsibility="CLI стресс-теста"><title>Сохранить DIR/raw.json.gz · CLI стресс-теста</title><rect class="action" x="560" y="760" width="256" height="80" rx="16"/><text class="node-label" x="688" y="788" dominant-baseline="central">Сохранить</text><text class="node-label" x="688" y="808" dominant-baseline="central">DIR/raw.json.gz</text></g>
+<g data-node="m3" data-responsibility="Управление потоком"><title>Слияние · Управление потоком</title><polygon class="merge" points="448,640 464,656 448,672 432,656"/></g>
+<g data-node="z" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="448" cy="800" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="448" cy="800" r="10" fill="#363461"/></g>
+<g data-node="m2" data-portal="report" data-responsibility="CLI стресс-теста"><title>Выпуск отчётов → Сформировать отчёты</title><rect class="portal" x="560" y="896" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M782 916h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="680" y="914" style="fill:#225ca9" dominant-baseline="central">Выпуск отчётов</text><text class="node-label" x="688" y="937" dominant-baseline="central">Сформировать отчёты</text></g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="976" viewBox="0 0 752 976" role="img" aria-labelledby="title">
+<title id="title">09.1-inputs Подготовка данных · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Модуль рейтинга"><rect x="32" y="16" width="688" height="928" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Модуль рейтинга</text></g>
+<path class="halo" d="M376 144L376 200"/><path data-edge="0" data-from="s" data-to="validate" class="flow" d="M376 144L376 200"><title>s → validate</title></path>
+<path class="halo" d="M376 280L376 336"/><path data-edge="1" data-from="validate" data-to="valid" class="flow" d="M376 280L376 336"><title>validate → valid</title></path>
+<path class="halo" d="M376 416L376 550Q376 560 386 560L416 560"/><path data-edge="2" data-from="valid" data-to="read" class="flow" d="M376 416L376 550Q376 560 386 560L416 560"><title>да</title></path>
+<path class="halo" d="M256 376L218 376Q208 376 208 386L208 512"/><path data-edge="3" data-from="valid" data-to="error" class="flow" d="M256 376L218 376Q208 376 208 386L208 512"><title>нет</title></path>
+<path class="halo" d="M208 608L208 688"/><path data-edge="4" data-from="error" data-to="end" class="flow" d="M208 608L208 688"><title>error → end</title></path>
+<path class="halo" d="M544 600L544 664"/><path data-edge="5" data-from="read" data-to="refs" class="flow" d="M544 600L544 664"><title>read → refs</title></path>
+<path class="halo" d="M544 744L544 822Q544 832 534 832L504 832"/><path data-edge="6" data-from="refs" data-to="loop" class="flow" d="M544 744L544 822Q544 832 534 832L504 832"><title>refs → loop</title></path>
+<g data-guard="2"><rect x="357" y="474.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="376" y="486" dominant-baseline="central">да</text></g>
+<g data-guard="3"><rect x="185" y="430.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="208" y="442" dominant-baseline="central">нет</text></g>
+<g data-node="s" data-responsibility="Модуль рейтинга"><title>Начало · Модуль рейтинга</title><circle cx="376" cy="128" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="validate" data-responsibility="Модуль рейтинга"><title>Загрузить и проверить параметры · Модуль рейтинга</title><rect class="action" x="248" y="200" width="256" height="80" rx="16"/><text class="node-label" x="376" y="228" dominant-baseline="central">Загрузить и проверить</text><text class="node-label" x="376" y="248" dominant-baseline="central">параметры</text></g>
+<g data-node="valid" data-responsibility="Модуль рейтинга"><title>Параметры корректны? · Модуль рейтинга</title><polygon class="decision" points="376,336 496,376 376,416 256,376"/><text class="node-label question" x="376" y="364.5" dominant-baseline="central">Параметры</text><text class="node-label question" x="376" y="383.5" dominant-baseline="central">корректны?</text></g>
+<g data-node="error" data-responsibility="Модуль рейтинга"><title>Прервать расчёт и передать ошибки параметров · Модуль рейтинга</title><rect class="action" x="80" y="512" width="256" height="96" rx="16"/><text class="node-label" x="208" y="538" dominant-baseline="central">Прервать расчёт</text><text class="node-label" x="208" y="558" dominant-baseline="central">и передать ошибки</text><text class="node-label" x="208" y="578" dominant-baseline="central">параметров</text></g>
+<g data-node="read" data-responsibility="Модуль рейтинга"><title>Загрузить игроков, турниры и итоги · Модуль рейтинга</title><rect class="action" x="416" y="520" width="256" height="80" rx="16"/><text class="node-label" x="544" y="548" dominant-baseline="central">Загрузить игроков,</text><text class="node-label" x="544" y="568" dominant-baseline="central">турниры и итоги</text></g>
+<g data-node="refs" data-responsibility="Модуль рейтинга"><title>Обновить справочники рейтинга · Модуль рейтинга</title><rect class="action" x="416" y="664" width="256" height="80" rx="16"/><text class="node-label" x="544" y="692" dominant-baseline="central">Обновить</text><text class="node-label" x="544" y="712" dominant-baseline="central">справочники рейтинга</text></g>
+<g data-node="end" data-responsibility="Модуль рейтинга"><title>Конец · Модуль рейтинга</title><circle cx="208" cy="704" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="208" cy="704" r="10" fill="#363461"/></g>
+<g data-node="loop" data-portal="changes" data-responsibility="Модуль рейтинга"><title>Выбор периодов → Выбрать периоды</title><rect class="portal" x="248" y="800" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 820h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="818" style="fill:#225ca9" dominant-baseline="central">Выбор периодов</text><text class="node-label" x="376" y="841" dominant-baseline="central">Выбрать периоды</text></g>
+</svg>

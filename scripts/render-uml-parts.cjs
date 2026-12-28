@@ -48,6 +48,16 @@ function entryLabel(node, incoming, isReturn, edges) {
 // Break ties in the horizontal ordering of siblings. Keep the SVG itself in
 // catalogue order so both modes have identical block and transition IDs.
 const orderHints = {
+  '01.1-events':['wait','event'],
+  '01.1-events-lanes':['wait','event'],
+  '09.1-changes-lanes':['loop','skip'],
+  '10.1-connection-lanes':['s','connected'],
+  '14.2-source':['s','botOrder'],
+  '00.3-halt':['paper','cancel'],
+  '02.2-state':['off','recover'],
+  '02.2-startup':['ok','pending'],
+  '06-tournaments-lanes':['commit','save-tour'],
+  '07-cycle-lanes':['cycle','collect'],
   '03.2-watch': ['record-tour','merge-before-shared'],
   '03.2-window-lanes': ['record-tour','fail'],
   '04.1-command': ['manage','one'],
@@ -67,6 +77,17 @@ function place(sub, lanes, compact) {
     exit.points = [{x:cancel.x,y},{x,y},{x,y:turn},{x:port,y:turn},{x:port,y:merge.y+merge.h/4}];
     return box;
   }
+  if (compact && sub.id === '18.1-roles') {
+    // At the common finish, route the nearer branch to the top of the
+    // diamond and the outer one to its right edge.
+    const box = layout(sub, lanes, compact);
+    const path = id => box.edges.find(e=>e.from===id && e.to==='m2').points;
+    const worker = path('k'), idle = path('idle');
+    const side = worker.at(-1), top = idle.at(-1), turn = idle[1].y;
+    worker.splice(2,worker.length-2,{x:worker[1].x,y:turn},{x:top.x,y:turn},top);
+    idle.splice(1,idle.length-1,{x:idle[0].x,y:side.y},side);
+    return box;
+  }
   if (!hint) return layout(sub, lanes, compact);
   const nodes = sub.nodes.slice();
   const [a,b] = hint.map(id=>nodes.findIndex(([key])=>key===id));
@@ -80,7 +101,7 @@ function place(sub, lanes, compact) {
 // Each transition belongs to the part containing its source, including
 // transitions that leave the part. Keep the parent indices for the reader.
 function fragment(model, part, owner, roles, labels) {
-  const local = new Set(part.ids);
+  const local = new Set(part.visible);
   const nodes = model.nodes.filter(([id]) => local.has(id));
   const edges = [], edgeIds = [];
   const portals = new Map(), lanes = new Map(roles);

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="712" viewBox="0 0 1000 712" role="img" aria-labelledby="title">
+<title id="title">10.2-response Ответ сервера · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M500 40L500 32Q500 24 492 24L166 24Q156 24 156 34L156 280"/><path data-edge="26" data-from="result" data-to="ok" class="flow" d="M500 40L500 32Q500 24 492 24L166 24Q156 24 156 34L156 280"><title>успех</title></path>
+<path class="halo" d="M500 168L500 230Q500 240 510 240L530 240Q540 240 540 250L540 264"/><path data-edge="27" data-from="result" data-to="wrong" class="flow" d="M500 168L500 230Q500 240 510 240L530 240Q540 240 540 250L540 264"><title>ошибка бизнес-правила</title></path>
+<path class="halo" d="M636 104L834 104Q844 104 844 114L844 272"/><path data-edge="28" data-from="result" data-to="error" class="flow" d="M636 104L834 104Q844 104 844 114L844 272"><title>внутренний сбой</title></path>
+<path class="halo" d="M156 360L156 574Q156 584 166 584L268 584"/><path data-edge="29" data-from="ok" data-to="activity-final-end-5" class="flow" d="M156 360L156 574Q156 584 166 584L268 584"><title>ok → activity-final-end-5</title></path>
+<path class="halo" d="M540 376L540 456"/><path data-edge="30" data-from="wrong" data-to="activity-final-end-6" class="flow" d="M540 376L540 456"><title>wrong → activity-final-end-6</title></path>
+<path class="halo" d="M844 368L844 456"/><path data-edge="31" data-from="error" data-to="activity-final-end-7" class="flow" d="M844 368L844 456"><title>error → activity-final-end-7</title></path>
+<path class="halo" d="M364 104L356 104Q348 104 348 112L348 304"/><path data-edge="39" data-from="result" data-to="merge-before-notfound" class="flow" d="M364 104L356 104Q348 104 348 112L348 304"><title>маршрут или файл не найден</title></path>
+<path class="halo" d="M348 336L348 432"/><path data-edge="40" data-from="merge-before-notfound" data-to="notfound" class="flow" d="M348 336L348 432"><title>merge-before-notfound → notfound</title></path>
+<path class="halo" d="M348 512L348 534Q348 544 338 544L294 544Q284 544 284 554L284 568"/><path data-edge="41" data-from="notfound" data-to="activity-final-end-5" class="flow" d="M348 512L348 534Q348 544 338 544L294 544Q284 544 284 554L284 568"><title>notfound → activity-final-end-5</title></path>
+<g data-guard="26"><rect x="286.18" y="14" width="63" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="317.68" y="25.5" dominant-baseline="central">успех</text></g>
+<g data-guard="27"><rect x="430" y="182" width="140" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="500" y="193.5" dominant-baseline="central">ошибка</text><text class="guard condition" x="500" y="210.5" dominant-baseline="central">бизнес-правила</text></g>
+<g data-guard="28"><rect x="667.5" y="90.5" width="145" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="740" y="102" dominant-baseline="central">внутренний сбой</text></g>
+<g data-guard="39"><rect x="271" y="182" width="154" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="348" y="193.5" dominant-baseline="central">маршрут или файл</text><text class="guard condition" x="348" y="210.5" dominant-baseline="central">не найден</text></g>
+<g data-node="result" data-responsibility="Сервер маркетов"><title>Каков результат операции? · Сервер маркетов</title><polygon class="decision" points="500,40 636,104 500,168 364,104"/><text class="actor check" x="500" y="83" dominant-baseline="central">Сервер маркетов</text><text class="node-label question" x="500" y="102" dominant-baseline="central">Каков результат</text><text class="node-label question" x="500" y="121" dominant-baseline="central">операции?</text></g>
+<g data-node="ok" data-responsibility="Сервер маркетов"><title>Вернуть данные или файл · Сервер маркетов</title><rect class="action" x="28" y="280" width="256" height="80" rx="16"/><text class="actor" x="156" y="305" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="156" y="329.5" dominant-baseline="central">Вернуть данные или файл</text></g>
+<g data-node="merge-before-notfound" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="348,304 364,320 348,336 332,320"/></g>
+<g data-node="notfound" data-responsibility="Сервер маркетов"><title>Вернуть 404 · Сервер маркетов</title><rect class="action" x="220" y="432" width="256" height="80" rx="16"/><text class="actor" x="348" y="457" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="348" y="481.5" dominant-baseline="central">Вернуть 404</text></g>
+<g data-node="wrong" data-responsibility="Сервер маркетов"><title>Вернуть 400 с причиной ошибки запроса или бизнес-правила · Сервер маркетов</title><rect class="action" x="412" y="264" width="256" height="112" rx="16"/><text class="actor" x="540" y="285" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="540" y="309.5" dominant-baseline="central">Вернуть 400 с причиной</text><text class="node-label" x="540" y="329.5" dominant-baseline="central">ошибки запроса</text><text class="node-label" x="540" y="349.5" dominant-baseline="central">или бизнес-правила</text></g>
+<g data-node="error" data-responsibility="Сервер маркетов"><title>Вернуть 500 со сведениями об ошибке · Сервер маркетов</title><rect class="action" x="716" y="272" width="256" height="96" rx="16"/><text class="actor" x="844" y="295" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="844" y="319.5" dominant-baseline="central">Вернуть 500 со</text><text class="node-label" x="844" y="339.5" dominant-baseline="central">сведениями об ошибке</text></g>
+<g data-node="activity-final-end-5" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="284" cy="584" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="284" cy="584" r="10" fill="#363461"/></g>
+<g data-node="activity-final-end-6" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="540" cy="472" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="540" cy="472" r="10" fill="#363461"/></g>
+<g data-node="activity-final-end-7" data-responsibility="Сервер маркетов"><title>Конец · Сервер маркетов</title><circle cx="844" cy="472" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="844" cy="472" r="10" fill="#363461"/></g>
+</svg>

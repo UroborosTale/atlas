@@ -333,6 +333,6 @@
 
   window.ATLAS_DATA = {
     sections, processes, models, routes, relations, sectionRelations, routeTransitions, sectionRoutes,
-    version: {id: '3.4', date: '2026-12-15', description: 'Обзорные схемы и подпроцессы для моделей 02.3, 03.2, 04.1 и 14.5'}
+    version: {id: '3.5', date: '2026-12-28', description: 'Интерактивные обзоры для 41 модели и 165 подпроцессов в двух видах'}
   };
 }());

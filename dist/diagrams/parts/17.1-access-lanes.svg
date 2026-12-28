@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="1088" viewBox="0 0 752 1088" role="img" aria-labelledby="title">
+<title id="title">17.1-access Доступ и лимиты · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="API маркетов"><rect x="32" y="16" width="688" height="1040" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">API маркетов</text></g>
+<path class="halo" d="M376 208L376 304"/><path data-edge="11" data-from="private" data-to="active" class="flow" d="M376 208L376 304"><title>да</title></path>
+<path class="halo" d="M496 160L518 160Q528 160 528 170L528 518Q528 528 518 528L504 528"/><path data-edge="12" data-from="private" data-to="m" class="flow" d="M496 160L518 160Q528 160 528 170L528 518Q528 528 518 528L504 528"><title>нет</title></path>
+<path class="halo" d="M376 400L376 470Q376 480 386 480L478 480Q488 480 488 490L488 512"/><path data-edge="13" data-from="active" data-to="m" class="flow" d="M376 400L376 470Q376 480 386 480L478 480Q488 480 488 490L488 512"><title>да</title></path>
+<path class="halo" d="M360 393.6L360 462Q360 472 350 472L274 472Q264 472 264 482L264 496"/><path data-edge="14" data-from="active" data-to="auth" class="flow" d="M360 393.6L360 462Q360 472 350 472L274 472Q264 472 264 482L264 496"><title>нет</title></path>
+<path class="halo" d="M264 560L264 656"/><path data-edge="15" data-from="auth" data-to="ea" class="flow" d="M264 560L264 656"><title>auth → ea</title></path>
+<path class="halo" d="M488 544L488 616"/><path data-edge="16" data-from="m" data-to="limit" class="flow" d="M488 544L488 616"><title>m → limit</title></path>
+<path class="halo" d="M472 720.53L472 790Q472 800 462 800L218 800Q208 800 208 810L208 824"/><path data-edge="17" data-from="limit" data-to="rate" class="flow" d="M472 720.53L472 790Q472 800 462 800L218 800Q208 800 208 810L208 824"><title>да</title></path>
+<path class="halo" d="M336 856L366 856Q376 856 376 866L376 944"/><path data-edge="18" data-from="rate" data-to="er" class="flow" d="M336 856L366 856Q376 856 376 866L376 944"><title>rate → er</title></path>
+<path class="halo" d="M488 728L488 824"/><path data-edge="19" data-from="limit" data-to="route" class="flow" d="M488 728L488 824"><title>нет</title></path>
+<g data-guard="11"><rect x="357" y="242.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="376" y="254" dominant-baseline="central">да</text></g>
+<g data-guard="12"><rect x="505" y="234.82" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="528" y="246.32" dominant-baseline="central">нет</text></g>
+<g data-guard="13"><rect x="407.4" y="466.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="426.4" y="478" dominant-baseline="central">да</text></g>
+<g data-guard="14"><rect x="289" y="458.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="312" y="470" dominant-baseline="central">нет</text></g>
+<g data-guard="17"><rect x="410.76" y="786.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="429.76" y="798" dominant-baseline="central">да</text></g>
+<g data-guard="19"><rect x="475.35" y="762.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="498.35" y="774" dominant-baseline="central">нет</text></g>
+<g data-node="private" data-responsibility="API маркетов"><title>Для операции нужен ключ? · API маркетов</title><polygon class="decision" points="376,112 496,160 376,208 256,160"/><text class="node-label question" x="376" y="148.5" dominant-baseline="central">Для операции</text><text class="node-label question" x="376" y="167.5" dominant-baseline="central">нужен ключ?</text></g>
+<g data-node="active" data-responsibility="API маркетов"><title>Ключ действующий? · API маркетов</title><polygon class="decision" points="376,304 496,352 376,400 256,352"/><text class="node-label question" x="376" y="340.5" dominant-baseline="central">Ключ</text><text class="node-label question" x="376" y="359.5" dominant-baseline="central">действующий?</text></g>
+<g data-node="auth" data-responsibility="API маркетов"><title>Вернуть 401 · API маркетов</title><rect class="action" x="136" y="496" width="256" height="64" rx="16"/><text class="node-label" x="264" y="526" dominant-baseline="central">Вернуть 401</text></g>
+<g data-node="ea" data-responsibility="API маркетов"><title>Конец · API маркетов</title><circle cx="264" cy="672" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="264" cy="672" r="10" fill="#363461"/></g>
+<g data-node="m" data-responsibility="API маркетов"><title>Слияние · API маркетов</title><polygon class="merge" points="488,512 504,528 488,544 472,528"/></g>
+<g data-node="limit" data-responsibility="API маркетов"><title>Превышен лимит запросов? · API маркетов</title><polygon class="decision" points="488,616 608,672 488,728 368,672"/><text class="node-label question" x="488" y="651" dominant-baseline="central">Превышен</text><text class="node-label question" x="488" y="670" dominant-baseline="central">лимит</text><text class="node-label question" x="488" y="689" dominant-baseline="central">запросов?</text></g>
+<g data-node="rate" data-responsibility="API маркетов"><title>Вернуть 429 · API маркетов</title><rect class="action" x="80" y="824" width="256" height="64" rx="16"/><text class="node-label" x="208" y="854" dominant-baseline="central">Вернуть 429</text></g>
+<g data-node="er" data-responsibility="API маркетов"><title>Конец · API маркетов</title><circle cx="376" cy="960" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="376" cy="960" r="10" fill="#363461"/></g>
+<g data-node="route" data-portal="operation" data-responsibility="API маркетов"><title>Операции участника → Выбрать операцию</title><rect class="portal" x="416" y="824" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M638 844h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="536" y="842" style="fill:#225ca9" dominant-baseline="central">Операции участника</text><text class="node-label" x="544" y="865" dominant-baseline="central">Выбрать операцию</text></g>
+</svg>

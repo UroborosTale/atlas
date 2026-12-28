@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="968" viewBox="0 0 920 968" role="img" aria-labelledby="title">
+<title id="title">19.1-request Выбор сценария · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M460 72L460 128"/><path data-edge="0" data-from="s" data-to="d1" class="flow" d="M460 72L460 128"><title>s → d1</title></path>
+<path class="halo" d="M340 168L166 168Q156 168 156 178L156 312"/><path data-edge="1" data-from="d1" data-to="a" class="flow" d="M340 168L166 168Q156 168 156 178L156 312"><title>CLI scenarios</title></path>
+<path class="halo" d="M156 408L156 742Q156 752 166 752L340 752"/><path data-edge="2" data-from="a" data-to="m3" class="flow" d="M156 408L156 742Q156 752 166 752L340 752"><title>a → m3</title></path>
+<path class="halo" d="M460 208L460 304"/><path data-edge="3" data-from="d1" data-to="meta" class="flow" d="M460 208L460 304"><title>открытие вкладки</title></path>
+<path class="halo" d="M332 360L318 360Q308 360 308 370L308 622Q308 632 318 632L332 632"/><path data-edge="4" data-from="meta" data-to="display" class="flow" d="M332 360L318 360Q308 360 308 370L308 622Q308 632 318 632L332 632"><title>meta → display</title></path>
+<path class="halo" d="M460 680L460 702Q460 712 450 712L366 712Q356 712 356 722L356 736"/><path data-edge="5" data-from="display" data-to="m3" class="flow" d="M460 680L460 702Q460 712 450 712L366 712Q356 712 356 722L356 736"><title>display → m3</title></path>
+<path class="halo" d="M532 152L754 152Q764 152 764 162L764 328"/><path data-edge="6" data-from="d1" data-to="params" class="flow" d="M532 152L754 152Q764 152 764 162L764 328"><title>прогон с сайта</title></path>
+<path class="halo" d="M580 168L602 168Q612 168 612 178L612 486Q612 496 602 496L588 496"/><path data-edge="12" data-from="d1" data-to="m1" class="flow" d="M580 168L602 168Q612 168 612 178L612 486Q612 496 602 496L588 496"><title>CLI run</title></path>
+<path class="halo" d="M356 768L356 824"/><path data-edge="33" data-from="m3" data-to="z" class="flow" d="M356 768L356 824"><title>m3 → z</title></path>
+<g data-guard="1"><rect x="187" y="154.5" width="122" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="248" y="166" dominant-baseline="central">CLI scenarios</text></g>
+<g data-guard="3"><rect x="381" y="242.5" width="158" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="460" y="254" dominant-baseline="central">открытие вкладки</text></g>
+<g data-guard="6"><rect x="619" y="138.5" width="132" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="685" y="150" dominant-baseline="central">прогон с сайта</text></g>
+<g data-guard="12"><rect x="574.5" y="233.22" width="75" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="612" y="244.72" dominant-baseline="central">CLI run</text></g>
+<g data-node="s" data-responsibility="Управление потоком"><title>Начало · Управление потоком</title><circle cx="460" cy="56" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="d1" data-responsibility="Управление потоком"><title>Что запрошено? · Управление потоком</title><polygon class="decision" points="460,128 580,168 460,208 340,168"/><text class="node-label question" x="460" y="156.5" dominant-baseline="central">Что</text><text class="node-label question" x="460" y="175.5" dominant-baseline="central">запрошено?</text></g>
+<g data-node="a" data-responsibility="CLI симулятора"><title>Вывести перечень сценариев в JSON · CLI симулятора</title><rect class="action" x="28" y="312" width="256" height="96" rx="16"/><text class="actor" x="156" y="335" dominant-baseline="central">CLI симулятора</text><text class="node-label" x="156" y="359.5" dominant-baseline="central">Вывести перечень</text><text class="node-label" x="156" y="379.5" dominant-baseline="central">сценариев в JSON</text></g>
+<g data-node="m3" data-responsibility="Управление потоком"><title>Слияние · Управление потоком</title><polygon class="merge" points="356,736 372,752 356,768 340,752"/></g>
+<g data-node="z" data-responsibility="Управление потоком"><title>Конец · Управление потоком</title><circle cx="356" cy="840" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="356" cy="840" r="10" fill="#363461"/></g>
+<g data-node="meta" data-responsibility="Сервер маркетов"><title>Вернуть список сценариев и описания параметров · Сервер маркетов</title><rect class="action" x="332" y="304" width="256" height="112" rx="16"/><text class="actor" x="460" y="325" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="460" y="349.5" dominant-baseline="central">Вернуть список</text><text class="node-label" x="460" y="369.5" dominant-baseline="central">сценариев и описания</text><text class="node-label" x="460" y="389.5" dominant-baseline="central">параметров</text></g>
+<g data-node="display" data-responsibility="Интерфейс маркетов"><title>Показать доступные сценарии · Интерфейс маркетов</title><rect class="action" x="332" y="584" width="256" height="96" rx="16"/><text class="actor" x="460" y="607" dominant-baseline="central">Интерфейс маркетов</text><text class="node-label" x="460" y="631.5" dominant-baseline="central">Показать</text><text class="node-label" x="460" y="651.5" dominant-baseline="central">доступные сценарии</text></g>
+<g data-node="params" data-portal="web" data-responsibility="Управление потоком"><title>Запуск с сайта → Передать параметры</title><rect class="portal" x="636" y="328" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M858 348h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="756" y="346" style="fill:#225ca9" dominant-baseline="central">Запуск с сайта</text><text class="node-label" x="764" y="369" dominant-baseline="central">Передать параметры</text></g>
+<g data-node="m1" data-portal="run" data-responsibility="Управление потоком"><title>Симуляция рынка → Начать прогон</title><rect class="portal" x="332" y="464" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M554 484h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="452" y="482" style="fill:#225ca9" dominant-baseline="central">Симуляция рынка</text><text class="node-label" x="460" y="505" dominant-baseline="central">Начать прогон</text></g>
+</svg>

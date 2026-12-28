@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="1096" viewBox="0 0 1104 1096" role="img" aria-labelledby="title">
+<title id="title">06-tournaments Обработка турниров · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Хранилище PokerCraft"><rect x="32" y="16" width="688" height="1048" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Хранилище PokerCraft</text></g>
+<g data-lane="Импорт PokerCraft"><rect x="720" y="16" width="352" height="1048" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="720" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="896" y="46" dominant-baseline="central">Импорт PokerCraft</text></g>
+<path class="halo" d="M376 144L376 200"/><path data-edge="15" data-from="next" data-to="tour-left" class="flow" d="M376 144L376 200"><title>next → tour-left</title></path>
+<path class="halo" d="M256 256L218 256Q208 256 208 266L208 408"/><path data-edge="16" data-from="tour-left" data-to="save-tour" class="flow" d="M256 256L218 256Q208 256 208 266L208 408"><title>да</title></path>
+<path class="halo" d="M336 456L366 456Q376 456 376 466L376 560"/><path data-edge="17" data-from="save-tour" data-to="players-tab" class="flow" d="M336 456L366 456Q376 456 376 466L376 560"><title>save-tour → players-tab</title></path>
+<path class="halo" d="M376 672L376 768"/><path data-edge="18" data-from="players-tab" data-to="update-card" class="flow" d="M376 672L376 768"><title>да</title></path>
+<path class="halo" d="M256 616L74 616Q64 616 64 606L64 138Q64 128 74 128L360 128"/><path data-edge="19" data-from="players-tab" data-to="next" class="flow back" d="M256 616L74 616Q64 616 64 606L64 138Q64 128 74 128L360 128"><title>нет</title></path>
+<path class="halo" d="M496 256L534 256Q544 256 544 266L544 408"/><path data-edge="20" data-from="tour-left" data-to="commit" class="flow" d="M496 256L534 256Q544 256 544 266L544 408"><title>нет</title></path>
+<path class="halo" d="M896 672L896 800"/><path data-edge="21" data-from="summary" data-to="e" class="flow" d="M896 672L896 800"><title>summary → e</title></path>
+<path class="halo" d="M376 864L376 920"/><path data-edge="23" data-from="update-card" data-to="all" class="flow" d="M376 864L376 920"><title>update-card → all</title></path>
+<path class="halo" d="M672 456L886 456Q896 456 896 466L896 560"/><path data-edge="24" data-from="commit" data-to="summary" class="flow" d="M672 456L886 456Q896 456 896 466L896 560"><title>commit → summary</title></path>
+<g data-guard="16"><rect x="189" y="318.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="208" y="330" dominant-baseline="central">да</text></g>
+<g data-guard="18"><rect x="357" y="706.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="376" y="718" dominant-baseline="central">да</text></g>
+<g data-guard="19"><rect x="137" y="602.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="160" y="614" dominant-baseline="central">нет</text></g>
+<g data-guard="20"><rect x="521" y="318.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="544" y="330" dominant-baseline="central">нет</text></g>
+<g data-node="next" data-responsibility="Хранилище PokerCraft"><title>Слияние · Хранилище PokerCraft</title><polygon class="merge" points="376,112 392,128 376,144 360,128"/></g>
+<g data-node="summary" data-responsibility="Импорт PokerCraft"><title>Вывести сводку, свои результаты и при необходимости предупреждение · Импорт PokerCraft</title><rect class="action" x="768" y="560" width="256" height="112" rx="16"/><text class="node-label" x="896" y="584" dominant-baseline="central">Вывести сводку,</text><text class="node-label" x="896" y="604" dominant-baseline="central">свои результаты</text><text class="node-label" x="896" y="624" dominant-baseline="central">и при необходимости</text><text class="node-label" x="896" y="644" dominant-baseline="central">предупреждение</text></g>
+<g data-node="e" data-responsibility="Импорт PokerCraft"><title>Конец · Импорт PokerCraft</title><circle cx="896" cy="816" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="896" cy="816" r="10" fill="#363461"/></g>
+<g data-node="tour-left" data-responsibility="Хранилище PokerCraft"><title>Остались разобранные турниры? · Хранилище PokerCraft</title><polygon class="decision" points="376,200 496,256 376,312 256,256"/><text class="node-label question" x="376" y="235" dominant-baseline="central">Остались</text><text class="node-label question" x="376" y="254" dominant-baseline="central">разобранные</text><text class="node-label question" x="376" y="273" dominant-baseline="central">турниры?</text></g>
+<g data-node="commit" data-responsibility="Хранилище PokerCraft"><title>Зафиксировать изменения в базе PokerCraft · Хранилище PokerCraft</title><rect class="action" x="416" y="408" width="256" height="96" rx="16"/><text class="node-label" x="544" y="434" dominant-baseline="central">Зафиксировать</text><text class="node-label" x="544" y="454" dominant-baseline="central">изменения в базе</text><text class="node-label" x="544" y="474" dominant-baseline="central">PokerCraft</text></g>
+<g data-node="save-tour" data-responsibility="Хранилище PokerCraft"><title>Найти турнир по названию, старту и году или создать карточку · Хранилище PokerCraft</title><rect class="action" x="80" y="408" width="256" height="96" rx="16"/><text class="node-label" x="208" y="434" dominant-baseline="central">Найти турнир по</text><text class="node-label" x="208" y="454" dominant-baseline="central">названию, старту и году</text><text class="node-label" x="208" y="474" dominant-baseline="central">или создать карточку</text></g>
+<g data-node="players-tab" data-responsibility="Хранилище PokerCraft"><title>Вкладка «Игроки» открыта? · Хранилище PokerCraft</title><polygon class="decision" points="376,560 496,616 376,672 256,616"/><text class="node-label question" x="376" y="595" dominant-baseline="central">Вкладка</text><text class="node-label question" x="376" y="614" dominant-baseline="central">«Игроки»</text><text class="node-label question" x="376" y="633" dominant-baseline="central">открыта?</text></g>
+<g data-node="update-card" data-responsibility="Хранилище PokerCraft"><title>Уточнить данные карточки по вкладке «Игроки» · Хранилище PokerCraft</title><rect class="action" x="248" y="768" width="256" height="96" rx="16"/><text class="node-label" x="376" y="794" dominant-baseline="central">Уточнить данные</text><text class="node-label" x="376" y="814" dominant-baseline="central">карточки по вкладке</text><text class="node-label" x="376" y="834" dominant-baseline="central">«Игроки»</text></g>
+<g data-node="all" data-portal="results" data-responsibility="Хранилище PokerCraft"><title>Результаты игроков → Выбрать результаты</title><rect class="portal" x="248" y="920" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 940h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="938" style="fill:#225ca9" dominant-baseline="central">Результаты игроков</text><text class="node-label" x="376" y="961" dominant-baseline="central">Выбрать результаты</text></g>
+</svg>

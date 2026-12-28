@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1808" height="1216" viewBox="0 0 1808 1216" role="img" aria-labelledby="title">
+<title id="title">00.3-halt Остановка котирования · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Сервер маркетов"><rect x="32" y="16" width="352" height="1168" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="208" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<g data-lane="Управление потоком"><rect x="384" y="16" width="688" height="1168" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="384" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="728" y="46" dominant-baseline="central">Управление потоком</text></g>
+<g data-lane="Маркет-мейкер"><rect x="1072" y="16" width="352" height="1168" fill="#fcfcff" stroke="#dfe2f1"/><rect x="1072" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="1248" y="46" dominant-baseline="central">Маркет-мейкер</text></g>
+<g data-lane="Биржа"><rect x="1424" y="16" width="352" height="1168" fill="#f6f7fd" stroke="#dfe2f1"/><rect x="1424" y="16" width="352" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="1600" y="46" dominant-baseline="central">Биржа</text></g>
+<path class="halo" d="M208 208L208 302Q208 312 218 312L1120 312"/><path data-edge="8" data-from="stale" data-to="c" class="flow" d="M208 208L208 302Q208 312 218 312L1120 312"><title>stale → c</title></path>
+<path class="halo" d="M1248 360L1248 416"/><path data-edge="9" data-from="c" data-to="mode" class="flow" d="M1248 360L1248 416"><title>c → mode</title></path>
+<path class="halo" d="M1368 456L1590 456Q1600 456 1600 466L1600 592"/><path data-edge="10" data-from="mode" data-to="cancel" class="flow" d="M1368 456L1590 456Q1600 456 1600 466L1600 592"><title>да</title></path>
+<path class="halo" d="M1248 496L1248 592"/><path data-edge="11" data-from="mode" data-to="paper" class="flow" d="M1248 496L1248 592"><title>нет, PAPER</title></path>
+<path class="halo" d="M1600 672L1600 750Q1600 760 1590 760L760 760"/><path data-edge="12" data-from="cancel" data-to="mc" class="flow" d="M1600 672L1600 750Q1600 760 1590 760L760 760"><title>cancel → mc</title></path>
+<path class="halo" d="M1120 632L738 632Q728 632 728 642L728 728"/><path data-edge="13" data-from="paper" data-to="mc" class="flow" d="M1120 632L738 632Q728 632 728 642L728 728"><title>paper → mc</title></path>
+<path class="halo" d="M728 792L728 848"/><path data-edge="14" data-from="mc" data-to="d2" class="flow" d="M728 792L728 848"><title>mc → d2</title></path>
+<path class="halo" d="M728 944L728 1062Q728 1072 718 1072L688 1072"/><path data-edge="15" data-from="d2" data-to="mb" class="flow" d="M728 944L728 1062Q728 1072 718 1072L688 1072"><title>парсер восстановился</title></path>
+<path class="halo" d="M608 896L218 896Q208 896 208 906L208 1040"/><path data-edge="16" data-from="d2" data-to="ba" class="flow" d="M608 896L218 896Q208 896 208 906L208 1040"><title>ожидание источника</title></path>
+<path class="halo" d="M192 1040L192 770Q192 760 202 760L696 760"/><path data-edge="17" data-from="ba" data-to="mc" class="flow back" d="M192 1040L192 770Q192 760 202 760L696 760"><title>ba → mc</title></path>
+<path class="halo" d="M848 896L886 896Q896 896 896 906L896 1040"/><path data-edge="18" data-from="d2" data-to="manual" class="flow" d="M848 896L886 896Q896 896 896 906L896 1040"><title>ручной ввод</title></path>
+<g data-guard="10"><rect x="1465" y="442.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="1484" y="454" dominant-baseline="central">да</text></g>
+<g data-guard="11"><rect x="1196" y="530.5" width="104" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="1248" y="542" dominant-baseline="central">нет, PAPER</text></g>
+<g data-guard="15"><rect x="634" y="994.5" width="188" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="728" y="1006" dominant-baseline="central">парсер восстановился</text></g>
+<g data-guard="16"><rect x="392.5" y="882.5" width="175" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="480" y="894" dominant-baseline="central">ожидание источника</text></g>
+<g data-guard="18"><rect x="840.5" y="954.5" width="111" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="896" y="966" dominant-baseline="central">ручной ввод</text></g>
+<g data-node="stale" data-responsibility="Сервер маркетов"><title>Передать мейкеру признак устаревших данных · Сервер маркетов</title><rect class="action" x="80" y="112" width="256" height="96" rx="16"/><text class="node-label" x="208" y="138" dominant-baseline="central">Передать</text><text class="node-label" x="208" y="158" dominant-baseline="central">мейкеру признак</text><text class="node-label" x="208" y="178" dominant-baseline="central">устаревших данных</text></g>
+<g data-node="c" data-responsibility="Маркет-мейкер"><title>Перейти в HALTED и запланировать снятие своих заявок · Маркет-мейкер</title><rect class="action" x="1120" y="264" width="256" height="96" rx="16"/><text class="node-label" x="1248" y="290" dominant-baseline="central">Перейти в HALTED</text><text class="node-label" x="1248" y="310" dominant-baseline="central">и запланировать</text><text class="node-label" x="1248" y="330" dominant-baseline="central">снятие своих заявок</text></g>
+<g data-node="mode" data-responsibility="Маркет-мейкер"><title>Режим LIVE? · Маркет-мейкер</title><polygon class="decision" points="1248,416 1368,456 1248,496 1128,456"/><text class="node-label question" x="1248" y="454" dominant-baseline="central">Режим LIVE?</text></g>
+<g data-node="paper" data-responsibility="Маркет-мейкер"><title>Записать план без отправки отмен · Маркет-мейкер</title><rect class="action" x="1120" y="592" width="256" height="80" rx="16"/><text class="node-label" x="1248" y="620" dominant-baseline="central">Записать план без</text><text class="node-label" x="1248" y="640" dominant-baseline="central">отправки отмен</text></g>
+<g data-node="cancel" data-responsibility="Биржа"><title>Обработать отмены заявок мейкера · Биржа</title><rect class="action" x="1472" y="592" width="256" height="80" rx="16"/><text class="node-label" x="1600" y="620" dominant-baseline="central">Обработать отмены</text><text class="node-label" x="1600" y="640" dominant-baseline="central">заявок мейкера</text></g>
+<g data-node="mc" data-responsibility="Управление потоком"><title>Слияние · Управление потоком</title><polygon class="merge" points="728,728 760,760 728,792 696,760"/></g>
+<g data-node="d2" data-responsibility="Управление потоком"><title>Как обновятся данные? · Управление потоком</title><polygon class="decision" points="728,848 848,896 728,944 608,896"/><text class="node-label question" x="728" y="884.5" dominant-baseline="central">Как обновятся</text><text class="node-label question" x="728" y="903.5" dominant-baseline="central">данные?</text></g>
+<g data-node="ba" data-responsibility="Сервер маркетов"><title>Ожидать обновления · Сервер маркетов</title><rect class="action" x="80" y="1040" width="256" height="64" rx="16"/><text class="node-label" x="208" y="1070" dominant-baseline="central">Ожидать обновления</text></g>
+<g data-node="mb" data-portal="resume" data-responsibility="Управление потоком"><title>Итог восстановления → Принять снимок</title><rect class="portal" x="432" y="1040" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M654 1060h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="552" y="1058" style="fill:#225ca9" dominant-baseline="central">Итог восстановления</text><text class="node-label" x="560" y="1081" dominant-baseline="central">Принять снимок</text></g>
+<g data-node="manual" data-portal="manual" data-responsibility="Управление потоком"><title>Ручное обновление → Ввести данные вручную</title><rect class="portal" x="768" y="1040" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M990 1060h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="888" y="1058" style="fill:#225ca9" dominant-baseline="central">Ручное обновление</text><text class="node-label" x="896" y="1081" dominant-baseline="central">Ввести данные вручную</text></g>
+</svg>

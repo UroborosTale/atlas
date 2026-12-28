@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="600" viewBox="0 0 752 600" role="img" aria-labelledby="title">
+<title id="title">07-ocr Готовность OCR · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Сборщик стеков"><rect x="32" y="16" width="688" height="552" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Сборщик стеков</text></g>
+<path class="halo" d="M376 192L376 318Q376 328 366 328L336 328"/><path data-edge="10" data-from="ocr" data-to="fail" class="flow" d="M376 192L376 318Q376 328 366 328L336 328"><title>нет</title></path>
+<path class="halo" d="M208 368L208 440"/><path data-edge="11" data-from="fail" data-to="activity-final-e-3" class="flow" d="M208 368L208 440"><title>fail → activity-final-e-3</title></path>
+<path class="halo" d="M496 152L534 152Q544 152 544 162L544 288"/><path data-edge="12" data-from="ocr" data-to="workers" class="flow" d="M496 152L534 152Q544 152 544 162L544 288"><title>да</title></path>
+<path class="halo" d="M544 368L544 424"/><path data-edge="13" data-from="workers" data-to="cycle" class="flow" d="M544 368L544 424"><title>workers → cycle</title></path>
+<g data-guard="10"><rect x="353" y="246.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="376" y="258" dominant-baseline="central">нет</text></g>
+<g data-guard="12"><rect x="525" y="206.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="544" y="218" dominant-baseline="central">да</text></g>
+<g data-node="ocr" data-responsibility="Сборщик стеков"><title>OCR готов? · Сборщик стеков</title><polygon class="decision" points="376,112 496,152 376,192 256,152"/><text class="node-label question" x="376" y="150" dominant-baseline="central">OCR готов?</text></g>
+<g data-node="fail" data-responsibility="Сборщик стеков"><title>Сообщить об ошибке OCR, вернуть код 1 · Сборщик стеков</title><rect class="action" x="80" y="288" width="256" height="80" rx="16"/><text class="node-label" x="208" y="316" dominant-baseline="central">Сообщить об ошибке</text><text class="node-label" x="208" y="336" dominant-baseline="central">OCR, вернуть код 1</text></g>
+<g data-node="workers" data-responsibility="Сборщик стеков"><title>Запустить процессы распознавания и запись · Сборщик стеков</title><rect class="action" x="416" y="288" width="256" height="80" rx="16"/><text class="node-label" x="544" y="316" dominant-baseline="central">Запустить процессы</text><text class="node-label" x="544" y="336" dominant-baseline="central">распознавания и запись</text></g>
+<g data-node="activity-final-e-3" data-responsibility="Сборщик стеков"><title>Конец · Сборщик стеков</title><circle cx="208" cy="456" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="208" cy="456" r="10" fill="#363461"/></g>
+<g data-node="cycle" data-portal="cycle" data-responsibility="Сборщик стеков"><title>Сбор стеков → Начать сбор стеков</title><rect class="portal" x="416" y="424" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M638 444h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="536" y="442" style="fill:#225ca9" dominant-baseline="central">Сбор стеков</text><text class="node-label" x="544" y="465" dominant-baseline="central">Начать сбор стеков</text></g>
+</svg>

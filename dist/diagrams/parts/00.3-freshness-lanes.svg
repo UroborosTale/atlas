@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="1120" viewBox="0 0 752 1120" role="img" aria-labelledby="title">
+<title id="title">00.3-freshness Свежесть данных · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Сервер маркетов"><rect x="32" y="16" width="688" height="1072" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="376" y="46" dominant-baseline="central">Сервер маркетов</text></g>
+<path class="halo" d="M376 144L376 200"/><path data-edge="0" data-from="s" data-to="ma" class="flow" d="M376 144L376 200"><title>s → ma</title></path>
+<path class="halo" d="M376 232L376 288"/><path data-edge="1" data-from="ma" data-to="a" class="flow" d="M376 232L376 288"><title>ma → a</title></path>
+<path class="halo" d="M376 384L376 440"/><path data-edge="2" data-from="a" data-to="d1" class="flow" d="M376 384L376 440"><title>a → d1</title></path>
+<path class="halo" d="M256 488L218 488Q208 488 208 498L208 632"/><path data-edge="3" data-from="d1" data-to="b" class="flow" d="M256 488L218 488Q208 488 208 498L208 632"><title>нет</title></path>
+<path class="halo" d="M336 664L366 664Q376 664 376 674L376 752"/><path data-edge="4" data-from="b" data-to="d0" class="flow" d="M336 664L366 664Q376 664 376 674L376 752"><title>b → d0</title></path>
+<path class="halo" d="M256 800L74 800Q64 800 64 790L64 226Q64 216 74 216L360 216"/><path data-edge="5" data-from="d0" data-to="ma" class="flow back" d="M256 800L74 800Q64 800 64 790L64 226Q64 216 74 216L360 216"><title>нет</title></path>
+<path class="halo" d="M376 848L376 944"/><path data-edge="6" data-from="d0" data-to="mb" class="flow" d="M376 848L376 944"><title>да</title></path>
+<path class="halo" d="M496 488L534 488Q544 488 544 498L544 632"/><path data-edge="7" data-from="d1" data-to="stale" class="flow" d="M496 488L534 488Q544 488 544 498L544 632"><title>да</title></path>
+<g data-guard="3"><rect x="185" y="546.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="208" y="558" dominant-baseline="central">нет</text></g>
+<g data-guard="5"><rect x="137" y="786.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="160" y="798" dominant-baseline="central">нет</text></g>
+<g data-guard="6"><rect x="357" y="882.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="376" y="894" dominant-baseline="central">да</text></g>
+<g data-guard="7"><rect x="525" y="546.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="544" y="558" dominant-baseline="central">да</text></g>
+<g data-node="s" data-responsibility="Сервер маркетов"><title>Начало · Сервер маркетов</title><circle cx="376" cy="128" r="14" fill="#584cdc" stroke="#e0ddff" stroke-width="4"/></g>
+<g data-node="ma" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="376,200 392,216 376,232 360,216"/></g>
+<g data-node="a" data-responsibility="Сервер маркетов"><title>Проверить возраст последнего сохранённого состояния · Сервер маркетов</title><rect class="action" x="248" y="288" width="256" height="96" rx="16"/><text class="node-label" x="376" y="314" dominant-baseline="central">Проверить возраст</text><text class="node-label" x="376" y="334" dominant-baseline="central">последнего</text><text class="node-label" x="376" y="354" dominant-baseline="central">сохранённого состояния</text></g>
+<g data-node="d1" data-responsibility="Сервер маркетов"><title>Возраст больше порога? · Сервер маркетов</title><polygon class="decision" points="376,440 496,488 376,536 256,488"/><text class="node-label question" x="376" y="467" dominant-baseline="central">Возраст</text><text class="node-label question" x="376" y="486" dominant-baseline="central">больше</text><text class="node-label question" x="376" y="505" dominant-baseline="central">порога?</text></g>
+<g data-node="b" data-responsibility="Сервер маркетов"><title>Продолжить опрос · Сервер маркетов</title><rect class="action" x="80" y="632" width="256" height="64" rx="16"/><text class="node-label" x="208" y="662" dominant-baseline="central">Продолжить опрос</text></g>
+<g data-node="d0" data-responsibility="Сервер маркетов"><title>Есть подходящий снимок? · Сервер маркетов</title><polygon class="decision" points="376,752 496,800 376,848 256,800"/><text class="node-label question" x="376" y="779" dominant-baseline="central">Есть</text><text class="node-label question" x="376" y="798" dominant-baseline="central">подходящий</text><text class="node-label question" x="376" y="817" dominant-baseline="central">снимок?</text></g>
+<g data-node="mb" data-portal="resume" data-responsibility="Сервер маркетов"><title>Итог восстановления → Принять снимок</title><rect class="portal" x="248" y="944" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M470 964h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="368" y="962" style="fill:#225ca9" dominant-baseline="central">Итог восстановления</text><text class="node-label" x="376" y="985" dominant-baseline="central">Принять снимок</text></g>
+<g data-node="stale" data-portal="halt" data-responsibility="Сервер маркетов"><title>Остановка котирования → Остановить котирование</title><rect class="portal" x="416" y="632" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M638 652h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="536" y="650" style="fill:#225ca9" dominant-baseline="central">Остановка котирования</text><text class="node-label" x="544" y="673" dominant-baseline="central">Остановить котирование</text></g>
+</svg>

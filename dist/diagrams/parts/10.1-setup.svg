@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="439" height="1416" viewBox="0 0 439 1416" role="img" aria-labelledby="title">
+<title id="title">10.1-setup Настройка сервера · Ход процесса</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M196 136L196 192"/><path data-edge="12" data-from="setup" data-to="initial" class="flow" d="M196 136L196 192"><title>setup → initial</title></path>
+<path class="halo" d="M196 336L196 392"/><path data-edge="13" data-from="initial" data-to="live" class="flow" d="M196 336L196 392"><title>initial → live</title></path>
+<path class="halo" d="M196 504L196 560"/><path data-edge="17" data-from="live" data-to="http" class="flow" d="M196 504L196 560"><title>live → http</title></path>
+<path class="halo" d="M196 656L196 712"/><path data-edge="18" data-from="http" data-to="first" class="flow" d="M196 656L196 712"><title>http → first</title></path>
+<path class="halo" d="M196 872L196 968"/><path data-edge="19" data-from="first" data-to="admin" class="flow" d="M196 872L196 968"><title>да</title></path>
+<path class="halo" d="M364 792L378 792Q388 792 388 802L388 1142Q388 1152 378 1152L212 1152"/><path data-edge="20" data-from="first" data-to="ready" class="flow" d="M364 792L378 792Q388 792 388 802L388 1142Q388 1152 378 1152L212 1152"><title>нет</title></path>
+<path class="halo" d="M196 1080L196 1136"/><path data-edge="21" data-from="admin" data-to="ready" class="flow" d="M196 1080L196 1136"><title>admin → ready</title></path>
+<path class="halo" d="M196 1168L196 1224"/><path data-edge="22" data-from="ready" data-to="work" class="flow" d="M196 1168L196 1224"><title>ready → work</title></path>
+<g data-guard="19"><rect x="177" y="906.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="196" y="918" dominant-baseline="central">да</text></g>
+<g data-guard="20"><rect x="365" y="893.7" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="388" y="905.2" dominant-baseline="central">нет</text></g>
+<g data-node="setup" data-responsibility="Сервер маркетов"><title>Инициализировать схему, биржу и мейкера · Сервер маркетов</title><rect class="action" x="68" y="40" width="256" height="96" rx="16"/><text class="actor" x="196" y="63" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="196" y="87.5" dominant-baseline="central">Инициализировать</text><text class="node-label" x="196" y="107.5" dominant-baseline="central">схему, биржу и мейкера</text></g>
+<g data-node="initial" data-responsibility="Сервер маркетов"><title>Выбрать исходный турнир и при необходимости создать рынки · Сервер маркетов</title><rect class="action" x="68" y="192" width="256" height="144" rx="16"/><text class="actor" x="196" y="219" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="196" y="243.5" dominant-baseline="central">Выбрать исходный</text><text class="node-label" x="196" y="263.5" dominant-baseline="central">турнир и при</text><text class="node-label" x="196" y="283.5" dominant-baseline="central">необходимости</text><text class="node-label" x="196" y="303.5" dominant-baseline="central">создать рынки</text></g>
+<g data-node="live" data-responsibility="Сервер маркетов"><title>Запустить цикл синхронизации живых турниров · Сервер маркетов</title><rect class="action" x="68" y="392" width="256" height="112" rx="16"/><text class="actor" x="196" y="413" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="196" y="437.5" dominant-baseline="central">Запустить цикл</text><text class="node-label" x="196" y="457.5" dominant-baseline="central">синхронизации</text><text class="node-label" x="196" y="477.5" dominant-baseline="central">живых турниров</text></g>
+<g data-node="http" data-responsibility="Сервер маркетов"><title>Создать HTTP-сервер и привязать адрес · Сервер маркетов</title><rect class="action" x="68" y="560" width="256" height="96" rx="16"/><text class="actor" x="196" y="583" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="196" y="607.5" dominant-baseline="central">Создать HTTP-сервер</text><text class="node-label" x="196" y="627.5" dominant-baseline="central">и привязать адрес</text></g>
+<g data-node="first" data-responsibility="Сервер маркетов"><title>Включена первичная настройка и нет администраторов? · Сервер маркетов</title><polygon class="decision" points="196,712 364,792 196,872 28,792"/><text class="actor check" x="196" y="761.5" dominant-baseline="central">Сервер маркетов</text><text class="node-label question" x="196" y="780.5" dominant-baseline="central">Включена первичная</text><text class="node-label question" x="196" y="799.5" dominant-baseline="central">настройка и нет</text><text class="node-label question" x="196" y="818.5" dominant-baseline="central">администраторов?</text></g>
+<g data-node="admin" data-responsibility="Сервер маркетов"><title>Создать записи и сохранить начальные пароли · Сервер маркетов</title><rect class="action" x="68" y="968" width="256" height="112" rx="16"/><text class="actor" x="196" y="989" dominant-baseline="central">Сервер маркетов</text><text class="node-label" x="196" y="1013.5" dominant-baseline="central">Создать записи</text><text class="node-label" x="196" y="1033.5" dominant-baseline="central">и сохранить</text><text class="node-label" x="196" y="1053.5" dominant-baseline="central">начальные пароли</text></g>
+<g data-node="ready" data-responsibility="Сервер маркетов"><title>Слияние · Сервер маркетов</title><polygon class="merge" points="196,1136 212,1152 196,1168 180,1152"/></g>
+<g data-node="work" data-portal="service" data-responsibility="Сервер маркетов"><title>Работа и остановка → Начать приём запросов</title><rect class="portal" x="68" y="1224" width="256" height="80" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M290 1252h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="188" y="1250" style="fill:#225ca9" dominant-baseline="central">Работа и остановка</text><text class="node-label" x="196" y="1273" dominant-baseline="central">Начать приём запросов</text></g>
+</svg>

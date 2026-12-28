@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="1136" viewBox="0 0 528 1136" role="img" aria-labelledby="title">
+<title id="title">14.2-checks Допуск заявки · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7d86a5"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7664c8"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="Биржа"><rect x="32" y="16" width="464" height="1088" fill="#fcfcff" stroke="#dfe2f1"/><rect x="32" y="16" width="464" height="64" fill="#eeecff" stroke="#d9d5f7"/><text class="lane-label" x="264" y="46" dominant-baseline="central">Биржа</text></g>
+<path class="halo" d="M264 144L264 200"/><path data-edge="14" data-from="orders" data-to="format" class="flow" d="M264 144L264 200"><title>orders → format</title></path>
+<path class="halo" d="M264 312L264 408"/><path data-edge="15" data-from="format" data-to="lock" class="flow" d="M264 312L264 408"><title>да</title></path>
+<path class="halo" d="M112 256L66 256Q56 256 56 266L56 758Q56 768 66 768L80 768"/><path data-edge="16" data-from="format" data-to="reject" class="flow" d="M112 256L66 256Q56 256 56 266L56 758Q56 768 66 768L80 768"><title>нет</title></path>
+<path class="halo" d="M264 504L264 560"/><path data-edge="17" data-from="lock" data-to="ok" class="flow" d="M264 504L264 560"><title>lock → ok</title></path>
+<path class="halo" d="M264 640L264 736"/><path data-edge="18" data-from="ok" data-to="reserve" class="flow" d="M264 640L264 736"><title>да</title></path>
+<path class="halo" d="M144 600L106 600Q96 600 96 610L96 752"/><path data-edge="19" data-from="ok" data-to="reject" class="flow" d="M144 600L106 600Q96 600 96 610L96 752"><title>нет</title></path>
+<path class="halo" d="M96 784L96 886Q96 896 106 896L136 896"/><path data-edge="20" data-from="reject" data-to="err" class="flow" d="M96 784L96 886Q96 896 106 896L136 896"><title>reject → err</title></path>
+<path class="halo" d="M264 936L264 992"/><path data-edge="21" data-from="err" data-to="eb" class="flow" d="M264 936L264 992"><title>err → eb</title></path>
+<g data-guard="15"><rect x="245" y="346.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="264" y="358" dominant-baseline="central">да</text></g>
+<g data-guard="16"><rect x="43.35" y="294" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="66.35" y="305.5" dominant-baseline="central">нет</text></g>
+<g data-guard="18"><rect x="245" y="674.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="264" y="686" dominant-baseline="central">да</text></g>
+<g data-guard="19"><rect x="73" y="662.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="96" y="674" dominant-baseline="central">нет</text></g>
+<text class="actor" x="264" y="94" dominant-baseline="central"><title>Приём заявки</title>Вход</text><g data-node="orders" data-responsibility="Биржа"><title>Слияние · Биржа</title><polygon class="merge" points="264,112 280,128 264,144 248,128"/></g>
+<g data-node="format" data-responsibility="Биржа"><title>Сторона, цена, количество и срок допустимы? · Биржа</title><polygon class="decision" points="264,200 416,256 264,312 112,256"/><text class="node-label question" x="264" y="235" dominant-baseline="central">Сторона, цена,</text><text class="node-label question" x="264" y="254" dominant-baseline="central">количество и срок</text><text class="node-label question" x="264" y="273" dominant-baseline="central">допустимы?</text></g>
+<g data-node="lock" data-responsibility="Биржа"><title>Заблокировать книгу исхода и проверить рынок, счёт и резервы · Биржа</title><rect class="action" x="136" y="408" width="256" height="96" rx="16"/><text class="node-label" x="264" y="434" dominant-baseline="central">Заблокировать книгу</text><text class="node-label" x="264" y="454" dominant-baseline="central">исхода и проверить</text><text class="node-label" x="264" y="474" dominant-baseline="central">рынок, счёт и резервы</text></g>
+<g data-node="ok" data-responsibility="Биржа"><title>Заявка допустима? · Биржа</title><polygon class="decision" points="264,560 384,600 264,640 144,600"/><text class="node-label question" x="264" y="588.5" dominant-baseline="central">Заявка</text><text class="node-label question" x="264" y="607.5" dominant-baseline="central">допустима?</text></g>
+<g data-node="reject" data-responsibility="Биржа"><title>Слияние · Биржа</title><polygon class="merge" points="96,752 112,768 96,784 80,768"/></g>
+<g data-node="err" data-responsibility="Биржа"><title>Отклонить заявку с причиной · Биржа</title><rect class="action" x="136" y="856" width="256" height="80" rx="16"/><text class="node-label" x="264" y="884" dominant-baseline="central">Отклонить заявку</text><text class="node-label" x="264" y="904" dominant-baseline="central">с причиной</text></g>
+<g data-node="eb" data-responsibility="Биржа"><title>Конец · Биржа</title><circle cx="264" cy="1008" r="15" fill="white" stroke="#363461" stroke-width="2"/><circle cx="264" cy="1008" r="10" fill="#363461"/></g>
+<g data-node="reserve" data-portal="match" data-responsibility="Биржа"><title>Исполнение заявки → Создать резерв</title><rect class="portal" x="192" y="736" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M414 756h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="312" y="754" style="fill:#225ca9" dominant-baseline="central">Исполнение заявки</text><text class="node-label" x="320" y="777" dominant-baseline="central">Создать резерв</text></g>
+</svg>
