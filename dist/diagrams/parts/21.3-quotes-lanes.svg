@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="816" viewBox="0 0 752 816" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 21.3-quotes Проверка котировок · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="ПК 8"><rect x="32" y="16" width="688" height="768" fill="#fff" stroke="#dfe2f1"/><rect x="32" y="16" width="688" height="64" fill="#efedff" stroke="#d4daeb"/><g transform="translate(58 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M-8 -6h16v10H-8z M0 4v3 M-4 7h8" fill="none" stroke="#6351ca" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="390" y="46" dominant-baseline="central">ПК 8</text></g>
+<path class="halo" d="M376 208L376 264"/><path data-edge="6" data-from="quote" data-to="check" class="flow" d="M376 208L376 264"><title>quote → check</title></path>
+<path class="halo" d="M376 440L376 566Q376 576 366 576L336 576"/><path data-edge="7" data-from="check" data-to="submit" class="flow" d="M376 440L376 566Q376 576 366 576L336 576"><title>да</title></path>
+<path class="halo" d="M512 352L534 352Q544 352 544 362L544 536"/><path data-edge="8" data-from="check" data-to="block" class="flow" d="M512 352L534 352Q544 352 544 362L544 536"><title>нет</title></path>
+<path class="halo" d="M208 616L208 672"/><path data-edge="9" data-from="submit" data-to="activity-final-e-1" class="flow" d="M208 616L208 672"><title>submit → activity-final-e-1</title></path>
+<path class="halo" d="M544 616L544 672"/><path data-edge="10" data-from="block" data-to="activity-final-e-2" class="flow" d="M544 616L544 672"><title>block → activity-final-e-2</title></path>
+<g data-guard="7"><rect x="357" y="494.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="376" y="506" dominant-baseline="central">да</text></g>
+<g data-guard="8"><rect x="521" y="430.5" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="544" y="442" dominant-baseline="central">нет</text></g>
+<g data-node="quote" data-responsibility="ПК 8" data-bpmn="task"><title>Подготовить цены по шагу 1¢ и объём с учётом минимума $1 · ПК 8</title><rect class="action" x="248" y="112" width="256" height="96" rx="12"/><text class="node-label" x="376" y="138" dominant-baseline="central">Подготовить цены</text><text class="node-label" x="376" y="158" dominant-baseline="central">по шагу 1¢ и объём</text><text class="node-label" x="376" y="178" dominant-baseline="central">с учётом минимума $1</text></g>
+<g data-node="check" data-responsibility="ПК 8" data-bpmn="exclusiveGateway"><title>Торги открыты и котировка соответствует параметрам? · ПК 8</title><polygon class="decision" points="376,264 512,352 376,440 240,352"/><path data-symbol="xor" d="M370.5 285.5l11 11m0 -11l-11 11" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/><text class="node-label question" x="376" y="326" dominant-baseline="central">Торги открыты</text><text class="node-label question" x="376" y="344" dominant-baseline="central">и котировка</text><text class="node-label question" x="376" y="362" dominant-baseline="central">соответствует</text><text class="node-label question" x="376" y="380" dominant-baseline="central">параметрам?</text></g>
+<g data-node="submit" data-responsibility="ПК 8" data-bpmn="task"><title>Передать цены робота в Poly · ПК 8</title><rect class="action" x="80" y="536" width="256" height="80" rx="12"/><text class="node-label" x="208" y="564" dominant-baseline="central">Передать цены</text><text class="node-label" x="208" y="584" dominant-baseline="central">робота в Poly</text></g>
+<g data-node="block" data-responsibility="ПК 8" data-bpmn="task"><title>Оставить котировки без публикации · ПК 8</title><rect class="action" x="416" y="536" width="256" height="80" rx="12"/><text class="node-label" x="544" y="564" dominant-baseline="central">Оставить котировки</text><text class="node-label" x="544" y="584" dominant-baseline="central">без публикации</text></g>
+<g data-node="activity-final-e-1" data-responsibility="ПК 8" data-bpmn="endEvent"><title>Конец · ПК 8</title><circle cx="208" cy="688" r="16" fill="#fff1f3" stroke="#b83858" stroke-width="4.5"/></g>
+<g data-node="activity-final-e-2" data-responsibility="ПК 8" data-bpmn="endEvent"><title>Конец · ПК 8</title><circle cx="544" cy="688" r="16" fill="#fff1f3" stroke="#b83858" stroke-width="4.5"/></g>
+</svg>

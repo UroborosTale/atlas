@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="784" viewBox="0 0 616 784" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 03.0-operator Запуск оператором · Компактный вид</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M156 136L156 192"/><path data-edge="4" data-from="operator" data-to="desktop" class="flow" d="M156 136L156 192"><title>operator → desktop</title></path>
+<path class="halo" d="M156 288L156 310Q156 320 166 320L250 320Q260 320 260 330L260 344"/><path data-edge="5" data-from="desktop" data-to="mode" class="flow" d="M156 288L156 310Q156 320 166 320L250 320Q260 320 260 330L260 344"><title>desktop → mode</title></path>
+<path class="halo" d="M460 136L460 350Q460 360 450 360L276 360"/><path data-edge="6" data-from="shell" data-to="mode" class="flow" d="M460 136L460 350Q460 360 450 360L276 360"><title>shell → mode</title></path>
+<path class="halo" d="M260 376L260 432"/><path data-edge="7" data-from="mode" data-to="farm" class="flow" d="M260 376L260 432"><title>mode → farm</title></path>
+<path class="halo" d="M260 512L260 574Q260 584 250 584L166 584Q156 584 156 594L156 608"/><path data-edge="8" data-from="farm" data-to="startFarm" class="flow" d="M260 512L260 574Q260 584 250 584L166 584Q156 584 156 594L156 608"><title>да</title></path>
+<path class="halo" d="M380 472L450 472Q460 472 460 482L460 608"/><path data-edge="13" data-from="farm" data-to="single" class="flow" d="M380 472L450 472Q460 472 460 482L460 608"><title>нет</title></path>
+<g data-guard="8"><rect x="241" y="534.5" width="38" height="27" rx="13" fill="#e2f8f0" stroke="#a0dcc8"/><text class="guard yes" x="260" y="546" dominant-baseline="central">да</text></g>
+<g data-guard="13"><rect x="437" y="510" width="46" height="27" rx="13" fill="#ffeff2" stroke="#f1b6c4"/><text class="guard no" x="460" y="521.5" dominant-baseline="central">нет</text></g>
+<g data-node="operator" data-responsibility="Оператор" data-bpmn="userTask"><title>Выбрать сценарий наблюдения · Оператор</title><rect class="action" x="28" y="40" width="256" height="96" rx="12"/><path data-symbol="userTask" transform="translate(35 46) scale(.86)" d="M11 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M2 15v-2a6 4 0 0 1 12 0v2z M5 15v-2 M11 15v-2" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="actor" x="156" y="63" dominant-baseline="central">Оператор</text><text class="node-label" x="156" y="87.5" dominant-baseline="central">Выбрать сценарий</text><text class="node-label" x="156" y="107.5" dominant-baseline="central">наблюдения</text></g>
+<g data-node="desktop" data-responsibility="Настольное приложение" data-bpmn="task"><title>Запустить выбранный сценарий (01) · Настольное приложение</title><rect class="action" x="28" y="192" width="256" height="96" rx="12"/><text class="actor" x="156" y="215" dominant-baseline="central">Настольное приложение</text><text class="node-label" x="156" y="239.5" dominant-baseline="central">Запустить выбранный</text><text class="node-label" x="156" y="259.5" dominant-baseline="central">сценарий (01)</text></g>
+<g data-node="shell" data-responsibility="Оператор" data-bpmn="userTask"><title>Запустить команду наблюдения · Оператор</title><rect class="action" x="332" y="40" width="256" height="96" rx="12"/><path data-symbol="userTask" transform="translate(339 46) scale(.86)" d="M11 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M2 15v-2a6 4 0 0 1 12 0v2z M5 15v-2 M11 15v-2" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="actor" x="460" y="63" dominant-baseline="central">Оператор</text><text class="node-label" x="460" y="87.5" dominant-baseline="central">Запустить команду</text><text class="node-label" x="460" y="107.5" dominant-baseline="central">наблюдения</text></g>
+<g data-node="mode" data-responsibility="Управление потоком" data-bpmn="exclusiveGateway"><title>Слияние · Логика процесса</title><polygon class="merge" points="260,344 276,360 260,376 244,360"/><path data-symbol="xor" d="M255.2 355.2l9.6 9.6m0 -9.6l-9.6 9.6" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/></g>
+<g data-node="farm" data-responsibility="Управление потоком" data-bpmn="exclusiveGateway"><title>Запущена ферма? · Логика процесса</title><polygon class="decision" points="260,432 380,472 260,512 140,472"/><path data-symbol="xor" d="M254.5 438.5l11 11m0 -11l-11 11" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/><text class="node-label question" x="260" y="464" dominant-baseline="central">Запущена</text><text class="node-label question" x="260" y="482" dominant-baseline="central">ферма?</text></g>
+<g data-node="startFarm" data-portal="farm" data-responsibility="Управление потоком"><title>Подготовка фермы → Распределить задания</title><rect class="portal" x="28" y="608" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M250 628h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="148" y="626" style="fill:#225ca9" dominant-baseline="central">Подготовка фермы</text><text class="node-label" x="156" y="649" dominant-baseline="central">Распределить задания</text></g>
+<g data-node="single" data-portal="capture" data-responsibility="Управление потоком"><title>Сбор и запись → Получить список игроков</title><rect class="portal" x="332" y="608" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M554 628h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="452" y="626" style="fill:#225ca9" dominant-baseline="central">Сбор и запись</text><text class="node-label" x="460" y="649" dominant-baseline="central">Получить список игроков</text></g>
+</svg>

@@ -595,6 +595,10 @@ const reviewed = {
     '19.2': {order:'aligned', priority:'direct', smallMerge:false}
   },
   lanes: {
+    '03.0': {order:'alternate', priority:'direct', laneOrder:['desktop','operator','s','single','assign','service','save']},
+    '21.3': {order:'alternate', priority:'direct', laneOrder:['trade','quote','s']},
+    '21.3-event': {order:'aligned', priority:'guards'},
+    '21.3-quotes': {order:'aligned', priority:'guards'},
     '03.1-search': {order:'aligned', priority:'spread'},
     '08-screen': {order:'aligned', priority:'direct', wide:2},
     '08-reset': {order:'aligned', priority:'short', decisionGap:16},
@@ -646,6 +650,32 @@ function chooseLayout(model, responsibilities, compact) {
   throw Error(model.id + ': failed to lay out all activity edges and guards');
 }
 
+// Preserve the same handoffs in the whole diagram and the editable file.
+function alignHandoffs(id, box) {
+  const nodes = Object.fromEntries(box.nodes.map(n => [n.id,n]));
+  const link = from => box.edges.find(e => e.from === from);
+  if (id === '03.0') {
+    // The standalone worker enters the join on the left, the farm on the right.
+    const {single,ready} = nodes;
+    const x = single.x - 24, y = ready.y + ready.h/2;
+    const port = single.x + single.w/2, bottom = single.y + single.h;
+    link('single').points = [{x:port,y:bottom},{x:port,y:bottom+40},{x,y:bottom+40},{x,y},{x:ready.x,y}];
+  } else if (id === '21.3') {
+    // The summary and the trade travel in opposite directions, on separate rows.
+    const {summary,show,trade,account,e} = nodes;
+    show.y = summary.y;
+    trade.y = account.y;
+    e.y = show.y + show.h + 40;
+    const top = show.y + show.h/2, bottom = trade.y + trade.h/2, x = show.x + show.w/2;
+    link('summary').points = [{x:summary.x,y:top},{x:show.x+show.w,y:top}];
+    link('show').points = [{x,y:show.y+show.h},{x,y:e.y}];
+    link('trade').points = [{x:trade.x+trade.w,y:bottom},{x:account.x,y:bottom}];
+    const input = box.edges.find(edge => edge.to === 'trade');
+    const start = input.points[0];
+    input.points = [start,{x:trade.x-24,y:start.y},{x:trade.x-24,y:bottom},{x:trade.x,y:bottom}];
+  }
+}
+
 function layoutSwimlanes(model, responsibilities, compact = false) {
   const {nodes,arrows,scene} = chooseLayout(model,responsibilities,compact);
   let width = (scene.right+MARGIN)*GRID;
@@ -666,13 +696,15 @@ function layoutSwimlanes(model, responsibilities, compact = false) {
     }
   }
   const frameHeight = scene.bottom*GRID;
-  return {
+  const box = {
     width, height: frameHeight+MARGIN*GRID, compact,
     headerHeight: HEADER*GRID,
     lanes:scene.lanes.map(l=>({label:l.label,x:l.x*GRID,y:LANE_TOP*GRID,width:l.width*GRID,height:frameHeight-LANE_TOP*GRID})),
     nodes:nodes.map(n=>({id:n.id,type:n.type,label:n.label,role:n.role,x:(n.gx-n.w/2)*GRID,y:(n.gy-n.h/2)*GRID,w:n.w*GRID,h:n.h*GRID,lines:n.lines,actorLines:n.actorLines})),
     edges:arrows.map(e=>({from:e.from,to:e.to,guard:e.guard,back:e.back,points:e.points,guardLines:e.guardLines,labelRect:e.labelRect}))
   };
+  if (!compact && (model.id === '03.0' || model.id === '21.3')) alignHandoffs(model.id, box);
+  return box;
 }
 
 module.exports = layoutSwimlanes;

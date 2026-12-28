@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="512" viewBox="0 0 920 512" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 21.3-event Тип события · Компактный вид</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M460 72L460 128"/><path data-edge="0" data-from="s" data-to="event" class="flow" d="M460 72L460 128"><title>s → event</title></path>
+<path class="halo" d="M340 184L166 184Q156 184 156 194L156 336"/><path data-edge="1" data-from="event" data-to="summary" class="flow" d="M340 184L166 184Q156 184 156 194L156 336"><title>готова сводка турнира</title></path>
+<path class="halo" d="M460 240L460 336"/><path data-edge="2" data-from="event" data-to="quote" class="flow" d="M460 240L460 336"><title>готовы котировки</title></path>
+<path class="halo" d="M580 184L754 184Q764 184 764 194L764 336"/><path data-edge="3" data-from="event" data-to="trade" class="flow" d="M580 184L754 184Q764 184 764 194L764 336"><title>совершена сделка</title></path>
+<g data-guard="1"><rect x="184" y="162" width="128" height="44" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="248" y="173.5" dominant-baseline="central">готова сводка</text><text class="guard condition" x="248" y="190.5" dominant-baseline="central">турнира</text></g>
+<g data-guard="2"><rect x="381" y="274.5" width="158" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="460" y="286" dominant-baseline="central">готовы котировки</text></g>
+<g data-guard="3"><rect x="593" y="170.5" width="158" height="27" rx="8" fill="#ffffff" stroke="#ced4e8"/><text class="guard condition" x="672" y="182" dominant-baseline="central">совершена сделка</text></g>
+<g data-node="s" data-responsibility="Управление потоком" data-bpmn="startEvent"><title>Начало · Логика процесса</title><circle cx="460" cy="56" r="16" fill="#e7f9f2" stroke="#088060" stroke-width="2"/></g>
+<g data-node="event" data-responsibility="Управление потоком" data-bpmn="exclusiveGateway"><title>Какое событие поступило? · Логика процесса</title><polygon class="decision" points="460,128 580,184 460,240 340,184"/><path data-symbol="xor" d="M454.5 142.5l11 11m0 -11l-11 11" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/><text class="node-label question" x="460" y="176" dominant-baseline="central">Какое событие</text><text class="node-label question" x="460" y="194" dominant-baseline="central">поступило?</text></g>
+<g data-node="summary" data-portal="summary" data-responsibility="Управление потоком"><title>Сводка турнира → Передать сводку</title><rect class="portal" x="28" y="336" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M250 356h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="148" y="354" style="fill:#225ca9" dominant-baseline="central">Сводка турнира</text><text class="node-label" x="156" y="377" dominant-baseline="central">Передать сводку</text></g>
+<g data-node="quote" data-portal="quotes" data-responsibility="Управление потоком"><title>Проверка котировок → Подготовить цены</title><rect class="portal" x="332" y="336" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M554 356h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="452" y="354" style="fill:#225ca9" dominant-baseline="central">Проверка котировок</text><text class="node-label" x="460" y="377" dominant-baseline="central">Подготовить цены</text></g>
+<g data-node="trade" data-portal="trade" data-responsibility="Управление потоком"><title>Учёт сделки → Передать данные сделки</title><rect class="portal" x="636" y="336" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M858 356h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="756" y="354" style="fill:#225ca9" dominant-baseline="central">Учёт сделки</text><text class="node-label" x="764" y="377" dominant-baseline="central">Передать данные сделки</text></g>
+</svg>

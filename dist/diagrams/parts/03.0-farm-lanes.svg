@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="800" viewBox="0 0 1120 800" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 03.0-farm Подготовка фермы · Дорожки ответственности</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<g data-lane="systemd"><rect x="32" y="16" width="352" height="752" fill="#fff" stroke="#dfe2f1"/><rect x="32" y="16" width="352" height="64" fill="#efedff" stroke="#d4daeb"/><g transform="translate(58 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M-8 -6h16v10H-8z M0 4v3 M-4 7h8" fill="none" stroke="#6351ca" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="222" y="46" dominant-baseline="central">systemd</text></g>
+<g data-lane="Оркестратор фермы"><rect x="384" y="16" width="352" height="752" fill="#f6f8fd" stroke="#dfe2f1"/><rect x="384" y="16" width="352" height="64" fill="#e1f6f1" stroke="#d4daeb"/><g transform="translate(410 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M-8 -6h16v10H-8z M0 4v3 M-4 7h8" fill="none" stroke="#167f70" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="574" y="46" dominant-baseline="central">Оркестратор фермы</text></g>
+<g data-lane="Рабочий парсера"><rect x="736" y="16" width="352" height="752" fill="#fff" stroke="#dfe2f1"/><rect x="736" y="16" width="352" height="64" fill="#e7f1ff" stroke="#d4daeb"/><g transform="translate(762 48)"><circle r="15" fill="white" fill-opacity=".92"/><path d="M-8 -6h16v10H-8z M0 4v3 M-4 7h8" fill="none" stroke="#356abd" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></g><text class="lane-label" x="926" y="46" dominant-baseline="central">Рабочий парсера</text></g>
+<path class="halo" d="M336 152L550 152Q560 152 560 162L560 248"/><path data-edge="9" data-from="service" data-to="startFarm" class="flow" d="M336 152L550 152Q560 152 560 162L560 248"><title>service → startFarm</title></path>
+<path class="halo" d="M560 280L560 336"/><path data-edge="10" data-from="startFarm" data-to="assign" class="flow" d="M560 280L560 336"><title>startFarm → assign</title></path>
+<path class="halo" d="M560 432L560 518Q560 528 570 528L784 528"/><path data-edge="11" data-from="assign" data-to="readList" class="flow" d="M560 432L560 518Q560 528 570 528L784 528"><title>assign → readList</title></path>
+<path class="halo" d="M912 568L912 624"/><path data-edge="12" data-from="readList" data-to="ready" class="flow" d="M912 568L912 624"><title>readList → ready</title></path>
+<g data-node="service" data-responsibility="systemd" data-bpmn="serviceTask"><title>Запустить службу фермы с рабочими (05) · systemd</title><rect class="action" x="80" y="112" width="256" height="80" rx="12"/><path data-symbol="serviceTask" transform="translate(87 118) scale(.86)" d="M6.6 1h2.8l.4 2 1.1.5 1.7-1.1 2 2-1.1 1.7.5 1.1 2 .4v2.8l-2 .4-.5 1.1 1.1 1.7-2 2-1.7-1.1-1.1.5-.4 2H6.6l-.4-2-1.1-.5-1.7 1.1-2-2 1.1-1.7-.5-1.1-2-.4V7.6l2-.4.5-1.1-1.1-1.7 2-2 1.7 1.1 1.1-.5Z M10.7 9a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="node-label" x="208" y="140" dominant-baseline="central">Запустить службу</text><text class="node-label" x="208" y="160" dominant-baseline="central">фермы с рабочими (05)</text></g>
+<g data-node="startFarm" data-responsibility="Оркестратор фермы" data-bpmn="exclusiveGateway"><title>Слияние · Оркестратор фермы</title><polygon class="merge" points="560,248 576,264 560,280 544,264"/><path data-symbol="xor" d="M555.2 259.2l9.6 9.6m0 -9.6l-9.6 9.6" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/></g>
+<g data-node="assign" data-responsibility="Оркестратор фермы" data-bpmn="callActivity"><title>Запустить рабочих и распределить задания (02) · Оркестратор фермы</title><rect class="call" x="432" y="336" width="256" height="96" rx="12"/><text class="node-label" x="560" y="358" dominant-baseline="central">Запустить рабочих</text><text class="node-label" x="560" y="378" dominant-baseline="central">и распределить</text><text class="node-label" x="560" y="398" dominant-baseline="central">задания (02)</text><path data-symbol="collapsed" d="M554 416h12v12h-12Zm2 6h8m-4-4v8" fill="#fff" stroke="#126d60" stroke-width="1.5"/></g>
+<g data-node="readList" data-responsibility="Рабочий парсера" data-bpmn="serviceTask"><title>Прочитать назначенные ники · Рабочий парсера</title><rect class="action" x="784" y="488" width="256" height="80" rx="12"/><path data-symbol="serviceTask" transform="translate(791 494) scale(.86)" d="M6.6 1h2.8l.4 2 1.1.5 1.7-1.1 2 2-1.1 1.7.5 1.1 2 .4v2.8l-2 .4-.5 1.1 1.1 1.7-2 2-1.7-1.1-1.1.5-.4 2H6.6l-.4-2-1.1-.5-1.7 1.1-2-2 1.1-1.7-.5-1.1-2-.4V7.6l2-.4.5-1.1-1.1-1.7 2-2 1.7 1.1 1.1-.5Z M10.7 9a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="node-label" x="912" y="516" dominant-baseline="central">Прочитать</text><text class="node-label" x="912" y="536" dominant-baseline="central">назначенные ники</text></g>
+<g data-node="ready" data-portal="capture" data-responsibility="Рабочий парсера"><title>Сбор и запись → Найти турнир</title><rect class="portal" x="784" y="624" width="256" height="64" rx="15" fill="#eef6ff" stroke="#77a9eb" stroke-width="1.6"/><path d="M1006 644h13m-5-5 5 5-5 5" fill="none" stroke="#225ca9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text class="actor" x="904" y="642" style="fill:#225ca9" dominant-baseline="central">Сбор и запись</text><text class="node-label" x="912" y="665" dominant-baseline="central">Найти турнир</text></g>
+</svg>

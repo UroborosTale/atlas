@@ -342,6 +342,6 @@
 
   window.ATLAS_DATA = {
     sections, processes, models, routes, relations, sectionRelations, routeTransitions, sectionRoutes,
-    version: {id: '4.1', date: '2026-12-28', description: 'Жизненный цикл рынка 14.S1 с обзором статусов и пятью подпроцессами'}
+    version: {id: '4.2', date: '2026-12-28', description: 'Обзоры и подпроцессы для сбора данных и обмена с Poly'}
   };
 }());

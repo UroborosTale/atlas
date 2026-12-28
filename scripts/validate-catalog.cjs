@@ -12,6 +12,8 @@ require('../dist/parts.js');
 require('../dist/part-view.js');
 
 const atlas = window.ATLAS_DATA;
+const plans = window.AtlasParts.byModel;
+const fullCrossings = [];
 const canonical = window.PROCESS_CATALOG;
 const indexes = {};
 const named = ['sections', 'models', 'processes', 'routes', 'relations', 'sectionRelations', 'routeTransitions'];
@@ -80,7 +82,7 @@ function verifyTransitions(model, xml, indices = null, portals = new Map()) {
   model.id + ': переходы и условия на SVG-схеме');
   // The generated orthogonal paths start with M and finish with L. Endpoints
   // must be distinct, with enough space for each 12px arrowhead.
-  const ports = new Set(), tips = [], segments = [];
+  const ports = new Set(), tips = [], segments = [], crossings = new Set();
   for (const [,i,d] of xml.matchAll(/<path data-edge="(\d+)"[^>]* d="([^"]+)"/g)) {
     const coords = d.match(/^M([\d.]+ [\d.]+).*L([\d.]+ [\d.]+)$/);
     assert.ok(coords, model.id + ': геометрия перехода ' + i);
@@ -91,7 +93,7 @@ function verifyTransitions(model, xml, indices = null, portals = new Map()) {
     const [x,y] = coords[2].split(' ').map(Number);
     assert.ok(tips.every(p=>Math.hypot(p.x-x,p.y-y)>=14), model.id + ': наложение наконечников у перехода ' + i);
     tips.push({x,y});
-    if (indices) {
+    if (indices || model.notation === 'BPMN') {
       // Q control points are the original corners before the SVG renderer
       // rounds the bends. Check the orthogonal runs, including their ends.
       const points = [coords[1], ...Array.from(d.matchAll(/Q([\d.]+ [\d.]+)/g), m=>m[1]), coords[2]]
@@ -101,14 +103,22 @@ function verifyTransitions(model, xml, indices = null, portals = new Map()) {
         const left=Math.min(ax,bx), top=Math.min(ay,by), right=Math.max(ax,bx), bottom=Math.max(ay,by);
         assert.ok(ax===bx || ay===by, model.id + ': диагональ перехода ' + i);
         for (const s of segments) {
-          assert.ok(i===s.i || right<s.left || bottom<s.top || left>s.right || top>s.bottom,
-            model.id + ': пересечение переходов ' + i + ' и ' + s.i);
+          if (i===s.i || right<s.left || bottom<s.top || left>s.right || top>s.bottom) continue;
+          // A crossing is only allowed in the optional whole-process drawing.
+          // A shared corner can touch two segments of the same connector.
+          assert.ok(!indices && plans[model.id], model.id + ': пересечение переходов ' + i + ' и ' + s.i);
+          crossings.add([i,s.i,Math.max(left,s.left),Math.max(top,s.top)].join('/'));
         }
         segments.push({i,left,top,right,bottom});
       }
     }
   }
   assert.equal(tips.length, model.edges.length, model.id + ': количество стрелок');
+  if (crossings.size) {
+    fullCrossings.push({
+      id:model.id, view:xml.includes('data-lane=') ? 'lanes' : 'compact', count:crossings.size
+    });
+  }
   // Compare visible labels too. A complete <title> alone is not sufficient
   // if a diagram dropped part of the wording when breaking lines.
   const normalize = value => value.replace(/\s+/gu, '');
@@ -218,7 +228,6 @@ for (const [index, model] of atlas.models.entries()) {
 // and jumps to a merge in another part. Derive the expected set from the
 // full model independently of the SVG generator.
 const partFiles = new Set();
-const plans = window.AtlasParts.byModel;
 function verifyOverview(model, parts, owners) {
   const {id} = model;
   const plan = window.AtlasBreakdown.blueprints[id];
@@ -423,6 +432,14 @@ for (const section of atlas.sections) {
 
 // Validate the editable XML together with the reader's version on every deployment.
 require('./validate-bpmn.cjs');
+if (process.argv.includes('--crossings')) {
+  console.table(fullCrossings);
+  console.log(JSON.stringify({
+    overviews:Object.keys(plans).length, partViews:partFiles.size,
+    unsplitViews:2*(atlas.models.length-Object.keys(plans).length),
+    modelsWithFullViewCrossings:new Set(fullCrossings.map(row=>row.id)).size
+  }));
+}
 console.log(JSON.stringify({
   version: atlas.version.id, sections: atlas.sections.length, processes: atlas.processes.length,
   models: atlas.models.length, routes: atlas.routes.length, steps: globalSteps.size, relations: atlas.relations.length,

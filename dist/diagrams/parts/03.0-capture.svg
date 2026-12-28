@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="744" viewBox="0 0 312 744" role="img" aria-labelledby="title" data-notation="BPMN">
+<title id="title">BPMN · 03.0-capture Сбор и запись · Компактный вид</title>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#1b203a;text-anchor:middle}
+.lane-label{font-size:16px;font-weight:650}
+.node-label{font-size:16px;font-weight:600}
+.question{font-size:15px;fill:#543410}
+.actor{font-size:13px;font-weight:600;fill:#5549b6}
+.actor.sub{fill:#097562}.actor.check{fill:#895816}
+.guard{font-size:13.5px;font-weight:550;fill:#414967}
+.yes{fill:#08624e}.no{fill:#a93550}
+.flow,.halo{fill:none;stroke:#7d86a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+.halo{stroke:#fafbff;stroke-width:7;marker-end:none}
+.back{stroke:#7664c8;stroke-dasharray:6 5;marker-end:url(#return)}
+.action{fill:#fff;stroke:#adb5db;stroke-width:1.55}
+.call{fill:#eafaf5;stroke:#54b7a3;stroke-width:1.55}
+.decision,.merge{fill:#fff6e2;stroke:#d69b39;stroke-width:1.7;stroke-linejoin:round}
+.merge{fill:#edeaff;stroke:#8b7ee0}
+.flow{stroke:#646f8d;stroke-width:1.9}
+.halo{stroke:#fafbff}
+.back{stroke:#7260bc;stroke-dasharray:none}
+.action{fill:#fff;stroke:#8795c5;stroke-width:1.7}
+.call{fill:#edfbf8;stroke:#178572;stroke-width:3}
+.decision,.merge{fill:#fff7e6;stroke:#c58323;stroke-width:1.8}
+.lane-label{font-size:15px;fill:#253153;font-weight:650}
+.node-label{font-weight:550}
+</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#646f8d"/></marker><marker id="return" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto"><path d="M0 0L11 6 0 12 2.5 6Z" fill="#7260bc"/></marker></defs>
+<rect width="100%" height="100%" fill="#fafbff"/>
+<path class="halo" d="M156 152L156 208"/><path data-edge="14" data-from="single" data-to="ready" class="flow" d="M156 152L156 208"><title>single → ready</title></path>
+<path class="halo" d="M156 240L156 296"/><path data-edge="15" data-from="ready" data-to="read" class="flow" d="M156 240L156 296"><title>ready → read</title></path>
+<path class="halo" d="M156 392L156 448"/><path data-edge="16" data-from="read" data-to="save" class="flow" d="M156 392L156 448"><title>read → save</title></path>
+<path class="halo" d="M156 544L156 600"/><path data-edge="17" data-from="save" data-to="z" class="flow" d="M156 544L156 600"><title>save → z</title></path>
+<g data-node="single" data-responsibility="Рабочий парсера" data-bpmn="serviceTask"><title>Получить ники из параметров запуска или списка игроков · Рабочий парсера</title><rect class="action" x="28" y="40" width="256" height="112" rx="12"/><path data-symbol="serviceTask" transform="translate(35 46) scale(.86)" d="M6.6 1h2.8l.4 2 1.1.5 1.7-1.1 2 2-1.1 1.7.5 1.1 2 .4v2.8l-2 .4-.5 1.1 1.1 1.7-2 2-1.7-1.1-1.1.5-.4 2H6.6l-.4-2-1.1-.5-1.7 1.1-2-2 1.1-1.7-.5-1.1-2-.4V7.6l2-.4.5-1.1-1.1-1.7 2-2 1.7 1.1 1.1-.5Z M10.7 9a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="actor" x="156" y="61" dominant-baseline="central">Рабочий парсера</text><text class="node-label" x="156" y="85.5" dominant-baseline="central">Получить ники</text><text class="node-label" x="156" y="105.5" dominant-baseline="central">из параметров запуска</text><text class="node-label" x="156" y="125.5" dominant-baseline="central">или списка игроков</text></g>
+<g data-node="ready" data-responsibility="Рабочий парсера" data-bpmn="exclusiveGateway"><title>Слияние · Рабочий парсера</title><polygon class="merge" points="156,208 172,224 156,240 140,224"/><path data-symbol="xor" d="M151.2 219.2l9.6 9.6m0 -9.6l-9.6 9.6" fill="none" stroke="#a5680f" stroke-width="2.8" stroke-linecap="round"/></g>
+<g data-node="read" data-responsibility="Рабочий парсера" data-bpmn="callActivity"><title>Найти турнир и считать данные (03.1–03.4) · Рабочий парсера</title><rect class="call" x="28" y="296" width="256" height="96" rx="12"/><text class="actor sub" x="156" y="315" dominant-baseline="central">Рабочий парсера</text><text class="node-label" x="156" y="339.5" dominant-baseline="central">Найти турнир и считать</text><text class="node-label" x="156" y="359.5" dominant-baseline="central">данные (03.1–03.4)</text><path data-symbol="collapsed" d="M150 376h12v12h-12Zm2 6h8m-4-4v8" fill="#fff" stroke="#126d60" stroke-width="1.5"/></g>
+<g data-node="save" data-responsibility="Модуль хранения парсера" data-bpmn="serviceTask"><title>Записать полученные данные в SQLite · Модуль хранения парсера</title><rect class="action" x="28" y="448" width="256" height="96" rx="12"/><path data-symbol="serviceTask" transform="translate(35 454) scale(.86)" d="M6.6 1h2.8l.4 2 1.1.5 1.7-1.1 2 2-1.1 1.7.5 1.1 2 .4v2.8l-2 .4-.5 1.1 1.1 1.7-2 2-1.7-1.1-1.1.5-.4 2H6.6l-.4-2-1.1-.5-1.7 1.1-2-2 1.1-1.7-.5-1.1-2-.4V7.6l2-.4.5-1.1-1.1-1.7 2-2 1.7 1.1 1.1-.5Z M10.7 9a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0" fill="none" stroke="#505f91" stroke-width="1.5" stroke-linejoin="round"/><text class="actor" x="156" y="471" dominant-baseline="central">Модуль хранения парсера</text><text class="node-label" x="156" y="495.5" dominant-baseline="central">Записать полученные</text><text class="node-label" x="156" y="515.5" dominant-baseline="central">данные в SQLite</text></g>
+<g data-node="z" data-responsibility="Модуль хранения парсера" data-bpmn="endEvent"><title>Конец · Модуль хранения парсера</title><circle cx="156" cy="616" r="16" fill="#fff1f3" stroke="#b83858" stroke-width="4.5"/></g>
+</svg>
